@@ -50,6 +50,7 @@
  */
 
 #ifndef SKDP_CLIENT_H
+/*! \brief Include guard for the SKDP client interface. */
 #define SKDP_CLIENT_H
 
 #include "skdpcommon.h"
@@ -63,14 +64,13 @@
  * \details
  * This header defines the client-side functions and state structures for the Symmetric Key Distribution Protocol (SKDP).
  * The SKDP client is responsible for initiating secure key exchange sessions with an SKDP server, managing encryption
- * and decryption of messages, and handling key ratcheting to provide forward secrecy. It supports network connections
+ * and decryption of messages. It supports network connections
  * over both IPv4 and IPv6.
  *
- * The key exchange process in SKDP involves several stages, including connection, exchange, establish, and ratchet operations.
- * In each phase, ephemeral keys are derived from pre-shared keys so that even if a device's embedded key is compromised,
- * past communications remain secure.
+ * The three-stage key exchange establishes independent ephemeral direction keys. Recorded sessions
+ * are not protected against later compromise of their derivation keys.
  *
- * \note All functions and structures defined in this header are part of the internal client implementation.
+ * \note This is the native client interface. Each state is owned by a single session.
  */
 
 /*!
@@ -81,8 +81,8 @@
  * This structure holds the state information for an SKDP client during a key exchange and ongoing communication session.
  * It contains:
  *
- * - \c rxcpr: The receive channel cipher state.
- * - \c txcpr: The transmit channel cipher state.
+ * - \c rxcpr: The receive channel record state.
+ * - \c txcpr: The transmit channel record state.
  * - \c ddk: The device derivation key.
  * - \c dsh: The device session hash, computed from the device identity, configuration, and a random token.
  * - \c kid: The device identity string.
@@ -94,8 +94,8 @@
  */
 SKDP_EXPORT_API typedef struct skdp_client_state
 {
-	skdp_cipher_state rxcpr;			/*!< The receive channel cipher state */
-	skdp_cipher_state txcpr;			/*!< The transmit channel cipher state */
+	skdp_record_state rxcpr;			/*!< The receive channel record state */
+	skdp_record_state txcpr;			/*!< The transmit channel record state */
 	uint8_t ddk[SKDP_DDK_SIZE];			/*!< The device derivation key */
 	uint8_t dsh[SKDP_STH_SIZE];			/*!< The device session hash */
 	uint8_t kid[SKDP_KID_SIZE];			/*!< The device identity string */
@@ -126,7 +126,8 @@ SKDP_EXPORT_API void skdp_client_send_error(const qsc_socket* sock, skdp_errors 
  * the client's device key information. The device key, which includes the device derivation key and identity,
  * is used to derive the session keys for encryption and decryption.
  *
- * \param ctx A pointer to the SKDP client state structure to be initialized.
+ * \param ctx A pointer to fresh or disposed client state storage; must not overlap ckey.
+ * \note Initialization overwrites the state. Close an active connection before reinitializing.
  * \param ckey A pointer to the SKDP device key structure containing the client's key information.
  */
 SKDP_EXPORT_API void skdp_client_initialize(skdp_client_state* ctx, const skdp_device_key* ckey);
@@ -143,9 +144,10 @@ SKDP_EXPORT_API void skdp_client_initialize(skdp_client_state* ctx, const skdp_d
  * \param sock A pointer to the socket structure which will be connected.
  * \param address A pointer to the server's IPv4 network address.
  * \param port The server's port number.
+ * \note Initialize a fresh state before each attempt. The call blocks and exclusively owns
+ * the socket during the exchange. A failed network or handshake attempt closes its socket.
  *
- * \return Returns a value of type \c skdp_errors indicating the success or failure of the connection
- *         and key exchange process.
+ * \return Returns a value of type \c skdp_errors indicating the success or failure of the connection and key exchange process.
  */
 SKDP_EXPORT_API skdp_errors skdp_client_connect_ipv4(skdp_client_state* ctx, qsc_socket* sock, const qsc_ipinfo_ipv4_address* address, uint16_t port);
 
@@ -161,6 +163,8 @@ SKDP_EXPORT_API skdp_errors skdp_client_connect_ipv4(skdp_client_state* ctx, qsc
  * \param sock A pointer to the socket structure which will be connected.
  * \param address A pointer to the server's IPv6 network address.
  * \param port The server's port number.
+ * \note Initialize a fresh state before each attempt. The call blocks and exclusively owns
+ * the socket during the exchange. A failed network or handshake attempt closes its socket.
  *
  * \return Returns a value of type \c skdp_errors representing the outcome of the connection and key exchange.
  */
@@ -174,7 +178,8 @@ SKDP_EXPORT_API skdp_errors skdp_client_connect_ipv6(skdp_client_state* ctx, qsc
  * and then disposing of the client state and releasing the associated socket resources.
  *
  * \param ctx A pointer to the SKDP client state structure.
- * \param sock A pointer to the initialized socket structure.
+ * \param sock A pointer to the initialized socket structure, or NULL to dispose only state.
+ * \note Stop and join all users of the socket and state before closing.
  * \param error The SKDP error code indicating the reason for closing the session.
  */
 SKDP_EXPORT_API void skdp_client_connection_close(skdp_client_state* ctx, qsc_socket* sock, skdp_errors error);
@@ -192,6 +197,8 @@ SKDP_EXPORT_API void skdp_client_connection_close(skdp_client_state* ctx, qsc_so
  * \param message The output buffer where the decrypted message will be stored.
  * \param message_capacity The size of the output message buffer in bytes.
  * \param msglen A pointer to a variable that receives the length of the decrypted message.
+ * \note packetin->pmessage must contain at least packetin->msglen bytes. Calls sharing a session
+ * state must be serialized. Failed validation returns zero length; cipher failure invalidates the session.
  *
  * \return Returns a value of type \c skdp_errors indicating the result of the decryption operation.
  */
@@ -209,7 +216,10 @@ SKDP_EXPORT_API skdp_errors skdp_client_decrypt_packet(skdp_client_state* ctx, c
  * \param ctx A pointer to the SKDP client state structure.
  * \param message [const] The plaintext message to be encrypted.
  * \param msglen The length of the plaintext message in bytes. The length must not exceed \c SKDP_MESSAGE_SIZE.
- * \param packetout A pointer to the output SKDP network packet structure.
+ * \param packetout A pointer to the output packet with caller-owned writable pmessage storage
+ * of at least msglen + SKDP_MACTAG_SIZE bytes, disjoint from message.
+ * \note Calls sharing a session state must be serialized. On cipher failure the state must be closed
+ * and initialized for a new session; packet metadata is cleared.
  *
  * \return Returns a value of type \c skdp_errors indicating the success or failure of the encryption process.
  */

@@ -50,6 +50,7 @@
  */
 
 #ifndef SKDP_H
+/*! \brief Include guard for the native SKDP interface. */
 #define SKDP_H
 
 #include "skdpcommon.h"
@@ -58,7 +59,7 @@
 /*!
 * \def SKDP_USE_RCS_ENCRYPTION
 * \brief If the RCS encryption option is chosen SKDP uses the more modern RCS stream cipher with KMAC/QMAC authentication.
-* The default symmetric cipher/authenticator is AES-256/GCM (GMAC Counter Mode) NIST standardized per SP800-38a.
+* The default symmetric cipher/authenticator is AES-256/GCM (Galois/Counter Mode).
 */
 //#define SKDP_USE_RCS_ENCRYPTION
 
@@ -67,6 +68,14 @@
 * \brief Use 512-bit end-to-end encryption with the RCS-512 cipher.
 */
 //#define SKDP_PROTOCOL_SEC512
+
+#if defined(SKDP_PROTOCOL_SEC512) && !defined(SKDP_USE_RCS_ENCRYPTION)
+#	error SKDP_PROTOCOL_SEC512 requires SKDP_USE_RCS_ENCRYPTION
+#endif
+
+#if defined(SKDP_PROTOCOL_SEC512) && defined(SKDP_PROTOCOL_SEC256)
+#	error Select only one SKDP protocol security profile
+#endif
 
  /*!
   * \def SKDP_PROTOCOL_SEC256
@@ -82,19 +91,34 @@
 
 #if defined(SKDP_USE_RCS_ENCRYPTION)
 #	include "rcs.h"
+#	if !defined(QSC_RCS_AUTHENTICATED)
+#		error SKDP requires authenticated RCS
+#	endif
+/*! \brief Selected cipher state type. */
 #	define skdp_cipher_state qsc_rcs_state
+/*! \brief Selected cipher state disposal operation. */
 #	define skdp_cipher_dispose qsc_rcs_dispose
+/*! \brief Selected cipher initialization operation. */
 #	define skdp_cipher_initialize qsc_rcs_initialize
+/*! \brief Selected cipher key parameter type. */
 #	define skdp_cipher_keyparams qsc_rcs_keyparams
+/*! \brief Selected cipher associated-data operation. */
 #	define skdp_cipher_set_associated qsc_rcs_set_associated
+/*! \brief Selected cipher authenticated transform operation. */
 #	define skdp_cipher_transform qsc_rcs_transform
 #else
 #	include "aes.h"
+/*! \brief Selected cipher state type. */
 #	define skdp_cipher_state qsc_aes_gcm256_state
+/*! \brief Selected cipher state disposal operation. */
 #	define skdp_cipher_dispose qsc_aes_gcm256_dispose
+/*! \brief Selected cipher initialization operation. */
 #	define skdp_cipher_initialize qsc_aes_gcm256_initialize
+/*! \brief Selected cipher key parameter type. */
 #	define skdp_cipher_keyparams qsc_aes_keyparams
+/*! \brief Selected cipher associated-data operation. */
 #	define skdp_cipher_set_associated qsc_aes_gcm256_set_associated
+/*! \brief Selected cipher authenticated transform operation. */
 #	define skdp_cipher_transform qsc_aes_gcm256_transform
 #endif
 
@@ -105,29 +129,37 @@
  * \details
  * This header defines the configuration parameters, macros, and constants used in the
  * Symmetric Key Distribution Protocol (SKDP). SKDP is designed to securely distribute symmetric keys
- * between a master, server, device, and session while providing forward secrecy. The protocol employs
- * ephemeral keys for each session, ensuring that even if a device or server key is compromised, past
- * communications remain secure.
+ * between a master, server, device, and session. The hardened wire profiles derive independent
+ * direction keys from both secret token keys and an ordered hash of both connection frames.
+ * The exchange protects token keys using provisioned derivation keys; compromise of such keys
+ * can expose recorded sessions. The distinct wire identifiers reject legacy peers without changing
+ * the credential derivation labels or serialized credential format.
  *
  * SKDP is structured into several phases:
  *
  * - **Connect Request:** The client sends its identity string, configuration string, and a random session token
- *   to the server. The client computes a device session hash from its device ID, configuration, and token.
+ *   to the server. The client hashes the full serialized connection request, including its header.
  *
  * - **Connect Response:** The server verifies the client's configuration and key identity, generates its own session token,
- *   computes its session hash, and responds with its server ID, configuration string, and token.
+ *   hashes the complete connection response, and sends its server ID, configuration string, and token.
  *
  * - **Exchange Request:** The client generates a secret random token key, derives encryption and MAC keys using a combination
- *   of its device session hash and embedded key, and then encrypts and MACs the secret token before sending it to the server.
+ *   of the ordered connection transcript and embedded key, and then encrypts and MACs the secret token before sending it to the server.
  *
- * - **Exchange Response:** The server verifies the MAC, decrypts the token, and derives the receive channel cipher key using
- *   its embedded key and the client's device session hash.
+ * - **Exchange Response:** The server verifies the MAC, decrypts the device token, and generates and protects
+ *   its own token key with distinct direction-specific wrapping material. Both endpoints derive both traffic
+ *   directions from the two secret tokens and ordered transcript.
  *
- * - **Establish Request:** The client verifies the server's token hash and, if valid, encrypts its key identity to send to the server.
+ * - **Establish Request:** The client authenticates the server token and encrypts a random verification challenge.
  *
- * - **Establish Response:** The server decrypts and verifies the key identity, then re-encrypts and echoes it back.
+ * - **Establish Response:** The server authenticates the challenge and encrypts its hash for the client.
  *
- * - **Establish Verify:** The client decrypts the echoed key identity and verifies it, thereby finalizing the established session.
+ * - **Establish Verify:** The client authenticates and verifies the returned challenge hash locally.
+ *
+ * AES-GCM records use a 96-bit nonce consisting of a derived four-byte direction prefix followed by
+ * the little-endian 64-bit record sequence. Each uses a new GCM context and the serialized header as AAD.
+ * AES sequence values are capped at 0x00FFFFFF; RCS retains continuous authenticated direction state
+ * and reserves the legacy termination sequence.
  *
  * In addition, this header defines sizes for configuration strings, error messages, expiration fields, packet headers,
  * keepalive messages, and various key and identity fields, ensuring consistency across SKDP implementations.
@@ -186,18 +218,18 @@
 
 /*!
  * \def SKDP_MESSAGE_MAX
- * \brief The maximum message size in bytes (may exceed MTU).
+ * \brief The maximum serialized frame size, including header and authentication tag.
  */
-#define SKDP_MESSAGE_MAX (SKDP_MESSAGE_SIZE + SKDP_HEADER_SIZE)
+#define SKDP_MESSAGE_MAX (SKDP_HEADER_SIZE + SKDP_MESSAGE_SIZE + SKDP_MACTAG_SIZE)
 
 /*!
- * \def SKDP_MESSAGE_SIZE
- * \brief The message size (in bytes) used during a communications session.
+ * \def SKDP_NONCE_SIZE
+ * \brief The cipher nonce size in bytes.
  */
 #if defined(SKDP_USE_RCS_ENCRYPTION)
 #	define SKDP_NONCE_SIZE 32U
 #else
-#	define SKDP_NONCE_SIZE 16U
+#	define SKDP_NONCE_SIZE 12U
 #endif
 
 /*!
@@ -243,9 +275,12 @@
 #define SKDP_SEQUENCE_TERMINATOR 0xFFFFFFFFUL
 
 /*!
- * \brief The SKDP configuration string for 256-bit security.
+ * \brief Fixed-length configuration string for the selected profile.
  */
 extern const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE];
+
+/*! \brief Stable credential derivation label; independent of the wire revision. */
+extern const char SKDP_CREDENTIAL_CONFIG_STRING[SKDP_CONFIG_SIZE];
 
 #if defined(SKDP_PROTOCOL_SEC512) && defined(SKDP_USE_RCS_ENCRYPTION)
 
@@ -325,9 +360,9 @@ extern const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE];
 
 /*!
  * \def SKDP_EXCHANGE_MAX_MESSAGE_SIZE
- * \brief The maximum message size used in the key exchange (exchange stage) for 512-bit security.
+ * \brief The maximum serialized handshake packet size for 512-bit security.
  */
-#define SKDP_EXCHANGE_MAX_MESSAGE_SIZE (SKDP_DTK_SIZE + SKDP_MACKEY_SIZE + SKDP_HEADER_SIZE)
+#define SKDP_EXCHANGE_MAX_MESSAGE_SIZE (SKDP_DTK_SIZE + SKDP_MACTAG_SIZE + SKDP_HEADER_SIZE)
 
 #else
 
@@ -411,10 +446,49 @@ extern const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE];
 
 /*!
  * \def SKDP_EXCHANGE_MAX_MESSAGE_SIZE
- * \brief The maximum message size used in the key exchange (exchange stage) for 256-bit security.
+ * \brief The maximum serialized handshake packet size for 256-bit security.
  */
 #define SKDP_EXCHANGE_MAX_MESSAGE_SIZE (SKDP_KID_SIZE + SKDP_CONFIG_SIZE + SKDP_STOK_SIZE + SKDP_HEADER_SIZE)
 
+#endif
+
+#if SKDP_DTK_SIZE != SKDP_STK_SIZE
+#	error SKDP requires equal client and server token sizes
+#endif
+
+/*!
+ * \def SKDP_RECORD_SEQUENCE_MAX
+ * \brief Highest usable record sequence number, including establishment.
+ * A new session is required before another record can be sent.
+ */
+#if defined(SKDP_USE_RCS_ENCRYPTION)
+#	define SKDP_RECORD_SEQUENCE_MAX (SKDP_SEQUENCE_TERMINATOR - 1U)
+#else
+#	define SKDP_RECORD_SEQUENCE_MAX 0x00FFFFFFUL
+#endif
+
+#if defined(SKDP_USE_RCS_ENCRYPTION)
+/*! \brief Continuous authenticated RCS direction state. */
+typedef skdp_cipher_state skdp_record_state;
+
+/*! \brief Number of initial nonce bytes derived for an RCS direction. */
+#	define SKDP_RECORD_NONCE_MATERIAL_SIZE SKDP_NONCE_SIZE
+#else
+/*! \brief Number of fixed nonce-prefix bytes for deterministic GCM IV generation. */
+#	define SKDP_RECORD_NONCE_MATERIAL_SIZE 4U
+
+/*! \struct skdp_record_state
+ * \brief AES-GCM direction state; each record uses a fresh one-shot GCM context.
+ * \note This is native state, not a stable binary ABI or a serialized object.
+ */
+typedef struct skdp_record_state
+{
+	uint8_t key[SKDP_CPRKEY_SIZE];	/*!< Secret direction key, erased on close or failure. */
+	uint8_t prefix[SKDP_RECORD_NONCE_MATERIAL_SIZE];	/*!< Fixed 32-bit direction nonce prefix. */
+	uint64_t lastseq;				/*!< Most recent successfully processed record sequence. */
+	bool encrypt;					/*!< True for transmit, false for receive. */
+	bool initialized;				/*!< True after direction initialization. */
+} skdp_record_state;
 #endif
 
 /*!
@@ -480,7 +554,7 @@ extern const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE];
  * \def SKDP_EXCHANGE_REQUEST_MESSAGE_SIZE
  * \brief The size (in bytes) of the key exchange request message.
  */
-#define SKDP_EXCHANGE_REQUEST_MESSAGE_SIZE (SKDP_DTK_SIZE + SKDP_MACKEY_SIZE)
+#define SKDP_EXCHANGE_REQUEST_MESSAGE_SIZE (SKDP_DTK_SIZE + SKDP_MACTAG_SIZE)
 
 /*!
  * \def SKDP_EXCHANGE_REQUEST_PACKET_SIZE
@@ -525,7 +599,7 @@ extern const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE];
  * \def SKDP_EXCHANGE_RESPONSE_MESSAGE_SIZE
  * \brief The size (in bytes) of the key exchange response message.
  */
-#define SKDP_EXCHANGE_RESPONSE_MESSAGE_SIZE (SKDP_DTK_SIZE + SKDP_MACKEY_SIZE)
+#define SKDP_EXCHANGE_RESPONSE_MESSAGE_SIZE (SKDP_STK_SIZE + SKDP_MACTAG_SIZE)
 
 /*!
  * \def SKDP_EXCHANGE_RESPONSE_PACKET_SIZE
@@ -569,7 +643,9 @@ extern const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE];
 /* error code strings */
 
 /** \cond DOXYGEN_NO_DOCUMENT */
+/*! \brief Number of defined error strings. */
 #define SKDP_ERROR_STRING_DEPTH 17U
+/*! \brief Maximum storage for one error string, including its terminator. */
 #define SKDP_ERROR_STRING_WIDTH 128U
 
 extern const char SKDP_ERROR_STRINGS[SKDP_ERROR_STRING_DEPTH][SKDP_ERROR_STRING_WIDTH];
@@ -781,7 +857,8 @@ SKDP_EXPORT_API void skdp_serialize_server_key(uint8_t output[SKDP_SRVKEY_ENCODE
  * \param mkey A pointer to the SKDP master key structure.
  * \param kid [const] The key identity string.
  *
- * \return Returns false if the random generator fails; otherwise, returns true.
+ * \return True on success; false for invalid input, clock or entropy failure.
+ * The destination is erased on failure when non-null.
  */
 SKDP_EXPORT_API bool skdp_generate_master_key(skdp_master_key* mkey, const uint8_t kid[SKDP_KID_SIZE]);
 
@@ -794,7 +871,8 @@ SKDP_EXPORT_API bool skdp_generate_master_key(skdp_master_key* mkey, const uint8
  *
  * \param skey A pointer to the SKDP server key structure.
  * \param mkey [const] A pointer to the SKDP master key structure.
- * \param kid [const] The key identity string.
+ * \param kid [const] The key identity string (master prefix must match).
+ * \note Invalid or expired parent credentials clear the destination, including its expiration.
  */
 SKDP_EXPORT_API void skdp_generate_server_key(skdp_server_key* skey, const skdp_master_key* mkey, const uint8_t kid[SKDP_KID_SIZE]);
 
@@ -807,7 +885,8 @@ SKDP_EXPORT_API void skdp_generate_server_key(skdp_server_key* skey, const skdp_
  *
  * \param dkey A pointer to the SKDP device key structure.
  * \param skey [const] A pointer to the SKDP server key structure.
- * \param kid [const] The key identity string.
+ * \param kid [const] The key identity string (master/server prefix must match).
+ * \note Invalid or expired parent credentials clear the destination, including its expiration.
  */
 SKDP_EXPORT_API void skdp_generate_device_key(skdp_device_key* dkey, const skdp_server_key* skey, const uint8_t kid[SKDP_KID_SIZE]);
 
@@ -818,6 +897,8 @@ SKDP_EXPORT_API void skdp_generate_device_key(skdp_device_key* dkey, const skdp_
  * This function resets the fields of a SKDP network packet to zero, effectively clearing its state.
  *
  * \param packet A pointer to the SKDP network packet to clear.
+ * The caller must provide writable message storage for the valid message length.
+ * \warning Do not clear payload memory based only on an unvalidated wire header.
  */
 SKDP_EXPORT_API void skdp_packet_clear(skdp_network_packet* packet);
 
@@ -866,7 +947,7 @@ SKDP_EXPORT_API bool skdp_packet_header_deserialize(const uint8_t* header, size_
  * This function converts a structured SKDP network packet header into a serialized byte array for transmission.
  *
  * \param packet A pointer to the SKDP network packet structure to serialize.
- * \param header The output header byte array.
+ * \param header The output header byte array of at least SKDP_HEADER_SIZE bytes.
  */
 SKDP_EXPORT_API void skdp_packet_header_serialize(const skdp_network_packet* packet, uint8_t* header);
 
@@ -900,9 +981,10 @@ SKDP_EXPORT_API bool skdp_packet_time_valid(const skdp_network_packet* packet);
  * This function converts a SKDP network packet into a contiguous byte stream suitable for network transmission.
  *
  * \param packet A pointer to the SKDP network packet structure.
- * \param pstream The output byte stream buffer.
+ * \param pstream The output byte stream buffer, at least SKDP_HEADER_SIZE + packet->msglen bytes.
+ * The caller owns the buffer and must ensure that it does not overlap packet->pmessage.
  *
- * \return Returns the size (in bytes) of the serialized packet.
+ * \return Returns the size (in bytes) of the serialized packet, or zero for invalid input.
  */
 SKDP_EXPORT_API size_t skdp_packet_to_stream(const skdp_network_packet* packet, uint8_t* pstream);
 
@@ -917,7 +999,8 @@ SKDP_EXPORT_API size_t skdp_packet_to_stream(const skdp_network_packet* packet, 
  * \param packet A pointer to the SKDP network packet structure to populate.
  * \param message_capacity The size of the packet message buffer in bytes.
  *
- * \return Returns true if the stream was deserialized; otherwise, returns false.
+ * \return Returns true if exactly one complete frame was deserialized; otherwise, returns false
+ * with packet metadata reset and message storage unchanged.
  */
 SKDP_EXPORT_API bool skdp_stream_to_packet(const uint8_t* pstream, size_t streamlen, skdp_network_packet* packet, size_t message_capacity);
 

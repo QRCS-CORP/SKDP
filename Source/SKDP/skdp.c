@@ -1,17 +1,23 @@
+/*! \file skdp.c
+ * \brief Native SKDP core implementation.
+ */
+
 #include "skdp.h"
-#include "acp.h"
+#include "skdpplatform.h"
 #include "intutils.h"
 #include "memutils.h"
-#include "timestamp.h"
 
 #if defined(SKDP_USE_RCS_ENCRYPTION)
 #	if defined(SKDP_PROTOCOL_SEC512)
-const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE] = "r03-skdp-rcs512-keccak512";
+const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE] = "r06-skdp-rcs512-keccak512";
+const char SKDP_CREDENTIAL_CONFIG_STRING[SKDP_CONFIG_SIZE] = "r03-skdp-rcs512-keccak512";
 #	else
-const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE] = "r02-skdp-rcs256-keccak256";
+const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE] = "r05-skdp-rcs256-keccak256";
+const char SKDP_CREDENTIAL_CONFIG_STRING[SKDP_CONFIG_SIZE] = "r02-skdp-rcs256-keccak256";
 #	endif
 #else
-const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE] = "r01-skdp-aes256-keccak256";
+const char SKDP_CONFIG_STRING[SKDP_CONFIG_SIZE] = "r04-skdp-aes256-keccak256";
+const char SKDP_CREDENTIAL_CONFIG_STRING[SKDP_CONFIG_SIZE] = "r01-skdp-aes256-keccak256";
 #endif
 
 const char SKDP_ERROR_STRINGS[SKDP_ERROR_STRING_DEPTH][SKDP_ERROR_STRING_WIDTH] =
@@ -143,23 +149,31 @@ bool skdp_generate_master_key(skdp_master_key* mkey, const uint8_t kid[SKDP_KID_
 	SKDP_ASSERT(kid != NULL);
 
 	uint8_t rnd[SKDP_MDK_SIZE] = { 0U };
+	uint64_t now;
 	bool res;
 
 	res = false;
 
 	if (mkey != NULL && kid != NULL)
 	{
-		res = qsc_acp_generate(rnd, sizeof(rnd));
+		now = skdp_platform_utc_seconds();
+		res = (now != 0U && now <= UINT64_MAX - SKDP_KEY_DURATION_SECONDS && skdp_platform_entropy(rnd, sizeof(rnd)) == true);
 
 		if (res == true)
 		{
 			qsc_memutils_copy(mkey->mdk, rnd, SKDP_MDK_SIZE);
 			qsc_memutils_clear(mkey->kid, SKDP_KID_SIZE);
 			qsc_memutils_copy(mkey->kid, kid, SKDP_MID_SIZE);
-			mkey->expiration = qsc_timestamp_epochtime_seconds() + SKDP_KEY_DURATION_SECONDS;
-			qsc_memutils_secure_erase(rnd, sizeof(rnd));
+			mkey->expiration = now + SKDP_KEY_DURATION_SECONDS;
 		}
 	}
+
+	if (res == false && mkey != NULL)
+	{
+		qsc_memutils_secure_erase(mkey, sizeof(*mkey));
+	}
+
+	qsc_memutils_secure_erase(rnd, sizeof(rnd));
 
 	return res;
 }
@@ -172,10 +186,15 @@ void skdp_generate_server_key(skdp_server_key* skey, const skdp_master_key* mkey
 
 	uint8_t kbuf[QSC_KECCAK_STATE_BYTE_SIZE] = { 0U };
 	qsc_keccak_state kctx = { 0 };
+	uint64_t now;
 
-	if (skey != NULL && kid != NULL && mkey != NULL)
+	now = skdp_platform_utc_seconds();
+
+	if (skey != NULL && kid != NULL && mkey != NULL &&
+		qsc_intutils_are_equal8(mkey->kid, kid, SKDP_MID_SIZE) == true &&
+		now != 0U && mkey->expiration > now)
 	{
-		qsc_cshake_initialize(&kctx, SKDP_PERMUTATION_RATE, mkey->mdk, SKDP_MDK_SIZE, (uint8_t*)SKDP_CONFIG_STRING, SKDP_CONFIG_SIZE, kid, SKDP_MID_SIZE + SKDP_SID_SIZE);
+		qsc_cshake_initialize(&kctx, SKDP_PERMUTATION_RATE, mkey->mdk, SKDP_MDK_SIZE, (const uint8_t*)SKDP_CREDENTIAL_CONFIG_STRING, SKDP_CONFIG_SIZE, kid, SKDP_MID_SIZE + SKDP_SID_SIZE);
 		qsc_cshake_squeezeblocks(&kctx, SKDP_PERMUTATION_RATE, kbuf, 1U);
 		qsc_memutils_copy(skey->sdk, kbuf, SKDP_SDK_SIZE);
 		qsc_memutils_clear(skey->kid, SKDP_KID_SIZE);
@@ -183,19 +202,31 @@ void skdp_generate_server_key(skdp_server_key* skey, const skdp_master_key* mkey
 		skey->expiration = mkey->expiration;
 		qsc_memutils_secure_erase(&kctx, sizeof(qsc_keccak_state));
 	}
+	else if (skey != NULL)
+	{
+		qsc_memutils_secure_erase(skey, sizeof(*skey));
+	}
+
+	qsc_memutils_secure_erase(kbuf, sizeof(kbuf));
 }
 
 void skdp_generate_device_key(skdp_device_key* dkey, const skdp_server_key* skey, const uint8_t kid[SKDP_KID_SIZE])
 {
+	SKDP_ASSERT(dkey != NULL);
 	SKDP_ASSERT(skey != NULL);
 	SKDP_ASSERT(kid != NULL);
 
 	uint8_t kbuf[QSC_KECCAK_STATE_BYTE_SIZE] = { 0U };
 	qsc_keccak_state kctx = { 0 };
+	uint64_t now;
 
-	if (skey != NULL && kid != NULL)
+	now = skdp_platform_utc_seconds();
+
+	if (dkey != NULL && skey != NULL && kid != NULL &&
+		qsc_intutils_are_equal8(skey->kid, kid, SKDP_MID_SIZE + SKDP_SID_SIZE) == true &&
+		now != 0U && skey->expiration > now)
 	{
-		qsc_cshake_initialize(&kctx, SKDP_PERMUTATION_RATE, skey->sdk, SKDP_SDK_SIZE, (uint8_t*)SKDP_CONFIG_STRING, SKDP_CONFIG_SIZE, kid, SKDP_KID_SIZE);
+		qsc_cshake_initialize(&kctx, SKDP_PERMUTATION_RATE, skey->sdk, SKDP_SDK_SIZE, (const uint8_t*)SKDP_CREDENTIAL_CONFIG_STRING, SKDP_CONFIG_SIZE, kid, SKDP_KID_SIZE);
 		qsc_cshake_squeezeblocks(&kctx, SKDP_PERMUTATION_RATE, kbuf, 1U);
 		qsc_memutils_copy(dkey->ddk, kbuf, SKDP_DDK_SIZE);
 		qsc_memutils_clear(dkey->kid, SKDP_KID_SIZE);
@@ -203,6 +234,12 @@ void skdp_generate_device_key(skdp_device_key* dkey, const skdp_server_key* skey
 		dkey->expiration = skey->expiration;
 		qsc_memutils_secure_erase(&kctx, sizeof(qsc_keccak_state));
 	}
+	else if (dkey != NULL)
+	{
+		qsc_memutils_secure_erase(dkey, sizeof(*dkey));
+	}
+
+	qsc_memutils_secure_erase(kbuf, sizeof(kbuf));
 }
 
 const char* skdp_error_to_string(skdp_errors error)
@@ -239,7 +276,7 @@ void skdp_packet_clear(skdp_network_packet* packet)
 
 	if (packet != NULL)
 	{
-		if (packet->msglen != 0U)
+		if (packet->pmessage != NULL && packet->msglen != 0U && packet->msglen <= SKDP_MESSAGE_SIZE + SKDP_MACTAG_SIZE)
 		{
 			qsc_memutils_secure_erase(packet->pmessage, packet->msglen);
 		}
@@ -247,6 +284,7 @@ void skdp_packet_clear(skdp_network_packet* packet)
 		packet->flag = (uint8_t)skdp_flag_none;
 		packet->msglen = 0U;
 		packet->sequence = 0U;
+		packet->utctime = 0U;
 	}
 }
 
@@ -291,7 +329,7 @@ void skdp_packet_set_utc_time(skdp_network_packet* packet)
 
 	if (packet != NULL)
 	{
-		packet->utctime = qsc_timestamp_datetime_utc();
+		packet->utctime = skdp_platform_utc_seconds();
 	}
 }
 
@@ -306,7 +344,7 @@ bool skdp_packet_time_valid(const skdp_network_packet* packet)
 
 	if (packet != NULL)
 	{
-		ltime = qsc_timestamp_datetime_utc();
+		ltime = skdp_platform_utc_seconds();
 
 		/* two-way variance to account for differences in system clocks */
 		if (ltime > 0U && ltime < UINT64_MAX &&
@@ -327,20 +365,19 @@ size_t skdp_packet_to_stream(const skdp_network_packet* packet, uint8_t* pstream
 
 	size_t res;
 
-	res = 0;
+	res = 0U;
 
-	if (packet != NULL && pstream != NULL)
+	if (packet != NULL && pstream != NULL && packet->msglen <= SKDP_MESSAGE_SIZE + SKDP_MACTAG_SIZE &&
+		(packet->msglen == 0U || packet->pmessage != NULL))
 	{
-		pstream[0U] = packet->flag;
-		qsc_intutils_le32to8(pstream + sizeof(uint8_t), packet->msglen);
-		qsc_intutils_le64to8(pstream + sizeof(uint8_t) + sizeof(uint32_t), packet->sequence);
-		qsc_intutils_le64to8(pstream + sizeof(uint8_t) + sizeof(uint32_t) + sizeof(uint64_t), packet->utctime);
+		skdp_packet_header_serialize(packet, pstream);
 
-		if (packet->msglen <= SKDP_MESSAGE_MAX)
+		if (packet->msglen != 0U)
 		{
-			qsc_memutils_copy(pstream + sizeof(uint8_t) + sizeof(uint32_t) + sizeof(uint64_t) + sizeof(uint64_t), (const uint8_t*)packet->pmessage, packet->msglen);
-			res = SKDP_HEADER_SIZE + packet->msglen;
+			qsc_memutils_copy(pstream + SKDP_HEADER_SIZE, packet->pmessage, packet->msglen);
 		}
+
+		res = SKDP_HEADER_SIZE + packet->msglen;
 	}
 
 	return res;
@@ -355,28 +392,31 @@ bool skdp_stream_to_packet(const uint8_t* pstream, size_t streamlen, skdp_networ
 
 	res = false;
 
-	if (packet != NULL && pstream != NULL && streamlen >= SKDP_HEADER_SIZE)
+	if (packet != NULL)
 	{
-		packet->flag = pstream[0U];
-		packet->msglen = qsc_intutils_le8to32(pstream + sizeof(uint8_t));
-		packet->sequence = qsc_intutils_le8to64(pstream + sizeof(uint8_t) + sizeof(uint32_t));
-		packet->utctime = qsc_intutils_le8to64(pstream + sizeof(uint8_t) + sizeof(uint32_t) + sizeof(uint64_t));
+		packet->flag = skdp_flag_none;
+		packet->msglen = 0U;
+		packet->sequence = 0U;
+		packet->utctime = 0U;
 
-		if (packet->msglen <= streamlen - SKDP_HEADER_SIZE && packet->msglen <= message_capacity && packet->msglen <= SKDP_MESSAGE_MAX)
+		if (pstream != NULL && streamlen >= SKDP_HEADER_SIZE)
 		{
-			if (packet->msglen == 0U || packet->pmessage != NULL)
+			skdp_network_packet temp = { 0 };
+
+			if (skdp_packet_header_deserialize(pstream, streamlen, &temp) == true &&
+				temp.msglen == streamlen - SKDP_HEADER_SIZE &&
+				temp.msglen <= message_capacity && temp.msglen <= SKDP_MESSAGE_SIZE + SKDP_MACTAG_SIZE &&
+				(temp.msglen == 0U || packet->pmessage != NULL))
 			{
-				if (packet->msglen != 0U)
+				if (temp.msglen != 0U)
 				{
-					qsc_memutils_copy(packet->pmessage, pstream + SKDP_HEADER_SIZE, packet->msglen);
+					qsc_memutils_copy(packet->pmessage, pstream + SKDP_HEADER_SIZE, temp.msglen);
 				}
 
+				temp.pmessage = packet->pmessage;
+				*packet = temp;
 				res = true;
 			}
-		}
-		else
-		{
-			packet->msglen = 0U;
 		}
 	}
 

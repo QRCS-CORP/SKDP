@@ -171,23 +171,25 @@ The current protocol publications are maintained on the QRCS corporate website r
 | [Executive Summary](https://qrcscorp.ca/documents/summary/skdp_summary.pdf) | High-level protocol overview, intended markets and use cases |
 | [Technical Specification](https://qrcscorp.ca/documents/specification/skdp_specification.pdf) | Message formats, canonical headers, key derivation, cipher suites and protocol semantics |
 | [Formal Analysis](https://qrcscorp.ca/documents/analysis/skdp_formal.pdf) | Security model, authentication, confidentiality, key separation and limitations |
-| [Native API Index](Documentation/API-INDEX.md) | In-tree source reference for this proof-of-concept version |
-| [Native Protocol Reference](SKDP/doxymain.h) | Doxygen overview and revised profile behavior |
-| [Test Guide](Tests/README.md) | Independent regression test coverage, profiles and build recipes |
+| [Native API Index](Source/Documentation/API-INDEX.md) | In-tree source reference for this proof-of-concept version |
+| [Native Protocol Reference](Source/SKDP/doxymain.h) | Doxygen overview and revised profile behavior |
+| [Test Guide](Source/Tests/README.md) | Independent regression test coverage, profiles and build recipes |
 
-Generate the searchable API reference locally with `doxygen Doxyfile` from the repository root. Generated HTML is a build artifact, not an authoritative copy of the published protocol documents. Contact [QRCS licensing](mailto:licensing@qrcscorp.ca) for authorized commercial SDK integration and operational documentation.
+Generate the searchable API reference locally with `doxygen Doxyfile` from the `Source/` directory. Generated HTML is a build artifact, not an authoritative copy of the published protocol documents. Contact [QRCS licensing](mailto:licensing@qrcscorp.ca) for authorized commercial SDK integration and operational documentation.
 
 ## Repository Layout
 
+The GitHub repository keeps all native and SDK project directories under `Source/`. Run the root CMake build from the repository root, not from `Source/`.
+
 | Path | Contents |
 |---|---|
-| `SKDP/` | Native C protocol, client/server interfaces, common internals and platform services |
-| `Tests/` | Independent standalone protocol/session regression runner |
-| `SKDP.sln` | Visual Studio native library and separate test project |
+| `Source/SKDP/` | Native C protocol, client/server interfaces, common internals and platform services |
+| `Source/Tests/` | Independent standalone protocol/session regression runner |
+| `Source/SKDP.sln` | Visual Studio native library and separate test project |
 | `CMakeLists.txt` | Native static library and CTest build |
 | `cmake/QSCDependency.cmake` | External QSC source/prebuilt static library selection |
 | `.github/workflows/` | Build and CodeQL workflows for the public repository |
-| `Doxyfile` | Local native API reference generation |
+| `Source/Doxyfile` | Local native API reference generation |
 | `License.txt` | QRCS-PREL evaluation license |
 
 The public repository does not contain or depend on SKDPE, the legacy Server/Client console demonstrations, language wrappers, commercial provisioning tools or SDK reference applications.
@@ -199,7 +201,7 @@ The regression runner establishes test protocol sessions using disposable synthe
 ### Windows — Visual Studio
 
 1. Obtain the corresponding QSC library source and place it alongside SKDP as described below.
-2. Open `SKDP.sln` in Visual Studio 2022 and build the **SKDP** native library and **SKDP.Session.Tests** executable using the same solution configuration.
+2. Open `Source/SKDP.sln` in Visual Studio 2022 and build the **SKDP** native library and **SKDP.Session.Tests** executable using the same solution configuration.
 3. Set **SKDP.Session.Tests** as the startup project and run it.
 4. Inspect the named PASS/FAIL results and summary. On an interactive console, press any key at the completion prompt; CI and redirected executions do not wait.
 
@@ -228,18 +230,19 @@ SKDP depends on the [QSC cryptographic library](https://github.com/QRCS-CORP/QSC
 
 ### Windows (Visual Studio)
 
-1. Clone or extract SKDP and the compatible QSC Visual Studio projects into sibling directories:
+1. Clone or extract SKDP and the compatible QSC Visual Studio projects. The GitHub checkout uses the following layout; the original solution-relative QSC reference may require adjustment in Visual Studio:
 
    ```text
    workspace/
    ├── QSC/
    │   └── QSC/
    └── SKDP/
-       └── SKDP.sln
+       └── Source/
+           └── SKDP.sln
    ```
 
-2. Verify that `../QSC/QSC/QSC.vcxproj` resolves from the SKDP solution root. For a different checkout layout, adjust the existing QSC project references and **Additional Include Directories** in the IDE.
-3. Open `SKDP.sln`, select x64 or x86 and Debug or Release. The native project is named **SKDP**, not SKDPX.
+2. Verify that the QSC project reference resolves from `Source/SKDP.sln`; the original native solution expects `../QSC/QSC/QSC.vcxproj` relative to its own directory. For a different checkout layout, adjust the existing QSC project references and **Additional Include Directories** in the IDE.
+3. Open `Source/SKDP.sln`, select x64 or x86 and Debug or Release. The native project is named **SKDP**, not SKDPX.
 4. Set the same supported AVX/ISA level and QSC configuration across QSC, SKDP and the test project. Use matching runtime-library settings.
 5. Build in order: **QSC → SKDP → SKDP.Session.Tests**. AES256 is the default; apply the same profile definitions to the native and test translation units for RCS256 or RCS512.
 
@@ -289,7 +292,7 @@ Use the same flags and feature macros for QSC, SKDP and dependent native transla
 
 ## Testing and Qualification
 
-The public [test runner](Tests/README.md) covers stable serialized credential fixtures, ordered transcript binding, authenticated token wrapping and replay rejection, both secret token contributions, repeated bidirectional records including zero/max lengths, header authentication and sequence exhaustion. The AES case also compares independent AES-GCM vectors and checks nonce reuse rejection.
+The public [test runner](Source/Tests/README.md) covers stable serialized credential fixtures, ordered transcript binding, authenticated token wrapping and replay rejection, both secret token contributions, repeated bidirectional records including zero/max lengths, header authentication and sequence exhaustion. The AES case also compares independent AES-GCM vectors and checks nonce reuse rejection.
 
 The Build workflow compiles and tests all three profiles on Linux, macOS and Windows runners. CodeQL performs manual-build C/C++ static analysis for the three public profiles on Linux. CodeFactor is an external repository integration (the badge points to its public project); activate it in CodeFactor/GitHub as appropriate. Neither scanning nor passing tests constitutes certification. See the workflow status for actual hosted execution.
 

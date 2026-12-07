@@ -1,26 +1,36 @@
+/*! \file skdpclient.c
+ * \brief Native SKDP client implementation.
+ */
+
 #include "skdpclient.h"
-#include "acp.h"
+#include "skdpplatform.h"
+#include "skdpinternal.h"
 #include "intutils.h"
 #include "memutils.h"
 #include "sha3.h"
 #include "socket.h"
 #include "socketclient.h"
-#include "timestamp.h"
 
+/*! \brief Dispose both session cipher states and reset sequences.
+ * \param ctx: Borrowed client session state, under exclusive ownership.
+ */
 static void client_dispose(skdp_client_state* ctx)
 {
 	SKDP_ASSERT(ctx != NULL);
 
 	if (ctx != NULL)
 	{
-		skdp_cipher_dispose(&ctx->rxcpr);
-		skdp_cipher_dispose(&ctx->txcpr);
+		skdp_record_dispose(&ctx->rxcpr);
+		skdp_record_dispose(&ctx->txcpr);
 		ctx->exflag = skdp_flag_none;
 		ctx->rxseq = 0U;
 		ctx->txseq = 0U;
 	}
 }
 
+/*! \brief Erase derivation credentials and intermediate handshake state.
+ * \param ctx: Borrowed client session state, under exclusive ownership.
+ */
 static void client_kex_reset(skdp_client_state* ctx)
 {
 	SKDP_ASSERT(ctx != NULL);
@@ -35,40 +45,42 @@ static void client_kex_reset(skdp_client_state* ctx)
 	}
 }
 
-skdp_errors client_connect_request(skdp_client_state* ctx, skdp_network_packet* packetout)
+/*! \brief Construct the initial connection request and device session hash.
+ * \param ctx: Borrowed client session state, under exclusive ownership.
+ * \param packetout: Output packet with writable storage for the expected handshake payload.
+ * \param profile: SKDP_CONFIG_SIZE-byte wire profile.
+ * \return Success or credential/entropy failure.
+ */
+static skdp_errors client_connect_request_profile(skdp_client_state* ctx, skdp_network_packet* packetout, const char* profile)
 {
 	SKDP_ASSERT(ctx != NULL);
 
 	skdp_errors err;
 	uint8_t stok[SKDP_STOK_SIZE] = { 0U };
 
-	if (ctx != NULL)
+	if (ctx != NULL && packetout != NULL && packetout->pmessage != NULL)
 	{
 		err = skdp_error_none;
 
-		if (qsc_timestamp_epochtime_seconds() < ctx->expiration)
-		{
-			if (qsc_acp_generate(stok, SKDP_STOK_SIZE) == true)
-			{
-				qsc_keccak_state kctx = { 0 };
+		const uint64_t now = skdp_platform_utc_seconds();
 
+		if (now != 0U && now < ctx->expiration)
+		{
+			if (skdp_platform_entropy(stok, SKDP_STOK_SIZE) == true)
+			{
 				/* copy the KID, configuration string, and STOK to the message */
 				qsc_memutils_copy(packetout->pmessage, ctx->kid, SKDP_KID_SIZE);
-				qsc_memutils_copy(packetout->pmessage + SKDP_KID_SIZE, SKDP_CONFIG_STRING, SKDP_CONFIG_SIZE);
+				qsc_memutils_copy(packetout->pmessage + SKDP_KID_SIZE, profile, SKDP_CONFIG_SIZE);
 				qsc_memutils_copy(packetout->pmessage + SKDP_KID_SIZE + SKDP_CONFIG_SIZE, stok, SKDP_STOK_SIZE);
 
 				/* assemble the connection-request packet */
 				packetout->msglen = SKDP_KID_SIZE + SKDP_CONFIG_SIZE + SKDP_STOK_SIZE;
 				packetout->flag = skdp_flag_connect_request;
 				packetout->sequence = ctx->txseq;
+				packetout->utctime = 0U;
 
-				/* store a hash of the device id, the configuration string, and the client token: dsh = H(kid || cfg || stok) */
-				qsc_sha3_initialize(&kctx);
-				qsc_sha3_update(&kctx, SKDP_PERMUTATION_RATE, packetout->pmessage, packetout->msglen);
-				qsc_sha3_finalize(&kctx, SKDP_PERMUTATION_RATE, ctx->dsh);
+				skdp_hello_hash(packetout, ctx->dsh);
 				ctx->exflag = skdp_flag_connect_request;
-
-				qsc_memutils_secure_erase(&kctx, sizeof(qsc_keccak_state));
 			}
 			else
 			{
@@ -90,155 +102,84 @@ skdp_errors client_connect_request(skdp_client_state* ctx, skdp_network_packet* 
 	return err;
 }
 
-static skdp_errors client_exchange_request(skdp_client_state* ctx, const skdp_network_packet* packetin, skdp_network_packet* packetout)
+/*! \brief Construct the authenticated client token-key exchange request.
+ * \param ctx: Borrowed client session state, under exclusive ownership.
+ * \param packetin: Validated handshake packet with the required payload length.
+ * \param packetout: Output packet with writable storage for the expected handshake payload.
+ * \param dtk: Writable SKDP_DTK_SIZE-byte secret token, erased by the caller.
+ * \param transcript: Writable SKDP_STH_SIZE-byte ordered hello digest.
+ * \return Success or entropy or packet construction failure.
+ */
+static skdp_errors client_exchange_request(skdp_client_state* ctx, const skdp_network_packet* packetin, skdp_network_packet* packetout, uint8_t* dtk, uint8_t* transcript)
 {
-	const size_t RNDBLK = (SKDP_PERMUTATION_RATE == QSC_KECCAK_256_RATE) ? 1U : 2U;
-	qsc_keccak_state kctx = { 0 };
-	uint8_t dtk[SKDP_DTK_SIZE] = { 0U };
 	skdp_errors err;
 
-	err = skdp_error_none;
+	ctx->exflag = skdp_flag_none;
+	skdp_hello_hash(packetin, ctx->ssh);
+	skdp_transcript_hash(ctx->dsh, ctx->ssh, transcript);
 
-	/* store a hash of the server token, the configuration string, and the server id: ssh = H(sid || cfg || stok) */
-	qsc_sha3_initialize(&kctx);
-	qsc_sha3_update(&kctx, SKDP_PERMUTATION_RATE, packetin->pmessage, packetin->msglen);
-	qsc_sha3_finalize(&kctx, SKDP_PERMUTATION_RATE, ctx->ssh);
-
-	/* generate the client's secret token key */
-	if (qsc_acp_generate(dtk, SKDP_DTK_SIZE) == true)
+	if (skdp_platform_entropy(dtk, SKDP_DTK_SIZE) == true)
 	{
-		uint8_t prnd[QSC_KECCAK_STATE_BYTE_SIZE] = { 0U };
-		uint8_t shdr[SKDP_HEADER_SIZE] = { 0U };
-
-		/* generate the encryption and mac keys */
-		qsc_cshake_initialize(&kctx, SKDP_PERMUTATION_RATE, ctx->ddk, SKDP_DDK_SIZE, NULL, 0U, ctx->dsh, SKDP_STH_SIZE);
-		qsc_cshake_squeezeblocks(&kctx, SKDP_PERMUTATION_RATE, prnd, RNDBLK);
-
-		/* encrypt the token key */
-		qsc_memutils_copy(packetout->pmessage, dtk, SKDP_DTK_SIZE);
-		qsc_memutils_xor(packetout->pmessage, prnd, SKDP_DTK_SIZE);
-
-		/* assemble the exchange-request packet */
 		packetout->flag = skdp_flag_exchange_request;
-		packetout->msglen = SKDP_DTK_SIZE + SKDP_MACKEY_SIZE;
+		packetout->msglen = SKDP_EXCHANGE_REQUEST_MESSAGE_SIZE;
 		packetout->sequence = ctx->txseq;
-
-		/* mac the encrypted token key */
-		qsc_kmac_initialize(&kctx, SKDP_PERMUTATION_RATE, prnd + SKDP_DTK_SIZE, SKDP_DTK_SIZE, ctx->dsh, SKDP_STH_SIZE);
-		qsc_kmac_update(&kctx, SKDP_PERMUTATION_RATE, packetout->pmessage, SKDP_DTK_SIZE);
-
-		/* set the time utctime field and add the serialized header */
 		skdp_packet_set_utc_time(packetout);
-		skdp_packet_header_serialize(packetout, shdr);
-		/* change 1.1 anti-replay; add the packet time to the mac */
-		qsc_kmac_update(&kctx, SKDP_PERMUTATION_RATE, shdr, SKDP_HEADER_SIZE);
-		qsc_kmac_finalize(&kctx, SKDP_PERMUTATION_RATE, packetout->pmessage + SKDP_DTK_SIZE, SKDP_MACTAG_SIZE);
 
-		/* generate the cipher key and nonce */
-		qsc_memutils_secure_erase(prnd, QSC_KECCAK_STATE_BYTE_SIZE);
-		qsc_cshake_initialize(&kctx, SKDP_PERMUTATION_RATE, dtk, SKDP_DTK_SIZE, NULL, 0U, ctx->dsh, SKDP_STH_SIZE);
-		qsc_cshake_squeezeblocks(&kctx, SKDP_PERMUTATION_RATE, prnd, RNDBLK);
-
-		qsc_memutils_secure_erase(&kctx, sizeof(qsc_keccak_state));
-
-		/* initialize the symmetric cipher, and raise client channel-1 tx */
-		skdp_cipher_keyparams kp;
-		kp.key = prnd;
-		kp.keylen = SKDP_CPRKEY_SIZE;
-		kp.nonce = (prnd + SKDP_CPRKEY_SIZE);
-#if !defined(SKDP_USE_RCS_ENCRYPTION)
-		kp.noncelen = SKDP_NONCE_SIZE;
-#endif
-		kp.info = NULL;
-		kp.infolen = 0U;
-		skdp_cipher_initialize(&ctx->txcpr, &kp, true);
-
-		qsc_memutils_secure_erase(prnd, sizeof(prnd));
-
-		ctx->exflag = skdp_flag_establish_request;
+		if (skdp_token_crypt(packetout, dtk, ctx->ddk, transcript, true, true) == true)
+		{
+			ctx->exflag = skdp_flag_establish_request;
+			err = skdp_error_none;
+		}
+		else
+		{
+			err = skdp_error_invalid_input;
+		}
 	}
 	else
 	{
-		ctx->exflag = skdp_flag_none;
 		err = skdp_error_random_failure;
 	}
 
 	return err;
 }
 
-static skdp_errors client_establish_request(skdp_client_state* ctx, const skdp_network_packet* packetin, skdp_network_packet* packetout)
+/*! \brief Verify the server token and construct the encrypted establishment request.
+ * \param ctx: Borrowed client session state, under exclusive ownership.
+ * \param packetin: Validated handshake packet with the required payload length.
+ * \param packetout: Output packet with writable storage for the expected handshake payload.
+ * \param dtk: Borrowed SKDP_DTK_SIZE-byte secret client token.
+ * \param transcript: Borrowed SKDP_STH_SIZE-byte ordered hello digest.
+ * \return Success or authentication, freshness, or entropy error.
+ */
+static skdp_errors client_establish_request(skdp_client_state* ctx, const skdp_network_packet* packetin, skdp_network_packet* packetout, const uint8_t* dtk, const uint8_t* transcript)
 {
-	const size_t RNDBLK = (SKDP_PERMUTATION_RATE == QSC_KECCAK_256_RATE) ? 1U : 2U;
-	qsc_keccak_state kctx = { 0 };
-	uint8_t prnd[QSC_KECCAK_STATE_BYTE_SIZE] = { 0U };
-	uint8_t shdr[SKDP_HEADER_SIZE] = { 0U };
-	uint8_t tmac[SKDP_MACTAG_SIZE] = { 0U };
+	uint8_t stk[SKDP_STK_SIZE] = { 0U };
 	skdp_errors err;
 
-	err = skdp_error_none;
 	ctx->exflag = skdp_flag_none;
 
-	/* change 1.1 anti-replay; packet valid-time verification */
 	if (skdp_packet_time_valid(packetin) == true)
 	{
-		/* generate the encryption and mac keys */
-		qsc_cshake_initialize(&kctx, SKDP_PERMUTATION_RATE, ctx->ddk, SKDP_DDK_SIZE, NULL, 0U, ctx->ssh, SKDP_STH_SIZE);
-		qsc_cshake_squeezeblocks(&kctx, SKDP_PERMUTATION_RATE, prnd, RNDBLK);
-
-		/* mac the encrypted token key */
-		qsc_kmac_initialize(&kctx, SKDP_PERMUTATION_RATE, prnd + SKDP_STK_SIZE, SKDP_STK_SIZE, ctx->ssh, SKDP_STH_SIZE);
-		qsc_kmac_update(&kctx, SKDP_PERMUTATION_RATE, packetin->pmessage, SKDP_STK_SIZE);
-		/* add the serialized header */
-		skdp_packet_header_serialize(packetin, shdr);
-		/* change 1.1 anti-replay; add the packet time to the mac */
-		qsc_kmac_update(&kctx, SKDP_PERMUTATION_RATE, shdr, SKDP_HEADER_SIZE);
-		qsc_kmac_finalize(&kctx, SKDP_PERMUTATION_RATE, tmac, SKDP_MACTAG_SIZE);
-
-		/* compare the mac tag to the one appended to the ciphertext */
-		if (qsc_intutils_verify(packetin->pmessage + SKDP_STK_SIZE, tmac, SKDP_MACTAG_SIZE) == 0)
+		if (skdp_token_crypt(packetin, stk, ctx->ddk, transcript, false, false) == true)
 		{
-			uint8_t stk[SKDP_STK_SIZE] = { 0U };
+			skdp_traffic_initialize(&ctx->txcpr, &ctx->rxcpr, dtk, stk, transcript, true);
 
-			/* decrypt the token key */
-			qsc_memutils_copy(stk, packetin->pmessage, SKDP_STK_SIZE);
-			qsc_memutils_xor(stk, prnd, SKDP_STK_SIZE);
-
-			/* generate the cipher keys */
-			qsc_cshake_initialize(&kctx, SKDP_PERMUTATION_RATE, stk, SKDP_STK_SIZE, NULL, 0U, ctx->ssh, SKDP_STH_SIZE);
-			qsc_cshake_squeezeblocks(&kctx, SKDP_PERMUTATION_RATE, prnd, RNDBLK);
-
-			qsc_memutils_secure_erase(&kctx, sizeof(qsc_keccak_state));
-
-			/* initialize the symmetric cipher, and raise client channel-2 rx */
-			skdp_cipher_keyparams kp;
-			kp.key = prnd;
-			kp.keylen = SKDP_CPRKEY_SIZE;
-			kp.nonce = (prnd + SKDP_CPRKEY_SIZE);
-#if !defined(SKDP_USE_RCS_ENCRYPTION)
-			kp.noncelen = SKDP_NONCE_SIZE;
-#endif
-			kp.info = NULL;
-			kp.infolen = 0U;
-			skdp_cipher_initialize(&ctx->rxcpr, &kp, false);
-
-			qsc_memutils_secure_erase(prnd, sizeof(prnd));
-
-			/* assemble the establish-request packet */
 			packetout->flag = skdp_flag_establish_request;
-			packetout->msglen = SKDP_STH_SIZE + SKDP_MACTAG_SIZE;
+			packetout->msglen = SKDP_ESTABLISH_REQUEST_MESSAGE_SIZE;
 			packetout->sequence = ctx->txseq;
+			skdp_packet_set_utc_time(packetout);
 
-			/* serialize the packet header and add it to the associated data */
-			skdp_packet_header_serialize(packetout, shdr);
-			skdp_cipher_set_associated(&ctx->txcpr, shdr, SKDP_HEADER_SIZE);
-
-			/* generate a random verification-token and store in the session hash state */
-			if (qsc_acp_generate(ctx->dsh, SKDP_STH_SIZE) == true)
+			if (skdp_platform_entropy(ctx->dsh, SKDP_STH_SIZE) == true)
 			{
-				/* encrypt the verification token */
-				skdp_cipher_transform(&ctx->txcpr, packetout->pmessage, ctx->dsh, SKDP_STH_SIZE);
-
-				ctx->exflag = skdp_flag_establish_request;
+				if (skdp_record_transform(&ctx->txcpr, packetout, packetout->pmessage, ctx->dsh, SKDP_STH_SIZE) == true)
+				{
+					ctx->exflag = skdp_flag_establish_request;
+					err = skdp_error_none;
+				}
+				else
+				{
+					err = skdp_error_establish_failure;
+				}
 			}
 			else
 			{
@@ -255,26 +196,33 @@ static skdp_errors client_establish_request(skdp_client_state* ctx, const skdp_n
 		err = skdp_error_packet_expired;
 	}
 
+	qsc_memutils_secure_erase(stk, sizeof(stk));
+
 	return err;
 }
 
+/*! \brief Authenticate the encrypted response and verify the establishment challenge.
+ * \param ctx: Borrowed client session state, under exclusive ownership.
+ * \param packetin: Validated handshake packet with the required payload length.
+ * \return Success or authentication/establishment error.
+ */
 static skdp_errors client_establish_verify(skdp_client_state* ctx, const skdp_network_packet* packetin)
 {
-	uint8_t hdr[SKDP_HEADER_SIZE] = { 0U };
 	uint8_t msg[SKDP_HASH_SIZE] = { 0U };
 	skdp_errors err;
 
 	err = skdp_error_none;
 
-	if (packetin->flag == skdp_flag_establish_response &&
-		packetin->msglen == SKDP_ESTABLISH_RESPONSE_MESSAGE_SIZE)
+	if (skdp_packet_time_valid(packetin) == false)
 	{
-		/* serialize the packet header and add it to associated data */
-		skdp_packet_header_serialize(packetin, hdr);
-		skdp_cipher_set_associated(&ctx->rxcpr, hdr, SKDP_HEADER_SIZE);
+		ctx->exflag = skdp_flag_none;
+		err = skdp_error_packet_expired;
+	}
+	else if (packetin->flag == skdp_flag_establish_response && packetin->msglen == SKDP_ESTABLISH_RESPONSE_MESSAGE_SIZE)
+	{
 
 		/* authenticate and decrypt the cipher-text */
-		if (skdp_cipher_transform(&ctx->rxcpr, msg, packetin->pmessage, packetin->msglen - SKDP_MACTAG_SIZE) == true)
+		if (skdp_record_transform(&ctx->rxcpr, packetin, msg, packetin->pmessage, packetin->msglen - SKDP_MACTAG_SIZE) == true)
 		{
 			qsc_keccak_state kctx = { 0 };
 			uint8_t vhash[SKDP_HASH_SIZE] = { 0U };
@@ -295,6 +243,8 @@ static skdp_errors client_establish_verify(skdp_client_state* ctx, const skdp_ne
 				ctx->exflag = skdp_flag_none;
 				err = skdp_error_establish_failure;
 			}
+
+			qsc_memutils_secure_erase(vhash, sizeof(vhash));
 		}
 		else
 		{
@@ -308,77 +258,81 @@ static skdp_errors client_establish_verify(skdp_client_state* ctx, const skdp_ne
 		err = skdp_error_invalid_input;
 	}
 
+	qsc_memutils_secure_erase(msg, sizeof(msg));
+
 	return err;
 }
 
+/*! \brief Perform the original blocking socket exchange.
+ * \param ctx: Initialized, exclusively owned client state.
+ * \param sock: Borrowed connected socket, closed on failure.
+ * \return Protocol result.
+ */
 static skdp_errors client_key_exchange(skdp_client_state* ctx, qsc_socket* sock)
+{
+	const skdp_exchange_io io = { sock, skdp_legacy_read, skdp_legacy_write, NULL, SKDP_CONFIG_STRING };
+	skdp_errors err;
+
+	err = skdp_client_exchange_io(ctx, &io);
+
+	if (err != skdp_error_none)
+	{
+		if (qsc_socket_is_connected(sock) == true)
+		{
+			skdp_client_send_error(sock, err);
+			qsc_socket_shut_down(sock, qsc_socket_shut_down_flag_both);
+		}
+
+		qsc_socket_close_socket(sock);
+	}
+
+	return err;
+}
+
+skdp_errors client_connect_request(skdp_client_state* ctx, skdp_network_packet* packetout)
+{
+	return client_connect_request_profile(ctx, packetout, SKDP_CONFIG_STRING);
+}
+
+skdp_errors skdp_client_exchange_io(skdp_client_state* ctx, const skdp_exchange_io* io)
 {
 	skdp_network_packet reqt = { 0 };
 	skdp_network_packet resp = { 0 };
+	uint8_t dtk[SKDP_DTK_SIZE] = { 0U };
+	uint8_t transcript[SKDP_STH_SIZE] = { 0U };
 	uint8_t mreqt[SKDP_EXCHANGE_MAX_MESSAGE_SIZE] = { 0U };
 	uint8_t mresp[SKDP_EXCHANGE_MAX_MESSAGE_SIZE] = { 0U };
-	size_t rlen;
-	size_t slen;
 	skdp_errors err;
 
 	reqt.pmessage = mreqt + SKDP_HEADER_SIZE;
-	/* create the connection request packet */
-	err = client_connect_request(ctx, &reqt);
-	/* convert the header to bytes */
-	skdp_packet_header_serialize(&reqt, mreqt);
+	err = client_connect_request_profile(ctx, &reqt, io->profile);
 
 	if (err == skdp_error_none)
 	{
-		/* send the connection request */
-		slen = qsc_socket_send(sock, mreqt, SKDP_CONNECT_REQUEST_PACKET_SIZE, qsc_socket_send_flag_none);
+		skdp_packet_header_serialize(&reqt, mreqt);
 
-		if (slen == SKDP_CONNECT_REQUEST_PACKET_SIZE)
+		if (io->write(io->context, mreqt, SKDP_CONNECT_REQUEST_PACKET_SIZE) == true)
 		{
 			ctx->txseq += 1U;
+			err = skdp_receive_exchange_io(io, mresp, sizeof(mresp), &resp, skdp_flag_connect_response, SKDP_CONNECT_RESPONSE_MESSAGE_SIZE, ctx->rxseq);
 
-			/* blocking receive waits for server */
-			rlen = qsc_socket_receive(sock, mresp, SKDP_CONNECT_RESPONSE_PACKET_SIZE, qsc_socket_receive_flag_wait_all);
-
-			if (rlen == SKDP_CONNECT_RESPONSE_PACKET_SIZE)
+			if (err == skdp_error_none)
 			{
-				/* convert server response to packet */
-				skdp_packet_header_deserialize(mresp, SKDP_HEADER_SIZE, &resp);
-				resp.pmessage = mresp + SKDP_HEADER_SIZE;
+				ctx->rxseq += 1U;
 
-				if (resp.sequence == ctx->rxseq)
+				if (qsc_intutils_are_equal8(resp.pmessage, ctx->kid, SKDP_MID_SIZE + SKDP_SID_SIZE) == false)
 				{
-					ctx->rxseq += 1U;
-
-					if (resp.flag == skdp_flag_connect_response)
-					{
-						/* clear the request packet */
-						skdp_packet_clear(&reqt);
-						/* create the exchange request packet */
-						err = client_exchange_request(ctx, &resp, &reqt);
-						/* serialize the header */
-						skdp_packet_header_serialize(&reqt, mreqt);
-					}
-					else
-					{
-						/* if we receive an error, set the error flag from the packet */
-						if (resp.flag == skdp_flag_error_condition)
-						{
-							err = skdp_message_to_error(resp.pmessage[0U]);
-						}
-						else
-						{
-							err = skdp_error_connection_failure;
-						}
-					}
+					err = skdp_error_key_not_recognized;
+				}
+				else if (qsc_intutils_are_equal8(resp.pmessage + SKDP_KID_SIZE, (const uint8_t*)io->profile, SKDP_CONFIG_SIZE) == false)
+				{
+					err = skdp_error_unknown_protocol;
 				}
 				else
 				{
-					err = skdp_error_unsequenced;
+					skdp_packet_clear(&reqt);
+					err = client_exchange_request(ctx, &resp, &reqt, dtk, transcript);
 				}
-			}
-			else
-			{
-				err = skdp_error_receive_failure;
 			}
 		}
 		else
@@ -386,62 +340,23 @@ static skdp_errors client_key_exchange(skdp_client_state* ctx, qsc_socket* sock)
 			err = skdp_error_transmit_failure;
 		}
 	}
-	else
-	{
-		err = skdp_error_connection_failure;
-	}
 
 	if (err == skdp_error_none)
 	{
-		/* send the connection request */
-		slen = qsc_socket_send(sock, mreqt, SKDP_EXCHANGE_REQUEST_PACKET_SIZE, qsc_socket_send_flag_none);
-		qsc_memutils_clear(mreqt, sizeof(mreqt));
+		skdp_packet_header_serialize(&reqt, mreqt);
 
-		if (slen == SKDP_EXCHANGE_REQUEST_PACKET_SIZE)
+		if (io->write(io->context, mreqt, SKDP_EXCHANGE_REQUEST_PACKET_SIZE) == true)
 		{
 			ctx->txseq += 1U;
-			qsc_memutils_clear(mresp, sizeof(mresp));
-			/* blocking receive waits for server */
-			rlen = qsc_socket_receive(sock, mresp, SKDP_EXCHANGE_RESPONSE_PACKET_SIZE, qsc_socket_receive_flag_wait_all);
+			err = skdp_receive_exchange_io(io, mresp, sizeof(mresp), &resp, skdp_flag_exchange_response, SKDP_EXCHANGE_RESPONSE_MESSAGE_SIZE, ctx->rxseq);
 
-			if (rlen == SKDP_EXCHANGE_RESPONSE_PACKET_SIZE)
+			if (err == skdp_error_none)
 			{
-				skdp_packet_header_deserialize(mresp, SKDP_HEADER_SIZE, &resp);
-				resp.pmessage = mresp + SKDP_HEADER_SIZE;
-
-				if (resp.sequence == ctx->rxseq)
-				{
-					ctx->rxseq += 1U;
-
-					if (resp.flag == skdp_flag_exchange_response)
-					{
-						/* clear the request packet */
-						skdp_packet_clear(&reqt);
-						/* create the establish request packet */
-						err = client_establish_request(ctx, &resp, &reqt);
-						skdp_packet_header_serialize(&reqt, mreqt);
-					}
-					else
-					{
-						/* if we receive an error, set the error flag from the packet */
-						if (resp.flag == skdp_flag_error_condition)
-						{
-							err = skdp_message_to_error(resp.pmessage[0U]);
-						}
-						else
-						{
-							err = skdp_error_connection_failure;
-						}
-					}
-				}
-				else
-				{
-					err = skdp_error_unsequenced;
-				}
-			}
-			else
-			{
-				err = skdp_error_receive_failure;
+				ctx->rxseq += 1U;
+				skdp_packet_clear(&reqt);
+				err = client_establish_request(ctx, &resp, &reqt, dtk, transcript);
+				qsc_memutils_secure_erase(dtk, sizeof(dtk));
+				qsc_memutils_secure_erase(transcript, sizeof(transcript));
 			}
 		}
 		else
@@ -449,72 +364,33 @@ static skdp_errors client_key_exchange(skdp_client_state* ctx, qsc_socket* sock)
 			err = skdp_error_transmit_failure;
 		}
 	}
-	else
-	{
-		err = skdp_error_connection_failure;
-	}
 
 	if (err == skdp_error_none)
 	{
-		/* send establish request */
-		slen = qsc_socket_send(sock, mreqt, SKDP_ESTABLISH_REQUEST_PACKET_SIZE, qsc_socket_send_flag_none);
-		qsc_memutils_clear(mreqt, sizeof(mreqt));
+		skdp_packet_header_serialize(&reqt, mreqt);
 
-		if (slen == SKDP_ESTABLISH_REQUEST_PACKET_SIZE)
+		if (io->write(io->context, mreqt, SKDP_ESTABLISH_REQUEST_PACKET_SIZE) == true)
 		{
 			ctx->txseq += 1U;
-			/* wait for establish response */
-			qsc_memutils_clear(mresp, sizeof(mresp));
-			rlen = qsc_socket_receive(sock, mresp, SKDP_ESTABLISH_RESPONSE_PACKET_SIZE, qsc_socket_receive_flag_wait_all);
+			err = skdp_receive_exchange_io(io, mresp, sizeof(mresp), &resp, skdp_flag_establish_response, SKDP_ESTABLISH_RESPONSE_MESSAGE_SIZE, ctx->rxseq);
 
-			if (rlen == SKDP_ESTABLISH_RESPONSE_PACKET_SIZE)
+			if (err == skdp_error_none)
 			{
-				skdp_packet_header_deserialize(mresp, SKDP_HEADER_SIZE, &resp);
-				resp.pmessage = mresp + SKDP_HEADER_SIZE;
-
-				if (resp.sequence == ctx->rxseq)
-				{
-					ctx->rxseq += 1U;
-
-					if (resp.flag == skdp_flag_establish_response)
-					{
-						skdp_packet_clear(&reqt);
-						/* verify the exchange  */
-						err = client_establish_verify(ctx, &resp);
-					}
-					else
-					{
-						if (resp.flag == skdp_flag_error_condition)
-						{
-							err = skdp_message_to_error(resp.pmessage[0U]);
-						}
-						else
-						{
-							err = skdp_error_establish_failure;
-						}
-					}
-				}
-				else
-				{
-					err = skdp_error_unsequenced;
-				}
-			}
-			else
-			{
-				err = skdp_error_receive_failure;
+				ctx->rxseq += 1U;
+				err = client_establish_verify(ctx, &resp);
 			}
 		}
 		else
 		{
 			err = skdp_error_transmit_failure;
 		}
-	}
-	else
-	{
-		err = skdp_error_establish_failure;
 	}
 
 	client_kex_reset(ctx);
+	qsc_memutils_secure_erase(dtk, sizeof(dtk));
+	qsc_memutils_secure_erase(transcript, sizeof(transcript));
+	qsc_memutils_secure_erase(mreqt, sizeof(mreqt));
+	qsc_memutils_secure_erase(mresp, sizeof(mresp));
 
 	if (err == skdp_error_none)
 	{
@@ -522,12 +398,6 @@ static skdp_errors client_key_exchange(skdp_client_state* ctx, qsc_socket* sock)
 	}
 	else
 	{
-		if (sock->connection_status == qsc_socket_state_connected)
-		{
-			skdp_client_send_error(sock, err);
-			qsc_socket_shut_down(sock, qsc_socket_shut_down_flag_both);
-		}
-
 		client_dispose(ctx);
 	}
 
@@ -550,7 +420,7 @@ void skdp_client_send_error(const qsc_socket* sock, skdp_errors error)
 			resp.sequence = SKDP_SEQUENCE_TERMINATOR;
 			skdp_packet_header_serialize(&resp, spct);
 			spct[SKDP_HEADER_SIZE] = (uint8_t)error;
-			qsc_socket_send(sock, spct, sizeof(spct), qsc_socket_send_flag_none);
+			qsc_socket_send_all(sock, spct, sizeof(spct), qsc_socket_send_flag_none);
 		}
 	}
 }
@@ -562,6 +432,7 @@ void skdp_client_initialize(skdp_client_state* ctx, const skdp_device_key* ckey)
 
 	if (ctx != NULL && ckey != NULL)
 	{
+		qsc_memutils_clear(ctx, sizeof(*ctx));
 		qsc_memutils_copy(ctx->ddk, ckey->ddk, SKDP_DDK_SIZE);
 		qsc_memutils_copy(ctx->kid, ckey->kid, SKDP_KID_SIZE);
 		qsc_memutils_clear(ctx->dsh, SKDP_STH_SIZE);
@@ -594,6 +465,9 @@ skdp_errors skdp_client_connect_ipv4(skdp_client_state* ctx, qsc_socket* sock, c
 		}
 		else
 		{
+			qsc_socket_close_socket(sock);
+			client_kex_reset(ctx);
+			client_dispose(ctx);
 			err = skdp_error_connection_failure;
 		}
 	}
@@ -626,6 +500,9 @@ skdp_errors skdp_client_connect_ipv6(skdp_client_state* ctx, qsc_socket* sock, c
 		}
 		else
 		{
+			qsc_socket_close_socket(sock);
+			client_kex_reset(ctx);
+			client_dispose(ctx);
 			err = skdp_error_connection_failure;
 		}
 	}
@@ -639,28 +516,22 @@ skdp_errors skdp_client_connect_ipv6(skdp_client_state* ctx, qsc_socket* sock, c
 
 void skdp_client_connection_close(skdp_client_state* ctx, qsc_socket* sock, skdp_errors error)
 {
-	if (qsc_socket_is_connected(sock) == true)
+	if (sock != NULL)
 	{
-		skdp_network_packet resp = { 0 };
-		uint8_t mresp[SKDP_ERROR_SIZE] = { 0U };
-		uint8_t spct[SKDP_HEADER_SIZE + SKDP_ERROR_SIZE] = { 0U };
-		size_t plen;
+		if (qsc_socket_is_connected(sock) == true)
+		{
+			(void)skdp_send_termination(sock, error);
+			qsc_socket_shut_down(sock, qsc_socket_shut_down_flag_both);
+		}
 
-		/* send a disconnect message */
-		resp.pmessage = mresp;
-		resp.flag = skdp_flag_connection_terminate;
-		resp.sequence = SKDP_SEQUENCE_TERMINATOR;
-		resp.msglen = 1;
-		resp.pmessage[0U] = (uint8_t)error;
-		plen = skdp_packet_to_stream(&resp, spct);
-		qsc_socket_send(sock, spct, plen, qsc_socket_send_flag_none);
-
-		/* close the socket */
 		qsc_socket_close_socket(sock);
 	}
 
-	/* dispose of resources */
-	client_dispose(ctx);
+	if (ctx != NULL)
+	{
+		client_kex_reset(ctx);
+		client_dispose(ctx);
+	}
 }
 
 skdp_errors skdp_client_decrypt_packet(skdp_client_state* ctx, const skdp_network_packet* packetin, uint8_t* message, size_t message_capacity, size_t* msglen)
@@ -670,14 +541,13 @@ skdp_errors skdp_client_decrypt_packet(skdp_client_state* ctx, const skdp_networ
 	SKDP_ASSERT(msglen != NULL);
 	SKDP_ASSERT(packetin != NULL);
 
-	uint8_t hdr[SKDP_HEADER_SIZE] = { 0 };
 	skdp_errors err;
 
 	err = skdp_error_invalid_input;
 
-	if (ctx != NULL && message != NULL && msglen != NULL && packetin != NULL)
+	if (ctx != NULL && message != NULL && msglen != NULL && packetin != NULL && packetin->pmessage != NULL)
 	{
-		if (packetin->sequence == ctx->rxseq + 1U)
+		if (ctx->rxseq < SKDP_RECORD_SEQUENCE_MAX && packetin->sequence == ctx->rxseq + 1U)
 		{
 			if (ctx->exflag == skdp_flag_session_established)
 			{
@@ -689,20 +559,23 @@ skdp_errors skdp_client_decrypt_packet(skdp_client_state* ctx, const skdp_networ
 						packetin->msglen <= SKDP_MESSAGE_SIZE + SKDP_MACTAG_SIZE &&
 						packetin->msglen - SKDP_MACTAG_SIZE <= message_capacity)
 					{
-						/* serialize the header and add it to the ciphers associated data */
-						skdp_packet_header_serialize(packetin, hdr);
-						skdp_cipher_set_associated(&ctx->rxcpr, hdr, SKDP_HEADER_SIZE);
-
 						*msglen = packetin->msglen - SKDP_MACTAG_SIZE;
 
 						/* authenticate then decrypt the data */
-						if (skdp_cipher_transform(&ctx->rxcpr, message, packetin->pmessage, *msglen) == true)
+						if (skdp_record_transform(&ctx->rxcpr, packetin, message, packetin->pmessage, *msglen) == true)
 						{
 							ctx->rxseq += 1U;
 							err = skdp_error_none;
 						}
 						else
 						{
+							if (*msglen != 0U)
+							{
+								qsc_memutils_secure_erase(message, *msglen);
+							}
+
+							skdp_record_dispose(&ctx->rxcpr);
+							skdp_record_dispose(&ctx->txcpr);
 							ctx->exflag = skdp_flag_none;
 							err = skdp_error_cipher_auth_failure;
 						}
@@ -718,7 +591,7 @@ skdp_errors skdp_client_decrypt_packet(skdp_client_state* ctx, const skdp_networ
 					err = skdp_error_packet_expired;
 				}
 			}
-			else if (ctx->exflag != skdp_flag_keepalive_request)
+			else
 			{
 				err = skdp_error_channel_down;
 			}
@@ -747,28 +620,40 @@ skdp_errors skdp_client_encrypt_packet(skdp_client_state* ctx, const uint8_t* me
 
 	err = skdp_error_invalid_input;
 
-	if (ctx != NULL && packetout != NULL && message != NULL)
+	if (packetout != NULL)
+	{
+		packetout->flag = skdp_flag_none;
+		packetout->msglen = 0U;
+		packetout->sequence = 0U;
+		packetout->utctime = 0U;
+	}
+
+	if (ctx != NULL && message != NULL && packetout != NULL && packetout->pmessage != NULL)
 	{
 		if (ctx->exflag == skdp_flag_session_established)
 		{
-			if (msglen <= SKDP_MESSAGE_SIZE)
+			if (msglen <= SKDP_MESSAGE_SIZE && ctx->txseq < SKDP_RECORD_SEQUENCE_MAX)
 			{
-				uint8_t hdr[SKDP_HEADER_SIZE] = { 0U };
-
 				/* assemble the encryption packet */
-				ctx->txseq += 1U;
 				packetout->flag = skdp_flag_encrypted_message;
 				packetout->msglen = (uint32_t)msglen + SKDP_MACTAG_SIZE;
-				packetout->sequence = ctx->txseq;
+				packetout->sequence = ctx->txseq + 1U;
 				/* change 1.1 anti-replay; set the packet utc time field */
 				skdp_packet_set_utc_time(packetout);
-				/* serialize the header and add it to the ciphers associated data */
-				skdp_packet_header_serialize(packetout, hdr);
-				skdp_cipher_set_associated(&ctx->txcpr, hdr, SKDP_HEADER_SIZE);
 				/* encrypt the message */
-				skdp_cipher_transform(&ctx->txcpr, packetout->pmessage, message, msglen);
-
-				err = skdp_error_none;
+				if (skdp_record_transform(&ctx->txcpr, packetout, packetout->pmessage, message, msglen) == true)
+				{
+					ctx->txseq += 1U;
+					err = skdp_error_none;
+				}
+				else
+				{
+					skdp_packet_clear(packetout);
+					skdp_record_dispose(&ctx->txcpr);
+					skdp_record_dispose(&ctx->rxcpr);
+					ctx->exflag = skdp_flag_none;
+					err = skdp_error_cipher_auth_failure;
+				}
 			}
 			else
 			{
