@@ -8,8 +8,8 @@
 [![Security Policy](https://img.shields.io/badge/security-policy-blue)](https://github.com/QRCS-CORP/SKDP/security/policy)
 [![License: QRCS-PREL](https://img.shields.io/badge/License-QRCS--PREL-blue.svg)](License.txt)
 [![Language](https://img.shields.io/badge/Language-C%2011%2F17-blue)](#building-skdp)
-[![GitHub release](https://img.shields.io/github/v/release/QRCS-CORP/SKDP)](https://github.com/QRCS-CORP/SKDP/releases)
-[![GitHub Last Commit](https://img.shields.io/github/last-commit/QRCS-CORP/SKDP.svg)](https://github.com/QRCS-CORP/SKDP/commits)
+[![GitHub release](https://img.shields.io/github/v/release/QRCS-CORP/SKDP?sort=date)](https://github.com/QRCS-CORP/SKDP/releases)
+[![GitHub Last Commit](https://img.shields.io/github/last-commit/QRCS-CORP/SKDP/main)](https://github.com/QRCS-CORP/SKDP/commits/main)
 [![Custom: Standard](https://img.shields.io/badge/Security%20Standard-MISRA--adjacent-blue)](https://misra.org.uk/)
 [![Custom: Target](https://img.shields.io/static/v1?label=Target%20Industry&message=Financial&color=brightgreen)](#applications)
 
