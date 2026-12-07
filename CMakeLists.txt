@@ -1,57 +1,48 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.20)
+project(SKDP LANGUAGES C)
 
-project(SKDP_Complete C)
+include(cmake/QSCDependency.cmake)
 
-set(CMAKE_C_STANDARD 11)
-set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
+set(SKDP_PROFILE "AES256" CACHE STRING "Compile-time SKDP protocol profile")
+set_property(CACHE SKDP_PROFILE PROPERTY STRINGS AES256 RCS256 RCS512)
 
-# Build-type default
-if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+add_library(SKDP STATIC
+	SKDP/skdp.c
+	SKDP/skdpclient.c
+	SKDP/skdpserver.c
+	SKDP/skdpplatform.c
+)
+target_compile_features(SKDP PUBLIC c_std_11)
+target_include_directories(SKDP PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/SKDP" "${QSC_INCLUDE_DIR}")
+if(SKDP_PROFILE STREQUAL "RCS256")
+	target_compile_definitions(SKDP PUBLIC SKDP_USE_RCS_ENCRYPTION)
+elseif(SKDP_PROFILE STREQUAL "RCS512")
+	target_compile_definitions(SKDP PUBLIC SKDP_USE_RCS_ENCRYPTION SKDP_PROTOCOL_SEC512)
+elseif(NOT SKDP_PROFILE STREQUAL "AES256")
+	message(FATAL_ERROR "Unknown SKDP_PROFILE: ${SKDP_PROFILE}")
 endif()
 
-# Output dirs
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+find_package(Threads REQUIRED)
+target_link_libraries(SKDP PUBLIC "${SKDP_QSC_LINK}" Threads::Threads)
+if(WIN32)
+	target_link_libraries(SKDP PUBLIC ws2_32 iphlpapi bcrypt advapi32 ncrypt shlwapi user32 netapi32 psapi)
+else()
+	target_compile_definitions(SKDP PUBLIC _DEFAULT_SOURCE)
+	target_link_libraries(SKDP PUBLIC m)
+endif()
 
-# Download and build QSC
-include(FetchContent)
-FetchContent_Declare(
-  QSC
-  GIT_REPOSITORY https://github.com/QRCS-CORP/QSC.git
-  GIT_TAG master
-)
-FetchContent_MakeAvailable(QSC)
+include(CTest)
+if(BUILD_TESTING)
+	add_executable(skdpsessiontest Tests/skdpsessiontest.c)
+	target_link_libraries(skdpsessiontest PRIVATE SKDP)
+	add_test(NAME skdp_session COMMAND skdpsessiontest)
+	set_tests_properties(skdp_session PROPERTIES TIMEOUT 90 ENVIRONMENT "SKDP_TEST_NO_PAUSE=1")
+endif()
 
-# SKDP Static Library
-file(GLOB_RECURSE SKDP_SOURCES "Source/SKDP/*.c")
-file(GLOB_RECURSE SKDP_HEADERS "Source/SKDP/*.h")
-
-add_library(skdp STATIC ${SKDP_SOURCES} ${SKDP_HEADERS})
-target_include_directories(skdp PUBLIC "Source/SKDP")
-target_link_libraries(skdp PUBLIC qsc)
-
-# SKDP Client
-file(GLOB_RECURSE SKDP_CLIENT_SOURCES "Source/Client/*.c")
-
-add_executable(skdp_client ${SKDP_CLIENT_SOURCES})
-target_include_directories(skdp_client PRIVATE "Source/Client")
-target_link_libraries(skdp_client PRIVATE skdp)
-
-# SKDP Server
-file(GLOB_RECURSE SKDP_SERVER_SOURCES "Source/Server/*.c")
-
-add_executable(skdp_server ${SKDP_SERVER_SOURCES})
-target_include_directories(skdp_server PRIVATE "Source/Server")
-target_link_libraries(skdp_server PRIVATE skdp)
-
-# Warnings
-foreach(target skdp skdp_client skdp_server)
-  if (MSVC)
-    target_compile_options(${target} PRIVATE /W4 /WX)
-  else()
-    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
-  endif()
-endforeach()
+if(MSVC)
+	set_property(TARGET SKDP PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+	target_compile_features(SKDP PUBLIC c_std_17)
+	if(BUILD_TESTING)
+		set_property(TARGET skdpsessiontest PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+	endif()
+endif()

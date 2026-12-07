@@ -2,47 +2,62 @@ name: CodeQL
 
 on:
   push:
-    branches: [ master, main ]
+    branches: [main, master]
   pull_request:
-    branches: [ master, main ]
+    branches: [main, master]
   schedule:
-    - cron: '0 0 * * 0'  # weekly Sunday scan
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   analyze:
-    name: CodeQL Static Analysis
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-
+    name: CodeQL / ${{ matrix.profile }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       actions: read
       contents: read
       security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [AES256, RCS256, RCS512]
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v5
+      - name: Checkout SKDP
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
-    - name: Initialize CodeQL
-      uses: github/codeql-action/init@v4
-      with:
-        languages: c-cpp
+      - name: Checkout matching QSC
+        uses: actions/checkout@v5
+        with:
+          repository: QRCS-CORP/QSC
+          ref: 9f152147ba5cec62b443753dad9df3e1886da880
+          path: qsc-dependency
+          persist-credentials: false
 
-    - name: Set up MSVC
-      if: runner.os == 'Windows'
-      uses: ilammy/msvc-dev-cmd@v1
-      with:
-        arch: x64
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: c-cpp
+          build-mode: manual
 
-    - name: Configure build
-      run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Configure public library and tests
+        run: >-
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Release
+          "-DQSC_ROOT=${{ github.workspace }}/qsc-dependency"
+          -DSKDP_PROFILE=${{ matrix.profile }}
+          -DBUILD_TESTING=ON
 
-    - name: Build SKDP Library, Client, and Server
-      run: cmake --build build
+      - name: Build for CodeQL
+        run: cmake --build build --config Release --parallel 2
 
-    - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@v4
+      - name: Analyze
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:c-cpp/profile:${{ matrix.profile }}"
