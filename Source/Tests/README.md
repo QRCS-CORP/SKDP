@@ -16,7 +16,7 @@ unchanged. Automated test scripts can set `SKDP_TEST_NO_PAUSE=1` explicitly.
 
 ## Build and execute
 
-Use the root CMake project (see [repository README](../README.md)).
+Use the root CMake project (see [repository README](../../README.md)).
 The Visual Studio solution also includes a separate
 `SKDP.Session.Tests` console project.
 

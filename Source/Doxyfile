@@ -1,0 +1,19 @@
+# Run from Source/; public native API only.
+PROJECT_NAME           = "SKDP"
+PROJECT_BRIEF          = "Symmetric Key Distribution Protocol"
+OUTPUT_DIRECTORY       = ../build/doxygen
+INPUT                  = SKDP
+FILE_PATTERNS          = *.h
+RECURSIVE              = NO
+EXCLUDE_PATTERNS       = */skdpinternal.h
+EXTRACT_ALL            = NO
+EXTRACT_STATIC         = NO
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = SKDP_EXPORT_API= QSC_CPLUSPLUS_ENABLED_START= QSC_CPLUSPLUS_ENABLED_END=
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+GENERATE_HTML          = YES
+SEARCHENGINE           = YES
+GENERATE_LATEX         = NO

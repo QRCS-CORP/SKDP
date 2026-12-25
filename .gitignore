@@ -1,0 +1,13 @@
+# Generated native build output
+/build*/
+/Source/**/x64/
+/Source/**/x86/
+/Source/**/obj/
+/Source/**/Debug/
+/Source/**/Release/
+*.user
+*.obj
+*.pdb
+*.ilk
+*.idb
+.vs/
