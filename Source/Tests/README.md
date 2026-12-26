@@ -49,14 +49,35 @@ records (including zero-length and maximum-length messages), authenticated
 headers, and sequence exhaustion. The AES-specific eighth test compares two
 records with independently generated AES-GCM vectors and rejects nonce reuse.
 
-The tests establish behavior of the candidate under the tested configuration;
-they do not constitute a formal cryptographic proof or production
-certification. Windows execution remains to be qualified.
+## Engineering qualification
 
-## Repository separation verification
+The engineering review was accepted on 25 December 2026. The accepted native
+revision is [567b67f](https://github.com/QRCS-CORP/SKDP/commit/567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d),
+using QSC revision `9f152147ba5cec62b443753dad9df3e1886da880`.
+The four source-file changes restore the repository license notice without
+changing executable source. The build and public regression sources are unchanged.
 
-On 4 December 2026, fresh Linux x64 scalar CMake builds of the reorganized
-repository passed all three profile test executions (22 named tests total).
-The library/test build is independent of SKDP Extended. Visual Studio
-project references and source lists were inspected, not built or executed
-on Windows.
+| Evidence | Result |
+|---|---|
+| [Hosted native baseline](https://github.com/QRCS-CORP/SKDP/actions/runs/47919560068) | 9/9 platform/profile jobs passed |
+| [Hosted CodeQL baseline](https://github.com/QRCS-CORP/SKDP/actions/runs/50577741946) | 3/3 profile analyses passed |
+| Local Linux x64 GCC 14.2 regression | 22/22 named tests passed (8 AES256, 7 RCS256, 7 RCS512) |
+| [Hosted repair native qualification](https://github.com/QRCS-CORP/SKDP/actions/runs/51854375785) | 7/9 jobs passed: all Linux and Windows profiles and macOS AES256 |
+| [Hosted repair CodeQL](https://github.com/QRCS-CORP/SKDP/actions/runs/51854375882) | 3/3 analyses completed successfully |
+
+The two remaining macOS profiles (RCS256 and RCS512) were not acquired by
+hosted runners. Their exact-revision executions remain outstanding. The
+engineering integration was authorized on the verified baseline, current
+regression evidence and unchanged executable source.
+
+The integrated revision was verified against the repair Git tree
+`145bfc0c7d1e17af53e6be4029980afa14b0c227`.
+[Post-integration native qualification](https://github.com/QRCS-CORP/SKDP/actions/runs/51882840528)
+and [post-integration CodeQL](https://github.com/QRCS-CORP/SKDP/actions/runs/51882840456)
+were dispatched automatically on integration. At the closure observation,
+all six Linux and Windows native jobs passed; macOS and CodeQL jobs were
+still outstanding. The linked runs provide their subsequent execution status.
+
+The scope of this review is the public native implementation and regression
+harness. Engineering acceptance does not change the repository distribution
+terms.
