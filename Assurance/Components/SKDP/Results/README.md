@@ -20,10 +20,26 @@ The [scheduled CodeQL run](https://github.com/QRCS-CORP/SKDP/actions/runs/520576
 
 ## Manual endpoint check
 
-Open [SKDP public interoperability](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml), select **Run workflow**, choose **main** and leave **profile** at **all** and **family** at **both**. This selects six independent Ubuntu jobs. Each starts separate server and client processes from the [same public executable](../Harness/interop.c). A single profile and family can be selected for an isolated retry.
+The [30 December GitHub check](interop.json) covered all 34 visible runs. All predate [workflow 473874602](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml). GitHub listed no manual run or downloadable artifact. **Zero of six endpoint results could be verified.** All six are pending under EVD-02. No failure or pass is inferred.
+
+If an execution exists, collect its run URL and original artifacts before any further dispatch. The [frozen manifest](../../../campaign.json) identifies the six Ubuntu jobs by profile and address family. The original inputs are `main`, `all` and `both`. Use that combination only for an entirely unexecuted matrix. Preserve completed cells.
 
 The [workflow](../../../../.github/workflows/skdp-interop.yml) verifies the registered source hashes and QSC revision, then builds the selected profile. It waits for the loopback listener without consuming its single connection. Each endpoint must complete the handshake, observe counters at 3, authenticate a distinct binary payload in each direction at sequence 4, compare the plaintext and verify local cleanup. The check demonstrates same-implementation compatibility if both processes pass. It supplies no independent implementation or remote-host evidence.
 
-**Current state** — The three harness variants compiled and linked locally with GCC 14.2.0. The six endpoint jobs await manual dispatch. The [execution manifest](../../../campaign.json) records checks, limits and the expected files. Each job retains evidence for 30 days. Preserve the artifact and verify its checksums before accepting the result. A runner-stopped peer has no independent failure verdict.
+Both endpoint logs, the environment, build record, result and checksums must match the same run, job and attempt. A runner-stopped peer has no independent failure verdict. Artifacts expire after 30 days.
+
+## Manual serialization checks
+
+Open [SKDP public serialization](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-serialization.yml), select **Run workflow**, choose **main** and leave **profile** at **all** for the initial three jobs. Select one profile if only that profile is outstanding. The [workflow](../../../../.github/workflows/skdp-serialization.yml) runs the [fixture harness](../Harness/serialization.c) once per profile. It starts no network endpoints and omits the session suite.
+
+| Profile | AT-13 master, server and device credentials | AT-15 complete connect request |
+|---|---|---|
+| AES256 · r04 | 56 bytes each | 95 bytes |
+| RCS256 · r05 | 56 bytes each | 95 bytes |
+| RCS512 · r06 | 88 bytes each | 127 bytes |
+
+The three builds passed local compilation and linking with GCC 14.2.0. Execution remains pending. Each job requires the correct wire identifier, four named passes in order, the 4/4 summary and exit code zero. The request fixture covers one message type. It cannot establish peer interoperability.
+
+Each job records build and runtime output, per-check outcomes, instrumented line and branch counts and checksums. These measurements apply only to that invocation. Verify and retain the original archive within 30 days. Count each job once even when several requirements use the same record.
 
 [Return to the assurance summary](../../../README.md)

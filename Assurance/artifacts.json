@@ -4,19 +4,19 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "8e5167bc5702b02596c74db25bf607bd21c9f2567d517a7ca65c904d76b8bf69",
-      "bytes": 5974,
+      "sha256": "eca752d9bf039a5479c941c1a969958310d55e514649224df62951304677caf1",
+      "bytes": 6093,
       "media_type": "text/markdown",
-      "provenance": "Internal engineering assessment, 2026-12-29",
+      "provenance": "Public evidence reconciliation and runner preparation, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "86397826cc344f1646f95846dfccd577d15b4c1a6ec0b863ff313f230b21ee9e",
-      "bytes": 17730,
+      "sha256": "489827a28af367fab53373d93042d74ea282d907eb2944a3d674ec6e2f73f992",
+      "bytes": 25766,
       "media_type": "application/json",
-      "provenance": "Internal engineering assessment, 2026-12-29",
+      "provenance": "Public evidence reconciliation and runner preparation, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -94,10 +94,10 @@
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "8c5f96e47d6030ea062a240318fb570f314f813d22937575f21fc1edd5a8c02d",
-      "bytes": 4427,
+      "sha256": "a991d99f002490bc152d7048da53149137725d2386685566433c5f032310e7fd",
+      "bytes": 5826,
       "media_type": "text/markdown",
-      "provenance": "Internal engineering assessment, 2026-12-29",
+      "provenance": "Public evidence reconciliation and runner preparation, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -130,10 +130,10 @@
     {
       "artifact_id": "CAT",
       "path": "Assurance/index.json",
-      "sha256": "ac54727f9ffc95b248523e84ad8d4a76b820b32e9734dfbe9dd68a21d9f2b3ee",
-      "bytes": 1620,
+      "sha256": "f6cf731af5f6626db081e1a025d0cad945361cd60f7cc1abeca6323d919a59ec",
+      "bytes": 1824,
       "media_type": "application/json",
-      "provenance": "Internal engineering assessment, 2026-12-29",
+      "provenance": "Public evidence reconciliation and runner preparation, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -161,6 +161,33 @@
       "bytes": 2360,
       "media_type": "text/markdown",
       "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "IO-REVIEW",
+      "path": "Assurance/Components/SKDP/Results/interop.json",
+      "sha256": "9e9a3fb262ff964516f1648038ab9211a03849f2ca19b39773da3d088e2d75a4",
+      "bytes": 1969,
+      "media_type": "application/json",
+      "provenance": "GitHub Actions workflow, run and artifact metadata checked on 2026-12-30. No execution verdict.",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "SERIALIZATION",
+      "path": "Assurance/Components/SKDP/Harness/serialization.c",
+      "sha256": "ac0a9289f95f02252b321416b138b43a57648d5e072238849f561e85d5afec73",
+      "bytes": 14427,
+      "media_type": "text/x-c",
+      "provenance": "Public credential and connect request fixtures for AT-13 and AT-15",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "SER-WORKFLOW",
+      "path": ".github/workflows/skdp-serialization.yml",
+      "sha256": "fe83727ae58b9bd1ead370ba6e52835afcaae524a162382b352f6b67e51b29bd",
+      "bytes": 9492,
+      "media_type": "application/yaml",
+      "provenance": "Isolated manual serialization jobs in PLAN.serialization_manifest",
       "retention": "verified"
     }
   ]

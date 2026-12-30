@@ -1,0 +1,196 @@
+name: SKDP public serialization
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Public profile
+        type: choice
+        required: true
+        default: all
+        options: [all, AES256, RCS256, RCS512]
+
+permissions:
+  contents: read
+
+jobs:
+  serialization:
+    name: SKDP / ${{ matrix.profile }} / serialization
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        profile: ${{ fromJSON(inputs.profile == 'all' && '["AES256","RCS256","RCS512"]' || format('["{0}"]', inputs.profile)) }}
+    env:
+      PROFILE: ${{ matrix.profile }}
+      QSC_PIN: 9f152147ba5cec62b443753dad9df3e1886da880
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - name: Check out the public runner and source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Check out pinned QSC
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: QRCS-CORP/QSC
+          persist-credentials: false
+          path: qsc-pin
+          ref: ${{ env.QSC_PIN }}
+      - name: Verify the reviewed sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C qsc-pin rev-parse HEAD)" = "$QSC_PIN"
+          test "$(git -C qsc-pin rev-parse HEAD:Source/QSC)" = 4809f8b0b964c7618ec392e9144fbffd6b04d1d5
+          (cd Assurance && sha256sum -c SHA256SUMS)
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path("Assurance/Components/SKDP/Configurations")
+          baseline = json.loads((root / "baseline.json").read_text())
+          for record in baseline["source_manifest"]:
+              path = pathlib.Path(record["path"])
+              if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+                  raise SystemExit(f"Baseline mismatch in {path}")
+          plan = json.loads(pathlib.Path("Assurance/campaign.json").read_text())["serialization_manifest"]
+          for key in ("workflow", "harness"):
+              if hashlib.sha256(pathlib.Path(plan[key]).read_bytes()).hexdigest() != plan[key + "_sha256"]:
+                  raise SystemExit(f"Unexpected {key} revision")
+          PY
+          {
+            echo "run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT revision=$GITHUB_SHA qsc=$QSC_PIN"
+            echo "profile=$PROFILE image=${ImageOS:-unknown} version=${ImageVersion:-unknown}"
+            uname -msr
+            echo "ASAN_OPTIONS=$ASAN_OPTIONS UBSAN_OPTIONS=$UBSAN_OPTIONS"
+            gcc --version
+            gcov --version
+            python3 --version
+            lscpu
+            sha256sum .github/workflows/skdp-serialization.yml Assurance/Components/SKDP/Harness/serialization.c
+          } > evidence/environment.txt
+      - name: Compile only the serialization harness and its dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$PROFILE" in
+            AES256) flags=() ;;
+            RCS256) flags=(-DSKDP_USE_RCS_ENCRYPTION) ;;
+            RCS512) flags=(-DSKDP_USE_RCS_ENCRYPTION -DSKDP_PROTOCOL_SEC512) ;;
+            *) exit 2 ;;
+          esac
+          mkdir -p build
+          qsc=qsc-pin/Source/QSC
+          sources=("$qsc"/{acp,aes,arrayutils,async,consoleutils,cpuidex,csp,intutils,ipinfo,memutils,netutils,rcs,rdp,sha2,sha3,socket,socketbase,socketclient,socketserver,stringutils,sysutils,timerex,timestamp}.c)
+          {
+            set -x
+            gcc -std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O1 -g -fno-omit-frame-pointer -no-pie \
+              -fsanitize=address,undefined -fno-sanitize-recover=all --coverage -I"$qsc" -ISource/SKDP "${flags[@]}" \
+              Source/SKDP/{skdp,skdpplatform,skdpclient,skdpserver}.c \
+              Assurance/Components/SKDP/Harness/serialization.c "${sources[@]}" \
+              -pthread -lm -o build/skdp-serialization
+          } 2>&1 | tee evidence/build.log
+          sha256sum build/skdp-serialization >> evidence/environment.txt
+      - name: Check the profile and all four named outcomes in one execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          profile = os.environ["PROFILE"]
+          source = json.loads(Path("Assurance/Components/SKDP/Configurations/baseline.json").read_text())
+          wire = next(p["wire"] for p in source["profiles"] if p["profile"] == profile)
+          expected = {
+              "serialization_master_test": "SKDP AT-13 master credential codec",
+              "serialization_server_test": "SKDP AT-13 server credential codec",
+              "serialization_device_test": "SKDP AT-13 device credential codec",
+              "serialization_connect_test": "SKDP AT-15 connect request codec",
+          }
+          result = dict(profile=profile, wire=wire, revision=os.environ["GITHUB_SHA"],
+                        qsc=os.environ["QSC_PIN"], run=os.environ["GITHUB_RUN_ID"],
+                        attempt=os.environ["GITHUB_RUN_ATTEMPT"], status="incomplete",
+                        exit_code=None, outcomes={})
+          log = Path("evidence/serialization.log")
+          try:
+              with log.open("wb") as output:
+                  proc = subprocess.run(["./build/skdp-serialization"], stdout=output,
+                                        stderr=subprocess.STDOUT, timeout=60)
+              result["exit_code"] = proc.returncode
+              lines = log.read_text().splitlines()
+              for test, label in expected.items():
+                  passed, failed = lines.count("PASS: " + label), lines.count("FAIL: " + label)
+                  result["outcomes"][test] = {(1, 0): "pass", (0, 1): "fail"}.get((passed, failed), "incomplete")
+              markers = ["SKDP public serialization checks", "Wire profile: " + wire,
+                         *["PASS: " + label for label in expected.values()], "Summary: 4/4 passed"]
+              if proc.returncode or lines != markers:
+                  result["status"] = "fail" if proc.returncode else "incomplete"
+                  raise RuntimeError("Exit or output mismatch. Inspect the retained log.")
+              result["status"] = "pass"
+          except Exception as error:
+              result["diagnostic"] = str(error)
+              raise
+          finally:
+              Path("evidence/result.json").write_text(json.dumps(result, indent=2) + "\n")
+              if log.exists():
+                  print(log.read_text(errors="replace"))
+          PY
+      - name: Retain incremental SKDP line and branch records from this invocation
+        if: always() && hashFiles('build/skdp-serialization-skdp.gcda') != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          for unit in skdp skdpplatform skdpclient skdpserver; do
+            test -s "build/skdp-serialization-$unit.gcda"
+            gcov -b -c -j "build/skdp-serialization-$unit.gcno" | tee -a evidence/gcov.log
+            mv "skdp-serialization-$unit.gcov.json.gz" evidence/
+          done
+          python3 - <<'PY'
+          import gzip, json
+          from pathlib import Path
+          counts = {}
+          for unit in ("skdp", "skdpplatform", "skdpclient", "skdpserver"):
+              source = Path("Source/SKDP", unit + ".c")
+              with gzip.open(f"evidence/skdp-serialization-{unit}.gcov.json.gz") as stream:
+                  files = json.load(stream)["files"]
+              lines = next(f["lines"] for f in files if Path(f["file"]).resolve() == source.resolve())
+              branches = [b for line in lines for b in line["branches"]]
+              counts[str(source)] = dict(lines=len(lines), executed=sum(line["count"] > 0 for line in lines),
+                                         branches=len(branches), taken=sum(b["count"] > 0 for b in branches))
+          if not counts["Source/SKDP/skdp.c"]["executed"]:
+              raise SystemExit("No SKDP codec line data")
+          Path("evidence/coverage.json").write_text(json.dumps(counts, indent=2) + "\n")
+          PY
+      - name: Record incomplete jobs and hash evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cd evidence
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path("result.json")
+          if not path.exists():
+              path.write_text(json.dumps(dict(status="incomplete", profile=os.environ["PROFILE"],
+                  run=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                  revision=os.environ["GITHUB_SHA"], qsc=os.environ["QSC_PIN"],
+                  diagnostic="Review setup and build logs"), indent=2) + "\n")
+          PY
+          sha256sum -- * > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          test -s coverage.json
+      - name: Retain job evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: skdp-serialization-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

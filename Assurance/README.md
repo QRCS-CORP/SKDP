@@ -1,10 +1,10 @@
 # SKDP public assurance
 
-**29 December 2026 · Public profiles r04, r05 and r06**
+**30 December 2026 · Public profiles r04, r05 and r06**
 
 All nine combinations of three public profiles and three hosted operating systems have a passing native regression result. The [job matrix](Components/SKDP/Results/README.md) identifies the selected executions. The [engineering review](Components/SKDP/README.md) covers every native source file and header at [b3b3e5d](https://github.com/QRCS-CORP/SKDP/tree/b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999).
 
-**Decision.** The retained evidence supports the public regression and implementation claims [listed here](claims.json). Full QRCS-PSAAS-1.1 qualification remains open. The principal functional gap is the complete public exchange between independent processes. An isolated [manual workflow](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml) is ready for that check. None of its six jobs has been run for this assessment.
+**Decision.** The retained evidence supports the public regression and implementation claims [listed here](claims.json). Full QRCS-PSAAS-1.1 qualification remains open. The [30 December reconciliation](Components/SKDP/Results/interop.json) found no GitHub Actions run or archive for the six expected endpoint jobs. All six remain unverified. The new [manual serialization checks](Components/SKDP/Results/README.md#manual-serialization-checks) compiled for all three profiles. No runtime verdict has been recorded for them.
 
 | Evidence | Supported conclusion | Boundary |
 |---|---|---|
@@ -37,7 +37,7 @@ The [70-row assessment](applicability.json) distinguishes inspection, partial ev
 
 ## Reproduction and integrity
 
-Use the [selected commands, source IDs and environment records](Components/SKDP/Results/hosted.json) for the historical jobs. The [test guide](../Source/Tests/README.md) describes the in-memory runner. Use the [dispatch instructions](Components/SKDP/Results/README.md#manual-endpoint-check) for the outstanding exchange only.
+Use the [selected commands, source IDs and environment records](Components/SKDP/Results/hosted.json) for the historical jobs. The [test guide](../Source/Tests/README.md) describes the in-memory runner. The [job guide](Components/SKDP/Results/README.md#manual-endpoint-check) separates endpoint evidence recovery from the three new serialization jobs.
 
 From a clean checkout with LF line endings, verify the published files with the following command.
 
@@ -46,4 +46,4 @@ cd Assurance
 sha256sum -c SHA256SUMS
 ```
 
-The [artifact inventory](artifacts.json) identifies the retained extracts. [SHA256SUMS](SHA256SUMS) covers the files in this directory except itself. The execution manifest also pins the workflow and harness by hash.
+The [artifact inventory](artifacts.json) identifies the retained extracts. [SHA256SUMS](SHA256SUMS) covers the files in this directory except itself. The [campaign register](campaign.json) pins each workflow and harness by hash.

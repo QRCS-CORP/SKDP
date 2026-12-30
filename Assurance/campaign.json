@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "campaign_id": "SKDP-PA",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "baseline": {
     "public_commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
     "private_commit": null,
@@ -72,11 +72,12 @@
       "id": "AT",
       "discipline": "Lifecycle and input evidence",
       "disposition": "partial",
-      "basis": "See each applicable AT row. The six isolated endpoint checks have no execution verdict.",
+      "basis": "No endpoint verdict was available for any of the six combinations. The serialization checks for AT-13 and part of AT-15 have passed build preflight only.",
       "evidence_ids": [
         "SRC",
         "GH",
-        "PLAN"
+        "PLAN",
+        "IO-REVIEW"
       ]
     },
     {
@@ -505,6 +506,191 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      }
+    ]
+  },
+  "serialization_manifest": {
+    "scope": "Public AT-13 credential round trips and the AT-15 connect request fixture only. Existing public profiles and source baseline. No endpoint, in-memory suite or provider tests.",
+    "workflow": ".github/workflows/skdp-serialization.yml",
+    "workflow_sha256": "fe83727ae58b9bd1ead370ba6e52835afcaae524a162382b352f6b67e51b29bd",
+    "harness": "Assurance/Components/SKDP/Harness/serialization.c",
+    "harness_sha256": "ac0a9289f95f02252b321416b138b43a57648d5e072238849f561e85d5afec73",
+    "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "trigger": "workflow_dispatch",
+    "defaults": {
+      "profile": "all"
+    },
+    "controls": [
+      "H-01",
+      "H-02",
+      "H-05",
+      "H-12",
+      "H-13"
+    ],
+    "control_limits": "GCC instrumentation records the same invocation. Check hosted compiler and runtime versions before reuse. H-05 concerns LLVM fixtures. No GCC equivalence, full SAN or COV acceptance follows from this check.",
+    "contracts": {
+      "SER-CONTRACT": "One execution per profile. The master, server and device credentials must decode to the expected fields and encode to the exact fixture bytes. The connect request must match the expected header, wire ID, payload and total bytes. Require exit 0, exact ordered output, four passes, the 4/4 summary, complete records and a matching hosted job. No other message types, storage, authenticated handshake or independent peer claim.",
+      "SER-LIMITS": "Maximum three concurrent jobs of ten minutes each. Allow 30 aggregate runner minutes. Limit the executable to 60 seconds. Retain each job archive for 30 days pending retrieval.",
+      "SER-REUSE": "The existing credential group checks derivation and selected exports. The record vectors cover a different message. The endpoint manifest exercises live processes. These checks use fixed credential and request encodings without repeating those tests."
+    },
+    "preflight": {
+      "date": "2026-12-30",
+      "host": "Linux x86-64",
+      "compiler": "GCC 14.2.0",
+      "workflow_syntax": "actionlint 1.7.7, YAML, Bash syntax and embedded Python parsing passed. GCC coverage note filenames and gcov JSON paths checked without executing a product binary.",
+      "harness_syntax": "-std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O1 -Wall -Wextra -Wpedantic -Werror -fsyntax-only",
+      "compile_and_link": [
+        {
+          "profile": "AES256",
+          "status": "pass",
+          "sha256": "be63ddb5902ac53cde7d66ac00e2d2ff880a5199664d1b76ada01d453fff0d27"
+        },
+        {
+          "profile": "RCS256",
+          "status": "pass",
+          "sha256": "28928be79aea3d43c8693e127e39378106517070e90dee7c6de91d4fa78ad7ea"
+        },
+        {
+          "profile": "RCS512",
+          "status": "pass",
+          "sha256": "627379a12bd10c3de5b6c5e30b614cb8dabcf370b5d813a91c1aeb8127a36583"
+        }
+      ],
+      "execution": "not_run",
+      "capacity": "Manual only. Hosted image, allocation, tools, runtime and coverage remain unobserved."
+    },
+    "jobs": [
+      {
+        "job_id": "SER-AES256",
+        "property_ids": [
+          "AT-13",
+          "AT-15"
+        ],
+        "test_ids": [
+          "serialization_master_test",
+          "serialization_server_test",
+          "serialization_device_test",
+          "serialization_connect_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "AES256",
+        "wire": "r04-skdp-aes256-keccak256",
+        "credential_bytes": 56,
+        "connect_request_bytes": 95,
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./build/skdp-serialization",
+        "expected": "Exit 0, matching wire profile, all four named checks and exact summary",
+        "acceptance_criteria": "SER-CONTRACT",
+        "resource_limits": "SER-LIMITS",
+        "artifact_name": "skdp-serialization-AES256-{run_id}-{run_attempt}",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/serialization.log",
+          "evidence/result.json",
+          "evidence/gcov.log",
+          "evidence/coverage.json",
+          "evidence/skdp-serialization-skdp.gcov.json.gz",
+          "evidence/skdp-serialization-skdpplatform.gcov.json.gz",
+          "evidence/skdp-serialization-skdpclient.gcov.json.gz",
+          "evidence/skdp-serialization-skdpserver.gcov.json.gz",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "SER-REUSE",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "SER-RCS256",
+        "property_ids": [
+          "AT-13",
+          "AT-15"
+        ],
+        "test_ids": [
+          "serialization_master_test",
+          "serialization_server_test",
+          "serialization_device_test",
+          "serialization_connect_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "RCS256",
+        "wire": "r05-skdp-rcs256-keccak256",
+        "credential_bytes": 56,
+        "connect_request_bytes": 95,
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./build/skdp-serialization",
+        "expected": "Exit 0, matching wire profile, all four named checks and exact summary",
+        "acceptance_criteria": "SER-CONTRACT",
+        "resource_limits": "SER-LIMITS",
+        "artifact_name": "skdp-serialization-RCS256-{run_id}-{run_attempt}",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/serialization.log",
+          "evidence/result.json",
+          "evidence/gcov.log",
+          "evidence/coverage.json",
+          "evidence/skdp-serialization-skdp.gcov.json.gz",
+          "evidence/skdp-serialization-skdpplatform.gcov.json.gz",
+          "evidence/skdp-serialization-skdpclient.gcov.json.gz",
+          "evidence/skdp-serialization-skdpserver.gcov.json.gz",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "SER-REUSE",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "SER-RCS512",
+        "property_ids": [
+          "AT-13",
+          "AT-15"
+        ],
+        "test_ids": [
+          "serialization_master_test",
+          "serialization_server_test",
+          "serialization_device_test",
+          "serialization_connect_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "RCS512",
+        "wire": "r06-skdp-rcs512-keccak512",
+        "credential_bytes": 88,
+        "connect_request_bytes": 127,
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./build/skdp-serialization",
+        "expected": "Exit 0, matching wire profile, all four named checks and exact summary",
+        "acceptance_criteria": "SER-CONTRACT",
+        "resource_limits": "SER-LIMITS",
+        "artifact_name": "skdp-serialization-RCS512-{run_id}-{run_attempt}",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/serialization.log",
+          "evidence/result.json",
+          "evidence/gcov.log",
+          "evidence/coverage.json",
+          "evidence/skdp-serialization-skdp.gcov.json.gz",
+          "evidence/skdp-serialization-skdpplatform.gcov.json.gz",
+          "evidence/skdp-serialization-skdpclient.gcov.json.gz",
+          "evidence/skdp-serialization-skdpserver.gcov.json.gz",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "SER-REUSE",
         "run_id": null,
         "actual_job_id": null,
         "execution_status": "not_run",

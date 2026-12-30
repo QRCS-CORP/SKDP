@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-12-30T20:08:09Z",
+  "repository": "QRCS-CORP/SKDP",
+  "reviewed_head": "ada3f00e88035f13eb0a9427792d56175258d7ba",
+  "workflow_id": 473874602,
+  "workflow_state": "active",
+  "workflow_created_at": "2026-12-29T23:14:59.000-05:00",
+  "queries": [
+    {
+      "path": "actions/runs?event=workflow_dispatch&per_page=10",
+      "total_count": 0
+    },
+    {
+      "path": "actions/runs?head_sha=ada3f00e88035f13eb0a9427792d56175258d7ba&per_page=5",
+      "total_count": 0
+    },
+    {
+      "path": "actions/artifacts?per_page=5",
+      "total_count": 0
+    },
+    {
+      "path": "actions/runs?per_page=10",
+      "total_count": 34
+    }
+  ],
+  "distinct_runs_checked": 34,
+  "latest_run": {
+    "id": 52057681389,
+    "workflow": "CodeQL",
+    "created_at": "2026-12-27T04:36:43Z"
+  },
+  "matching_runs": [],
+  "jobs_verified": 0,
+  "artifacts_retained": 0,
+  "disposition": "No matching execution visible. All listed runs predate this workflow. Missing results carry no pass or failure verdict. Recover by run ID or original job artifacts before considering any execution.",
+  "manifest": "PLAN.execution_manifest",
+  "workflow": ".github/workflows/skdp-interop.yml",
+  "workflow_sha256": "fcf308efad30d635e8ea138c6bb8f77f116f12d1c77fa8af4e4fed964f695d96",
+  "harness_sha256": "3d68a8cc41a1cb1d62e3c326a289b737da89dbb4124b2bde8ea189e9637fb9a2",
+  "pending_job_ids": [
+    "IO-AES256-ipv4",
+    "IO-AES256-ipv6",
+    "IO-RCS256-ipv4",
+    "IO-RCS256-ipv6",
+    "IO-RCS512-ipv4",
+    "IO-RCS512-ipv6"
+  ],
+  "open_finding": "EVD-02",
+  "acceptance": "pending",
+  "retention": "pending",
+  "receipt_requirements": [
+    "Match the run, job, attempt, source manifest, workflow, harness and QSC pins.",
+    "Verify the archive digest and the extracted SHA256SUMS. Retain the original archive outside Git.",
+    "Require both endpoint exits, exact role, profile, family and summary markers and a matching result.json. Count each execution once."
+  ]
+}
