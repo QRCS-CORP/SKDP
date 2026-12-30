@@ -1,0 +1,516 @@
+{
+  "schema_version": "1.1",
+  "campaign_id": "SKDP-PA",
+  "date": "2026-12-29",
+  "baseline": {
+    "public_commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+    "private_commit": null,
+    "qsc_revision": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "scope": "Public native SKDP only"
+  },
+  "stage": "PA-02",
+  "stage_status": {
+    "PA-01": "complete",
+    "PA-02": "blocked",
+    "PA-03": "not_started",
+    "PA-04": "not_started",
+    "PA-05": "blocked"
+  },
+  "publication": "Scoped evidence and outstanding obligations. Full acceptance withheld.",
+  "reviewer": "OpenAI Codex, AI-assisted internal engineering review with separate source, dependency and job-record checks",
+  "recovery": [
+    "Public main, repair branch, tracked history and both workflow definitions. No prior Assurance directory or executable formal model located.",
+    "Ten public runs, 48 job records, 45 log extracts and three cancellations with zero steps. No attached Actions artifacts in those runs.",
+    "R01 public source, specification and public session evidence. Earlier extended qualification and separate SDK wire results cannot establish this public exchange.",
+    "QSC catalogue and source comparisons, shared hosted control archive verification."
+  ],
+  "register_references": "index.json",
+  "properties": "applicability.json",
+  "required_gates": [
+    {
+      "id": "CAP",
+      "discipline": "Hosted capabilities",
+      "disposition": "partial",
+      "basis": "H-01 native use and archived control evidence are documented. H-09 lacks a confirmed solver selection for equivalent use. Check tool and runner equivalence for each selected method.",
+      "evidence_ids": [
+        "PA-00",
+        "GH"
+      ]
+    },
+    {
+      "id": "ARCH",
+      "discipline": "Architecture and trust model",
+      "disposition": "scoped_accepted",
+      "basis": "Source correspondence with the December design and its explicit assumptions. Formal evidence is tracked separately.",
+      "evidence_ids": [
+        "SRC",
+        "SPEC",
+        "PAPER"
+      ]
+    },
+    {
+      "id": "SOURCE",
+      "discipline": "Source contracts",
+      "disposition": "partial",
+      "basis": "All files and definitions inspected. DOC-01 remains open. Functional inspection cannot establish compiled behavior or independent security sign-off.",
+      "evidence_ids": [
+        "SRC",
+        "DOC-01"
+      ]
+    },
+    {
+      "id": "NATIVE",
+      "discipline": "Public regression",
+      "disposition": "scoped_accepted",
+      "basis": "Nine selected CTest passes. Twenty-two profile-specific historical outcomes have named extracts. These are overlapping measures.",
+      "evidence_ids": [
+        "GH",
+        "R01"
+      ]
+    },
+    {
+      "id": "AT",
+      "discipline": "Lifecycle and input evidence",
+      "disposition": "partial",
+      "basis": "See each applicable AT row. The six isolated endpoint checks have no execution verdict.",
+      "evidence_ids": [
+        "SRC",
+        "GH",
+        "PLAN"
+      ]
+    },
+    {
+      "id": "SAN",
+      "discipline": "Memory, undefined behavior and leaks",
+      "disposition": "blocked",
+      "basis": "No complete record for integrated public builds with the relevant QSC code instrumented and leak detection confirmed. An earlier session subset used an uninstrumented prebuilt dependency.",
+      "evidence_ids": [
+        "BASE",
+        "DEP"
+      ]
+    },
+    {
+      "id": "THREAD",
+      "discipline": "Concurrency",
+      "disposition": "not_applicable",
+      "basis": "This public blocking configuration creates no native workers. The caller must serialize access and stop all users before disposal. There is no concurrent-use claim.",
+      "evidence_ids": [
+        "SRC",
+        "SPEC"
+      ]
+    },
+    {
+      "id": "STATIC",
+      "discipline": "Compiler and analyzer diagnostics",
+      "disposition": "partial",
+      "basis": "CodeQL execution is verified. Diagnostic export, Clang analyzer evidence and disposition of dependency warnings remain open.",
+      "evidence_ids": [
+        "GH",
+        "EVD-01"
+      ]
+    },
+    {
+      "id": "COV",
+      "discipline": "Protocol coverage",
+      "disposition": "blocked",
+      "basis": "No line and branch reports or feasibility adjustments for the 95% and 90% targets.",
+      "evidence_ids": [
+        "BASE"
+      ]
+    },
+    {
+      "id": "FUZZ",
+      "discipline": "Input exercise budget",
+      "disposition": "blocked",
+      "basis": "No retained public parser and stateful input campaign with a declared budget, corpus and outcomes.",
+      "evidence_ids": [
+        "BASE"
+      ]
+    },
+    {
+      "id": "FAULT",
+      "discipline": "Failure handling",
+      "disposition": "partial",
+      "basis": "The core uses caller storage. Provider and I/O failure outcomes lack complete public evidence.",
+      "evidence_ids": [
+        "SRC"
+      ]
+    },
+    {
+      "id": "BOUND",
+      "discipline": "Bounded implementation verification",
+      "disposition": "blocked",
+      "basis": "Frame capacity and sequence arithmetic are reviewed at source level. No accepted bounded verification record or equivalent disposition.",
+      "evidence_ids": [
+        "SRC",
+        "BASE"
+      ]
+    },
+    {
+      "id": "TIME",
+      "discipline": "Empirical timing",
+      "disposition": "blocked",
+      "basis": "No configuration-matched protocol measurements with recorded controls, sample counts and verdicts.",
+      "evidence_ids": [
+        "DEP"
+      ]
+    },
+    {
+      "id": "BIN",
+      "discipline": "Optimized implementation",
+      "disposition": "blocked",
+      "basis": "No binary-specific relational or optimized-code conclusions. QSC functional results do not provide this evidence.",
+      "evidence_ids": [
+        "DEP"
+      ]
+    },
+    {
+      "id": "FORMAL",
+      "discipline": "Formal objectives",
+      "disposition": "blocked",
+      "basis": "Sixteen conditional objectives mapped. No executable model, machine-checked proof record or reachability result accepted.",
+      "evidence_ids": [
+        "FORMAL",
+        "PAPER"
+      ]
+    },
+    {
+      "id": "PLATFORM",
+      "discipline": "Platforms and endpoints",
+      "disposition": "partial",
+      "basis": "CMake matrix evidence covers the recorded images. Independent-process outcomes, full-wire reference fixtures and additional claimed ISA configurations require their own evidence.",
+      "evidence_ids": [
+        "GH",
+        "PLAN"
+      ]
+    },
+    {
+      "id": "SDK",
+      "discipline": "Commercial extension",
+      "disposition": "not_applicable",
+      "basis": "SKDPE wire labels, lifecycle, ABI and distribution are outside this public review. No commercial results credited to public endpoints.",
+      "evidence_ids": [
+        "BASE"
+      ]
+    },
+    {
+      "id": "QSC",
+      "discipline": "Provider correspondence",
+      "disposition": "partial",
+      "basis": "Nine mappings have limited inheritance. Preserve the exact component and configuration restrictions.",
+      "evidence_ids": [
+        "DEP"
+      ]
+    },
+    {
+      "id": "INTEGRITY",
+      "discipline": "Evidence package",
+      "disposition": "scoped_accepted",
+      "basis": "The manifest covers the published package except itself. Hashes of underlying hosted logs are provenance metadata. Only selected extracts are included.",
+      "evidence_ids": [
+        "ART"
+      ]
+    },
+    {
+      "id": "FINDINGS",
+      "discipline": "Disposition and release authority",
+      "disposition": "blocked",
+      "basis": "One source documentation issue and two evidence issues remain open. No independent audit, risk acceptance or commercial approval is recorded.",
+      "evidence_ids": [
+        "FIND"
+      ]
+    }
+  ],
+  "blockers": [
+    "CAP",
+    "SOURCE",
+    "AT",
+    "SAN",
+    "STATIC",
+    "COV",
+    "FUZZ",
+    "FAULT",
+    "BOUND",
+    "TIME",
+    "BIN",
+    "FORMAL",
+    "PLATFORM",
+    "QSC",
+    "FINDINGS"
+  ],
+  "finding_ids": [
+    "DOC-01",
+    "DOC-02",
+    "DOC-03",
+    "EVD-01",
+    "EVD-02"
+  ],
+  "acceptance": {
+    "disposition": "blocked",
+    "authority": null,
+    "date": null,
+    "accepted_scope": "Previously accepted native engineering baseline. Current evidence supports only the individual statements in claims.json.",
+    "open_obligations": "See blockers, individual residual_obligation fields and findings.",
+    "commercial_release": false
+  },
+  "execution_manifest": {
+    "scope": "Approved manual loopback checks only. No other qualification runs authorized by this manifest.",
+    "workflow": ".github/workflows/skdp-interop.yml",
+    "workflow_sha256": "fcf308efad30d635e8ea138c6bb8f77f116f12d1c77fa8af4e4fed964f695d96",
+    "harness": "Assurance/Components/SKDP/Harness/interop.c",
+    "harness_sha256": "3d68a8cc41a1cb1d62e3c326a289b737da89dbb4124b2bde8ea189e9637fb9a2",
+    "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "trigger": "workflow_dispatch",
+    "defaults": {
+      "profile": "all",
+      "family": "both"
+    },
+    "controls": [
+      "H-01",
+      "H-12",
+      "H-13"
+    ],
+    "contracts": {
+      "IO-CONTRACT": "One complete six-message exchange between two local processes. Both reach established with counters at 3. Both authenticate a distinct first record at 4 and compare its plaintext. Close clears local state. Both logs, zero exits and matching role, profile and family markers are required. Verify the artifact and reconcile with the hosted job.",
+      "IO-LIMITS": "10 minutes per job, at most three concurrent jobs and 60 aggregate runner minutes. Up to 10 seconds for listener readiness and 30 seconds for exchange completion. Retain artifacts for 30 days pending collection."
+    },
+    "preflight": {
+      "date": "2026-12-29",
+      "host": "Linux x86-64",
+      "compiler": "GCC 14.2.0",
+      "workflow_syntax": "actionlint 1.7.7, YAML, Bash syntax and embedded Python parsing passed",
+      "harness_syntax": "-std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O2 -Wall -Wextra -Wpedantic -Werror -fsyntax-only",
+      "compile_and_link": [
+        {
+          "profile": "AES256",
+          "status": "pass",
+          "sha256": "7b5c1a17998178560fe68a5de306fe512826965aeef59d5ce9872c741d970ea2"
+        },
+        {
+          "profile": "RCS256",
+          "status": "pass",
+          "sha256": "a17e2682ded67c06fd99062a55a3bec5a369600c09b6ae5cdb7a0d09e7b99d96"
+        },
+        {
+          "profile": "RCS512",
+          "status": "pass",
+          "sha256": "5532292c6e0a3bb03b18e4344ff183cf4a128a8a9b5e35652ff7ec7ff73072e0"
+        }
+      ],
+      "execution": "not_run",
+      "capacity": "Manual dispatch pending. Runner allocation and actual image are unobserved."
+    },
+    "jobs": [
+      {
+        "job_id": "IO-AES256-ipv4",
+        "property_ids": [
+          "AT-01",
+          "AT-09",
+          "AT-15"
+        ],
+        "test_ids": [
+          "interop_server_test",
+          "interop_client_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "AES256",
+        "family": "ipv4",
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./skdp-interop {server|client} ipv4 <loopback-port>",
+        "expected": "Both exits 0 and unique role, profile, family and summary markers",
+        "acceptance_criteria": "IO-CONTRACT",
+        "resource_limits": "IO-LIMITS",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/server.log",
+          "evidence/client.log",
+          "evidence/result.json",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "IO-AES256-ipv6",
+        "property_ids": [
+          "AT-01",
+          "AT-09",
+          "AT-15"
+        ],
+        "test_ids": [
+          "interop_server_test",
+          "interop_client_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "AES256",
+        "family": "ipv6",
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./skdp-interop {server|client} ipv6 <loopback-port>",
+        "expected": "Both exits 0 and unique role, profile, family and summary markers",
+        "acceptance_criteria": "IO-CONTRACT",
+        "resource_limits": "IO-LIMITS",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/server.log",
+          "evidence/client.log",
+          "evidence/result.json",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "IO-RCS256-ipv4",
+        "property_ids": [
+          "AT-01",
+          "AT-09",
+          "AT-15"
+        ],
+        "test_ids": [
+          "interop_server_test",
+          "interop_client_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "RCS256",
+        "family": "ipv4",
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./skdp-interop {server|client} ipv4 <loopback-port>",
+        "expected": "Both exits 0 and unique role, profile, family and summary markers",
+        "acceptance_criteria": "IO-CONTRACT",
+        "resource_limits": "IO-LIMITS",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/server.log",
+          "evidence/client.log",
+          "evidence/result.json",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "IO-RCS256-ipv6",
+        "property_ids": [
+          "AT-01",
+          "AT-09",
+          "AT-15"
+        ],
+        "test_ids": [
+          "interop_server_test",
+          "interop_client_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "RCS256",
+        "family": "ipv6",
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./skdp-interop {server|client} ipv6 <loopback-port>",
+        "expected": "Both exits 0 and unique role, profile, family and summary markers",
+        "acceptance_criteria": "IO-CONTRACT",
+        "resource_limits": "IO-LIMITS",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/server.log",
+          "evidence/client.log",
+          "evidence/result.json",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "IO-RCS512-ipv4",
+        "property_ids": [
+          "AT-01",
+          "AT-09",
+          "AT-15"
+        ],
+        "test_ids": [
+          "interop_server_test",
+          "interop_client_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "RCS512",
+        "family": "ipv4",
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./skdp-interop {server|client} ipv4 <loopback-port>",
+        "expected": "Both exits 0 and unique role, profile, family and summary markers",
+        "acceptance_criteria": "IO-CONTRACT",
+        "resource_limits": "IO-LIMITS",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/server.log",
+          "evidence/client.log",
+          "evidence/result.json",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "IO-RCS512-ipv6",
+        "property_ids": [
+          "AT-01",
+          "AT-09",
+          "AT-15"
+        ],
+        "test_ids": [
+          "interop_server_test",
+          "interop_client_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "RCS512",
+        "family": "ipv6",
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./skdp-interop {server|client} ipv6 <loopback-port>",
+        "expected": "Both exits 0 and unique role, profile, family and summary markers",
+        "acceptance_criteria": "IO-CONTRACT",
+        "resource_limits": "IO-LIMITS",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/server.log",
+          "evidence/client.log",
+          "evidence/result.json",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+  "date": "2026-12-29",
+  "classification": "Engineering and evidence issues. Severity applies to the documented integration or reporting impact. No security-risk exceptions granted.",
+  "findings": [
+    {
+      "finding_id": "DOC-01",
+      "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+      "severity": "low",
+      "location": "Source/SKDP/skdpclient.c:343–346, skdpclient.h:85–90, skdpserver.h:193–209, skdp.h:254–263,701–709",
+      "description": "client_connect_request is externally linked without a header contract or in-tree caller. The client header describes a locally computed digest as received from the server and gives credential expiry as the session lifetime. The server decrypt declaration omits the client-side serialization and failure notes. Legacy identity-span labels and a qsmp_keep_alive_state tag remain in the header.",
+      "impact": "API readers can infer the wrong lifetime, wire scope or synchronization contract. No change to symbol visibility, public tags or constants is implied.",
+      "evidence_ids": [
+        "SRC",
+        "SPEC"
+      ],
+      "remediation": "Preserve all existing symbols and values. Clarify the legacy helper and field names, align ownership notes and apply definition documentation where required. The component guide records the correct contract pending source documentation approval.",
+      "retest": "Review comments, API inventory and source equivalence after any approved edit.",
+      "disposition": "open",
+      "authority": null
+    },
+    {
+      "finding_id": "DOC-02",
+      "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+      "severity": "low",
+      "location": "README.md Windows setup and Source/Tests/README.md direct GCC command",
+      "description": "The pinned QSC project is under Source/QSC. Checked-in Visual Studio references expect SKDP/QSC/QSC. The direct GCC recipe starts in Source.",
+      "impact": "Sibling checkouts require explicit Visual Studio paths.",
+      "evidence_ids": [
+        "BASE"
+      ],
+      "remediation": "Added the sibling checkout paths in Source/Documentation/API-INDEX.md and the working directory in Source/Tests/README.md. Project files remain unchanged.",
+      "retest": "Paths checked against the project files and pinned QSC checkout. No Visual Studio IDE execution.",
+      "disposition": "remediated",
+      "authority": null
+    },
+    {
+      "finding_id": "DOC-03",
+      "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+      "severity": "low",
+      "location": "README.md Quick Start and Source/Tests/README.md engineering qualification",
+      "description": "The earlier summary suggested a complete session setup and recorded a provisional job status.",
+      "impact": "In-memory tests could be mistaken for socket interoperability and completed jobs could be repeated.",
+      "evidence_ids": [
+        "GH",
+        "SRC"
+      ],
+      "remediation": "Reconciled the job matrix in the test guide and clarified the distinction between initialized states and a complete exchange in the native API index.",
+      "retest": "Checked direct call sites and hosted logs. No regression rerun required.",
+      "disposition": "remediated",
+      "authority": null
+    },
+    {
+      "finding_id": "EVD-01",
+      "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+      "severity": "informational",
+      "location": ".github/workflows/codeql-analysis.yml and hosted warning_groups",
+      "description": "Analysis uploads completed for all profiles. No retained diagnostic export or Clang analyzer disposition was identified in the reviewed records. Three GCC warnings originate in the pinned QSC checkout.",
+      "impact": "Analysis execution is documented. Diagnostic closure is pending.",
+      "evidence_ids": [
+        "GH",
+        "DEP"
+      ],
+      "remediation": "Obtain the corresponding diagnostic record and reconcile compiler warnings with QSC ownership. Keep CodeQL cache and database fallback messages separate.",
+      "retest": "Review existing reports first. No repeat upload requested.",
+      "disposition": "open",
+      "authority": null
+    },
+    {
+      "finding_id": "EVD-02",
+      "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+      "severity": "informational",
+      "location": "Source/Tests/skdpsessiontest.c:428–506, 694–803",
+      "description": "The runner supplies established states directly. The public socket exchange has no independent-process execution record in the recovered set.",
+      "impact": "A passing suite does not establish the entire connection lifecycle.",
+      "evidence_ids": [
+        "GH",
+        "R01",
+        "SRC"
+      ],
+      "remediation": "An isolated manual check covers one complete two-process loopback exchange for each public profile and address family.",
+      "retest": "Await both endpoint logs, checksums and exit results for the six registered combinations.",
+      "disposition": "open",
+      "authority": null
+    }
+  ]
+}

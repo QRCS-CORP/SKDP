@@ -1,0 +1,1713 @@
+{
+  "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+  "scope": "All native C files and headers including design documentation. Category tags identify relevant contracts, not separate passing tests. A direct reference is a named call in skdpsessiontest.c, without indirect calls or code coverage inference. Review is of functional and defensive control correspondence. No independent security sign-off.",
+  "files": [
+    {
+      "file": "Source/SKDP/doxymain.h",
+      "sha256": "02fca2301bbfbd64f93a5df8264607d6828eb2042b83f40f955442131b9b8012",
+      "review_categories": [
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "Design reference. Three wire labels, separate credential labels, six frames and local verification. Establishment sequence 2 and first data sequence 4.",
+      "reviewed_functions": [],
+      "disposition": "inspected",
+      "finding_ids": [],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    },
+    {
+      "file": "Source/SKDP/skdp.c",
+      "sha256": "1f7535d70e21cfed6fb373dd93ae1b54cada1dbea065ff46d225f2fdf8168709",
+      "review_categories": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-05",
+        "SR-06",
+        "SR-08",
+        "SR-09",
+        "SR-11",
+        "SR-12",
+        "SR-13",
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "See individual definitions.",
+      "reviewed_functions": [
+        {
+          "function": "skdp_deserialize_device_key",
+          "lines": [
+            95,
+            110
+          ],
+          "declaration": "Source/SKDP/skdp.h:792",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Reads KID, DDK and LE64 expiry from a complete profile-sized record. Fixed-size input contract. Parsing does not establish credential validity.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_serialize_device_key",
+          "lines": [
+            112,
+            127
+          ],
+          "declaration": "Source/SKDP/skdp.h:803",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Writes 16 KID bytes, the profile-sized DDK and the eight-byte expiry to caller storage without native padding. Caller protects the resulting secret.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_deserialize_master_key",
+          "lines": [
+            129,
+            144
+          ],
+          "declaration": "Source/SKDP/skdp.h:814",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Reads KID, MDK and LE64 expiry from a complete profile-sized record. Fixed-size input contract. Parsing does not establish credential validity.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_serialize_master_key",
+          "lines": [
+            146,
+            161
+          ],
+          "declaration": "Source/SKDP/skdp.h:825",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Writes 16 KID bytes, the profile-sized MDK and the eight-byte expiry to caller storage without native padding. Caller protects the resulting secret.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_deserialize_server_key",
+          "lines": [
+            163,
+            178
+          ],
+          "declaration": "Source/SKDP/skdp.h:836",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Reads KID, SDK and LE64 expiry from a complete profile-sized record. Fixed-size input contract. Parsing does not establish credential validity.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_serialize_server_key",
+          "lines": [
+            180,
+            195
+          ],
+          "declaration": "Source/SKDP/skdp.h:847",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Writes 16 KID bytes, the profile-sized SDK and the eight-byte expiry to caller storage without native padding. Caller protects the resulting secret.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_generate_master_key",
+          "lines": [
+            197,
+            230
+          ],
+          "declaration": "Source/SKDP/skdp.h:863",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-05",
+            "SR-09",
+            "SR-15"
+          ],
+          "inspection": "Checks the UTC addition and entropy result. Copies the four-byte scope, zeros its suffix and erases the temporary material. Failure clears the destination.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_generate_server_key",
+          "lines": [
+            232,
+            262
+          ],
+          "declaration": "Source/SKDP/skdp.h:877",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-08",
+            "SR-09",
+            "SR-15"
+          ],
+          "inspection": "Requires matching master prefix and live parent. Derives at the 12-byte scope using the credential label, inherits expiry and clears the remaining suffix. Failure clears the output.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_generate_device_key",
+          "lines": [
+            264,
+            294
+          ],
+          "declaration": "Source/SKDP/skdp.h:891",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-08",
+            "SR-09",
+            "SR-15"
+          ],
+          "inspection": "Checks the server prefix and parent time. Uses the full 16-byte identity and inherits expiry. The void API marks failure through cleared output.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_error_to_string",
+          "lines": [
+            296,
+            308
+          ],
+          "declaration": "Source/SKDP/skdp.h:927",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-12",
+            "SR-15"
+          ],
+          "inspection": "Range check precedes lookup in 17 immutable descriptions. Out-of-range codes return NULL.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_message_to_error",
+          "lines": [
+            310,
+            322
+          ],
+          "declaration": "Source/SKDP/skdp.h:915",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-09",
+            "SR-12",
+            "SR-15"
+          ],
+          "inspection": "Maps zero and values above the defined range to general failure. A peer error cannot become success.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_packet_clear",
+          "lines": [
+            324,
+            340
+          ],
+          "declaration": "Source/SKDP/skdp.h:903",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-04",
+            "SR-09",
+            "SR-15"
+          ],
+          "inspection": "Resets metadata and erases valid nonempty payload ranges. Requires validated length and caller-owned storage. Retains the storage pointer.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_packet_header_deserialize",
+          "lines": [
+            342,
+            361
+          ],
+          "declaration": "Source/SKDP/skdp.h:941",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Checks at least 21 bytes, then reads fields at offsets 0, 1, 5 and 13. Payload validation belongs to the frame reader.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_packet_header_serialize",
+          "lines": [
+            363,
+            375
+          ],
+          "declaration": "Source/SKDP/skdp.h:952",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Encodes flag, LE32 length, LE64 sequence and LE64 UTC into the supplied 21-byte span.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_packet_set_utc_time",
+          "lines": [
+            377,
+            385
+          ],
+          "declaration": "Source/SKDP/skdp.h:962",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-08",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Transfers the platform UTC reading. The protected transform requires a nonzero timestamp.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_packet_time_valid",
+          "lines": [
+            387,
+            410
+          ],
+          "declaration": "Source/SKDP/skdp.h:975",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-08",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Bounds timestamp arithmetic and requires an absolute UTC difference of at most 60 seconds. Rejects unavailable local time.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_packet_to_stream",
+          "lines": [
+            412,
+            435
+          ],
+          "declaration": "Source/SKDP/skdp.h:989",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-11",
+            "SR-13",
+            "SR-15"
+          ],
+          "inspection": "Checks profile payload ceiling and presence, writes header and optional payload. Capacity is a caller precondition.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_stream_to_packet",
+          "lines": [
+            437,
+            475
+          ],
+          "declaration": "Source/SKDP/skdp.h:1005",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-08",
+            "SR-11",
+            "SR-13",
+            "SR-15"
+          ],
+          "inspection": "Resets metadata, requires exact remaining size and capacity, then copies data and publishes a descriptor retaining the supplied pointer.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        }
+      ],
+      "disposition": "inspected",
+      "finding_ids": [],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    },
+    {
+      "file": "Source/SKDP/skdp.h",
+      "sha256": "58621445e06cad5b30c84c7eb6432530e24700a3f2637c7338cc6207642b857c",
+      "review_categories": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-05",
+        "SR-06",
+        "SR-08",
+        "SR-09",
+        "SR-11",
+        "SR-12",
+        "SR-13",
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "Public profile guards, field widths, cipher aliases, state and packet types, error table and 18 API declarations. Size results in the profile register.",
+      "reviewed_functions": [],
+      "disposition": "inspected",
+      "finding_ids": [
+        "DOC-01"
+      ],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    },
+    {
+      "file": "Source/SKDP/skdpclient.c",
+      "sha256": "998029a58c28d0f0827987adb4a9ef0bcb711a71598f53a4c96366012c21a37c",
+      "review_categories": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-05",
+        "SR-06",
+        "SR-07",
+        "SR-08",
+        "SR-09",
+        "SR-10",
+        "SR-11",
+        "SR-12",
+        "SR-13",
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "See individual definitions.",
+      "reviewed_functions": [
+        {
+          "function": "client_dispose",
+          "lines": [
+            68,
+            80
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-15"
+          ],
+          "inspection": "Disposes both directional states, resets counters and clears the exchange flag under exclusive ownership.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "client_kex_reset",
+          "lines": [
+            85,
+            97
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-08",
+            "SR-09",
+            "SR-15"
+          ],
+          "inspection": "Clears handshake identifiers, hashes, expiration and DDK.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "client_connect_request_profile",
+          "lines": [
+            105,
+            154
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-05",
+            "SR-06",
+            "SR-08",
+            "SR-15"
+          ],
+          "inspection": "Checks device expiry, draws a public token, emits identity, profile and token with initial sequence and zero UTC. Hashes the full frame.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "client_exchange_request",
+          "lines": [
+            164,
+            195
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-05",
+            "SR-06",
+            "SR-08",
+            "SR-15"
+          ],
+          "inspection": "Computes the server hello digest locally and combines ordered hello digests. Generates and wraps the client contribution using the outbound role.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "client_establish_request",
+          "lines": [
+            205,
+            253
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-05",
+            "SR-06",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-15"
+          ],
+          "inspection": "Checks server token time and authentication, derives both states and protects a fresh challenge. Erases its local server token on return.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "client_establish_verify",
+          "lines": [
+            260,
+            315
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-01",
+            "SR-04",
+            "SR-06",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-12",
+            "SR-15"
+          ],
+          "inspection": "Checks the response frame and authenticates before comparing the challenge digest. Only equality sets established. Erases both working buffers.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "client_key_exchange",
+          "lines": [
+            322,
+            341
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-08",
+            "SR-09",
+            "SR-11",
+            "SR-15"
+          ],
+          "inspection": "Adapts blocking QSC transport to the selected profile with no admission callback. Reports failure to a connected peer, shuts down and closes on error.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "client_connect_request",
+          "lines": [
+            343,
+            346
+          ],
+          "declaration": null,
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-05",
+            "SR-08",
+            "SR-15"
+          ],
+          "inspection": "Forwards to the profile-aware constructor with the built-in label. External compatibility symbol with no header declaration or in-tree call. See DOC-01.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": [
+            "DOC-01"
+          ]
+        },
+        {
+          "function": "skdp_client_exchange_io",
+          "lines": [
+            348,
+            456
+          ],
+          "declaration": "Source/SKDP/skdpinternal.h:109",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-13",
+            "SR-15"
+          ],
+          "inspection": "Three request/response pairs on exclusive callbacks. Checks the returned scope and exact profile, consumes handshake state and publishes success after local verification. Failure disposes both channels.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_client_send_error",
+          "lines": [
+            458,
+            477
+          ],
+          "declaration": "Source/SKDP/skdpclient.h:119",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-08",
+            "SR-09",
+            "SR-11",
+            "SR-12",
+            "SR-15"
+          ],
+          "inspection": "Writes one public status byte with the terminal sequence when connected. Notification is best effort and confers no peer authentication.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_client_initialize",
+          "lines": [
+            479,
+            496
+          ],
+          "declaration": "Source/SKDP/skdpclient.h:133",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-04",
+            "SR-08",
+            "SR-10",
+            "SR-15"
+          ],
+          "inspection": "Initializes an exclusively owned state from the device credential. Copies its identity, secret and expiration. Requires a fresh or closed state.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_client_connect_ipv4",
+          "lines": [
+            498,
+            531
+          ],
+          "declaration": "Source/SKDP/skdpclient.h:152",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Initializes the client socket and connects for ipv4. A successful connection enters the blocking exchange. Transport setup failure clears the exchange and record states.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_client_connect_ipv6",
+          "lines": [
+            533,
+            566
+          ],
+          "declaration": "Source/SKDP/skdpclient.h:171",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Initializes the client socket and connects for ipv6. A successful connection enters the blocking exchange. Transport setup failure clears the exchange and record states.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_client_connection_close",
+          "lines": [
+            568,
+            586
+          ],
+          "declaration": "Source/SKDP/skdpclient.h:185",
+          "linkage": "external",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-15"
+          ],
+          "inspection": "Attempts the legacy termination notice when connected. Releases an available socket, resets exchange material and disposes traffic states. Stop other users first.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_client_decrypt_packet",
+          "lines": [
+            588,
+            662
+          ],
+          "declaration": "Source/SKDP/skdpclient.h:205",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-12",
+            "SR-13",
+            "SR-15"
+          ],
+          "inspection": "Requires next sequence, established state, fresh record, data flag, bounded size and output capacity. Advances only after transform success. Authentication failure clears the attempted output and both directions. Errors report zero length.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_client_encrypt_packet",
+          "lines": [
+            664,
+            721
+          ],
+          "declaration": "Source/SKDP/skdpclient.h:226",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-06",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-13",
+            "SR-15"
+          ],
+          "inspection": "Clears output metadata, requires established state, message bound and available sequence. Commits the transmit counter only after success. Cipher failure clears the packet and retires both directions.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        }
+      ],
+      "disposition": "inspected",
+      "finding_ids": [
+        "DOC-01"
+      ],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    },
+    {
+      "file": "Source/SKDP/skdpclient.h",
+      "sha256": "dafe840bb8343e9e3876d1a97b3ca4622c4e10f8d1105f15bb71e95a94bed9a9",
+      "review_categories": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-06",
+        "SR-07",
+        "SR-08",
+        "SR-09",
+        "SR-10",
+        "SR-11",
+        "SR-12",
+        "SR-13",
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "Single-owner client state, seven API declarations, caller buffers, blocking transport and close discipline. See DOC-01.",
+      "reviewed_functions": [],
+      "disposition": "inspected",
+      "finding_ids": [
+        "DOC-01"
+      ],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    },
+    {
+      "file": "Source/SKDP/skdpcommon.h",
+      "sha256": "a5ea774b8090b8b1f4d6298434def18d9921a8c1e795b298a6b406ff33706e2e",
+      "review_categories": [
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "Export and compiler selection plus build-dependent assertions. Assertion expressions must be side-effect free.",
+      "reviewed_functions": [],
+      "disposition": "inspected",
+      "finding_ids": [],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    },
+    {
+      "file": "Source/SKDP/skdpinternal.h",
+      "sha256": "c263f479a2b287c5d3b31abcc036c72199edc58da7c3aeb229bb15750f435638",
+      "review_categories": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-06",
+        "SR-07",
+        "SR-08",
+        "SR-09",
+        "SR-10",
+        "SR-11",
+        "SR-12",
+        "SR-13",
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "Three synchronous callbacks with borrowed context, exact transfer contract, two internal exchange declarations and inline record helpers.",
+      "reviewed_functions": [
+        {
+          "function": "skdp_legacy_read",
+          "lines": [
+            124,
+            127
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-15"
+          ],
+          "inspection": "The exact-transfer callback succeeds only on the requested byte count. The blocking socket is borrowed.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_legacy_write",
+          "lines": [
+            135,
+            138
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-15"
+          ],
+          "inspection": "The exact-transfer callback succeeds only on the requested byte count. The blocking socket is borrowed.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_hello_hash",
+          "lines": [
+            144,
+            155
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-15"
+          ],
+          "inspection": "Hashes serialized header followed by the exact payload. Erases the temporary Keccak state.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_transcript_hash",
+          "lines": [
+            162,
+            173
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-15"
+          ],
+          "inspection": "Hashes the transcript label without its C terminator, then the client and server digests in order.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_kdf_expand",
+          "lines": [
+            185,
+            192
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Profile selects the QSC cSHAKE variant. Explicit input, name, customization and output lengths pass through.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_token_crypt",
+          "lines": [
+            205,
+            256
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-12",
+            "SR-15"
+          ],
+          "inspection": "Uses a role-specific expansion with transcript customization. Authenticates header and masked token. Checks the tag before recovery. Erases failed output and working material.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_record_dispose",
+          "lines": [
+            261,
+            267
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-09",
+            "SR-15"
+          ],
+          "inspection": "Invokes RCS disposal where selected and erases the entire record state for either representation.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_record_initialize",
+          "lines": [
+            275,
+            291
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-08",
+            "SR-15"
+          ],
+          "inspection": "Binds the direction and splits initial material into key and nonce components. Resets AES sequence tracking or initializes continuous RCS state.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_record_transform",
+          "lines": [
+            302,
+            345
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-12",
+            "SR-15"
+          ],
+          "inspection": "Checks nonzero time, bounded lengths and sequence. Supplies the canonical header as associated data. AES uses an increasing sequence with a four-byte prefix. RCS uses the persistent state.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_traffic_initialize",
+          "lines": [
+            356,
+            372
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-08",
+            "SR-15"
+          ],
+          "inspection": "Combines the client and server contributions in the same order at both peers. Assigns opposite transmit and receive labels, then clears both local buffers.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_receive_exchange_io",
+          "lines": [
+            386,
+            426
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-13",
+            "SR-15"
+          ],
+          "inspection": "Reads a fixed header, handles one terminal error format or requires expected sequence, flag, length and capacity. The exact read borrows storage. The transcript includes the received hello header.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_receive_exchange",
+          "lines": [
+            438,
+            443
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-08",
+            "SR-09",
+            "SR-11",
+            "SR-15"
+          ],
+          "inspection": "Supplies the default profile and legacy I/O adapter to the shared reader. No independent production call site in this tree.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_receive_frame",
+          "lines": [
+            453,
+            470
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-09",
+            "SR-11",
+            "SR-13",
+            "SR-15"
+          ],
+          "inspection": "Checks available space before the body read and handles empty payloads. Borrowed buffer is valid for the caller-owned lifetime. Inline helper is outside the regression dispatch.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_send_termination",
+          "lines": [
+            477,
+            489
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-09",
+            "SR-11",
+            "SR-15"
+          ],
+          "inspection": "Writes a fixed unprotected terminal frame with a single status byte and checks the transfer length.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        }
+      ],
+      "disposition": "inspected",
+      "finding_ids": [],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    },
+    {
+      "file": "Source/SKDP/skdpplatform.c",
+      "sha256": "ac871e099430602c04d14201431ded4a6be75f614a8e265be6a5f5277454ec74",
+      "review_categories": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-05",
+        "SR-08",
+        "SR-09",
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "See individual definitions.",
+      "reviewed_functions": [
+        {
+          "function": "skdp_platform_entropy",
+          "lines": [
+            69,
+            90
+          ],
+          "declaration": "Source/SKDP/skdpplatform.h:99",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-04",
+            "SR-05",
+            "SR-09",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Accepts positive requests, forwards to ACP or the custom port and erases output on provider failure.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_platform_utc_seconds",
+          "lines": [
+            92,
+            103
+          ],
+          "declaration": "Source/SKDP/skdpplatform.h:104",
+          "linkage": "external",
+          "review_categories": [
+            "SR-02",
+            "SR-08",
+            "SR-09",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Uses the selected UTC provider and normalizes UINT64_MAX to zero.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_platform_monotonic_ms",
+          "lines": [
+            105,
+            161
+          ],
+          "declaration": "Source/SKDP/skdpplatform.h:109",
+          "linkage": "external",
+          "review_categories": [
+            "SR-02",
+            "SR-09",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Checks counter and conversion ranges on Windows and POSIX. Supports a supplied port. Failure sentinel is UINT64_MAX. No implied deadline in the blocking API.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        }
+      ],
+      "disposition": "inspected",
+      "finding_ids": [],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    },
+    {
+      "file": "Source/SKDP/skdpplatform.h",
+      "sha256": "cfb6f2d6c7218f22f6595d8b1692f0d9da02a47e629837a23d94f397dfcd2002",
+      "review_categories": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-05",
+        "SR-08",
+        "SR-09",
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "Three defined services. Three additional port hooks require an external provider only for a custom build.",
+      "reviewed_functions": [],
+      "disposition": "inspected",
+      "finding_ids": [],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    },
+    {
+      "file": "Source/SKDP/skdpserver.c",
+      "sha256": "13dd3738b914c51f39edded9643d52ea743c53c13ed5070beb0ef4890725fb4e",
+      "review_categories": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-05",
+        "SR-06",
+        "SR-07",
+        "SR-08",
+        "SR-09",
+        "SR-10",
+        "SR-11",
+        "SR-12",
+        "SR-13",
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "See individual definitions.",
+      "reviewed_functions": [
+        {
+          "function": "server_dispose",
+          "lines": [
+            69,
+            81
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-15"
+          ],
+          "inspection": "Disposes both directional states, resets counters and clears the exchange flag under exclusive ownership.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "server_kex_reset",
+          "lines": [
+            86,
+            99
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-08",
+            "SR-09",
+            "SR-15"
+          ],
+          "inspection": "Clears handshake identifiers, hashes, expiration and server derivation key.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "server_connect_response",
+          "lines": [
+            108,
+            173
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-05",
+            "SR-06",
+            "SR-08",
+            "SR-15"
+          ],
+          "inspection": "Compares 12 scope bytes and the 26-byte profile, checks credential expiry, hashes the client hello and emits the server hello with fresh token and zero UTC.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "server_exchange_response",
+          "lines": [
+            181,
+            237
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-05",
+            "SR-06",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-15"
+          ],
+          "inspection": "Derives the scoped device material, checks the client contribution, then draws and protects the server token. Initializes both directions and erases temporary material.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "server_establish_response",
+          "lines": [
+            245,
+            309
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-15"
+          ],
+          "inspection": "Authenticates the challenge before hashing. Protects the digest in the opposite direction and clears the working buffers. Final write belongs to the driver.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_server_exchange_io",
+          "lines": [
+            316,
+            419
+          ],
+          "declaration": "Source/SKDP/skdpinternal.h:116",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-13",
+            "SR-15"
+          ],
+          "inspection": "Receives and answers three exact frames. Optional admission distinguishes a claimed identity from a verified token. Reports success after the final write. Failure disposes both states.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "server_key_exchange",
+          "lines": [
+            426,
+            445
+          ],
+          "declaration": null,
+          "linkage": "internal",
+          "review_categories": [
+            "SR-03",
+            "SR-08",
+            "SR-09",
+            "SR-11",
+            "SR-15"
+          ],
+          "inspection": "Adapts blocking QSC transport to the selected profile with no admission callback. Reports failure to a connected peer, shuts down and closes on error.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_server_send_error",
+          "lines": [
+            447,
+            466
+          ],
+          "declaration": "Source/SKDP/skdpserver.h:126",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-08",
+            "SR-09",
+            "SR-11",
+            "SR-12",
+            "SR-15"
+          ],
+          "inspection": "Writes one public status byte with the terminal sequence when connected. Notification is best effort and confers no peer authentication.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_server_send_keep_alive",
+          "lines": [
+            468,
+            507
+          ],
+          "declaration": "Source/SKDP/skdpserver.h:140",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-08",
+            "SR-09",
+            "SR-11",
+            "SR-15"
+          ],
+          "inspection": "Serializes an eight-byte time with the supplied sequence. Full-length send determines success. No authenticated acknowledgement is defined for these public profiles.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_server_connection_close",
+          "lines": [
+            509,
+            527
+          ],
+          "declaration": "Source/SKDP/skdpserver.h:115",
+          "linkage": "external",
+          "review_categories": [
+            "SR-03",
+            "SR-04",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-15"
+          ],
+          "inspection": "Attempts the legacy termination notice when connected. Releases an available socket, resets exchange material and disposes traffic states. Stop other users first.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_server_initialize",
+          "lines": [
+            529,
+            544
+          ],
+          "declaration": "Source/SKDP/skdpserver.h:154",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-04",
+            "SR-08",
+            "SR-10",
+            "SR-15"
+          ],
+          "inspection": "Initializes an exclusively owned state from the server credential. Copies its identity, secret and expiration. Requires a fresh or closed state.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_server_listen_ipv4",
+          "lines": [
+            546,
+            584
+          ],
+          "declaration": "Source/SKDP/skdpserver.h:173",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Initializes listener and accepted socket, listens and closes the temporary listener for ipv4. A successful connection enters the blocking exchange. Transport setup failure clears the exchange and record states.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_server_listen_ipv6",
+          "lines": [
+            586,
+            623
+          ],
+          "declaration": "Source/SKDP/skdpserver.h:191",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-03",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-11",
+            "SR-14",
+            "SR-15"
+          ],
+          "inspection": "Initializes listener and accepted socket, listens and closes the temporary listener for ipv6. A successful connection enters the blocking exchange. Transport setup failure clears the exchange and record states.",
+          "direct_test_reference": false,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_server_decrypt_packet",
+          "lines": [
+            625,
+            699
+          ],
+          "declaration": "Source/SKDP/skdpserver.h:209",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-04",
+            "SR-06",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-12",
+            "SR-13",
+            "SR-15"
+          ],
+          "inspection": "Requires next sequence, established state, fresh record, data flag, bounded size and output capacity. Advances only after transform success. Authentication failure clears the attempted output and both directions. Errors report zero length.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        },
+        {
+          "function": "skdp_server_encrypt_packet",
+          "lines": [
+            701,
+            758
+          ],
+          "declaration": "Source/SKDP/skdpserver.h:229",
+          "linkage": "external",
+          "review_categories": [
+            "SR-01",
+            "SR-02",
+            "SR-03",
+            "SR-06",
+            "SR-07",
+            "SR-08",
+            "SR-09",
+            "SR-10",
+            "SR-13",
+            "SR-15"
+          ],
+          "inspection": "Clears output metadata, requires established state, message bound and available sequence. Commits the transmit counter only after success. Cipher failure clears the packet and retires both directions.",
+          "direct_test_reference": true,
+          "disposition": "inspected",
+          "finding_ids": []
+        }
+      ],
+      "disposition": "inspected",
+      "finding_ids": [],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    },
+    {
+      "file": "Source/SKDP/skdpserver.h",
+      "sha256": "401867cb9fb63ac1dc6e96372c99f792b72125b4f49e316a7a65d0cd6b67cca9",
+      "review_categories": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-06",
+        "SR-07",
+        "SR-08",
+        "SR-09",
+        "SR-10",
+        "SR-11",
+        "SR-12",
+        "SR-13",
+        "SR-14",
+        "SR-15"
+      ],
+      "contract": "Single-owner server state, eight API declarations, IPv4/IPv6 listeners and legacy notification semantics. See DOC-01.",
+      "reviewed_functions": [],
+      "disposition": "inspected",
+      "finding_ids": [
+        "DOC-01"
+      ],
+      "reviewer": "OpenAI Codex, internal engineering inspection",
+      "date": "2026-12-29"
+    }
+  ],
+  "conditional_port_hooks": [
+    "skdp_port_entropy",
+    "skdp_port_monotonic_ms",
+    "skdp_port_utc_seconds"
+  ],
+  "summary": {
+    "definitions": 66,
+    "production_files": 11,
+    "public_prototypes": 33,
+    "matched_prototypes": 38,
+    "platform_services": 3,
+    "exchange_drivers": 2,
+    "inline_helpers": 14,
+    "static_c_helpers": 13,
+    "undeclared_external": [
+      "client_connect_request"
+    ]
+  }
+}

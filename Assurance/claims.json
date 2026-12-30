@@ -1,0 +1,86 @@
+{
+  "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+  "claims": [
+    {
+      "claim_id": "C01",
+      "statement": "All nine hosted operating system and profile pairs have a passing skdp_session job.",
+      "scope": "CMake Release, selected GitHub images and pinned QSC",
+      "assumptions": "The repair merge and integrated tree have no file differences.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "GH-160314426377",
+        "GH-160406019700",
+        "GH-160406019997",
+        "GH-160406020017",
+        "GH-160406020074",
+        "GH-160406020079",
+        "GH-160406020081",
+        "GH-160406020116",
+        "GH-160406020176"
+      ],
+      "residual_obligations": "OS and profile regression only."
+    },
+    {
+      "claim_id": "C02",
+      "statement": "Historical output contains 22 distinct profile-specific passing checks.",
+      "scope": "R01 public session output, eight AES and seven per RCS profile",
+      "assumptions": "One copy of each named group is counted. No claim of identical binaries.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "R01",
+        "BASE"
+      ],
+      "residual_obligations": "Hosted logs show the process verdict."
+    },
+    {
+      "claim_id": "C03",
+      "statement": "All three scheduled CodeQL uploads completed at the reviewed commit.",
+      "scope": "C/C++ manual-build Linux profiles",
+      "assumptions": "Upload status only.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "GH-160963172987",
+        "GH-160963173286",
+        "GH-160963173349"
+      ],
+      "residual_obligations": "Diagnostic review remains open."
+    },
+    {
+      "claim_id": "C04",
+      "statement": "All 33 exported function declarations have corresponding definitions.",
+      "scope": "Eleven reviewed native files, including the protocol overview",
+      "assumptions": "Source-level signatures, excluding conditional custom port hooks.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "SRC",
+        "BASE"
+      ],
+      "residual_obligations": "DOC-01 and separate platform ABI considerations."
+    },
+    {
+      "claim_id": "C05",
+      "statement": "The source implements a three-pair exchange and separate directional state construction.",
+      "scope": "The reviewed profiles and December specification",
+      "assumptions": "Trusted provisioning, time and entropy. Selected provider contracts apply.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "SPEC",
+        "PAPER",
+        "SRC",
+        "DEP"
+      ],
+      "residual_obligations": "Separate-process execution and formal acceptance remain open."
+    },
+    {
+      "claim_id": "C06",
+      "statement": "The isolated loopback harness compiles and links in each profile.",
+      "scope": "Local Linux GCC 14.2.0 compile-only preflight",
+      "assumptions": "Exact reviewed sources and QSC checkout.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "PLAN"
+      ],
+      "residual_obligations": "No endpoint execution or hosted result."
+    }
+  ]
+}

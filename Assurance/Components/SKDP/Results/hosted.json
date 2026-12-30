@@ -1,0 +1,1576 @@
+{
+  "schema_version": "1.1",
+  "repository": "QRCS-CORP/SKDP",
+  "as_of": "2026-12-29",
+  "reviewed_commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+  "qsc_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "retrieval": {
+    "events": [
+      "push",
+      "pull_request",
+      "workflow_dispatch",
+      "schedule"
+    ],
+    "commits": [
+      "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+      "567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d",
+      "7f9239c75407c47adf7660979ef030e129d834ad",
+      "d91d67e00d0e789089f86919194c958c5ae15c7c",
+      "fe7fd708879451cc78c6fcb833fd873a82ee37be"
+    ],
+    "sources": "GitHub Actions commit runs, latest-attempt jobs, steps, job logs and run artifacts. Each job URL is its run URL followed by /job/ and job_id.",
+    "retention": "The digest and byte count cover the full decoded job log re-encoded as UTF-8, retaining BOM and line endings when returned. The package retains selected verbatim result lines without terminators and parsed metadata. Upstream logs remain subject to GitHub retention.",
+    "identity": "For each executed job, both checked-out revisions, profile, compiler, commands, step conclusion and verdict lines were read from the job records and log. checkout is the common observed SKDP revision across executed jobs in each run. Cancelled jobs have zero steps and no execution evidence."
+  },
+  "selection": {
+    "native": "Eight successful push jobs at 567b67f plus the macOS AES256 PR job at the equivalent merge tree. The two workflows each concluded failure and three macOS jobs were cancelled. Each platform and profile pair is represented once.",
+    "codeql": "Three uploads at b3b3e5d. Successful uploads establish analysis execution only. Diagnostic review requires the corresponding results.",
+    "history": "Other runs and overlapping jobs are retained for provenance and excluded from the selected counts.",
+    "comparison": {
+      "url": "https://github.com/QRCS-CORP/SKDP/compare/567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d...92996034204616cf76bc63af579d2827ca97c51c",
+      "base": "567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d",
+      "head": "92996034204616cf76bc63af579d2827ca97c51c",
+      "merge_base": "567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d",
+      "ahead": 1,
+      "behind": 0,
+      "changed_files": 0,
+      "base_tree": "145bfc0c7d1e17af53e6be4029980afa14b0c227",
+      "impact": "The PR merge adds no file differences. The sole subsequent change at b3b3e5d is Source/Tests/README.md."
+    }
+  },
+  "workflows": {
+    "Build": {
+      "path": ".github/workflows/build.yml",
+      "timeout_minutes": 30,
+      "test_timeout_seconds": 90,
+      "environment": {
+        "SKDP_TEST_NO_PAUSE": "1"
+      }
+    },
+    "CodeQL": {
+      "path": ".github/workflows/codeql-analysis.yml",
+      "timeout_minutes": 45,
+      "language": "c-cpp",
+      "build_mode": "manual"
+    }
+  },
+  "test": {
+    "id": "skdp_session",
+    "source": "Source/Tests/skdpsessiontest.c",
+    "dispatch": "694-803",
+    "reason": "CTest reports one process verdict. The runner exits zero only after every required function returns success. Passing jobs suppress individual PASS output. Count the groups by source and profile, separate from the CTest process verdicts.",
+    "definitions": "CMakeLists.txt lines 23–29 and 45–48",
+    "groups": [
+      {
+        "test_id": "session_test_credentials",
+        "line": 91,
+        "call": 709,
+        "profiles": [
+          "AES256",
+          "RCS256",
+          "RCS512"
+        ],
+        "scope": "Serialized server and device credential fixtures"
+      },
+      {
+        "test_id": "session_test_transcript",
+        "line": 199,
+        "call": 718,
+        "profiles": [
+          "AES256",
+          "RCS256",
+          "RCS512"
+        ],
+        "scope": "Hello order, header and payload binding"
+      },
+      {
+        "test_id": "session_test_token",
+        "line": 257,
+        "call": 727,
+        "profiles": [
+          "AES256",
+          "RCS256",
+          "RCS512"
+        ],
+        "scope": "Role-specific token round trips, changed transcript, header and tag, and failure output erasure"
+      },
+      {
+        "test_id": "session_test_traffic_binding",
+        "line": 365,
+        "call": 736,
+        "profiles": [
+          "AES256",
+          "RCS256",
+          "RCS512"
+        ],
+        "scope": "Directional outputs with each token and the transcript varied separately"
+      },
+      {
+        "test_id": "session_test_records",
+        "line": 428,
+        "call": 745,
+        "profiles": [
+          "AES256",
+          "RCS256",
+          "RCS512"
+        ],
+        "scope": "In-memory bidirectional records at maximum, zero and one byte, and rejection of a repeated sequence"
+      },
+      {
+        "test_id": "session_test_record_auth",
+        "line": 512,
+        "call": 754,
+        "profiles": [
+          "AES256",
+          "RCS256",
+          "RCS512"
+        ],
+        "scope": "Header authentication, rejected output length, erased output and invalidated receive state"
+      },
+      {
+        "test_id": "session_test_sequence_limit",
+        "line": 563,
+        "call": 763,
+        "profiles": [
+          "AES256",
+          "RCS256",
+          "RCS512"
+        ],
+        "scope": "Last permitted record and refusal beyond the sequence limit"
+      },
+      {
+        "test_id": "session_test_aes_vectors",
+        "line": 627,
+        "call": 774,
+        "profiles": [
+          "AES256"
+        ],
+        "scope": "Two fixed AES-GCM records and refusal of a repeated nonce"
+      }
+    ]
+  },
+  "environments": {
+    "E1": {
+      "image": "macos-26-arm64",
+      "image_version": "20261130.0538.1",
+      "compiler": "AppleClang 21.0.0.21000101",
+      "runner": "2.338.2",
+      "actions": {
+        "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+      }
+    },
+    "E2": {
+      "image": "ubuntu-26.04",
+      "image_version": "20261129.15.1",
+      "compiler": "GNU 15.2.0",
+      "runner": "2.338.2",
+      "actions": {
+        "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+      }
+    },
+    "E3": {
+      "image": "windows-2025-vs2026",
+      "image_version": "20261129.326.1",
+      "compiler": "MSVC 19.52.37029.0",
+      "runner": "2.338.2",
+      "actions": {
+        "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+      }
+    },
+    "E4": {
+      "image": "ubuntu-26.04",
+      "image_version": "20261129.15.1",
+      "compiler": "GNU 15.2.0",
+      "runner": "2.338.2",
+      "actions": {
+        "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+        "github/codeql-action@v4": "915412ff23e8b7659517e607487dbeae018f2934"
+      },
+      "codeql_cli": "2.27.6",
+      "codeql_action": "4.39.5"
+    },
+    "E5": {
+      "image": "ubuntu-26.04",
+      "image_version": "20261129.15.1",
+      "compiler": "GNU 15.2.0",
+      "runner": "2.338.2",
+      "actions": {
+        "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+        "github/codeql-action@v4": "819595899d1cfe1cc8699600736abce75d59edb3"
+      },
+      "codeql_cli": "2.27.6",
+      "codeql_action": "4.39.6"
+    },
+    "E6": {
+      "image": "ubuntu-26.04",
+      "image_version": "20261214.36.1",
+      "compiler": "GNU 15.2.0",
+      "runner": "2.338.2",
+      "actions": {
+        "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+        "github/codeql-action@v4": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+      },
+      "codeql_cli": "2.27.7",
+      "codeql_action": "4.39.7"
+    },
+    "E7": {
+      "image": "windows-2025-vs2026",
+      "image_version": "20261213.340.1",
+      "compiler": "MSVC 19.52.37032.0",
+      "runner": "2.338.2",
+      "actions": {
+        "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+      }
+    },
+    "E8": {
+      "image": "macos-26-arm64",
+      "image_version": "20261215.0569.1",
+      "compiler": "AppleClang 21.0.0.21000101",
+      "runner": "2.338.2",
+      "actions": {
+        "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+      }
+    },
+    "E9": {
+      "image": "ubuntu-26.04",
+      "image_version": "20261214.36.1",
+      "compiler": "GNU 15.2.0",
+      "runner": "2.338.2",
+      "actions": {
+        "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+      }
+    }
+  },
+  "commands": {
+    "N-macos-RCS512": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=/Users/runner/work/SKDP/SKDP/qsc-dependency\" -DSKDP_PROFILE=RCS512 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2",
+      "ctest --test-dir build -C Release --output-on-failure --no-tests=error"
+    ],
+    "N-macos-AES256": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=/Users/runner/work/SKDP/SKDP/qsc-dependency\" -DSKDP_PROFILE=AES256 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2",
+      "ctest --test-dir build -C Release --output-on-failure --no-tests=error"
+    ],
+    "N-ubuntu-AES256": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=/home/runner/work/SKDP/SKDP/qsc-dependency\" -DSKDP_PROFILE=AES256 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2",
+      "ctest --test-dir build -C Release --output-on-failure --no-tests=error"
+    ],
+    "N-ubuntu-RCS512": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=/home/runner/work/SKDP/SKDP/qsc-dependency\" -DSKDP_PROFILE=RCS512 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2",
+      "ctest --test-dir build -C Release --output-on-failure --no-tests=error"
+    ],
+    "N-windows-AES256": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=D:\\a\\SKDP\\SKDP/qsc-dependency\" -DSKDP_PROFILE=AES256 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2",
+      "ctest --test-dir build -C Release --output-on-failure --no-tests=error"
+    ],
+    "N-windows-RCS512": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=D:\\a\\SKDP\\SKDP/qsc-dependency\" -DSKDP_PROFILE=RCS512 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2",
+      "ctest --test-dir build -C Release --output-on-failure --no-tests=error"
+    ],
+    "N-windows-RCS256": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=D:\\a\\SKDP\\SKDP/qsc-dependency\" -DSKDP_PROFILE=RCS256 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2",
+      "ctest --test-dir build -C Release --output-on-failure --no-tests=error"
+    ],
+    "N-macos-RCS256": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=/Users/runner/work/SKDP/SKDP/qsc-dependency\" -DSKDP_PROFILE=RCS256 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2",
+      "ctest --test-dir build -C Release --output-on-failure --no-tests=error"
+    ],
+    "N-ubuntu-RCS256": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=/home/runner/work/SKDP/SKDP/qsc-dependency\" -DSKDP_PROFILE=RCS256 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2",
+      "ctest --test-dir build -C Release --output-on-failure --no-tests=error"
+    ],
+    "C-ubuntu-AES256": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=/home/runner/work/SKDP/SKDP/qsc-dependency\" -DSKDP_PROFILE=AES256 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2"
+    ],
+    "C-ubuntu-RCS256": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=/home/runner/work/SKDP/SKDP/qsc-dependency\" -DSKDP_PROFILE=RCS256 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2"
+    ],
+    "C-ubuntu-RCS512": [
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \"-DQSC_ROOT=/home/runner/work/SKDP/SKDP/qsc-dependency\" -DSKDP_PROFILE=RCS512 -DBUILD_TESTING=ON",
+      "cmake --build build --config Release --parallel 2"
+    ]
+  },
+  "warning_groups": {
+    "consoleutils.c": "Source/QSC/consoleutils.c:27:16: warning: ‘_XOPEN_SOURCE’ redefined",
+    "socketbase.c": "Source/QSC/socketbase.c:2507:47: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]",
+    "stringutils.c": "Source/QSC/stringutils.c:1116:21: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]",
+    "cache": "CodeQL cache reservation unavailable. Upload completion is recorded separately.",
+    "overlay": "Manual CodeQL build used the full database fallback."
+  },
+  "runs": [
+    {
+      "run_id": 47919560068,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/47919560068",
+      "workflow": "Build",
+      "run_number": 129,
+      "event": "push",
+      "head": "d91d67e00d0e789089f86919194c958c5ae15c7c",
+      "checkout": "d91d67e00d0e789089f86919194c958c5ae15c7c",
+      "conclusion": "success",
+      "actions_artifacts": 0,
+      "jobs": [
+        {
+          "id": "GH-146991647309",
+          "job_id": 146991647309,
+          "job_name": "SKDP / macos-latest / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E1",
+          "commands": "N-macos-RCS512",
+          "warnings": [],
+          "log": {
+            "bytes": 28635,
+            "sha256": "d66e65ea0845989acbcd58454c14d57eb9f693e33387366dc5b524517f01a2cf",
+            "verdict_lines": [
+              "2026-12-07T21:33:41.8890250Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-07T21:33:41.8901480Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-146991647786",
+          "job_id": 146991647786,
+          "job_name": "SKDP / macos-latest / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E1",
+          "commands": "N-macos-AES256",
+          "warnings": [],
+          "log": {
+            "bytes": 31212,
+            "sha256": "23e1516553e50f0d8a5e129e50673a609d2c6038f2df9b76daa3eb14547bf3dd",
+            "verdict_lines": [
+              "2026-12-07T21:28:43.4700910Z 1/1 Test #1: skdp_session .....................   Passed    0.01 sec",
+              "2026-12-07T21:28:43.4712780Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-146991647916",
+          "job_id": 146991647916,
+          "job_name": "SKDP / ubuntu-latest / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E2",
+          "commands": "N-ubuntu-AES256",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 28775,
+            "sha256": "c384017a2755718d1cd3e545b3d5f04634d2dba3eb5da959baaf35073361eb83",
+            "verdict_lines": [
+              "2026-12-07T21:09:36.6326567Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-07T21:09:36.6463630Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-146991649388",
+          "job_id": 146991649388,
+          "job_name": "SKDP / ubuntu-latest / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E2",
+          "commands": "N-ubuntu-RCS512",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 28775,
+            "sha256": "4e8252280b03b322e11dc7290954c45b1d278ed5fdbe86624e12ad47149c8f94",
+            "verdict_lines": [
+              "2026-12-07T21:09:51.9320574Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-07T21:09:51.9338133Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-146991649773",
+          "job_id": 146991649773,
+          "job_name": "SKDP / windows-latest / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E3",
+          "commands": "N-windows-AES256",
+          "warnings": [],
+          "log": {
+            "bytes": 29807,
+            "sha256": "4bc791d4279934a79b1573c0b23e17715b264b4415f6557411c227646d9b6d5c",
+            "verdict_lines": [
+              "2026-12-07T21:10:08.7065854Z 1/1 Test #1: skdp_session .....................   Passed    0.02 sec",
+              "2026-12-07T21:10:08.7169386Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-146991649856",
+          "job_id": 146991649856,
+          "job_name": "SKDP / windows-latest / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E3",
+          "commands": "N-windows-RCS512",
+          "warnings": [],
+          "log": {
+            "bytes": 30365,
+            "sha256": "f52a0a39090fa815da3795b70718868f50a56eff9775397d536cab3759ecccc1",
+            "verdict_lines": [
+              "2026-12-07T21:10:02.3942940Z 1/1 Test #1: skdp_session .....................   Passed    0.02 sec",
+              "2026-12-07T21:10:02.4043634Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-146991649866",
+          "job_id": 146991649866,
+          "job_name": "SKDP / windows-latest / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E3",
+          "commands": "N-windows-RCS256",
+          "warnings": [],
+          "log": {
+            "bytes": 25907,
+            "sha256": "719a3495dacda11fb922333c4ef311219a53e9e9e9c81b5cefdbea0265e2bb3e",
+            "verdict_lines": [
+              "2026-12-07T21:09:47.3276568Z 1/1 Test #1: skdp_session .....................   Passed    0.01 sec",
+              "2026-12-07T21:09:47.3362561Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-146991650029",
+          "job_id": 146991650029,
+          "job_name": "SKDP / macos-latest / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E1",
+          "commands": "N-macos-RCS256",
+          "warnings": [],
+          "log": {
+            "bytes": 26830,
+            "sha256": "c11db7761e460560a7dc17c0c3afa1ba547e6c9ad9c45545c73722c6f1396985",
+            "verdict_lines": [
+              "2026-12-07T21:14:46.9870410Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-07T21:14:46.9881690Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-146991739899",
+          "job_id": 146991739899,
+          "job_name": "SKDP / ubuntu-latest / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E2",
+          "commands": "N-ubuntu-RCS256",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 28775,
+            "sha256": "c9e1c7e6cc8cd22595ce42f5595c437a4f4997f09bc6d53037b3601e533a117f",
+            "verdict_lines": [
+              "2026-12-07T21:09:44.9072963Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-07T21:09:44.9108940Z 100% tests passed out of 1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 47919560386,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/47919560386",
+      "workflow": "CodeQL",
+      "run_number": 142,
+      "event": "push",
+      "head": "d91d67e00d0e789089f86919194c958c5ae15c7c",
+      "checkout": "d91d67e00d0e789089f86919194c958c5ae15c7c",
+      "conclusion": "success",
+      "actions_artifacts": 0,
+      "jobs": [
+        {
+          "id": "GH-146978566025",
+          "job_id": 146978566025,
+          "job_name": "CodeQL / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E4",
+          "commands": "C-ubuntu-AES256",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176733,
+            "sha256": "61ba5b6abb881c3e43e510ac552a00cc0160b927e5df20e9341aae082ec31e23",
+            "verdict_lines": [
+              "2026-12-07T21:11:00.3620845Z Successfully uploaded results",
+              "2026-12-07T21:11:09.6726398Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-146978566588",
+          "job_id": 146978566588,
+          "job_name": "CodeQL / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E4",
+          "commands": "C-ubuntu-RCS256",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176727,
+            "sha256": "8039b9f44d9cab7189b552481c90cc8aabbf8c0a2c4facc66d405ce5d88be490",
+            "verdict_lines": [
+              "2026-12-07T21:11:53.2263616Z Successfully uploaded results",
+              "2026-12-07T21:12:03.0520364Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-146978566738",
+          "job_id": 146978566738,
+          "job_name": "CodeQL / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E4",
+          "commands": "C-ubuntu-RCS512",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176594,
+            "sha256": "a26fa88349a635a07d5f1c2e9fb4fe4fbe34dabcfd6191698b501a5472c74de7",
+            "verdict_lines": [
+              "2026-12-07T21:10:17.4487383Z Successfully uploaded results",
+              "2026-12-07T21:10:26.5134658Z Analysis upload status is complete."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 47924097838,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/47924097838",
+      "workflow": "CodeQL",
+      "run_number": 143,
+      "event": "push",
+      "head": "7f9239c75407c47adf7660979ef030e129d834ad",
+      "checkout": "7f9239c75407c47adf7660979ef030e129d834ad",
+      "conclusion": "success",
+      "actions_artifacts": 0,
+      "jobs": [
+        {
+          "id": "GH-146994664609",
+          "job_id": 146994664609,
+          "job_name": "CodeQL / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E4",
+          "commands": "C-ubuntu-AES256",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176736,
+            "sha256": "c41af6116d5f73c9913599718957e4caed175bdc1011281a3c1e4ecaf02c1d3a",
+            "verdict_lines": [
+              "2026-12-07T21:34:26.7873109Z Successfully uploaded results",
+              "2026-12-07T21:34:35.5814657Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-146994665300",
+          "job_id": 146994665300,
+          "job_name": "CodeQL / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E4",
+          "commands": "C-ubuntu-RCS256",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176604,
+            "sha256": "cc2b2c9e7042b6ac18201cd71cb8fae97327b26b9ae744692d2441e4b9855a85",
+            "verdict_lines": [
+              "2026-12-07T21:34:13.6691430Z Successfully uploaded results",
+              "2026-12-07T21:34:23.6630070Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-146994665341",
+          "job_id": 146994665341,
+          "job_name": "CodeQL / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E4",
+          "commands": "C-ubuntu-RCS512",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176717,
+            "sha256": "93332a2792f842b3dd62bee14450f754564260630738512da5bb48f9c4f1efcf",
+            "verdict_lines": [
+              "2026-12-07T21:34:14.3673459Z Successfully uploaded results",
+              "2026-12-07T21:34:23.1980739Z Analysis upload status is complete."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 49106473340,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/49106473340",
+      "workflow": "CodeQL",
+      "run_number": 144,
+      "event": "schedule",
+      "head": "7f9239c75407c47adf7660979ef030e129d834ad",
+      "checkout": "7f9239c75407c47adf7660979ef030e129d834ad",
+      "conclusion": "success",
+      "actions_artifacts": 0,
+      "jobs": [
+        {
+          "id": "GH-151056140426",
+          "job_id": 151056140426,
+          "job_name": "CodeQL / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E5",
+          "commands": "C-ubuntu-RCS256",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176719,
+            "sha256": "df1abb9c38e8e8aa302d5b851dae11bdc9ad75e793c3ee8356e80a53cd99a268",
+            "verdict_lines": [
+              "2026-12-13T11:56:59.7801376Z Successfully uploaded results",
+              "2026-12-13T11:57:07.8517238Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-151056140742",
+          "job_id": 151056140742,
+          "job_name": "CodeQL / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E5",
+          "commands": "C-ubuntu-RCS512",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176711,
+            "sha256": "f428971f81fcc312f6c2628c5aa087c4d3f73329561779060b76b7b963723f8e",
+            "verdict_lines": [
+              "2026-12-13T11:57:13.3332128Z Successfully uploaded results",
+              "2026-12-13T11:57:21.6824405Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-151056140744",
+          "job_id": 151056140744,
+          "job_name": "CodeQL / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E5",
+          "commands": "C-ubuntu-AES256",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176720,
+            "sha256": "89f59b663226cfa2b828ba6a969328f65fd33734ef0212d21426929d59333cf7",
+            "verdict_lines": [
+              "2026-12-13T11:57:26.4819261Z Successfully uploaded results",
+              "2026-12-13T11:57:35.6530256Z Analysis upload status is complete."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 50577741946,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/50577741946",
+      "workflow": "CodeQL",
+      "run_number": 145,
+      "event": "schedule",
+      "head": "7f9239c75407c47adf7660979ef030e129d834ad",
+      "checkout": "7f9239c75407c47adf7660979ef030e129d834ad",
+      "conclusion": "success",
+      "actions_artifacts": 0,
+      "jobs": [
+        {
+          "id": "GH-156063810776",
+          "job_id": 156063810776,
+          "job_name": "CodeQL / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-RCS256",
+          "warnings": [
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176923,
+            "sha256": "0b67aa6f2ce0c9cd440a5ff66437c98bc4f6ac3119fd59235a6239b866f2db98",
+            "verdict_lines": [
+              "2026-12-20T03:52:44.2678560Z Successfully uploaded results",
+              "2026-12-20T03:52:54.2431266Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-156063810945",
+          "job_id": 156063810945,
+          "job_name": "CodeQL / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-RCS512",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 177050,
+            "sha256": "c1da6b11abf508e6423ab8d3511fa966a4aae63e1c5a9bfd6891a34d945b4262",
+            "verdict_lines": [
+              "2026-12-20T03:53:09.4699715Z Successfully uploaded results",
+              "2026-12-20T03:53:18.6697407Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-156063810946",
+          "job_id": 156063810946,
+          "job_name": "CodeQL / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-AES256",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 177041,
+            "sha256": "dee40b74850287c14167a8118bc956f5c403ce6a1a8551a7f388a8ccc3012c80",
+            "verdict_lines": [
+              "2026-12-20T03:53:06.2263034Z Successfully uploaded results",
+              "2026-12-20T03:53:15.0655205Z Analysis upload status is complete."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 51854375785,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/51854375785",
+      "workflow": "Build",
+      "run_number": 131,
+      "event": "pull_request",
+      "head": "567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d",
+      "checkout": "92996034204616cf76bc63af579d2827ca97c51c",
+      "conclusion": "failure",
+      "actions_artifacts": 0,
+      "jobs": [
+        {
+          "id": "GH-160314425979",
+          "job_id": 160314425979,
+          "job_name": "SKDP / windows-latest / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E7",
+          "commands": "N-windows-AES256",
+          "warnings": [],
+          "log": {
+            "bytes": 30567,
+            "sha256": "2996a4bc677007d3802ad966b8cce74f0c21737058a891d41929fc4ebfd873e3",
+            "verdict_lines": [
+              "2026-12-25T22:02:10.1147243Z 1/1 Test #1: skdp_session .....................   Passed    0.02 sec",
+              "2026-12-25T22:02:10.1249027Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160314426232",
+          "job_id": 160314426232,
+          "job_name": "SKDP / windows-latest / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E7",
+          "commands": "N-windows-RCS512",
+          "warnings": [],
+          "log": {
+            "bytes": 31435,
+            "sha256": "f6ca7bdcb955bac5bfdef02dd3323b12192709f2c2effa2d0ed3055b5896cb2e",
+            "verdict_lines": [
+              "2026-12-25T22:02:10.9842359Z 1/1 Test #1: skdp_session .....................   Passed    0.02 sec",
+              "2026-12-25T22:02:10.9934427Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160314426251",
+          "job_id": 160314426251,
+          "job_name": "SKDP / macos-latest / RCS512",
+          "profile": "RCS512",
+          "conclusion": "cancelled",
+          "selected": false,
+          "execution_status": "not_run",
+          "step_count": 0,
+          "log": null
+        },
+        {
+          "id": "GH-160314426259",
+          "job_id": 160314426259,
+          "job_name": "SKDP / macos-latest / RCS256",
+          "profile": "RCS256",
+          "conclusion": "cancelled",
+          "selected": false,
+          "execution_status": "not_run",
+          "step_count": 0,
+          "log": null
+        },
+        {
+          "id": "GH-160314426330",
+          "job_id": 160314426330,
+          "job_name": "SKDP / windows-latest / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E7",
+          "commands": "N-windows-RCS256",
+          "warnings": [],
+          "log": {
+            "bytes": 26990,
+            "sha256": "f516ca3dd78bf9b02441fb2f070356bd8ff00a7edeaa1f07dc3865fc982f4eb4",
+            "verdict_lines": [
+              "2026-12-25T22:02:06.0590840Z 1/1 Test #1: skdp_session .....................   Passed    0.01 sec",
+              "2026-12-25T22:02:06.0696861Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160314426377",
+          "job_id": 160314426377,
+          "job_name": "SKDP / macos-latest / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E8",
+          "commands": "N-macos-AES256",
+          "warnings": [],
+          "log": {
+            "bytes": 26835,
+            "sha256": "5a2a96612999ef10d618e999403f99bbfca2731eef8e764fd6d5f57b999e1d2b",
+            "verdict_lines": [
+              "2026-12-25T22:01:42.8011020Z 1/1 Test #1: skdp_session .....................   Passed    0.01 sec",
+              "2026-12-25T22:01:42.8022710Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160314426394",
+          "job_id": 160314426394,
+          "job_name": "SKDP / ubuntu-latest / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E9",
+          "commands": "N-ubuntu-AES256",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 29838,
+            "sha256": "0712bed0424ba7a460b33e4dc32063055a8b8fb464114ef90c04f19786951063",
+            "verdict_lines": [
+              "2026-12-25T22:02:04.5919700Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-25T22:02:04.5947727Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160314426416",
+          "job_id": 160314426416,
+          "job_name": "SKDP / ubuntu-latest / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E9",
+          "commands": "N-ubuntu-RCS256",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 29838,
+            "sha256": "ac24ce93f6c1b1007fe27a70adef0663d2054aaff70f247c7339fcfbc57be7bf",
+            "verdict_lines": [
+              "2026-12-25T22:01:47.6201717Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-25T22:01:47.6336152Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160314426419",
+          "job_id": 160314426419,
+          "job_name": "SKDP / ubuntu-latest / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E9",
+          "commands": "N-ubuntu-RCS512",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 29840,
+            "sha256": "a2f49777d932c571578ca55fabdb13b6994914dca72c8d174c224f3531374d1e",
+            "verdict_lines": [
+              "2026-12-25T22:01:38.6903336Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-25T22:01:38.6960020Z 100% tests passed out of 1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 51854375882,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/51854375882",
+      "workflow": "CodeQL",
+      "run_number": 146,
+      "event": "pull_request",
+      "head": "567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d",
+      "checkout": "92996034204616cf76bc63af579d2827ca97c51c",
+      "conclusion": "success",
+      "actions_artifacts": 0,
+      "jobs": [
+        {
+          "id": "GH-160314425955",
+          "job_id": 160314425955,
+          "job_name": "CodeQL / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-AES256",
+          "warnings": [
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176845,
+            "sha256": "1ae46b5f5133f31d2dcd5b86cd20d021e254b9ec614a56e914ba4bc167fa0393",
+            "verdict_lines": [
+              "2026-12-25T22:02:58.4017446Z Successfully uploaded results",
+              "2026-12-25T22:03:03.6372292Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-160314426220",
+          "job_id": 160314426220,
+          "job_name": "CodeQL / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-RCS512",
+          "warnings": [
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176778,
+            "sha256": "37220d098da6f712d2537904ba65988239047e0a67e86624b54dc292e62b73c6",
+            "verdict_lines": [
+              "2026-12-25T22:02:52.7623813Z Successfully uploaded results",
+              "2026-12-25T22:02:58.0292107Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-160314426411",
+          "job_id": 160314426411,
+          "job_name": "CodeQL / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-RCS256",
+          "warnings": [
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176849,
+            "sha256": "ae87841dbb60d12524fc77ef626378038f0176a63d3ba20e5dbe5677cb19178b",
+            "verdict_lines": [
+              "2026-12-25T22:02:57.9964155Z Successfully uploaded results",
+              "2026-12-25T22:03:03.4083339Z Analysis upload status is complete."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 51882840456,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/51882840456",
+      "workflow": "CodeQL",
+      "run_number": 147,
+      "event": "push",
+      "head": "567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d",
+      "checkout": "567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d",
+      "conclusion": "success",
+      "actions_artifacts": 0,
+      "jobs": [
+        {
+          "id": "GH-160406019267",
+          "job_id": 160406019267,
+          "job_name": "CodeQL / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-AES256",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 177070,
+            "sha256": "8305ba5d1d736fc9dd2c8010fdbccd9e01be73a74ecd90ae8d6d6d20883caa47",
+            "verdict_lines": [
+              "2026-12-26T02:19:35.6801061Z Successfully uploaded results",
+              "2026-12-26T02:19:46.4662226Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-160406019590",
+          "job_id": 160406019590,
+          "job_name": "CodeQL / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-RCS256",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 177047,
+            "sha256": "6bbededc3aefdbef7ea999903ebaa0531ae385f1838d4251ab7ae04b47f1a59c",
+            "verdict_lines": [
+              "2026-12-26T02:19:09.3291213Z Successfully uploaded results",
+              "2026-12-26T02:19:20.5184793Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-160406019797",
+          "job_id": 160406019797,
+          "job_name": "CodeQL / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": false,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-RCS512",
+          "warnings": [
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176925,
+            "sha256": "f85ba104b72d6b0e961576678af44ca39f153d272dc77efb370b23ed9389a2d8",
+            "verdict_lines": [
+              "2026-12-26T02:18:48.8141308Z Successfully uploaded results",
+              "2026-12-26T02:19:00.3316575Z Analysis upload status is complete."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 51882840528,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/51882840528",
+      "workflow": "Build",
+      "run_number": 132,
+      "event": "push",
+      "head": "567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d",
+      "checkout": "567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d",
+      "conclusion": "failure",
+      "actions_artifacts": 0,
+      "jobs": [
+        {
+          "id": "GH-160406019700",
+          "job_id": 160406019700,
+          "job_name": "SKDP / ubuntu-latest / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E9",
+          "commands": "N-ubuntu-AES256",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 28781,
+            "sha256": "065c4517b688b069f5cd99a79b50c63520e9df3081f10cc58f861972f2f7eaa7",
+            "verdict_lines": [
+              "2026-12-26T02:17:59.5138729Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-26T02:17:59.5208822Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160406019997",
+          "job_id": 160406019997,
+          "job_name": "SKDP / ubuntu-latest / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E9",
+          "commands": "N-ubuntu-RCS512",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 28775,
+            "sha256": "6d01b34e53b2ee73b8809852fca8f7e0889a21f6c544d7c06b6f3e195c25dee8",
+            "verdict_lines": [
+              "2026-12-26T02:18:05.2187748Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-26T02:18:05.2208835Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160406020017",
+          "job_id": 160406020017,
+          "job_name": "SKDP / ubuntu-latest / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E9",
+          "commands": "N-ubuntu-RCS256",
+          "warnings": [
+            "consoleutils.c",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 28775,
+            "sha256": "d5e0b02435898c70b93dc323fcbe2838a5c6f00914ffdf4f021cca3ba78d274d",
+            "verdict_lines": [
+              "2026-12-26T02:18:17.3009605Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-26T02:18:17.3027257Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160406020074",
+          "job_id": 160406020074,
+          "job_name": "SKDP / windows-latest / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E7",
+          "commands": "N-windows-RCS512",
+          "warnings": [],
+          "log": {
+            "bytes": 25904,
+            "sha256": "b38cab1cfc2638003bae6b971bc7e0e41705584c21d457912eb8d43f13a1f4f2",
+            "verdict_lines": [
+              "2026-12-26T02:18:15.4633078Z 1/1 Test #1: skdp_session .....................   Passed    0.01 sec",
+              "2026-12-26T02:18:15.4728275Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160406020079",
+          "job_id": 160406020079,
+          "job_name": "SKDP / macos-latest / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E8",
+          "commands": "N-macos-RCS256",
+          "warnings": [],
+          "log": {
+            "bytes": 26830,
+            "sha256": "bce639883ace3e91c18f23d91ce02fa053255f2db988fd5f0db78282612130a6",
+            "verdict_lines": [
+              "2026-12-26T02:27:53.2914700Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-26T02:27:53.2922060Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160406020081",
+          "job_id": 160406020081,
+          "job_name": "SKDP / windows-latest / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E7",
+          "commands": "N-windows-RCS256",
+          "warnings": [],
+          "log": {
+            "bytes": 25907,
+            "sha256": "a04d4a7ef5bd2841c80693b6751d552c49acc6811462ae2b25f32b79e3a8359f",
+            "verdict_lines": [
+              "2026-12-26T02:18:20.4955783Z 1/1 Test #1: skdp_session .....................   Passed    0.01 sec",
+              "2026-12-26T02:18:20.5057206Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160406020116",
+          "job_id": 160406020116,
+          "job_name": "SKDP / macos-latest / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E8",
+          "commands": "N-macos-RCS512",
+          "warnings": [],
+          "log": {
+            "bytes": 28511,
+            "sha256": "0acff580e60cf791fce5e88797ce35fa1cf14248b1d65dacd4a6d398723621d9",
+            "verdict_lines": [
+              "2026-12-26T02:22:50.1048710Z 1/1 Test #1: skdp_session .....................   Passed    0.00 sec",
+              "2026-12-26T02:22:50.1054560Z 100% tests passed out of 1"
+            ]
+          }
+        },
+        {
+          "id": "GH-160406020147",
+          "job_id": 160406020147,
+          "job_name": "SKDP / macos-latest / AES256",
+          "profile": "AES256",
+          "conclusion": "cancelled",
+          "selected": false,
+          "execution_status": "not_run",
+          "step_count": 0,
+          "log": null
+        },
+        {
+          "id": "GH-160406020176",
+          "job_id": 160406020176,
+          "job_name": "SKDP / windows-latest / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "skdp_session",
+          "environment": "E7",
+          "commands": "N-windows-AES256",
+          "warnings": [],
+          "log": {
+            "bytes": 25904,
+            "sha256": "e27f520cdcdb313e08ef2fcc4fc909ec26e60665f5cc4772e36c63615ba7f140",
+            "verdict_lines": [
+              "2026-12-26T02:18:11.8035539Z 1/1 Test #1: skdp_session .....................   Passed    0.01 sec",
+              "2026-12-26T02:18:11.8111586Z 100% tests passed out of 1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 52057681389,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389",
+      "workflow": "CodeQL",
+      "run_number": 148,
+      "event": "schedule",
+      "head": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+      "checkout": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+      "conclusion": "success",
+      "actions_artifacts": 0,
+      "jobs": [
+        {
+          "id": "GH-160963172987",
+          "job_id": 160963172987,
+          "job_name": "CodeQL / RCS256",
+          "profile": "RCS256",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-RCS256",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 177041,
+            "sha256": "a678232a2d1008475f874b224903a8605f02565fb90f7b19b5ae9f8fd7bab7a6",
+            "verdict_lines": [
+              "2026-12-27T04:38:17.3699134Z Successfully uploaded results",
+              "2026-12-27T04:38:25.7750480Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-160963173286",
+          "job_id": 160963173286,
+          "job_name": "CodeQL / AES256",
+          "profile": "AES256",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-AES256",
+          "warnings": [
+            "cache",
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 177053,
+            "sha256": "fa6d2689fa6c6f09313868c889a46b95a7c0c091acac6b4146429efa48595994",
+            "verdict_lines": [
+              "2026-12-27T04:38:04.5606885Z Successfully uploaded results",
+              "2026-12-27T04:38:13.2952489Z Analysis upload status is complete."
+            ]
+          }
+        },
+        {
+          "id": "GH-160963173349",
+          "job_id": 160963173349,
+          "job_name": "CodeQL / RCS512",
+          "profile": "RCS512",
+          "conclusion": "success",
+          "selected": true,
+          "execution_status": "pass",
+          "unit": "CodeQL analysis and upload",
+          "environment": "E6",
+          "commands": "C-ubuntu-RCS512",
+          "warnings": [
+            "consoleutils.c",
+            "overlay",
+            "socketbase.c",
+            "stringutils.c"
+          ],
+          "log": {
+            "bytes": 176920,
+            "sha256": "70d84c324370b2ae4a170d0c15b128d252d019e228600530e20510b38644032f",
+            "verdict_lines": [
+              "2026-12-27T04:37:57.0776045Z Successfully uploaded results",
+              "2026-12-27T04:38:05.9309408Z Analysis upload status is complete."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "note": "Git blob identifiers unchanged between d91d67e and b3b3e5d. Workflow inputs reference the same QSC revision.",
+    "blobs": {
+      ".github/workflows/build.yml": "a6070bce0c74fda98c085e12abdaa4cf687cd62e",
+      ".github/workflows/codeql-analysis.yml": "96d8f140723b80a893a121451350440dec65343e",
+      "CMakeLists.txt": "aa4ea2bd6dc9f15edb442ec55910da06440a2563",
+      "Source/Tests/skdpsessiontest.c": "de32969224e4749330a325f855c28854b2549b9d",
+      "Source/Tests/skdptestconsole.h": "a5bdd300981e8ae9fab3a064a218cc21808f985d",
+      "cmake/QSCDependency.cmake": "33bda8ee6a7196eb18a9a8c9fd42d912a05ad1f7"
+    }
+  }
+}

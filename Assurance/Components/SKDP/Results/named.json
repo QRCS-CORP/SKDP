@@ -1,0 +1,127 @@
+{
+  "id": "R01",
+  "campaign_id": "SKDP-R01",
+  "date": "2026-12-06",
+  "baseline_sha256": "b05b269f4e78efeb7a370caff59dc223f57d1c7ef05ced74d1d0ce82dbe0988b",
+  "platform": "Linux x86-64, GCC 14.2.0, scalar",
+  "qsc_prebuilt_sha256": "e89bc859bd8763324067ae0a34bfe1df1f96694d9eaf4efc405fda191b91b906",
+  "command": null,
+  "log": "session-final.log",
+  "log_sha256": "9e60543883b4550708c1cdbf0a1b7a76a8a97fc6b6a550c5f48012d7c24ae879",
+  "scope": "Historical named output only. Two identical lists per profile in the retained log. One list extracted per public wire label. No origin assigned to the second copy. Build lines and unrelated records omitted. The current hosted suite is counted separately. No binary or exact dependency equivalence inferred.",
+  "status": "pass",
+  "observed": [
+    {
+      "profile": "AES256",
+      "wire": "r04-skdp-aes256-keccak256",
+      "summary": "Summary: 8/8 tests passed.",
+      "retained_line": 12,
+      "groups": [
+        {
+          "test_id": "session_test_credentials",
+          "verdict_line": "PASS: SKDP-02 credential compatibility"
+        },
+        {
+          "test_id": "session_test_transcript",
+          "verdict_line": "PASS: SKDP-02 ordered hello transcript"
+        },
+        {
+          "test_id": "session_test_token",
+          "verdict_line": "PASS: SKDP-02 token wrapping and replay rejection"
+        },
+        {
+          "test_id": "session_test_traffic_binding",
+          "verdict_line": "PASS: SKDP-02 dual-token directional traffic binding"
+        },
+        {
+          "test_id": "session_test_records",
+          "verdict_line": "PASS: SKDP-02 repeated bidirectional records"
+        },
+        {
+          "test_id": "session_test_record_auth",
+          "verdict_line": "PASS: SKDP-02 record header authentication"
+        },
+        {
+          "test_id": "session_test_sequence_limit",
+          "verdict_line": "PASS: SKDP-02 record sequence exhaustion"
+        },
+        {
+          "test_id": "session_test_aes_vectors",
+          "verdict_line": "PASS: SKDP-02 independent AES-GCM record vectors"
+        }
+      ]
+    },
+    {
+      "profile": "RCS256",
+      "wire": "r05-skdp-rcs256-keccak256",
+      "summary": "Summary: 7/7 tests passed.",
+      "retained_line": 51,
+      "groups": [
+        {
+          "test_id": "session_test_credentials",
+          "verdict_line": "PASS: SKDP-02 credential compatibility"
+        },
+        {
+          "test_id": "session_test_transcript",
+          "verdict_line": "PASS: SKDP-02 ordered hello transcript"
+        },
+        {
+          "test_id": "session_test_token",
+          "verdict_line": "PASS: SKDP-02 token wrapping and replay rejection"
+        },
+        {
+          "test_id": "session_test_traffic_binding",
+          "verdict_line": "PASS: SKDP-02 dual-token directional traffic binding"
+        },
+        {
+          "test_id": "session_test_records",
+          "verdict_line": "PASS: SKDP-02 repeated bidirectional records"
+        },
+        {
+          "test_id": "session_test_record_auth",
+          "verdict_line": "PASS: SKDP-02 record header authentication"
+        },
+        {
+          "test_id": "session_test_sequence_limit",
+          "verdict_line": "PASS: SKDP-02 record sequence exhaustion"
+        }
+      ]
+    },
+    {
+      "profile": "RCS512",
+      "wire": "r06-skdp-rcs512-keccak512",
+      "summary": "Summary: 7/7 tests passed.",
+      "retained_line": 88,
+      "groups": [
+        {
+          "test_id": "session_test_credentials",
+          "verdict_line": "PASS: SKDP-02 credential compatibility"
+        },
+        {
+          "test_id": "session_test_transcript",
+          "verdict_line": "PASS: SKDP-02 ordered hello transcript"
+        },
+        {
+          "test_id": "session_test_token",
+          "verdict_line": "PASS: SKDP-02 token wrapping and replay rejection"
+        },
+        {
+          "test_id": "session_test_traffic_binding",
+          "verdict_line": "PASS: SKDP-02 dual-token directional traffic binding"
+        },
+        {
+          "test_id": "session_test_records",
+          "verdict_line": "PASS: SKDP-02 repeated bidirectional records"
+        },
+        {
+          "test_id": "session_test_record_auth",
+          "verdict_line": "PASS: SKDP-02 record header authentication"
+        },
+        {
+          "test_id": "session_test_sequence_limit",
+          "verdict_line": "PASS: SKDP-02 record sequence exhaustion"
+        }
+      ]
+    }
+  ]
+}

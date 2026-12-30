@@ -7,7 +7,7 @@ persistent operational logs are created.
 
 ## Console behavior
 
-Native test runners use QSC `consoleutils` for test diagnostics and summaries.
+The `skdpsessiontest` runner uses QSC `consoleutils` for diagnostics and summaries.
 When input and output are both connected to an interactive terminal, completion
 prints `Press any key to exit...` and waits through `qsc_consoleutils_get_wait()`.
 Redirected or captured output, redirected input, and a nonempty `CI` or
@@ -17,12 +17,12 @@ unchanged. Automated test scripts can set `SKDP_TEST_NO_PAUSE=1` explicitly.
 ## Build and execute
 
 Use the root CMake project (see [repository README](../../README.md)).
-The Visual Studio solution also includes a separate
-`SKDP.Session.Tests` console project.
+The Visual Studio solution includes a separate `SKDP.Session.Tests` console project. See [QSC project paths for sibling checkouts](../Documentation/API-INDEX.md#visual-studio-paths-for-sibling-checkouts).
 
-For a direct Linux GCC build, use matching QSC headers and library:
+For a direct Linux GCC build, set `QSC_DIR` and `QSC_LIB` to the absolute paths of the matching QSC header directory and static library. From the repository root, run the following commands.
 
 ```sh
+cd Source
 gcc -std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O2 -Wall -Wextra -Wpedantic -Werror \
     -I"$QSC_DIR" -ISKDP SKDP/skdp.c SKDP/skdpclient.c SKDP/skdpserver.c \
     SKDP/skdpplatform.c Tests/skdpsessiontest.c "$QSC_LIB" -pthread -lm \
@@ -51,33 +51,8 @@ records with independently generated AES-GCM vectors and rejects nonce reuse.
 
 ## Engineering qualification
 
-The engineering review was accepted on 25 December 2026. The accepted native
-revision is [567b67f](https://github.com/QRCS-CORP/SKDP/commit/567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d),
-using QSC revision `9f152147ba5cec62b443753dad9df3e1886da880`.
-The four source-file changes restore the repository license notice without
-changing executable source. The build and public regression sources are unchanged.
+The [public assurance register](../../Assurance/README.md) reconciles the December 25 engineering decision with the completed job logs. The [accepted engineering tree](https://github.com/QRCS-CORP/SKDP/commit/567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d) restored four source notices. The native executable statements, build recipes and regression sources stayed unchanged.
 
-| Evidence | Result |
-|---|---|
-| [Hosted native baseline](https://github.com/QRCS-CORP/SKDP/actions/runs/47919560068) | 9/9 platform/profile jobs passed |
-| [Hosted CodeQL baseline](https://github.com/QRCS-CORP/SKDP/actions/runs/50577741946) | 3/3 profile analyses passed |
-| Local Linux x64 GCC 14.2 regression | 22/22 named tests passed (8 AES256, 7 RCS256, 7 RCS512) |
-| [Hosted repair native qualification](https://github.com/QRCS-CORP/SKDP/actions/runs/51854375785) | 7/9 jobs passed: all Linux and Windows profiles and macOS AES256 |
-| [Hosted repair CodeQL](https://github.com/QRCS-CORP/SKDP/actions/runs/51854375882) | 3/3 analyses completed successfully |
+All nine platform and profile combinations have passing suite evidence. Eight come from the [integration run](https://github.com/QRCS-CORP/SKDP/actions/runs/51882840528). The equivalent [repair job for macOS AES256](https://github.com/QRCS-CORP/SKDP/actions/runs/51854375785/job/160314426377) completes the matrix. Both runs contain cancellations. The [results ledger](../../Assurance/Components/SKDP/Results/README.md) identifies every selected job and the earlier [baseline](https://github.com/QRCS-CORP/SKDP/actions/runs/47919560068).
 
-The two remaining macOS profiles (RCS256 and RCS512) were not acquired by
-hosted runners. Their exact-revision executions remain outstanding. The
-engineering integration was authorized on the verified baseline, current
-regression evidence and unchanged executable source.
-
-The integrated revision was verified against the repair Git tree
-`145bfc0c7d1e17af53e6be4029980afa14b0c227`.
-[Post-integration native qualification](https://github.com/QRCS-CORP/SKDP/actions/runs/51882840528)
-and [post-integration CodeQL](https://github.com/QRCS-CORP/SKDP/actions/runs/51882840456)
-were dispatched automatically on integration. At the closure observation,
-all six Linux and Windows native jobs passed; macOS and CodeQL jobs were
-still outstanding. The linked runs provide their subsequent execution status.
-
-The scope of this review is the public native implementation and regression
-harness. Engineering acceptance does not change the repository distribution
-terms.
+The record tests initialize the client and server traffic states directly. The separate [SKDP public interoperability workflow](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml) starts both roles in separate processes for a complete exchange. It runs only on manual dispatch.

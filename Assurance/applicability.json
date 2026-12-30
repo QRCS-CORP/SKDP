@@ -1,0 +1,1290 @@
+{
+  "standard": "QRCS-PSAAS-1.1, incorporating the hosted v1.0 catalogues and Amendment 01",
+  "status_key": "Pass on TM, DR or SR denotes the stated inspection only. Blocked means insufficient evidence for the full row. Native group references point to test.groups in GH and to the historical named extracts in R01. No row adds to the execution count.",
+  "properties": [
+    {
+      "requirement_id": "TM-01",
+      "property_id": "TM-01",
+      "objective": "Assets: long-term credentials, ephemeral secrets, session keys, plaintext, metadata and persistent state",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Protect provisioning keys, handshake contributions, directional states and data. The 21-byte header and connection identities are public metadata.",
+      "method": "Trust and scope review",
+      "status": "pass",
+      "evidence_ids": [
+        "BASE",
+        "SRC",
+        "SPEC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "TM-02",
+      "property_id": "TM-02",
+      "objective": "Trust boundaries: peers, applications, transport, storage, provisioning, trust anchors and dependencies",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The caller controls buffers, synchronization, provisioning and time. QSC supplies cryptography and blocking socket services. Transport is untrusted.",
+      "method": "Trust and scope review",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "SPEC",
+        "QSC-Entropy",
+        "QSC-Networking"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "TM-03",
+      "property_id": "TM-03",
+      "objective": "Active network attacker: interception, modification, replay, reordering, injection and suppression",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Record order, distinct transcript roles and authentication are in scope. Loss and delay remain transport concerns. Legacy controls have no authentication claim.",
+      "method": "Trust and scope review",
+      "status": "pass",
+      "evidence_ids": [
+        "SPEC",
+        "PAPER",
+        "session_test_token",
+        "session_test_record_auth",
+        "session_test_records"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "TM-04",
+      "property_id": "TM-04",
+      "objective": "Malicious or compromised peer, concurrent sessions and cross-role interactions",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Each endpoint owns a separate mutable state. Authentication identifies the credential scope. Application permissions are external.",
+      "method": "Trust and scope review",
+      "status": "pass",
+      "evidence_ids": [
+        "SPEC",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "TM-05",
+      "property_id": "TM-05",
+      "objective": "Compromise events: long-term, ephemeral, session, directional and stored credential material",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Exposure is scoped to a device, server descendants or the master hierarchy. Erasing exchange state does not imply forward secrecy.",
+      "method": "Trust and scope review",
+      "status": "pass",
+      "evidence_ids": [
+        "PAPER",
+        "SPEC",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "TM-06",
+      "property_id": "TM-06",
+      "objective": "Entropy, endpoint integrity, trusted provisioning and cryptographic assumptions",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Assumes protected issuance, correct time, fresh entropy, trusted endpoints and the selected QSC contracts. External providers require their own assurance.",
+      "method": "Trust and scope review",
+      "status": "pass",
+      "evidence_ids": [
+        "PAPER",
+        "QSC-Entropy",
+        "QSC-SystemUtilities"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "TM-07",
+      "property_id": "TM-07",
+      "objective": "Resource exhaustion, computational asymmetry, malformed input and transport interruption",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Buffer sizes and record work are bounded by profile. Connection scheduling, socket deadlines and resource quotas are caller responsibilities.",
+      "method": "Trust and scope review",
+      "status": "pass",
+      "evidence_ids": [
+        "BASE",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "TM-08",
+      "property_id": "TM-08",
+      "objective": "Recovery, rollback, restart, state divergence, credential revocation and persistence where applicable",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Reinitialize for each attempt and obtain new traffic state on restart. Credential rollback protection, persistent inventories and retirement belong to the provisioner.",
+      "method": "Trust and scope review",
+      "status": "pass",
+      "evidence_ids": [
+        "SPEC",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "TM-09",
+      "property_id": "TM-09",
+      "objective": "Explicit security objectives, excluded capabilities and operational prerequisites",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The objectives are scoped peer confirmation, matching directional data states, transcript binding and ordered records. Availability and post-compromise recovery are excluded.",
+      "method": "Trust and scope review",
+      "status": "pass",
+      "evidence_ids": [
+        "SPEC",
+        "PAPER"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "DR-01",
+      "property_id": "DR-01",
+      "objective": "Primitive and parameter suitability; profile identifiers and algorithm agility",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Compile-time selection binds three wire labels to separate credential labels. No runtime negotiation. The QSC map covers the actual algorithms.",
+      "method": "Specification-to-source inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "BASE",
+        "QSC-AES",
+        "QSC-RCS",
+        "QSC-SHA3"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "DR-02",
+      "property_id": "DR-02",
+      "objective": "Key establishment, identity and role binding, key confirmation and agreement",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Both peers check the public profile and server scope. The client checks the returned challenge digest. Server completion ends at its final write without a seventh message.",
+      "method": "Specification-to-source inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "SPEC",
+        "PAPER"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "DR-03",
+      "property_id": "DR-03",
+      "objective": "KDF inputs, domain separation, context binding and directional key separation",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Credential labels select the hierarchy. Distinct wrapping and traffic labels separate roles. Both secret inputs and the transcript feed both directions.",
+      "method": "Specification-to-source inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "QSC-CSHAKE",
+        "session_test_traffic_binding"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "DR-04",
+      "property_id": "DR-04",
+      "objective": "Transcript completeness, canonical encoding, ordering and authentication",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The digest order is client then server. Each input includes the canonical header. Exchange tags include the header and masked token.",
+      "method": "Specification-to-source inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "QSC-KMAC",
+        "session_test_transcript",
+        "session_test_token"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "DR-05",
+      "property_id": "DR-05",
+      "objective": "Nonce/counter uniqueness, initialization, exhaustion and restart behavior",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Establishment uses sequence 2. First application sequence is 4. AES uses a prefix and LE64 sequence. RCS uses continuous state. The documented maxima match the guards.",
+      "method": "Specification-to-source inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "BASE",
+        "session_test_sequence_limit",
+        "session_test_aes_vectors"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "DR-06",
+      "property_id": "DR-06",
+      "objective": "Credential validation, trust anchors, authorization boundaries and revocation",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The hierarchy uses 4, 12 and 16 byte scopes. Parent validity is checked during derivation and local credential expiration at connection setup. Registry policy is external.",
+      "method": "Specification-to-source inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SPEC",
+        "SRC",
+        "session_test_credentials"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "DR-07",
+      "property_id": "DR-07",
+      "objective": "Ratchet transitions, compromise recovery, synchronization and erasure",
+      "scope": "r04–r06",
+      "applicable": false,
+      "rationale": "Public profiles require a fresh exchange instead of an in-band ratchet.",
+      "method": "Specification-to-source inspection",
+      "status": "not_applicable",
+      "evidence_ids": [
+        "SPEC",
+        "PAPER"
+      ],
+      "reuse_decision": "not_applicable",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "not_applicable"
+    },
+    {
+      "requirement_id": "DR-08",
+      "property_id": "DR-08",
+      "objective": "Freshness, replay protection, downgrade and cross-profile/session confusion",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Both connection frames feed the transcript. The record layer checks the next sequence and requires an absolute UTC difference of at most 60 seconds. No profile fallback.",
+      "method": "Specification-to-source inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "session_test_records",
+        "session_test_token"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "DR-09",
+      "property_id": "DR-09",
+      "objective": "Authentication-before-release, failure atomicity, fail-closed behavior and error leakage",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Token verification precedes recovery. Failed record authentication retires both directions and returns zero length. Peer status is advisory.",
+      "method": "Specification-to-source inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "session_test_token",
+        "session_test_record_auth"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "DR-10",
+      "property_id": "DR-10",
+      "objective": "Composition assumptions, security reductions and correspondence with current specification",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The December analysis gives conditional arguments. Annex B identifies seven matched files. Formal correspondence remains separate.",
+      "method": "Specification-to-source inspection",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SPEC",
+        "BASE"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "A reviewed executable model, reachability and property evidence are absent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "DR-11",
+      "property_id": "DR-11",
+      "objective": "Denial-of-service exposure, amplification and resource bounds",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The size table bounds each frame. The legacy adapter performs blocking exact transfers. Timeouts and availability guarantees are outside this public interface.",
+      "method": "Specification-to-source inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "BASE",
+        "QSC-Networking"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-01",
+      "property_id": "SR-01",
+      "objective": "Input validation, packet bounds, canonical parsing",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Separate header inspection and full-frame decoding. The latter checks exact length and capacity. The handshake reader enforces the expected phase, size and sequence.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "SPEC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-02",
+      "property_id": "SR-02",
+      "objective": "Integer overflow, conversions, shifts and size arithmetic",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Review covered LE conversions, lengths, timestamp bounds, monotonic conversion and sequence ceilings.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "BASE",
+        "session_test_sequence_limit"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-03",
+      "property_id": "SR-03",
+      "objective": "Allocation, ownership, aliasing and lifetime",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "No direct native heap ownership in the reviewed core. I/O callbacks borrow context and packet payloads. Callers provide sufficient disjoint output storage.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "QSC-Utilities"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-04",
+      "property_id": "SR-04",
+      "objective": "Secret initialization, copying, erasure and logging",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Temporary copies, state reset and dispose paths use explicit erase operations. The native core does not log credential bytes. Caller-held records require separate custody.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "QSC-Utilities"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-05",
+      "property_id": "SR-05",
+      "objective": "Entropy acquisition and failure propagation",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The default ACP path propagates failure and clears output. The optional port relies on its own provider contract.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "QSC-Entropy"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-06",
+      "property_id": "SR-06",
+      "objective": "Cryptographic API parameters, return values and domain separation",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Compared QSC key, nonce, associated data, tag and verify semantics against the pinned headers and calls.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "QSC-AES",
+        "QSC-RCS",
+        "QSC-SHA3",
+        "QSC-CSHAKE",
+        "QSC-KMAC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-07",
+      "property_id": "SR-07",
+      "objective": "Authentication ordering and plaintext/state publication",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Compared normal and terminal state publication in both endpoints. The in-memory server rejection fixture also checks output bytes and session flag.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "session_test_record_auth"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-08",
+      "property_id": "SR-08",
+      "objective": "State transitions, counters, replay and failure atomicity",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The drivers transact three request/response pairs. Successful record transforms advance only their direction. Observe the two distinct sequence conventions.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "session_test_records",
+        "session_test_sequence_limit"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-09",
+      "property_id": "SR-09",
+      "objective": "Cleanup, error propagation and cancellation",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Failure cleanup is split between transport wrappers, exchange drivers and state disposal. Caller must stop users before close. No public cancellation protocol.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "QSC-Networking"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-10",
+      "property_id": "SR-10",
+      "objective": "Concurrency, locks, races and deadlocks",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Caller serialization, fresh per-session state and exclusive I/O are explicit obligations. The public core starts no worker thread. No shared-state concurrency guarantee.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "SPEC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-11",
+      "property_id": "SR-11",
+      "objective": "Partial I/O, framing, disconnects and timeout semantics",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Exact I/O adapters compare transferred bytes with requested bytes. Terminal transport failures require a fresh connection. No internal deadline.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "QSC-Networking"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-12",
+      "property_id": "SR-12",
+      "objective": "Secret-dependent branches, accesses and observable errors",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Secret comparisons call QSC verify. Public status codes distinguish outcomes. Functional review provides no compiled timing conclusion.",
+      "method": "Implementation contract inspection",
+      "status": "blocked",
+      "evidence_ids": [
+        "SRC",
+        "QSC-Utilities"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Target-specific empirical, binary and optimization records are unavailable.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "SR-13",
+      "property_id": "SR-13",
+      "objective": "Resource exhaustion and bounded work",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Fixed buffers bound memory per frame. QSC owns the socket implementation. Application admission and time limits are separate.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "SRC",
+        "BASE"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-14",
+      "property_id": "SR-14",
+      "objective": "Platform behavior, ABI and portability",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Compared 33 declarations with definitions and checked flags and platform branches. Hosted CMake evidence covers the logged images only.",
+      "method": "Implementation contract inspection",
+      "status": "pass",
+      "evidence_ids": [
+        "BASE",
+        "SRC",
+        "GH",
+        "session_test_credentials"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
+    },
+    {
+      "requirement_id": "SR-15",
+      "property_id": "SR-15",
+      "objective": "Coding-standard conformity and authorized license notices",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "All 13 baseline C/header files carry the same PREL block. Header and definition documentation and one legacy external symbol require maintenance.",
+      "method": "Implementation contract inspection",
+      "status": "blocked",
+      "evidence_ids": [
+        "SRC",
+        "BASE",
+        "DOC-01"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Resolve the documented source-comment exceptions without changing API or behavior.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-01",
+      "property_id": "AT-01",
+      "objective": "Valid lifecycle and boundary sizes",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Credential fixtures and bidirectional lengths 1024, 1024, 0 and 1 exercise initialized states.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "session_test_credentials",
+        "session_test_records"
+      ],
+      "reuse_decision": "inherited",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Full establishment, transfer and close in separate public processes.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-02",
+      "property_id": "AT-02",
+      "objective": "Truncated, oversized, malformed and noncanonical records",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Complete-frame checks are visible in the decoder. The session suite operates on structures.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Retained complete-frame boundary verdicts.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-03",
+      "property_id": "AT-03",
+      "objective": "Invalid signatures, tags and credentials",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Existing output includes token tag and record header authentication assertions.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "session_test_token",
+        "session_test_record_auth"
+      ],
+      "reuse_decision": "inherited",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "End-to-end credential and confirmation dispositions.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-04",
+      "property_id": "AT-04",
+      "objective": "Unexpected or out-of-order messages",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Handshake readers enforce expected flags and sequences.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Retained phase-order verdicts for the exchange driver.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-05",
+      "property_id": "AT-05",
+      "objective": "Replay and duplicate records",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The fixtures check a token under a different transcript and a repeated data sequence.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "session_test_token",
+        "session_test_records"
+      ],
+      "reuse_decision": "inherited",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Whole-exchange freshness evidence.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-06",
+      "property_id": "AT-06",
+      "objective": "Profile, identity and role mismatch",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Role-specific token and traffic labels are exercised.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "session_test_token",
+        "session_test_traffic_binding"
+      ],
+      "reuse_decision": "inherited",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Public identity and profile agreement verdicts.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-07",
+      "property_id": "AT-07",
+      "objective": "Cross-session messages and independent sessions",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Both direction outputs change with each input.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "session_test_traffic_binding"
+      ],
+      "reuse_decision": "inherited",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Distinct simultaneous or successive session isolation evidence.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-08",
+      "property_id": "AT-08",
+      "objective": "Ratchet interruption and synchronization",
+      "scope": "r04–r06",
+      "applicable": false,
+      "rationale": "There is no in-band ratchet.",
+      "method": "Regression evidence review",
+      "status": "not_applicable",
+      "evidence_ids": [
+        "SPEC"
+      ],
+      "reuse_decision": "not_applicable",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "not_applicable"
+    },
+    {
+      "requirement_id": "AT-09",
+      "property_id": "AT-09",
+      "objective": "Partial I/O, fragmentation, EOF and disconnect",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "QSC transfer evidence has a different scope from the public blocking driver.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "QSC-Networking",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Public endpoint framing and disconnect outcomes.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-10",
+      "property_id": "AT-10",
+      "objective": "Allocation, entropy, thread and transport failures",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Default entropy and I/O paths are applicable. Direct core allocation and worker creation are absent.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "QSC-Entropy",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Provider and transport failure postconditions.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-11",
+      "property_id": "AT-11",
+      "objective": "Concurrent operations, cancellation and destruction",
+      "scope": "r04–r06",
+      "applicable": false,
+      "rationale": "The API requires serialized use and joined users before destruction. Internal concurrent destruction and cancellation are outside its contract.",
+      "method": "Regression evidence review",
+      "status": "not_applicable",
+      "evidence_ids": [
+        "SPEC",
+        "SRC"
+      ],
+      "reuse_decision": "not_applicable",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "not_applicable"
+    },
+    {
+      "requirement_id": "AT-12",
+      "property_id": "AT-12",
+      "objective": "Resource exhaustion and repeated lifecycle",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Repeated records share one initialized session.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "session_test_records"
+      ],
+      "reuse_decision": "inherited",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Repeated connection lifecycle and resource disposition.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-13",
+      "property_id": "AT-13",
+      "objective": "Credential import/export, persistence and rollback",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Serialized derivation fixtures cover server and device records. External storage and rollback policy are excluded.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "session_test_credentials"
+      ],
+      "reuse_decision": "inherited",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Full public credential encoding and decoding round trips.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-14",
+      "property_id": "AT-14",
+      "objective": "Counter exhaustion and restart",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The final permitted transmit and receive values and the upper bound are exercised.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "session_test_sequence_limit",
+        "session_test_aes_vectors"
+      ],
+      "reuse_decision": "inherited",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Fresh-session restart behavior at the endpoint boundary.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "AT-15",
+      "property_id": "AT-15",
+      "objective": "Independent wire fixtures and peer interoperability",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "AES includes independent record fixtures. There is no retained public two-process exchange for these profiles.",
+      "method": "Regression evidence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "session_test_aes_vectors",
+        "SRC"
+      ],
+      "reuse_decision": "inherited",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "Three public profiles on IPv4 and IPv6, plus independent full-wire fixture correspondence.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-01",
+      "property_id": "FP-01",
+      "objective": "Executability and non-vacuity",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "A matching pair reaches both completion events in order.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-02",
+      "property_id": "FP-02",
+      "objective": "Peer authentication",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Each accepted exchange identifies its counterpart in the provisioned scope.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-03",
+      "property_id": "FP-03",
+      "objective": "Mutual authentication",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Client confirmation and server completion are distinct events. Server completion does not assert receipt of the last frame.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-04",
+      "property_id": "FP-04",
+      "objective": "Session-key secrecy",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "The directional key claim depends on fresh contributions and protected derivation credentials.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-05",
+      "property_id": "FP-05",
+      "objective": "Key agreement and consistency",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Client transmit material matches server receive material and conversely.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-06",
+      "property_id": "FP-06",
+      "objective": "Replay resistance",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "A completion belongs to a fresh ordered transcript. Record ordering has separate native evidence.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-07",
+      "property_id": "FP-07",
+      "objective": "Impersonation resistance",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Credential-scoped sender authentication assumes the relevant hierarchy remains secret.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-08",
+      "property_id": "FP-08",
+      "objective": "Active intermediary resistance",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Both completion events bind the same ordered connection frames and contributions.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-09",
+      "property_id": "FP-09",
+      "objective": "Unknown key-share resistance",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Agreement includes the device identifier and its server scope.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-10",
+      "property_id": "FP-10",
+      "objective": "Key-compromise impersonation resistance",
+      "scope": "r04–r06",
+      "applicable": false,
+      "rationale": "No key-compromise impersonation resistance claim for this symmetric credential design.",
+      "method": "Formal correspondence review",
+      "status": "not_applicable",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "not_applicable",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "not_applicable"
+    },
+    {
+      "requirement_id": "FP-11",
+      "property_id": "FP-11",
+      "objective": "Forward secrecy",
+      "scope": "r04–r06",
+      "applicable": false,
+      "rationale": "The public design explicitly excludes forward secrecy after long-term credential exposure.",
+      "method": "Formal correspondence review",
+      "status": "not_applicable",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "not_applicable",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "not_applicable"
+    },
+    {
+      "requirement_id": "FP-12",
+      "property_id": "FP-12",
+      "objective": "Post-compromise security",
+      "scope": "r04–r06",
+      "applicable": false,
+      "rationale": "No post-compromise recovery mechanism is specified.",
+      "method": "Formal correspondence review",
+      "status": "not_applicable",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "not_applicable",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "not_applicable"
+    },
+    {
+      "requirement_id": "FP-13",
+      "property_id": "FP-13",
+      "objective": "Transcript integrity",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Confirmation and token protection bind the canonical ordered hellos.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-14",
+      "property_id": "FP-14",
+      "objective": "Directional key separation",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Direction labels select distinct derivations under the same transcript.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-15",
+      "property_id": "FP-15",
+      "objective": "Ratchet security",
+      "scope": "r04–r06",
+      "applicable": false,
+      "rationale": "There is no ratchet transition.",
+      "method": "Formal correspondence review",
+      "status": "not_applicable",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "not_applicable",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": null,
+      "analytical_disposition": "not_applicable"
+    },
+    {
+      "requirement_id": "FP-16",
+      "property_id": "FP-16",
+      "objective": "State synchronization and transition safety",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Only an ordered exchange produces usable traffic state.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-17",
+      "property_id": "FP-17",
+      "objective": "Downgrade/profile confusion resistance",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Each endpoint completes only in its selected wire profile.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-18",
+      "property_id": "FP-18",
+      "objective": "Cross-session isolation",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Separate exchanges remain bound to their own fresh transcript and contributions.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-19",
+      "property_id": "FP-19",
+      "objective": "Credential compromise boundaries",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Assumptions distinguish device, server and master authority and associated descendant scope.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    },
+    {
+      "requirement_id": "FP-20",
+      "property_id": "FP-20",
+      "objective": "Key/nonce reuse prevention",
+      "scope": "r04–r06",
+      "applicable": true,
+      "rationale": "Fresh direction initialization and subsequent record progression have distinct obligations.",
+      "method": "Formal correspondence review",
+      "status": "blocked",
+      "evidence_ids": [
+        "PAPER",
+        "SRC"
+      ],
+      "reuse_decision": "inspection",
+      "change_impact": "December baseline in BASE",
+      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
+      "analytical_disposition": "pending"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "scope": "Paths are relative to repository root. Retained records and extracts only. The inventory itself is covered by SHA256SUMS. No remote raw log or binary is represented as a bundled file.",
+  "artifacts": [
+    {
+      "artifact_id": "OVERVIEW",
+      "path": "Assurance/README.md",
+      "sha256": "8e5167bc5702b02596c74db25bf607bd21c9f2567d517a7ca65c904d76b8bf69",
+      "bytes": 5974,
+      "media_type": "text/markdown",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "PLAN",
+      "path": "Assurance/campaign.json",
+      "sha256": "86397826cc344f1646f95846dfccd577d15b4c1a6ec0b863ff313f230b21ee9e",
+      "bytes": 17730,
+      "media_type": "application/json",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "CLAIMS",
+      "path": "Assurance/claims.json",
+      "sha256": "f50c55144a6fc421a8821a1c1b725b987425ece7d7828cb35ce19118cde48a96",
+      "bytes": 3098,
+      "media_type": "application/json",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "MATRIX",
+      "path": "Assurance/applicability.json",
+      "sha256": "acc989cdf10ebc6a6f64c7c894f1ae006c822a4e1362671d5e6eb63d3a19bfd1",
+      "bytes": 49087,
+      "media_type": "application/json",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "DEP",
+      "path": "Assurance/dependency-map.json",
+      "sha256": "ee4ae841abe02f926785c6c78522bbce38923e3834deaf0a6ac347b4b4588af2",
+      "bytes": 23586,
+      "media_type": "application/json",
+      "provenance": "Pinned QSC and shared hosted qualification references",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "CORE",
+      "path": "Assurance/Components/SKDP/README.md",
+      "sha256": "fa2c00d28c90b2cb4efc86b65abced4b9a613c094ee075dd7361cd41ed15e2a6",
+      "bytes": 7717,
+      "media_type": "text/markdown",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "BASE",
+      "path": "Assurance/Components/SKDP/Configurations/baseline.json",
+      "sha256": "b210a8e89ccdc8fe0ccaf1064881c07c015c985d23a41c72ef0912721f454d74",
+      "bytes": 10970,
+      "media_type": "application/json",
+      "provenance": "Git objects, retained public archive and December reference editions",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "SRC",
+      "path": "Assurance/Components/SKDP/Analysis/source-review.json",
+      "sha256": "8aeb4806d9cc287c6f6597b623e9990760e71a449bb8b5fd855cdf88f29a049e",
+      "bytes": 52790,
+      "media_type": "application/json",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "FIND",
+      "path": "Assurance/Components/SKDP/Analysis/findings.json",
+      "sha256": "5b1a9cd843cfdc3eee64c9d51a58a5b2cc5f627a31fc120a91fcd88f79db441e",
+      "bytes": 5060,
+      "media_type": "application/json",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "FORMAL",
+      "path": "Assurance/Components/SKDP/Formal/objectives.json",
+      "sha256": "cbee7c3131c64f826f540a2638ba36764b33274be55d6b7442fdc49b6e8b4697",
+      "bytes": 10773,
+      "media_type": "application/json",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "RESULTS",
+      "path": "Assurance/Components/SKDP/Results/README.md",
+      "sha256": "8c5f96e47d6030ea062a240318fb570f314f813d22937575f21fc1edd5a8c02d",
+      "bytes": 4427,
+      "media_type": "text/markdown",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "GH",
+      "path": "Assurance/Components/SKDP/Results/hosted.json",
+      "sha256": "f3a29a860d5fbde031ca5aa9196842b0ebc163beca62111d23979b97ffdb8e7c",
+      "bytes": 56726,
+      "media_type": "application/json",
+      "provenance": "GitHub Actions job metadata and verbatim selected verdict lines",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "R01",
+      "path": "Assurance/Components/SKDP/Results/named.json",
+      "sha256": "eb81cad0ccf0e2d30bc53dfff6415a7b0268ec41f34c9f6455d4c30c2011e39c",
+      "bytes": 4466,
+      "media_type": "application/json",
+      "provenance": "2026-12-06 retained public named result extracts",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "INTEROP",
+      "path": "Assurance/Components/SKDP/Harness/interop.c",
+      "sha256": "3d68a8cc41a1cb1d62e3c326a289b737da89dbb4124b2bde8ea189e9637fb9a2",
+      "bytes": 14880,
+      "media_type": "text/x-c",
+      "provenance": "Approved public manual interoperability harness",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "CAT",
+      "path": "Assurance/index.json",
+      "sha256": "ac54727f9ffc95b248523e84ad8d4a76b820b32e9734dfbe9dd68a21d9f2b3ee",
+      "bytes": 1620,
+      "media_type": "application/json",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "WORKFLOW",
+      "path": ".github/workflows/skdp-interop.yml",
+      "sha256": "fcf308efad30d635e8ea138c6bb8f77f116f12d1c77fa8af4e4fed964f695d96",
+      "bytes": 8408,
+      "media_type": "application/yaml",
+      "provenance": "Manual dispatch only. See PLAN for the source and harness pins.",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "GUIDE",
+      "path": "Source/Tests/README.md",
+      "sha256": "3b441626b736eacc2d9f5905bae33d28fd9d174011e6aed7ab6dbd25e9dc3f93",
+      "bytes": 3736,
+      "media_type": "text/markdown",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "API",
+      "path": "Source/Documentation/API-INDEX.md",
+      "sha256": "271e2f03315082656f3642703b7e57f8306c0b4a2a192495e6826dd7df4e72aa",
+      "bytes": 2360,
+      "media_type": "text/markdown",
+      "provenance": "Internal engineering assessment, 2026-12-29",
+      "retention": "verified"
+    }
+  ]
+}

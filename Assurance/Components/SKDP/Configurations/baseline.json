@@ -1,0 +1,254 @@
+{
+  "protocol": "SKDP",
+  "repository": "https://github.com/QRCS-CORP/SKDP",
+  "commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+  "date": "2026-12-29",
+  "history": [
+    {
+      "commit": "a5d388b7220392eb52c937767e2de9f0ed60f1bd",
+      "tree": "f086d5afdaf8380769d538313046f1bf03fc5b58",
+      "impact": "Prior layout and wire implementation. No carryover of native layout or protocol results."
+    },
+    {
+      "commit": "fe7fd708879451cc78c6fcb833fd873a82ee37be",
+      "tree": "f63cb36a031c303cfbf1f88776e3db328394e0ad",
+      "impact": "Build, CI and repository layout transition. No native source change in this step."
+    },
+    {
+      "commit": "d91d67e00d0e789089f86919194c958c5ae15c7c",
+      "tree": "08ceeecf00a3a4b9431ec7e052c97d94105ee8d8",
+      "impact": "Revised protocol and native state, internal exchange and platform layers, independent session runner. New comparison baseline."
+    },
+    {
+      "commit": "7f9239c75407c47adf7660979ef030e129d834ad",
+      "tree": "a83d86abc4281bce607f3d4b419dfb2d5bfaf22e",
+      "impact": "README badges only. Same build, tests and native source."
+    },
+    {
+      "commit": "567b67f0cef66d1a2fdb5b21519d9aa7cec6e53d",
+      "tree": "145bfc0c7d1e17af53e6be4029980afa14b0c227",
+      "impact": "Four PREL prefixes, API and test documentation, ignore rules and 34 removed project or generated files. Checked the four previous C bodies byte for byte after removing 51 lines. No matching binary assumed."
+    },
+    {
+      "commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+      "tree": "105537726146d217c65587e4e6d21cc5461a3855",
+      "impact": "Test guide only. All technical inputs retain the integration tree versions."
+    }
+  ],
+  "dependency_manifest": "dependency-map.json",
+  "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "profiles": [
+    {
+      "profile": "AES256",
+      "wire": "r04-skdp-aes256-keccak256",
+      "credential": "r01-skdp-aes256-keccak256",
+      "key_bytes": 32,
+      "nonce_bytes": 12,
+      "tag_bytes": 16,
+      "encoded_key_bytes": 56,
+      "hello_body_bytes": 74,
+      "exchange_or_establish_body_bytes": 48,
+      "largest_handshake_frame": 95,
+      "max_data_frame": 1061,
+      "max_sequence": 16777215
+    },
+    {
+      "profile": "RCS256",
+      "wire": "r05-skdp-rcs256-keccak256",
+      "credential": "r02-skdp-rcs256-keccak256",
+      "key_bytes": 32,
+      "nonce_bytes": 32,
+      "tag_bytes": 32,
+      "encoded_key_bytes": 56,
+      "hello_body_bytes": 74,
+      "exchange_or_establish_body_bytes": 64,
+      "largest_handshake_frame": 95,
+      "max_data_frame": 1077,
+      "max_sequence": 4294967294
+    },
+    {
+      "profile": "RCS512",
+      "wire": "r06-skdp-rcs512-keccak512",
+      "credential": "r03-skdp-rcs512-keccak512",
+      "key_bytes": 64,
+      "nonce_bytes": 32,
+      "tag_bytes": 64,
+      "encoded_key_bytes": 88,
+      "hello_body_bytes": 106,
+      "exchange_or_establish_body_bytes": 128,
+      "largest_handshake_frame": 149,
+      "max_data_frame": 1109,
+      "max_sequence": 4294967294
+    }
+  ],
+  "platforms": [
+    "ubuntu-latest",
+    "macos-latest",
+    "windows-latest"
+  ],
+  "compiler_flags": "Release, C11 minimum (MSVC C17). AES256 default. RCS256 adds SKDP_USE_RCS_ENCRYPTION. RCS512 also adds SKDP_PROTOCOL_SEC512. No ISA override in build.yml. No assertion of observed CPU paths.",
+  "source_manifest": [
+    {
+      "path": "Source/SKDP/doxymain.h",
+      "sha256": "02fca2301bbfbd64f93a5df8264607d6828eb2042b83f40f955442131b9b8012",
+      "git_blob": "671cc503cf35364d85ff2f315e88fa23273d1644",
+      "december_6_sha256": "75d3d422cc5a32f217a9d2ecde3fbe88df03abcdfc56a87677c2835aaab8ebeb",
+      "in_spec_annex_b": false,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/SKDP/skdp.c",
+      "sha256": "1f7535d70e21cfed6fb373dd93ae1b54cada1dbea065ff46d225f2fdf8168709",
+      "git_blob": "4a07a813065659c4049838db86023892ef64f841",
+      "december_6_sha256": "ac678a3b07a127f03b68338b97adfdb07ecd9c4ea97c903e4ed7d6130c544426",
+      "in_spec_annex_b": true,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/SKDP/skdp.h",
+      "sha256": "58621445e06cad5b30c84c7eb6432530e24700a3f2637c7338cc6207642b857c",
+      "git_blob": "b857dab9ac8b4bc2b4b27f4eac83a5d3ae28a822",
+      "december_6_sha256": "d65f0086973b5e7150d0950dc3789cad29debb7586bc7dd1b8ac73610d134750",
+      "in_spec_annex_b": true,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/SKDP/skdpclient.c",
+      "sha256": "998029a58c28d0f0827987adb4a9ef0bcb711a71598f53a4c96366012c21a37c",
+      "git_blob": "a56f7c717b9c25882ee29107beef44f4dd17dd65",
+      "december_6_sha256": "ed47c1dc06a2cdff5112d52a9c78139020b3faf8df7967de8dface19fa598ab9",
+      "in_spec_annex_b": true,
+      "december_6_comparison": "function_order"
+    },
+    {
+      "path": "Source/SKDP/skdpclient.h",
+      "sha256": "dafe840bb8343e9e3876d1a97b3ca4622c4e10f8d1105f15bb71e95a94bed9a9",
+      "git_blob": "18456c5a7e486ff8489067308b20d81dfcbd4303",
+      "december_6_sha256": "9006689d809f111003278602fd2ac5d73ea275624f4d8d18909e2de3c048b37e",
+      "in_spec_annex_b": true,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/SKDP/skdpcommon.h",
+      "sha256": "a5ea774b8090b8b1f4d6298434def18d9921a8c1e795b298a6b406ff33706e2e",
+      "git_blob": "c7e5a7a592cf8900a578e2f8a7b333152a834ea6",
+      "december_6_sha256": "0f8d75c74b16e7c80899fd475f32b6d35dab8708206977d1551a98854d36f0bc",
+      "in_spec_annex_b": false,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/SKDP/skdpinternal.h",
+      "sha256": "c263f479a2b287c5d3b31abcc036c72199edc58da7c3aeb229bb15750f435638",
+      "git_blob": "3f2ee62f99913a39fe05980ab86569fedac56a96",
+      "december_6_sha256": "f249827e5fe18d39b72b3f4570c7b72b925c76869b7dcfdfbc9a5a53813d9e06",
+      "in_spec_annex_b": true,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/SKDP/skdpplatform.c",
+      "sha256": "ac871e099430602c04d14201431ded4a6be75f614a8e265be6a5f5277454ec74",
+      "git_blob": "b63d15e5b22df444aed42274290eff3036a2c54c",
+      "december_6_sha256": "e360eaa45d33f80cf54305aee82e33ffd35dfa4b2f919638c4dfb460aa3dd386",
+      "in_spec_annex_b": false,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/SKDP/skdpplatform.h",
+      "sha256": "cfb6f2d6c7218f22f6595d8b1692f0d9da02a47e629837a23d94f397dfcd2002",
+      "git_blob": "7fc6e4d22c85d5c05e967439f6412f76cec9b306",
+      "december_6_sha256": "84d97df0559b85b11b8e361956ada290a9669c2cae1b2e1dc1dba8b1ca488467",
+      "in_spec_annex_b": false,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/SKDP/skdpserver.c",
+      "sha256": "13dd3738b914c51f39edded9643d52ea743c53c13ed5070beb0ef4890725fb4e",
+      "git_blob": "66aeb616f71f10b2912cb9e5bd1a491eb27848c5",
+      "december_6_sha256": "1521b7a7948125ed02083ddeeffc3fc68e84601aa2a5a95621d8f05f0d5fa94d",
+      "in_spec_annex_b": true,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/SKDP/skdpserver.h",
+      "sha256": "401867cb9fb63ac1dc6e96372c99f792b72125b4f49e316a7a65d0cd6b67cca9",
+      "git_blob": "9b36b617f801317fb9e010a9c86fb0b84002c25d",
+      "december_6_sha256": "b166333fd76544b0ca920386fc4558f80d1a5ebf82d938b64eb5c22873f9e071",
+      "in_spec_annex_b": true,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/Tests/skdpsessiontest.c",
+      "sha256": "4a3d39f534ad0aa4b02aabf28632d1b0a001afdde3b316e9c8e136fbd26337e9",
+      "git_blob": "de32969224e4749330a325f855c28854b2549b9d",
+      "december_6_sha256": "f67b60623129f59fb49ec92c5189208021c1d8a165593c29fc06aa704291c66e",
+      "in_spec_annex_b": false,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "Source/Tests/skdptestconsole.h",
+      "sha256": "c842c6f0c53453d1f8d8ae66bff19777842611000c55845ff10e080db5396bf4",
+      "git_blob": "a5bdd300981e8ae9fab3a064a218cc21808f985d",
+      "december_6_sha256": "16997df664ef157d92776b2139a38fd3f21e682c4702b0320cff949ac98e2a61",
+      "in_spec_annex_b": false,
+      "december_6_comparison": "same_tokens"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "63e66d3fcf8adfd56b8294352699e240df8056353c92eb282cb5d3e386d808e0",
+      "git_blob": "aa4ea2bd6dc9f15edb442ec55910da06440a2563"
+    },
+    {
+      "path": "cmake/QSCDependency.cmake",
+      "sha256": "c7ac6329aec4cb8599f5842d6839c16a23fe09d015db73d3d28d86f2c44ac8b3",
+      "git_blob": "33bda8ee6a7196eb18a9a8c9fd42d912a05ad1f7"
+    },
+    {
+      "path": "Source/SKDP.sln",
+      "sha256": "0d787c34da494ecb451e2738db278cb4f0721ad4b7fd19399452fcbdd5a71b2d",
+      "git_blob": "ce19da0260195fa546352e29bf9e5fd16e61c981"
+    },
+    {
+      "path": "Source/SKDP/SKDP.vcxproj",
+      "sha256": "c7fcfaeae15a0f33e71aba6bd24e792ba388d90c72b0c4be3de16411932ee62b",
+      "git_blob": "e3c65f562df21fcdcffdc8a97879a5dce719d121"
+    },
+    {
+      "path": "Source/Tests/SKDP.Session.Tests.vcxproj",
+      "sha256": "3297b795e8a5f8632d6d14787a071a1079f61cad8080bce598a9880ceef21e5b",
+      "git_blob": "fe4c709a1877a8d4cfc16fd478b9923284491c7f"
+    },
+    {
+      "path": ".github/workflows/build.yml",
+      "sha256": "bc41190abeae28e1da4aa0d5dccc053360a9e1e7aa6d5b93ad7b92d2a85eb133",
+      "git_blob": "a6070bce0c74fda98c085e12abdaa4cf687cd62e"
+    },
+    {
+      "path": ".github/workflows/codeql-analysis.yml",
+      "sha256": "72d6bda9f161979abd70a563c694c02652cbd15d3f2b3f4f4c353e3639785cec",
+      "git_blob": "96d8f140723b80a893a121451350440dec65343e"
+    },
+    {
+      "path": "Source/Doxyfile",
+      "sha256": "72a90b95c5e489551ae7d07ba1c849060588bc530a53dff7dab8d4b818e01242",
+      "git_blob": "72295a27fe1cf135335f372f07eceee06164633d"
+    }
+  ],
+  "comparison": "SHA-256 of Git blobs as checked out with LF. Compare retained R01 files after removing comments and normalizing token spacing. Compare each function and residual file tokens separately where function order changed. This is source correspondence only.",
+  "source_notice_sha256": "e0f50703edc71b7c6201277cae1ccbb4d06f33ab14e2dc21c6e5ce2906160b17",
+  "notice_scope": "First block through closing */ in all 13 C and header files at baseline.",
+  "r01_archive_sha256": "b05b269f4e78efeb7a370caff59dc223f57d1c7ef05ced74d1d0ce82dbe0988b",
+  "reference_editions": [
+    {
+      "name": "QRCS-SKDP-TS",
+      "edition": "2026-12-05",
+      "sha256": "6d18c239ae22e9c22e4935e4ceb94b6f3260ef8db92de1669d02d52da82705f7",
+      "scope": "Sections 5–8 and Annex B. Seven historical source digests independently matched."
+    },
+    {
+      "name": "The Design and Formal Analysis of the Symmetric Key Distribution Protocol",
+      "edition": "2026-12-05",
+      "sha256": "5e7e2fd62131573755862d6ae14b9fc3171fdd39a08f3d33a32048be22bdada4",
+      "scope": "Sections 2, 3, 5–7 and 10. Conditional design argument."
+    }
+  ]
+}

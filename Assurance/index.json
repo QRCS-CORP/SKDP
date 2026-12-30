@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1",
+  "protocol": "SKDP",
+  "scope": "Public native profiles r04, r05 and r06",
+  "campaign_id": "SKDP-PA",
+  "standard": "QRCS-PSAAS-1.1",
+  "date": "2026-12-29",
+  "source_commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+  "registers": {
+    "OVERVIEW": "README.md",
+    "PLAN": "campaign.json",
+    "CLAIMS": "claims.json",
+    "MATRIX": "applicability.json",
+    "DEP": "dependency-map.json",
+    "CORE": "Components/SKDP/README.md",
+    "BASE": "Components/SKDP/Configurations/baseline.json",
+    "SRC": "Components/SKDP/Analysis/source-review.json",
+    "FIND": "Components/SKDP/Analysis/findings.json",
+    "FORMAL": "Components/SKDP/Formal/objectives.json",
+    "RESULTS": "Components/SKDP/Results/README.md",
+    "GH": "Components/SKDP/Results/hosted.json",
+    "R01": "Components/SKDP/Results/named.json",
+    "INTEROP": "Components/SKDP/Harness/interop.c",
+    "ART": "artifacts.json",
+    "INTEGRITY": "SHA256SUMS"
+  },
+  "aliases": {
+    "SPEC": "BASE.reference_editions[0]",
+    "PAPER": "BASE.reference_editions[1]",
+    "PA-00": "DEP.hosted_controls"
+  },
+  "lookup": {
+    "GH-<job_id>": "GH.runs[].jobs[].id",
+    "session_test_*": "GH.test.groups[].test_id",
+    "QSC-*": "DEP.properties[].id",
+    "H-*": "DEP.hosted_controls.controls[].id",
+    "DOC-* or EVD-*": "FIND.findings[].finding_id",
+    "TM-*, DR-*, SR-*, AT-* and FP-*": "MATRIX.properties[].property_id",
+    "IO-*": "PLAN.execution_manifest.jobs[].job_id"
+  },
+  "paths": "Register paths are relative to Assurance. Baseline and workflow paths are repository-relative. Line ranges refer to source_commit."
+}

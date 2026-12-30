@@ -1,0 +1,616 @@
+{
+  "schema_version": "1.1",
+  "component": "SKDP",
+  "source_commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+  "dependency": "QSC",
+  "qsc_revision": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "qsc_source_tree": "4809f8b0b964c7618ec392e9144fbffd6b04d1d5",
+  "source_root": "https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC",
+  "selection": [
+    ".github/workflows/build.yml",
+    ".github/workflows/codeql-analysis.yml",
+    "cmake/QSCDependency.cmake"
+  ],
+  "catalogue": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/index.json",
+  "qualification_status": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/qualification-status.json",
+  "scope": "Release workflows pin the QSC checkout. External prebuilt libraries, custom platform services and alternate build flags require separate correspondence. Only protocol calls and their relevant provider dependencies enter this register.",
+  "method": "Compare Git blob IDs under Source/QSC at the pin and the listed revisions. Each comparison lists only the mismatches in its checked subset under different. Compare primary SHA-256 values for the named units against exact Git file bytes. Retain individual QSC outcomes at their original configurations. No QSC or control result adds to the SKDP execution count.",
+  "source_comparisons": [
+    {
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "files_checked": [
+        "intutils.c",
+        "intutils.h",
+        "memutils.c",
+        "memutils.h",
+        "qsccommon.h",
+        "rcs.c",
+        "rcs.h",
+        "sha3.c",
+        "sha3.h"
+      ],
+      "different": {}
+    },
+    {
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "files_checked": [
+        "acp.c",
+        "acp.h",
+        "csp.c",
+        "csp.h",
+        "intutils.c",
+        "intutils.h",
+        "ipinfo.c",
+        "ipinfo.h",
+        "memutils.c",
+        "memutils.h",
+        "qsccommon.h",
+        "rdp.c",
+        "rdp.h",
+        "socket.c",
+        "socket.h",
+        "socketbase.c",
+        "socketbase.h",
+        "socketclient.c",
+        "socketclient.h",
+        "socketserver.c",
+        "socketserver.h",
+        "sysutils.c",
+        "sysutils.h",
+        "timestamp.c",
+        "timestamp.h"
+      ],
+      "different": {
+        "socketclient.c": {
+          "pin": "8d2cb431917a4e745b1078d2221911a4dfd45c54",
+          "comparison": "b4bc8a7c3ce9b5bcdb87e230d1c92d868157aba4"
+        },
+        "socketclient.h": {
+          "pin": "8789b4166b1c583fc938722e4434ce2cd85b6324",
+          "comparison": "19cc5ec7815db38f49cb121be10954de5e0069e8"
+        }
+      }
+    },
+    {
+      "source_commit": "59c71450e00eb0d336fd5fe373176447df57e377",
+      "files_checked": [
+        "aes.c",
+        "aes.h",
+        "intutils.c",
+        "intutils.h",
+        "memutils.c",
+        "memutils.h",
+        "qsccommon.h"
+      ],
+      "different": {
+        "aes.c": {
+          "pin": "b4ab4997aa51240ac2169d8a9b29c33112ebb77d",
+          "comparison": "5fb63da07d6369f0a9bbf5b80d242cbdcbc57bf4"
+        }
+      }
+    },
+    {
+      "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+      "files_checked": [
+        "intutils.c",
+        "intutils.h",
+        "memutils.c",
+        "memutils.h",
+        "qsccommon.h",
+        "sha3.c",
+        "sha3.h"
+      ],
+      "different": {}
+    },
+    {
+      "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+      "files_checked": [
+        "intutils.c",
+        "intutils.h",
+        "memutils.c",
+        "memutils.h",
+        "qsccommon.h",
+        "sha3.c",
+        "sha3.h"
+      ],
+      "different": {}
+    }
+  ],
+  "properties": [
+    {
+      "id": "QSC-AES",
+      "profiles": [
+        "r04"
+      ],
+      "property_ids": [
+        "DR-01",
+        "DR-05",
+        "SR-06",
+        "SR-07"
+      ],
+      "interface": "AES-256-GCM uses a 32-byte key, 12-byte nonce, 21-byte associated header and 16-byte tag. Transform takes the payload length excluding the tag.",
+      "qsc_contract": "aes.h 898–961 and aes.c 5173–5211, 5283–5292",
+      "skdp_calls": "skdpinternal.h 302–345",
+      "inheritance": "partial",
+      "campaign": "QSA-03",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "results": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/AES/Results/results.json",
+      "evidence": {
+        "run_id": 48461717546,
+        "artifact_id": 16361454165,
+        "primary": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/AES/Results/Primary/16361454165/qsa-aes-functional/results.json",
+        "test_ids": [
+          "QSC-AES-FUNC-012"
+        ],
+        "observed": "pass",
+        "environment": "Linux x86-64, GCC 14.2.0 scalar, release and ASan/UBSan",
+        "source_sha256_matched": [
+          "aes.c",
+          "intutils.c",
+          "memutils.c",
+          "sha3.c"
+        ]
+      },
+      "limit": "Historical GCM reference only. The implementation accepts 12 bytes as specified in the variable-length note. The same header also mentions 16 bytes. Later QSC qualification at 59c71450 uses a different aes.c."
+    },
+    {
+      "id": "QSC-RCS",
+      "profiles": [
+        "r05",
+        "r06"
+      ],
+      "property_ids": [
+        "DR-01",
+        "DR-05",
+        "SR-06",
+        "SR-07"
+      ],
+      "interface": "Authenticated RCS uses 32 or 64 bytes for both key and tag, a 32-byte nonce and a per-direction chain. The header precedes each transform.",
+      "qsc_contract": "rcs.h 123–182, 242–304",
+      "skdp_calls": "skdpinternal.h 261–315",
+      "inheritance": "partial",
+      "campaign": "QSA-04",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "results": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/RCS/Results/results.json",
+      "evidence": {
+        "run_id": 48855734450,
+        "artifact_id": 16561275625,
+        "primary": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/RCS/Results/Executions/16561275625/results.json",
+        "test_ids": [
+          "QSA-RCS-FUNC-001",
+          "QSA-RCS-FUNC-002",
+          "QSA-RCS-FUNC-003",
+          "QSA-RCS-STATE-001",
+          "QSA-RCS-STATE-002"
+        ],
+        "observed": "pass",
+        "environment": "Linux x86-64, GCC scalar, default rounds, release and sanitizer",
+        "source_sha256_matched": [
+          "intrinsics.h",
+          "intutils.c",
+          "intutils.h",
+          "memutils.c",
+          "memutils.h",
+          "qsccommon.h",
+          "rcs.c",
+          "rcs.h",
+          "sha3.c",
+          "sha3.h"
+        ],
+        "original_status": "executed_review_pending"
+      },
+      "limit": "Source correspondence supports selected implementation results at default rounds. Broader QSC acceptance and SKDP session composition remain separate."
+    },
+    {
+      "id": "QSC-SHA3",
+      "profiles": [
+        "r04",
+        "r05",
+        "r06"
+      ],
+      "property_ids": [
+        "DR-04",
+        "SR-06"
+      ],
+      "interface": "Incremental SHA3-256 and SHA3-512 hash the serialized hellos and the ordered transcript.",
+      "qsc_contract": "sha3.h 182–197, 477–487",
+      "skdp_calls": "skdpinternal.h 144–173",
+      "inheritance": "partial",
+      "campaign": "QSA-01",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "results": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SHA3/Results/results.json",
+      "evidence": {
+        "run_id": 48189843907,
+        "artifact_id": 16232081253,
+        "primary": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/results.json",
+        "test_ids": [
+          "QSC-SHA3-FUNC-006",
+          "QSC-SHA3-FUNC-007"
+        ],
+        "observed": "pass",
+        "environment": "Linux x86-64, GCC 14.2.0 scalar, release and ASan/UBSan",
+        "source_sha256_matched": [
+          "intutils.c",
+          "memutils.c",
+          "sha3.c"
+        ]
+      },
+      "limit": "The 136-byte and 72-byte rates produce 32-byte and 64-byte outputs. SKDP determines framing and order."
+    },
+    {
+      "id": "QSC-CSHAKE",
+      "profiles": [
+        "r04",
+        "r05",
+        "r06"
+      ],
+      "property_ids": [
+        "DR-03",
+        "SR-06"
+      ],
+      "interface": "Credential derivation uses one squeeze block. Domain and customization fields also enter the one-shot token and traffic expansions.",
+      "qsc_contract": "sha3.h 598–674",
+      "skdp_calls": "skdp.c 245–249, 277–281 and skdpinternal.h 185–192, 356–372",
+      "inheritance": "partial",
+      "campaign": "QSA-01",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "results": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/CSHAKE/Results/results.json",
+      "evidence": {
+        "run_id": 48238516033,
+        "artifact_id": 16252837627,
+        "primary": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/results.json",
+        "test_ids": [
+          "QSC-CSHAKE-FUNC-004",
+          "QSC-CSHAKE-FUNC-005",
+          "QSC-CSHAKE-FUNC-007",
+          "QSC-CSHAKE-FUNC-008"
+        ],
+        "observed": "pass",
+        "environment": "Linux x86-64, GCC 14.2.0 scalar, release and ASan/UBSan",
+        "source_sha256_matched": [
+          "intutils.c",
+          "memutils.c",
+          "sha3.c"
+        ]
+      },
+      "limit": "Includes the QSC 512 extension. Role and label selection remain SKDP responsibilities."
+    },
+    {
+      "id": "QSC-KMAC",
+      "profiles": [
+        "r04",
+        "r05",
+        "r06"
+      ],
+      "property_ids": [
+        "DR-04",
+        "DR-09",
+        "SR-06",
+        "SR-07"
+      ],
+      "interface": "KMAC covers the serialized header and wrapped token with transcript customization. Token tags have 16, 32 or 64 bytes by profile.",
+      "qsc_contract": "sha3.h 786–838",
+      "skdp_calls": "skdpinternal.h 205–255",
+      "inheritance": "partial",
+      "campaign": "QSA-01",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "results": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/KMAC/Results/results.json",
+      "evidence": {
+        "run_id": 48250534775,
+        "artifact_id": 16258364340,
+        "primary": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/results.json",
+        "test_ids": [
+          "QSC-KMAC-FUNC-009",
+          "QSC-KMAC-FUNC-011",
+          "QSC-KMAC-FUNC-015",
+          "QSC-KMAC-FUNC-017"
+        ],
+        "observed": "pass",
+        "environment": "Linux x86-64, GCC 14.2.0 scalar, release and ASan/UBSan",
+        "source_sha256_matched": [
+          "intutils.c",
+          "memutils.c",
+          "sha3.c"
+        ]
+      },
+      "limit": "Includes the QSC 512 extension. Protocol acceptance and output release are distinct properties."
+    },
+    {
+      "id": "QSC-Entropy",
+      "profiles": [
+        "r04",
+        "r05",
+        "r06"
+      ],
+      "property_ids": [
+        "TM-06",
+        "SR-05",
+        "AT-10"
+      ],
+      "interface": "The default entropy callback requests 32 or 64 bytes from ACP for protocol use. ACP returns a boolean and uses CSP with optional hardware support. SKDP erases the buffer on failure.",
+      "qsc_contract": "acp.h 122–138 and acp.c 137–181",
+      "skdp_calls": "skdpplatform.c 69–90",
+      "inheritance": "partial",
+      "campaign": "QSA-06A/B",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Entropy/Results/results.json",
+      "evidence": {
+        "run_id": 49419778805,
+        "job_id": 152117281037,
+        "artifact_id": 16823066754,
+        "environment": "Linux x86-64, GCC 14.2.0 scalar, release",
+        "observed": {
+          "QSA-ENTROPY-FUNC-001": "pass",
+          "QSA-ENTROPY-FUNC-002": "pass",
+          "QSA-ENTROPY-FUNC-005": "unavailable"
+        }
+      },
+      "limit": "Only the default service is covered. The selected scalar record marks RDP unavailable. Actual entropy quality and custom service behavior are outside this evidence."
+    },
+    {
+      "id": "QSC-Utilities",
+      "profiles": [
+        "r04",
+        "r05",
+        "r06"
+      ],
+      "property_ids": [
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-12"
+      ],
+      "interface": "Integer encoding and comparison, copying, clearing and erasure. Verify returns zero for equal bytes. Copy takes destination first.",
+      "qsc_contract": "intutils.h 152–164, 659–668 and memutils.h 279–285, 388–394",
+      "skdp_calls": "skdp.c, skdpinternal.h, skdpclient.c, skdpserver.c and skdpplatform.c",
+      "inheritance": "partial",
+      "campaign": "QSA-13A",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Utilities/Results/results.json",
+      "evidence": {
+        "test_registers": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Utilities/Results/README.md",
+        "selected_records": [
+          {
+            "test_id": "QSA-13A-integer_encoding",
+            "run_id": 49433119454,
+            "artifact_id": 16830282879,
+            "observed": "PASS",
+            "profile": "QSA-13A-ubuntu-24.04-clang-BASELINE-native"
+          },
+          {
+            "test_id": "QSA-13A-integer_verify_select",
+            "run_id": 49433119454,
+            "artifact_id": 16830282879,
+            "observed": "PASS",
+            "profile": "QSA-13A-ubuntu-24.04-clang-BASELINE-native"
+          },
+          {
+            "test_id": "QSA-13A-memory_copy_bounds",
+            "run_id": 49433119454,
+            "artifact_id": 16830282879,
+            "observed": "PASS",
+            "profile": "QSA-13A-ubuntu-24.04-clang-BASELINE-native"
+          }
+        ],
+        "fixture": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Utilities/Harness/foundation_test.c"
+      },
+      "limit": "Selected utility contracts only. No compiled SKDP timing, erasure or overlapping-buffer guarantee follows."
+    },
+    {
+      "id": "QSC-SystemUtilities",
+      "profiles": [
+        "r04",
+        "r05",
+        "r06"
+      ],
+      "property_ids": [
+        "TM-06",
+        "DR-08",
+        "SR-14"
+      ],
+      "interface": "The UTC adapter reads epoch seconds and maps UINT64_MAX to zero. Monotonic time is implemented by SKDP or its custom port.",
+      "qsc_contract": "timestamp.h 157–162 and timestamp.c 388–402",
+      "skdp_calls": "skdpplatform.c 92–161",
+      "inheritance": "partial",
+      "campaign": "QSA-13B",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/results.json",
+      "evidence": {
+        "test_registers": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/README.md",
+        "selected_records": [
+          {
+            "test_id": "QSA-13B-S04",
+            "run_id": 49455789393,
+            "artifact_id": 16839219905,
+            "observed": "PASS",
+            "profile": "QSA-13B-supplemental-ubuntu-24.04-clang-BASELINE-native"
+          }
+        ],
+        "fixture": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Supplemental/supplemental.c"
+      },
+      "limit": "QSA-13B-S04 observes a positive value in the default service. The pinned provider returns zero on time failure. Failure and continuity behavior remain inspection-only."
+    },
+    {
+      "id": "QSC-Networking",
+      "profiles": [
+        "r04",
+        "r05",
+        "r06"
+      ],
+      "property_ids": [
+        "SR-09",
+        "SR-11",
+        "AT-09",
+        "AT-15"
+      ],
+      "interface": "Direct IPv4 and IPv6 setup and synchronous socket I/O. Successful exact transfers require the returned byte count to equal the requested length.",
+      "qsc_contract": "socketbase.h 501–510, 615–624 and socketclient.c 87–149",
+      "skdp_calls": "skdpclient.c 510–546, skdpserver.c 560–602 and skdpinternal.h 124–138, 453–489",
+      "inheritance": "partial",
+      "campaign": "QSA-14B",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/results.json",
+      "evidence": {
+        "test_registers": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/README.md",
+        "selected_records": [
+          {
+            "test_id": "QSA-14B-IPV4",
+            "run_id": 49433130440,
+            "artifact_id": 16829907242,
+            "observed": "PASS",
+            "profile": "QSA-14B-ubuntu-24.04-gcc-BASELINE-native"
+          },
+          {
+            "test_id": "QSA-14B-IPV6",
+            "run_id": 49433130440,
+            "artifact_id": 16829907242,
+            "observed": "PASS",
+            "profile": "QSA-14B-ubuntu-24.04-gcc-BASELINE-native"
+          },
+          {
+            "test_id": "QSA-14B-transport",
+            "run_id": 49456864137,
+            "artifact_id": 16841775088,
+            "observed": "Passed",
+            "profile": "QSA-14B-transport-ubuntu-24.04-gcc-BASELINE-native"
+          },
+          {
+            "test_id": "QSA-14B-S01",
+            "run_id": 49456340494,
+            "artifact_id": 16840855596,
+            "observed": "PASS",
+            "profile": "QSA-14B-supplemental-ubuntu-24.04-clang-BASELINE-native"
+          }
+        ],
+        "fixture": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Supplemental/supplemental.c"
+      },
+      "limit": "The two socketclient files differ. The direct connect and initialization definitions and declarations match. Changes to host-name connection do not enter these calls. S01 uses send_all and timed receive. It provides no receive_all or independent SKDP exchange verdict."
+    }
+  ],
+  "hosted_controls": {
+    "id": "PA-00",
+    "repository": "QRCS-CORP/DKTP",
+    "revision": "f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae",
+    "overview": "https://github.com/QRCS-CORP/DKTP/blob/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Assurance/Toolchain/README.md",
+    "register": "https://github.com/QRCS-CORP/DKTP/blob/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Assurance/Toolchain/hosted-evidence.json",
+    "verification": "https://github.com/QRCS-CORP/DKTP/blob/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Assurance/Toolchain/archive-verification.json",
+    "shared_register": "https://github.com/QRCS-CORP/DKTP/blob/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Assurance/campaign.json",
+    "archive_checks": {
+      "sha256_matches": 26,
+      "zip_integrity": 26
+    },
+    "scope": "Shared infrastructure at the listed capability and version only. External SATP and HKDS controls follow the DKTP register and were not downloaded again. Configuration correspondence is required for reuse.",
+    "controls": [
+      {
+        "id": "H-01",
+        "inheritance": "partial",
+        "artifacts": [
+          17736654492,
+          17737792552,
+          17735969860
+        ],
+        "scope": "Native CTest capability on Ubuntu 24.04, Windows 2022 and macOS 15."
+      },
+      {
+        "id": "H-02",
+        "inheritance": "partial",
+        "artifacts": [
+          17740111716,
+          17739546505,
+          17738693250
+        ],
+        "scope": "Address, undefined behavior and leak detector controls at the recorded tool versions."
+      },
+      {
+        "id": "H-03",
+        "inheritance": "partial",
+        "artifacts": [
+          17739907195
+        ],
+        "scope": "Clang 18.1.3 on Ubuntu 24.04 x86-64 with the SATP clean control.",
+        "shared_job": "https://github.com/QRCS-CORP/SATP/actions/runs/52162003615/job/161296927006"
+      },
+      {
+        "id": "H-04",
+        "inheritance": "partial",
+        "artifacts": [
+          17739257916,
+          17744985192
+        ],
+        "scope": "Clang 18.1.3 and CodeQL 2.27.7 C/C++ detection controls. Check actual analysis versions separately.",
+        "shared_job": "https://github.com/QRCS-CORP/SATP/actions/runs/52162003615/job/161296927011"
+      },
+      {
+        "id": "H-05",
+        "inheritance": "partial",
+        "artifacts": [
+          17739576541
+        ],
+        "scope": "Clang and LLVM 18 coverage fixtures only."
+      },
+      {
+        "id": "H-06",
+        "inheritance": "partial",
+        "artifacts": [
+          17740235184
+        ],
+        "scope": "Seeded libFuzzer control only."
+      },
+      {
+        "id": "H-07",
+        "inheritance": "partial",
+        "artifacts": [
+          17740611889
+        ],
+        "scope": "CBMC 6.6.0 backed by a shared HKDS control.",
+        "shared_job": "https://github.com/QRCS-CORP/HKDS/actions/runs/52167139929/job/161313452304"
+      },
+      {
+        "id": "H-08",
+        "inheritance": "partial",
+        "artifacts": [
+          17799801787
+        ],
+        "scope": "Use the HKDS six-trial record for its GCC 13.3.0 and dudect configuration. Original DKTP observations retain their own scope.",
+        "shared_job": "https://github.com/QRCS-CORP/HKDS/actions/runs/52167139929/job/161313451923"
+      },
+      {
+        "id": "H-09",
+        "inheritance": "unresolved",
+        "artifacts": [
+          17799679433
+        ],
+        "scope": "BINSEC 0.11.3 ELF32 fixture. The selected solver backend is unconfirmed. Withhold configuration-specific credit."
+      },
+      {
+        "id": "H-10",
+        "inheritance": "partial",
+        "artifacts": [],
+        "scope": "Supported SATP Tamarin 1.12.0 and Maude 3.5.1 synthetic control only.",
+        "shared_job": "https://github.com/QRCS-CORP/SATP/actions/runs/52162003615/job/161296927025"
+      },
+      {
+        "id": "H-11",
+        "inheritance": "not_applicable",
+        "artifacts": [],
+        "scope": "ProVerif was unselected in the shared register."
+      },
+      {
+        "id": "H-12",
+        "inheritance": "partial",
+        "artifacts": [
+          17737521776
+        ],
+        "scope": "Capabilities of the recorded Ubuntu x86-64 inventory job only."
+      },
+      {
+        "id": "H-13",
+        "inheritance": "full",
+        "artifacts": [
+          17744035144
+        ],
+        "scope": "Original pipeline record plus independent verification of all 26 archived ZIPs against both DKTP registers."
+      }
+    ]
+  }
+}

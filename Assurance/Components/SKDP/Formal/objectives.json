@@ -1,0 +1,279 @@
+{
+  "scope": "Formal obligations mapped to the 5 December paper and implementation. No executable model or proof artifact recovered. The not_run status concerns this review. Record processing is distinguished from key exchange.",
+  "objectives": [
+    {
+      "lemma_id": null,
+      "property_id": "FP-01",
+      "statement": "A matching pair reaches both completion events in order.",
+      "analysis_section": "§7.1",
+      "source_mapping": {
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:348-456",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-02",
+      "statement": "Each accepted exchange identifies its counterpart in the provisioned scope.",
+      "analysis_section": "§7.2",
+      "source_mapping": {
+        "server_exchange_response": "Source/SKDP/skdpserver.c:181-237",
+        "client_establish_request": "Source/SKDP/skdpclient.c:205-253"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-03",
+      "statement": "Client confirmation and server completion are distinct events. Server completion does not assert receipt of the last frame.",
+      "analysis_section": "§7.5",
+      "source_mapping": {
+        "client_establish_verify": "Source/SKDP/skdpclient.c:260-315",
+        "server_establish_response": "Source/SKDP/skdpserver.c:245-309",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-04",
+      "statement": "The directional key claim depends on fresh contributions and protected derivation credentials.",
+      "analysis_section": "§§7.3–7.4",
+      "source_mapping": {
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256",
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-05",
+      "statement": "Client transmit material matches server receive material and conversely.",
+      "analysis_section": "§7.1",
+      "source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-06",
+      "statement": "A completion belongs to a fresh ordered transcript. Record ordering has separate native evidence.",
+      "analysis_section": "§7.6",
+      "source_mapping": {
+        "skdp_transcript_hash": "Source/SKDP/skdpinternal.h:162-173",
+        "skdp_receive_exchange_io": "Source/SKDP/skdpinternal.h:386-426"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-07",
+      "statement": "Credential-scoped sender authentication assumes the relevant hierarchy remains secret.",
+      "analysis_section": "§§7.2, 7.5",
+      "source_mapping": {
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-08",
+      "statement": "Both completion events bind the same ordered connection frames and contributions.",
+      "analysis_section": "§§7.1–7.5",
+      "source_mapping": {
+        "skdp_hello_hash": "Source/SKDP/skdpinternal.h:144-155",
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-09",
+      "statement": "Agreement includes the device identifier and its server scope.",
+      "analysis_section": "§§2.5–2.6",
+      "source_mapping": {
+        "server_connect_response": "Source/SKDP/skdpserver.c:108-173",
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:348-456"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-10",
+      "statement": "No key-compromise impersonation resistance claim for this symmetric credential design.",
+      "analysis_section": "§7.8",
+      "source_mapping": {
+        "skdp_generate_device_key": "Source/SKDP/skdp.c:264-294"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_applicable",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-11",
+      "statement": "The public design explicitly excludes forward secrecy after long-term credential exposure.",
+      "analysis_section": "§7.8",
+      "source_mapping": {
+        "skdp_generate_server_key": "Source/SKDP/skdp.c:232-262"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_applicable",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-12",
+      "statement": "No post-compromise recovery mechanism is specified.",
+      "analysis_section": "§2.11",
+      "source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_applicable",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-13",
+      "statement": "Confirmation and token protection bind the canonical ordered hellos.",
+      "analysis_section": "§7.2",
+      "source_mapping": {
+        "skdp_hello_hash": "Source/SKDP/skdpinternal.h:144-155",
+        "skdp_transcript_hash": "Source/SKDP/skdpinternal.h:162-173",
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-14",
+      "statement": "Direction labels select distinct derivations under the same transcript.",
+      "analysis_section": "§2.8",
+      "source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-15",
+      "statement": "There is no ratchet transition.",
+      "analysis_section": "§2.11",
+      "source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_applicable",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-16",
+      "statement": "Only an ordered exchange produces usable traffic state.",
+      "analysis_section": "§§2.9–2.10",
+      "source_mapping": {
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:348-456",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-17",
+      "statement": "Each endpoint completes only in its selected wire profile.",
+      "analysis_section": "§2.2",
+      "source_mapping": {
+        "server_connect_response": "Source/SKDP/skdpserver.c:108-173",
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:348-456"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-18",
+      "statement": "Separate exchanges remain bound to their own fresh transcript and contributions.",
+      "analysis_section": "§§2.6–2.8",
+      "source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-19",
+      "statement": "Assumptions distinguish device, server and master authority and associated descendant scope.",
+      "analysis_section": "§§2.1, 7.8",
+      "source_mapping": {
+        "skdp_generate_server_key": "Source/SKDP/skdp.c:232-262",
+        "skdp_generate_device_key": "Source/SKDP/skdp.c:264-294"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    },
+    {
+      "lemma_id": null,
+      "property_id": "FP-20",
+      "statement": "Fresh direction initialization and subsequent record progression have distinct obligations.",
+      "analysis_section": "§§2.8–2.10",
+      "source_mapping": {
+        "skdp_record_initialize": "Source/SKDP/skdpinternal.h:275-291",
+        "skdp_record_transform": "Source/SKDP/skdpinternal.h:302-345"
+      },
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "model_hash": null,
+      "proof_status": "not_run",
+      "artifact_ids": []
+    }
+  ]
+}
