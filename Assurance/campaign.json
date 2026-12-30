@@ -12,17 +12,18 @@
   "stage_status": {
     "PA-01": "complete",
     "PA-02": "blocked",
-    "PA-03": "not_started",
-    "PA-04": "not_started",
+    "PA-03": "complete",
+    "PA-04": "active",
     "PA-05": "blocked"
   },
-  "publication": "Scoped evidence and outstanding obligations. Full acceptance withheld.",
+  "publication": "The 15-job public qualification set passed. The engineering claims and full campaign gates retain their individual dispositions.",
   "reviewer": "OpenAI Codex, AI-assisted internal engineering review with separate source, dependency and job-record checks",
   "recovery": [
     "Public main, repair branch, tracked history and both workflow definitions. No prior Assurance directory or executable formal model located.",
     "Ten public runs, 48 job records, 45 log extracts and three cancellations with zero steps. No attached Actions artifacts in those runs.",
     "R01 public source, specification and public session evidence. Earlier extended qualification and separate SDK wire results cannot establish this public exchange.",
-    "QSC catalogue and source comparisons, shared hosted control archive verification."
+    "QSC catalogue and source comparisons, shared hosted control archive verification.",
+    "The public coordinator supplied four first-attempt runs at 14586f3. QUAL records 15 verified job archives, independent of the historical GH and R01 evidence."
   ],
   "register_references": "index.json",
   "properties": "applicability.json",
@@ -72,23 +73,26 @@
       "id": "AT",
       "discipline": "Lifecycle and input evidence",
       "disposition": "partial",
-      "basis": "The four existing manifests define one set of fifteen public jobs. The 30 December history check found no execution records for the set. The earlier native regression verdicts retain their original scope.",
+      "basis": "All 15 jobs passed. AT-01, AT-13 and AT-14 meet the scoped public objectives. AT-07, AT-09, AT-12 and AT-15 have additional evidence with boundaries recorded in MATRIX. Historical tests remain separate.",
       "evidence_ids": [
         "SRC",
         "GH",
         "PLAN",
         "IO-REVIEW",
-        "DISPATCH"
+        "DISPATCH",
+        "QUAL",
+        "MATRIX"
       ]
     },
     {
       "id": "SAN",
       "discipline": "Memory, undefined behavior and leaks",
-      "disposition": "blocked",
-      "basis": "No complete record for integrated public builds with the relevant QSC code instrumented and leak detection confirmed. An earlier session subset used an uninstrumented prebuilt dependency.",
+      "disposition": "partial",
+      "basis": "Nine GCC builds instrumented SKDP and linked QSC sources with ASan and UBSan, with leak detection enabled. No diagnostic was observed on these paths. The optimized interoperability jobs have no sanitizer measurement. Full path and tool coverage remain separate.",
       "evidence_ids": [
         "BASE",
-        "DEP"
+        "DEP",
+        "QUAL"
       ]
     },
     {
@@ -105,19 +109,21 @@
       "id": "STATIC",
       "discipline": "Compiler and analyzer diagnostics",
       "disposition": "partial",
-      "basis": "CodeQL execution is verified. Diagnostic export, Clang analyzer evidence and disposition of dependency warnings remain open.",
+      "basis": "The 15 builds reproduce one documented QSC socketbase.c diagnostic. EVD-01 tracks the provider warning disposition and the outstanding CodeQL and Clang analyzer records.",
       "evidence_ids": [
         "GH",
-        "EVD-01"
+        "EVD-01",
+        "QUAL"
       ]
     },
     {
       "id": "COV",
       "discipline": "Protocol coverage",
-      "disposition": "blocked",
-      "basis": "No line and branch reports or feasibility adjustments for the 95% and 90% targets.",
+      "disposition": "partial",
+      "basis": "Nine instrumented jobs retained 36 gcov reports. The per-file line and branch counts reconcile to the raw reports for each invocation. Overlapping builds have no combined feasible-coverage calculation against the 95% line and 90% branch targets.",
       "evidence_ids": [
-        "BASE"
+        "BASE",
+        "QUAL"
       ]
     },
     {
@@ -180,10 +186,11 @@
       "id": "PLATFORM",
       "discipline": "Platforms and endpoints",
       "disposition": "partial",
-      "basis": "CMake matrix evidence covers the recorded images. Independent-process outcomes, full-wire reference fixtures and additional claimed ISA configurations require their own evidence.",
+      "basis": "All profiles passed separate-process IPv4 and IPv6 loopback on Ubuntu 24.04 x86-64. The native CTest matrix retains its separate platform scope. Other ISA combinations and independent authenticated reference bytes are outside these results.",
       "evidence_ids": [
         "GH",
-        "PLAN"
+        "PLAN",
+        "QUAL"
       ]
     },
     {
@@ -208,18 +215,23 @@
       "id": "INTEGRITY",
       "discipline": "Evidence package",
       "disposition": "scoped_accepted",
-      "basis": "The manifest covers the published package except itself. Hashes of underlying hosted logs are provenance metadata. Only selected extracts are included.",
+      "basis": "The inventory identifies each published record. SHA256SUMS covers the package except itself. QUAL records the 15 original ZIP digests and log identities. The raw evidence is retained separately.",
       "evidence_ids": [
-        "ART"
+        "ART",
+        "QUAL"
       ]
     },
     {
       "id": "FINDINGS",
       "discipline": "Disposition and release authority",
       "disposition": "blocked",
-      "basis": "One source documentation issue and two evidence issues remain open. No independent audit, risk acceptance or commercial approval is recorded.",
+      "basis": "Six two-process results resolve EVD-02. DOC-01 and EVD-01 remain open. No change to risk or release authority.",
       "evidence_ids": [
-        "FIND"
+        "FIND",
+        "QUAL",
+        "DOC-01",
+        "EVD-01",
+        "EVD-02"
       ]
     }
   ],
@@ -251,7 +263,7 @@
     "disposition": "blocked",
     "authority": null,
     "date": null,
-    "accepted_scope": "Previously accepted native engineering baseline. Current evidence supports only the individual statements in claims.json.",
+    "accepted_scope": "Previously accepted native engineering baseline and the scoped engineering results in claims.json. No change to risk or release authority.",
     "open_obligations": "See blockers, individual residual_obligation fields and findings.",
     "commercial_release": false
   },
@@ -300,7 +312,7 @@
         }
       ],
       "execution": "not_run",
-      "capacity": "Manual dispatch pending. Runner allocation and actual image are unobserved."
+      "capacity": "The local preflight used no hosted capacity. QUAL records the later Ubuntu 24.04 allocation, runner images, tools and elapsed times."
     },
     "jobs": [
       {
@@ -318,7 +330,7 @@
         "profile": "AES256",
         "family": "ipv4",
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./skdp-interop {server|client} ipv4 <loopback-port>",
         "expected": "Both exits 0 and unique role, profile, family and summary markers",
         "acceptance_criteria": "IO-CONTRACT",
@@ -332,11 +344,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856238352,
+        "actual_job_id": 163626116721,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-IO-AES256-ipv4"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "IO-AES256-ipv6",
@@ -353,7 +367,7 @@
         "profile": "AES256",
         "family": "ipv6",
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./skdp-interop {server|client} ipv6 <loopback-port>",
         "expected": "Both exits 0 and unique role, profile, family and summary markers",
         "acceptance_criteria": "IO-CONTRACT",
@@ -367,11 +381,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856238352,
+        "actual_job_id": 163626116532,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-IO-AES256-ipv6"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "IO-RCS256-ipv4",
@@ -388,7 +404,7 @@
         "profile": "RCS256",
         "family": "ipv4",
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./skdp-interop {server|client} ipv4 <loopback-port>",
         "expected": "Both exits 0 and unique role, profile, family and summary markers",
         "acceptance_criteria": "IO-CONTRACT",
@@ -402,11 +418,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856238352,
+        "actual_job_id": 163626116519,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-IO-RCS256-ipv4"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "IO-RCS256-ipv6",
@@ -423,7 +441,7 @@
         "profile": "RCS256",
         "family": "ipv6",
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./skdp-interop {server|client} ipv6 <loopback-port>",
         "expected": "Both exits 0 and unique role, profile, family and summary markers",
         "acceptance_criteria": "IO-CONTRACT",
@@ -437,11 +455,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856238352,
+        "actual_job_id": 163626116448,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-IO-RCS256-ipv6"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "IO-RCS512-ipv4",
@@ -458,7 +478,7 @@
         "profile": "RCS512",
         "family": "ipv4",
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./skdp-interop {server|client} ipv4 <loopback-port>",
         "expected": "Both exits 0 and unique role, profile, family and summary markers",
         "acceptance_criteria": "IO-CONTRACT",
@@ -472,11 +492,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856238352,
+        "actual_job_id": 163626116189,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-IO-RCS512-ipv4"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "IO-RCS512-ipv6",
@@ -493,7 +515,7 @@
         "profile": "RCS512",
         "family": "ipv6",
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./skdp-interop {server|client} ipv6 <loopback-port>",
         "expected": "Both exits 0 and unique role, profile, family and summary markers",
         "acceptance_criteria": "IO-CONTRACT",
@@ -507,11 +529,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "New independent-process coverage. No in-memory suite dispatch.",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856238352,
+        "actual_job_id": 163626116506,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-IO-RCS512-ipv6"
+        ],
+        "retention_status": "verified"
       }
     ]
   },
@@ -563,7 +587,7 @@
         }
       ],
       "execution": "not_run",
-      "capacity": "Manual only. Hosted image, allocation, tools, runtime and coverage remain unobserved."
+      "capacity": "The local preflight used no hosted capacity. QUAL records the later Ubuntu 24.04 allocation, runner images, tools and elapsed times."
     },
     "jobs": [
       {
@@ -584,7 +608,7 @@
         "credential_bytes": 56,
         "connect_request_bytes": 95,
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./build/skdp-serialization",
         "expected": "Exit 0, matching wire profile, all four named checks and exact summary",
         "acceptance_criteria": "SER-CONTRACT",
@@ -604,11 +628,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "SER-REUSE",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856242643,
+        "actual_job_id": 163626129707,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-SER-AES256"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "SER-RCS256",
@@ -628,7 +654,7 @@
         "credential_bytes": 56,
         "connect_request_bytes": 95,
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./build/skdp-serialization",
         "expected": "Exit 0, matching wire profile, all four named checks and exact summary",
         "acceptance_criteria": "SER-CONTRACT",
@@ -648,11 +674,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "SER-REUSE",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856242643,
+        "actual_job_id": 163626129748,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-SER-RCS256"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "SER-RCS512",
@@ -672,7 +700,7 @@
         "credential_bytes": 88,
         "connect_request_bytes": 127,
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./build/skdp-serialization",
         "expected": "Exit 0, matching wire profile, all four named checks and exact summary",
         "acceptance_criteria": "SER-CONTRACT",
@@ -692,40 +720,42 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "SER-REUSE",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856242643,
+        "actual_job_id": 163626129466,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-SER-RCS512"
+        ],
+        "retention_status": "verified"
       }
     ]
   },
   "hosted_reconciliation": {
-    "checked_at": "2026-12-30T21:21:42Z",
+    "checked_at": "2026-12-30T22:50:32Z",
     "repository": "QRCS-CORP/SKDP",
-    "reviewed_head": "96c1a97998bcd1e4f7949d3ebc3eeea3ada99459",
+    "reviewed_head": "14586f392bb14bd76341f04450d5ecb397ed2d4a",
     "queries": [
       {
-        "path": "actions/runs?event=workflow_dispatch&per_page=25",
-        "count": 0
+        "path": "actions/runs?event=workflow_dispatch&per_page=30",
+        "count": 5
       },
       {
-        "path": "actions/artifacts?per_page=45",
-        "count": 0
+        "path": "actions/artifacts?per_page=40",
+        "count": 15
       },
       {
-        "path": "actions/runs?per_page=7",
-        "count": 34
+        "path": "actions/runs?per_page=20",
+        "count": 40
       },
       {
-        "path": "actions/runs?head_sha=96c1a97998bcd1e4f7949d3ebc3eeea3ada99459",
-        "count": 0
+        "path": "actions/runs?head_sha=14586f392bb14bd76341f04450d5ecb397ed2d4a",
+        "count": 5
       }
     ],
     "latest_run": {
-      "id": 52057681389,
-      "workflow": "CodeQL",
-      "created_at": "2026-12-27T04:36:43Z"
+      "id": 52856251207,
+      "workflow": "SKDP public session lifecycle",
+      "created_at": "2026-12-30T22:48:54Z"
     },
     "workflows": [
       {
@@ -734,20 +764,16 @@
         "state": "active",
         "created_at": "2026-12-29T23:14:59.000-05:00",
         "history": "https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml",
-        "visible_workflow_runs": 0,
+        "visible_workflow_runs": 1,
         "manifest": "PLAN.execution_manifest",
-        "pending_job_ids": [
-          "IO-AES256-ipv4",
-          "IO-AES256-ipv6",
-          "IO-RCS256-ipv4",
-          "IO-RCS256-ipv6",
-          "IO-RCS512-ipv4",
-          "IO-RCS512-ipv6"
+        "pending_job_ids": [],
+        "run_ids": [
+          52856238352
         ],
-        "run_ids": [],
-        "verified_jobs": 0,
-        "retained_job_archives": 0,
-        "retention": "pending"
+        "verified_jobs": 6,
+        "retained_job_archives": 6,
+        "retention": "verified",
+        "attempt": 1
       },
       {
         "workflow_id": 474836970,
@@ -755,17 +781,16 @@
         "state": "active",
         "created_at": "2026-12-30T15:10:13.000-05:00",
         "history": "https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-serialization.yml",
-        "visible_workflow_runs": 0,
+        "visible_workflow_runs": 1,
         "manifest": "PLAN.serialization_manifest",
-        "pending_job_ids": [
-          "SER-AES256",
-          "SER-RCS256",
-          "SER-RCS512"
+        "pending_job_ids": [],
+        "run_ids": [
+          52856242643
         ],
-        "run_ids": [],
-        "verified_jobs": 0,
-        "retained_job_archives": 0,
-        "retention": "pending"
+        "verified_jobs": 3,
+        "retained_job_archives": 3,
+        "retention": "verified",
+        "attempt": 1
       },
       {
         "workflow_id": 474885402,
@@ -773,17 +798,16 @@
         "state": "active",
         "created_at": "2026-12-30T16:00:01.000-05:00",
         "history": "https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-wire.yml",
-        "visible_workflow_runs": 0,
+        "visible_workflow_runs": 1,
         "manifest": "PLAN.wire_manifest",
-        "pending_job_ids": [
-          "WIRE-AES256",
-          "WIRE-RCS256",
-          "WIRE-RCS512"
+        "pending_job_ids": [],
+        "run_ids": [
+          52856246733
         ],
-        "run_ids": [],
-        "verified_jobs": 0,
-        "retained_job_archives": 0,
-        "retention": "pending"
+        "verified_jobs": 3,
+        "retained_job_archives": 3,
+        "retention": "verified",
+        "attempt": 1
       },
       {
         "workflow_id": 474897947,
@@ -791,32 +815,47 @@
         "state": "active",
         "created_at": "2026-12-30T16:13:46.000-05:00",
         "history": "https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-lifecycle.yml",
-        "visible_workflow_runs": 0,
+        "visible_workflow_runs": 1,
         "manifest": "PLAN.lifecycle_manifest",
-        "pending_job_ids": [
-          "LIFE-AES256",
-          "LIFE-RCS256",
-          "LIFE-RCS512"
+        "pending_job_ids": [],
+        "run_ids": [
+          52856251207
         ],
-        "run_ids": [],
-        "verified_jobs": 0,
-        "retained_job_archives": 0,
-        "retention": "pending"
+        "verified_jobs": 3,
+        "retained_job_archives": 3,
+        "retention": "verified",
+        "attempt": 1
       }
     ],
-    "disposition": "All four public histories show zero runs. No product verdict or archive was available for any of the fifteen entries. The nine earlier CTest passes have distinct execution identities.",
-    "previous_review": "https://github.com/QRCS-CORP/SKDP/blob/96c1a97998bcd1e4f7949d3ebc3eeea3ada99459/Assurance/campaign.json",
+    "disposition": "All 15 scheduled product jobs passed on their first attempts. All 15 original archives were retained outside Git. No product job remains eligible for dispatch.",
+    "previous_review": "https://github.com/QRCS-CORP/SKDP/blob/14586f392bb14bd76341f04450d5ecb397ed2d4a/Assurance/campaign.json",
     "evidence_rule": "Check the original run, attempt, job, workflow hash, source pins, profile, archive digest, extracted checksums and console verdicts before credit. Keep failure evidence. Do not repeat completed jobs.",
-    "check_method": "Checked all four unfiltered workflow pages, repository Actions runs and artifacts, and workflow_dispatch history at ada3f00, fd6c54d, 2470172 and 96c1a97.",
+    "check_method": "Matched all five workflow_dispatch records at the reviewed head to the coordinator and its four run receipts. Verified all product jobs and original artifacts against the frozen contracts. QUAL includes the separate branch request and removal record.",
     "totals": {
       "expected_product_jobs": 15,
-      "verified_product_jobs": 0,
-      "retained_job_archives": 0,
-      "unverified_jobs": 15
+      "verified_product_jobs": 15,
+      "passed_product_jobs": 15,
+      "failed_product_jobs": 0,
+      "unverified_jobs": 0,
+      "retained_job_archives": 15,
+      "repeated_product_jobs": 0
+    },
+    "coordinator_run_id": 52856217414,
+    "coordinator_job_id": 163626044936,
+    "evidence_ids": [
+      "QUAL"
+    ],
+    "execution_status": "pass",
+    "retention_status": "verified",
+    "retained_bundle": {
+      "filename": "SKDP_Public_Qualification_Evidence_14586f3.zip",
+      "bytes": 325358,
+      "sha256": "af28a3d22ba1476f899598faaf679258d5cea6db8b2fa9010af3c349a6bb2deb",
+      "retention": "verified"
     }
   },
   "wire_manifest": {
-    "scope": "AT-15 remaining regular handshake frame layouts and AT-01 data frame bounds on public r04–r06. Manual preparation only.",
+    "scope": "AT-15 remaining regular handshake frame layouts and AT-01 data frame bounds on public r04–r06.",
     "workflow": ".github/workflows/skdp-wire.yml",
     "workflow_sha256": "93401e8f1b097600d189061e4e8c0caacc6a199ae26e10eb9c2e852d82420033",
     "harness": "Assurance/Components/SKDP/Harness/wire.c",
@@ -864,7 +903,7 @@
         }
       ],
       "execution": "not_run",
-      "capacity": "Manual only. Hosted image, allocation, tools, runtime and coverage remain unobserved."
+      "capacity": "The local preflight used no hosted capacity. QUAL records the later Ubuntu 24.04 allocation, runner images, tools and elapsed times."
     },
     "jobs": [
       {
@@ -895,7 +934,7 @@
           1061
         ],
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./build/skdp-wire",
         "expected": "Seven named checks in order, matching profile, 7/7 and exit 0",
         "acceptance_criteria": "WIRE-CONTRACT",
@@ -915,11 +954,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "WIRE-REUSE",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856246733,
+        "actual_job_id": 163626143056,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-WIRE-AES256"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "WIRE-RCS256",
@@ -949,7 +990,7 @@
           1077
         ],
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./build/skdp-wire",
         "expected": "Seven named checks in order, matching profile, 7/7 and exit 0",
         "acceptance_criteria": "WIRE-CONTRACT",
@@ -969,11 +1010,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "WIRE-REUSE",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856246733,
+        "actual_job_id": 163626142599,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-WIRE-RCS256"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "WIRE-RCS512",
@@ -1003,7 +1046,7 @@
           1109
         ],
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./build/skdp-wire",
         "expected": "Seven named checks in order, matching profile, 7/7 and exit 0",
         "acceptance_criteria": "WIRE-CONTRACT",
@@ -1023,11 +1066,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "WIRE-REUSE",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856246733,
+        "actual_job_id": 163626142961,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-WIRE-RCS512"
+        ],
+        "retention_status": "verified"
       }
     ]
   },
@@ -1080,7 +1125,7 @@
         }
       ],
       "execution": "not_run",
-      "capacity": "Manual only. Hosted image, allocation, tools, runtime and coverage remain unobserved.",
+      "capacity": "The local preflight used no hosted capacity. QUAL records the later Ubuntu 24.04 allocation, runner images, tools and elapsed times.",
       "controller": "Synthetic workflow I/O only. Verified ordered readiness signals, rejection of absent verdicts and incomplete status for a runner-stopped peer. No SKDP process executed or product result counted."
     },
     "jobs": [
@@ -1100,7 +1145,7 @@
         "wire": "r04-skdp-aes256-keccak256",
         "family": "ipv4",
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./build/skdp-lifecycle {server|client} <first-port> <second-port>",
         "expected": "Both roles complete two sessions with records 4 and 5, close and release on each, and exit zero. Count one job per profile.",
         "acceptance_criteria": "LIFE-CONTRACT",
@@ -1121,11 +1166,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "LIFE-REUSE",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856251207,
+        "actual_job_id": 163626159042,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-LIFE-AES256"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "LIFE-RCS256",
@@ -1143,7 +1190,7 @@
         "wire": "r05-skdp-rcs256-keccak256",
         "family": "ipv4",
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./build/skdp-lifecycle {server|client} <first-port> <second-port>",
         "expected": "Both roles complete two sessions with records 4 and 5, close and release on each, and exit zero. Count one job per profile.",
         "acceptance_criteria": "LIFE-CONTRACT",
@@ -1164,11 +1211,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "LIFE-REUSE",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856251207,
+        "actual_job_id": 163626158656,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-LIFE-RCS256"
+        ],
+        "retention_status": "verified"
       },
       {
         "job_id": "LIFE-RCS512",
@@ -1186,7 +1235,7 @@
         "wire": "r06-skdp-rcs512-keccak512",
         "family": "ipv4",
         "runner": "ubuntu-24.04",
-        "tool_version": null,
+        "tool_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "command": "./build/skdp-lifecycle {server|client} <first-port> <second-port>",
         "expected": "Both roles complete two sessions with records 4 and 5, close and release on each, and exit zero. Count one job per profile.",
         "acceptance_criteria": "LIFE-CONTRACT",
@@ -1207,11 +1256,13 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "LIFE-REUSE",
-        "run_id": null,
-        "actual_job_id": null,
-        "execution_status": "not_run",
-        "evidence_ids": [],
-        "retention_status": "pending"
+        "run_id": 52856251207,
+        "actual_job_id": 163626159025,
+        "execution_status": "pass",
+        "evidence_ids": [
+          "QUAL-LIFE-RCS512"
+        ],
+        "retention_status": "verified"
       }
     ]
   },
@@ -1247,5 +1298,6 @@
       "LIFE": "Verify the job ID, both endpoint exits, readiness order and both session markers in each role log. A runner-stopped process has no independent verdict.",
       "instrumentation": "SER, WIRE and LIFE retain per-file coverage and instrumented output for the same invocations. Count each job once. Preserve any incomplete or failed record for review."
     }
-  }
+  },
+  "stage_scope": "The first unresolved campaign gate is PA-02. PA-03 execution is complete for the frozen 15 public jobs only. PA-04 records the assessment of those results. The full campaign and commercial release require separate acceptance."
 }

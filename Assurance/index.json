@@ -26,7 +26,8 @@
     "IO-REVIEW": "Components/SKDP/Results/interop.json",
     "SERIALIZATION": "Components/SKDP/Harness/serialization.c",
     "WIRE": "Components/SKDP/Harness/wire.c",
-    "LIFECYCLE": "Components/SKDP/Harness/lifecycle.c"
+    "LIFECYCLE": "Components/SKDP/Harness/lifecycle.c",
+    "QUAL": "Components/SKDP/Results/qualification.json"
   },
   "aliases": {
     "SPEC": "BASE.reference_editions[0]",
@@ -45,7 +46,8 @@
     "SER-<profile>": "PLAN.serialization_manifest.jobs[].job_id",
     "IO-<profile>-<family>": "PLAN.execution_manifest.jobs[].job_id",
     "WIRE-<profile>": "PLAN.wire_manifest.jobs[].job_id",
-    "LIFE-<profile>": "PLAN.lifecycle_manifest.jobs[].job_id"
+    "LIFE-<profile>": "PLAN.lifecycle_manifest.jobs[].job_id",
+    "QUAL-<job_id>": "QUAL.jobs[].job_id after removing the QUAL- prefix"
   },
   "paths": "Register paths are relative to Assurance. Baseline and workflow paths are repository-relative. Line ranges refer to source_commit."
 }

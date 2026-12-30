@@ -1,6 +1,6 @@
 {
   "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "classification": "Engineering and evidence issues. Severity applies to the documented integration or reporting impact. No security-risk exceptions granted.",
   "findings": [
     {
@@ -55,11 +55,12 @@
       "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
       "severity": "informational",
       "location": ".github/workflows/codeql-analysis.yml and hosted warning_groups",
-      "description": "Analysis uploads completed for all profiles. No retained diagnostic export or Clang analyzer disposition was identified in the reviewed records. Three GCC warnings originate in the pinned QSC checkout.",
+      "description": "The original three QSC compiler diagnostics remain in GH. All 15 qualification builds repeated one of them, the unused read result at QSC socketbase.c:2507. The three CodeQL uploads completed. Analyzer exports and diagnostic dispositions remain open.",
       "impact": "Analysis execution is documented. Diagnostic closure is pending.",
       "evidence_ids": [
         "GH",
-        "DEP"
+        "DEP",
+        "QUAL"
       ],
       "remediation": "Obtain the corresponding diagnostic record and reconcile compiler warnings with QSC ownership. Keep CodeQL cache and database fallback messages separate.",
       "retest": "Review existing reports first. No repeat upload requested.",
@@ -71,16 +72,23 @@
       "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
       "severity": "informational",
       "location": "Source/Tests/skdpsessiontest.c:428–506, 694–803",
-      "description": "The runner supplies established states directly. The public socket exchange has no independent-process execution record in the recovered set.",
+      "description": "The original in-memory runner begins with established states. A separate run was required to demonstrate the entire socket exchange.",
       "impact": "A passing suite does not establish the entire connection lifecycle.",
       "evidence_ids": [
         "GH",
         "R01",
-        "SRC"
+        "SRC",
+        "IO-REVIEW",
+        "QUAL-IO-AES256-ipv4",
+        "QUAL-IO-AES256-ipv6",
+        "QUAL-IO-RCS256-ipv4",
+        "QUAL-IO-RCS256-ipv6",
+        "QUAL-IO-RCS512-ipv4",
+        "QUAL-IO-RCS512-ipv6"
       ],
-      "remediation": "An isolated manual check covers one complete two-process loopback exchange for each public profile and address family.",
-      "retest": "Await both endpoint logs, checksums and exit results for the six registered combinations.",
-      "disposition": "open",
+      "remediation": "Run 52856238352 completed a full public handshake, a bidirectional authenticated record exchange and close in two processes for all three profiles on IPv4 and IPv6 loopback.",
+      "retest": "All six job archives verified. Twelve role logs matched their profiles, families, pass markers and summaries. All twelve exits were zero. No runner-stopped role.",
+      "disposition": "remediated",
       "authority": null
     }
   ]

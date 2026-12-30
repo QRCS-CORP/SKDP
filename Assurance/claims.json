@@ -69,7 +69,7 @@
         "SRC",
         "DEP"
       ],
-      "residual_obligations": "Separate-process execution and formal acceptance remain open."
+      "residual_obligations": "Hosted endpoint observations are recorded in C07. Formal acceptance remains separate."
     },
     {
       "claim_id": "C06",
@@ -80,7 +80,81 @@
       "evidence_ids": [
         "PLAN"
       ],
-      "residual_obligations": "No endpoint execution or hosted result."
+      "residual_obligations": "The local preflight measured compilation and linking. C07 records the hosted execution."
+    },
+    {
+      "claim_id": "C07",
+      "statement": "All six profile and address-family pairs completed the exchange, authenticated a record in both directions and closed.",
+      "scope": "AES256, RCS256 and RCS512 over IPv4 and IPv6 loopback",
+      "assumptions": "Two processes running the same public implementation on Ubuntu 24.04 with the pinned QSC dependency.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "QUAL-IO-AES256-ipv4",
+        "QUAL-IO-AES256-ipv6",
+        "QUAL-IO-RCS256-ipv4",
+        "QUAL-IO-RCS256-ipv6",
+        "QUAL-IO-RCS512-ipv4",
+        "QUAL-IO-RCS512-ipv6"
+      ],
+      "residual_obligations": "Independent implementations and remote hosts are outside this result."
+    },
+    {
+      "claim_id": "C08",
+      "statement": "Each profile passed the three credential codecs and the complete connect request fixture.",
+      "scope": "Four named checks per profile",
+      "assumptions": "Fixed public fixtures and caller-owned storage.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "QUAL-SER-AES256",
+        "QUAL-SER-RCS256",
+        "QUAL-SER-RCS512"
+      ],
+      "residual_obligations": "Persistence and rollback are application responsibilities."
+    },
+    {
+      "claim_id": "C09",
+      "statement": "All profiles matched the five other handshake layouts and the two data frame boundaries.",
+      "scope": "Seven named checks per profile",
+      "assumptions": "Specification-derived frames contain opaque protected fields.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "QUAL-WIRE-AES256",
+        "QUAL-WIRE-RCS256",
+        "QUAL-WIRE-RCS512"
+      ],
+      "residual_obligations": "The byte layouts alone establish no authentication result."
+    },
+    {
+      "claim_id": "C10",
+      "statement": "Both peers completed two successive sessions per profile and released their descriptors and traffic state at each close.",
+      "scope": "IPv4 loopback, caller-owned storage reused in one process pair",
+      "assumptions": "Normal close and restart. Each session verified records 4 and 5.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "QUAL-LIFE-AES256",
+        "QUAL-LIFE-RCS256",
+        "QUAL-LIFE-RCS512"
+      ],
+      "residual_obligations": "The lifecycle check covers ordinary restart. The counter-limit evidence remains in the original suite."
+    },
+    {
+      "claim_id": "C11",
+      "statement": "Nine instrumented builds completed without a reported sanitizer diagnostic. All 36 gcov reports matched their per-file summaries.",
+      "scope": "Serialization, wire layout and lifecycle on Ubuntu 24.04 x86-64",
+      "assumptions": "GCC 13.3.0 with ASan, UBSan, leak detection enabled and gcov.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "QUAL-SER-AES256",
+        "QUAL-SER-RCS256",
+        "QUAL-SER-RCS512",
+        "QUAL-WIRE-AES256",
+        "QUAL-WIRE-RCS256",
+        "QUAL-WIRE-RCS512",
+        "QUAL-LIFE-AES256",
+        "QUAL-LIFE-RCS256",
+        "QUAL-LIFE-RCS512"
+      ],
+      "residual_obligations": "These observations apply to the paths exercised. Aggregate feasible coverage remains unassessed."
     }
   ]
 }

@@ -1,0 +1,1187 @@
+{
+  "schema_version": "1.1",
+  "campaign_id": "SKDP-PA",
+  "verified_at": "2026-12-30T22:50:32Z",
+  "repository": "QRCS-CORP/SKDP",
+  "revision": "14586f392bb14bd76341f04450d5ecb397ed2d4a",
+  "source_baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+  "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "qsc_source_tree": "4809f8b0b964c7618ec392e9144fbffd6b04d1d5",
+  "coordinator": {
+    "id": 52856217414,
+    "name": "SKDP public qualification",
+    "workflow_id": 474905954,
+    "path": ".github/workflows/skdp-public.yml",
+    "head_branch": "main",
+    "head_sha": "14586f392bb14bd76341f04450d5ecb397ed2d4a",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "html_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856217414",
+    "conclusion": "success",
+    "job_id": 163626044936,
+    "log_sha256": "ccc87d37c65ae000240bfa49b0590e3c1595ded9c49318fefbb33d63d606985c"
+  },
+  "request": {
+    "id": 52856204344,
+    "name": "Dispatch SKDP public qualification at 14586f3",
+    "workflow_id": 474979285,
+    "path": ".github/workflows/dispatch-skdp-14586f3.yml",
+    "head_branch": "dispatch/skdp-public-14586f3",
+    "head_sha": "d17e272d9d5c9e34a33456a6318de090da887341",
+    "event": "push",
+    "run_attempt": 1,
+    "html_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856204344",
+    "conclusion": "success",
+    "job_id": 163625994624,
+    "log_sha256": "90079280c1ddbe1eb6a32db04b86b6f8de4da51f6418855813582168af68c168",
+    "retired_by": "7418d8e86dc2bc161ca5dfa53ff83a4e6f7e6b00"
+  },
+  "counting": "One product job per manifest entry. The branch request and coordinator perform dispatch only. Prior CTest and named results retain their original identities.",
+  "retention": "Original ZIPs, decoded Actions logs, GitHub metadata and the frozen manifest are retained together outside Git. Archive IDs and digests below identify the original bytes independently of Actions retention.",
+  "validation": "Matched the coordinator receipts to one first-attempt run per workflow. Matched each upload log, ZIP size and SHA-256 to GitHub. Checked all member paths, CRCs and enclosed SHA-256 entries, the build command, workflow and harness hashes, source and QSC pins, job identity, exact console lines, results and exits. Recomputed the instrumented file summaries from raw gcov data.",
+  "instrumentation": "Serialization, wire and lifecycle builds include SKDP and the linked QSC sources with GCC ASan, UBSan, leak detection enabled and gcov. Counts are per invocation and source file. Interoperability uses the optimized build.",
+  "totals": {
+    "planned": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "repeated": 0,
+    "retained_archives": 15,
+    "archive_bytes": 151167,
+    "zip_members": 138,
+    "member_checksums": 123,
+    "instrumented_jobs": 9,
+    "gcov_reports": 36,
+    "runner_seconds": 267,
+    "peak_parallel": 12
+  },
+  "build_diagnostics": [
+    {
+      "message": "qsc-pin/Source/QSC/socketbase.c:2507:47: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]",
+      "occurrences": 15,
+      "finding_id": "EVD-01"
+    }
+  ],
+  "environments": {
+    "ENV-1": {
+      "image": "ubuntu24",
+      "image_version": "20261129.29.1",
+      "kernel": "Linux 7.0.0-1020-azure x86_64",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cpu": "AMD EPYC 7763 64-Core Processor"
+    },
+    "ENV-2": {
+      "image": "ubuntu24",
+      "image_version": "20261129.29.1",
+      "kernel": "Linux 7.0.0-1020-azure x86_64",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cpu": "Intel(R) Xeon(R) 6973P-C"
+    },
+    "ENV-3": {
+      "image": "ubuntu24",
+      "image_version": "20261129.29.1",
+      "kernel": "Linux 7.0.0-1020-azure x86_64",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "ENV-4": {
+      "image": "ubuntu24",
+      "image_version": "20261129.29.1",
+      "kernel": "Linux 7.0.0-1018-aws x86_64",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cpu": "Intel(R) Xeon(R) 6975P-C"
+    },
+    "ENV-5": {
+      "image": "ubuntu24",
+      "image_version": "20261129.29.1",
+      "kernel": "Linux 7.0.0-1020-azure x86_64",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "gcov": "gcov (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "python": "Python 3.12.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor"
+    },
+    "ENV-6": {
+      "image": "ubuntu24",
+      "image_version": "20261129.29.1",
+      "kernel": "Linux 7.0.0-1020-azure x86_64",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "gcov": "gcov (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "python": "Python 3.12.3",
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "ENV-7": {
+      "image": "ubuntu24",
+      "image_version": "20261129.29.1",
+      "kernel": "Linux 7.0.0-1020-azure x86_64",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "gcov": "gcov (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "python": "Python 3.12.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+    },
+    "ENV-8": {
+      "image": "ubuntu24",
+      "image_version": "20261129.29.1",
+      "kernel": "Linux 7.0.0-1018-aws x86_64",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "gcov": "gcov (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "python": "Python 3.12.3",
+      "cpu": "Intel(R) Xeon(R) 6975P-C"
+    }
+  },
+  "runs": [
+    {
+      "id": 52856238352,
+      "workflow_id": 473874602,
+      "path": ".github/workflows/skdp-interop.yml",
+      "html_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856238352",
+      "run_attempt": 1,
+      "run_number": 1,
+      "event": "workflow_dispatch",
+      "head_branch": "main",
+      "created_at": "2026-12-30T22:48:49Z",
+      "updated_at": "2026-12-30T22:49:30Z",
+      "conclusion": "success",
+      "manifest": "PLAN.execution_manifest",
+      "jobs": 6,
+      "runner_seconds": 96,
+      "peak_parallel": 3
+    },
+    {
+      "id": 52856242643,
+      "workflow_id": 474836970,
+      "path": ".github/workflows/skdp-serialization.yml",
+      "html_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856242643",
+      "run_attempt": 1,
+      "run_number": 1,
+      "event": "workflow_dispatch",
+      "head_branch": "main",
+      "created_at": "2026-12-30T22:48:51Z",
+      "updated_at": "2026-12-30T22:49:12Z",
+      "conclusion": "success",
+      "manifest": "PLAN.serialization_manifest",
+      "jobs": 3,
+      "runner_seconds": 53,
+      "peak_parallel": 3
+    },
+    {
+      "id": 52856246733,
+      "workflow_id": 474885402,
+      "path": ".github/workflows/skdp-wire.yml",
+      "html_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856246733",
+      "run_attempt": 1,
+      "run_number": 1,
+      "event": "workflow_dispatch",
+      "head_branch": "main",
+      "created_at": "2026-12-30T22:48:52Z",
+      "updated_at": "2026-12-30T22:49:16Z",
+      "conclusion": "success",
+      "manifest": "PLAN.wire_manifest",
+      "jobs": 3,
+      "runner_seconds": 55,
+      "peak_parallel": 3
+    },
+    {
+      "id": 52856251207,
+      "workflow_id": 474897947,
+      "path": ".github/workflows/skdp-lifecycle.yml",
+      "html_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856251207",
+      "run_attempt": 1,
+      "run_number": 1,
+      "event": "workflow_dispatch",
+      "head_branch": "main",
+      "created_at": "2026-12-30T22:48:54Z",
+      "updated_at": "2026-12-30T22:49:24Z",
+      "conclusion": "success",
+      "manifest": "PLAN.lifecycle_manifest",
+      "jobs": 3,
+      "runner_seconds": 63,
+      "peak_parallel": 3
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "IO-AES256-ipv4",
+      "actual_job_id": 163626116721,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856238352/job/163626116721",
+      "run_id": 52856238352,
+      "attempt": 1,
+      "profile": "AES256",
+      "wire": "r04-skdp-aes256-keccak256",
+      "started_at": "2026-12-30T22:48:53Z",
+      "completed_at": "2026-12-30T22:49:08Z",
+      "environment": "ENV-1",
+      "binary_sha256": "f5aa7f5c7e6f4563a7e102635bfa222143920b2d495d773406b05b6127a97dbe",
+      "actions_log_sha256": "019a83007857ae7fff74efb0111f95b4c7435842e8d1d014bd45d984783eb3b2",
+      "test_ids": [
+        "interop_server_test",
+        "interop_client_test"
+      ],
+      "exit_codes": {
+        "server": 0,
+        "client": 0
+      },
+      "status": "pass",
+      "family": "ipv4",
+      "stopped_by_runner": [],
+      "verdict_lines": {
+        "server.log": [
+          "PASS: SKDP interop server",
+          "Summary: 1/1 passed"
+        ],
+        "client.log": [
+          "PASS: SKDP interop client",
+          "Summary: 1/1 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18283989204,
+        "name": "skdp-AES256-ipv4-52856238352-1",
+        "size_in_bytes": 3501,
+        "digest": "sha256:b401e1ccee05c31702ada2cf137a8a5830cb50a6821da4a6f1f776d1b5395784",
+        "expires_at": "2027-01-29T22:49:05Z",
+        "members_verified": 6,
+        "checksums_verified": 5,
+        "checksums_sha256": "62bb095b2e90d5b037f524d860b5ffe0198c503098439ac1fd15e4ef9a26abb6"
+      }
+    },
+    {
+      "job_id": "IO-AES256-ipv6",
+      "actual_job_id": 163626116532,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856238352/job/163626116532",
+      "run_id": 52856238352,
+      "attempt": 1,
+      "profile": "AES256",
+      "wire": "r04-skdp-aes256-keccak256",
+      "started_at": "2026-12-30T22:48:53Z",
+      "completed_at": "2026-12-30T22:49:06Z",
+      "environment": "ENV-2",
+      "binary_sha256": "f5aa7f5c7e6f4563a7e102635bfa222143920b2d495d773406b05b6127a97dbe",
+      "actions_log_sha256": "56b3ba0c1f713bfc442b60bf1effadfabb9f6b4bba2333cc1c322728ae820f4e",
+      "test_ids": [
+        "interop_server_test",
+        "interop_client_test"
+      ],
+      "exit_codes": {
+        "server": 0,
+        "client": 0
+      },
+      "status": "pass",
+      "family": "ipv6",
+      "stopped_by_runner": [],
+      "verdict_lines": {
+        "server.log": [
+          "PASS: SKDP interop server",
+          "Summary: 1/1 passed"
+        ],
+        "client.log": [
+          "PASS: SKDP interop client",
+          "Summary: 1/1 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18284229015,
+        "name": "skdp-AES256-ipv6-52856238352-1",
+        "size_in_bytes": 3600,
+        "digest": "sha256:c0a57f9c626f947c0ac20f8dda55d235480e75d02e6dfe107d8c8a4271482bae",
+        "expires_at": "2027-01-29T22:49:03Z",
+        "members_verified": 6,
+        "checksums_verified": 5,
+        "checksums_sha256": "e40c386be185cabca48242445576c2ebb839179ca4cf85f384f3a581a8c0e714"
+      }
+    },
+    {
+      "job_id": "IO-RCS256-ipv4",
+      "actual_job_id": 163626116519,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856238352/job/163626116519",
+      "run_id": 52856238352,
+      "attempt": 1,
+      "profile": "RCS256",
+      "wire": "r05-skdp-rcs256-keccak256",
+      "started_at": "2026-12-30T22:48:53Z",
+      "completed_at": "2026-12-30T22:49:07Z",
+      "environment": "ENV-3",
+      "binary_sha256": "9766d65ef9ed069f4491c6c0636eeeac971840edab2b065a057f82bf7f1a94b3",
+      "actions_log_sha256": "9e66122fbc34e01380a7cd9e2e1300251a20248682836b0fe6a07c137a084e7b",
+      "test_ids": [
+        "interop_server_test",
+        "interop_client_test"
+      ],
+      "exit_codes": {
+        "server": 0,
+        "client": 0
+      },
+      "status": "pass",
+      "family": "ipv4",
+      "stopped_by_runner": [],
+      "verdict_lines": {
+        "server.log": [
+          "PASS: SKDP interop server",
+          "Summary: 1/1 passed"
+        ],
+        "client.log": [
+          "PASS: SKDP interop client",
+          "Summary: 1/1 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18282894145,
+        "name": "skdp-RCS256-ipv4-52856238352-1",
+        "size_in_bytes": 3594,
+        "digest": "sha256:81ac7d08c8010da1f49ab662071fe7c8221ac2e60b046a106d4c01f30f1f246e",
+        "expires_at": "2027-01-29T22:49:04Z",
+        "members_verified": 6,
+        "checksums_verified": 5,
+        "checksums_sha256": "6c2c10741eaa7bdbfacd291a88ac3deb08a19825ee8570bc0d866323b6b210da"
+      }
+    },
+    {
+      "job_id": "IO-RCS256-ipv6",
+      "actual_job_id": 163626116448,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856238352/job/163626116448",
+      "run_id": 52856238352,
+      "attempt": 1,
+      "profile": "RCS256",
+      "wire": "r05-skdp-rcs256-keccak256",
+      "started_at": "2026-12-30T22:49:08Z",
+      "completed_at": "2026-12-30T22:49:29Z",
+      "environment": "ENV-4",
+      "binary_sha256": "9766d65ef9ed069f4491c6c0636eeeac971840edab2b065a057f82bf7f1a94b3",
+      "actions_log_sha256": "d90a9b87a6ebffb3be3c58ff5c63b713be860c428ab82902d9587e9f98270885",
+      "test_ids": [
+        "interop_server_test",
+        "interop_client_test"
+      ],
+      "exit_codes": {
+        "server": 0,
+        "client": 0
+      },
+      "status": "pass",
+      "family": "ipv6",
+      "stopped_by_runner": [],
+      "verdict_lines": {
+        "server.log": [
+          "PASS: SKDP interop server",
+          "Summary: 1/1 passed"
+        ],
+        "client.log": [
+          "PASS: SKDP interop client",
+          "Summary: 1/1 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18285090650,
+        "name": "skdp-RCS256-ipv6-52856238352-1",
+        "size_in_bytes": 3631,
+        "digest": "sha256:ba45fcacbec52b86beeac04b90e5ab340092cef9e0755ff66a5448cccdf2a2d8",
+        "expires_at": "2027-01-29T22:49:25Z",
+        "members_verified": 6,
+        "checksums_verified": 5,
+        "checksums_sha256": "3be5bccd9447df46ba3a722d076795bbbb626332aef2b2b01db2e1065fb2db25"
+      }
+    },
+    {
+      "job_id": "IO-RCS512-ipv4",
+      "actual_job_id": 163626116189,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856238352/job/163626116189",
+      "run_id": 52856238352,
+      "attempt": 1,
+      "profile": "RCS512",
+      "wire": "r06-skdp-rcs512-keccak512",
+      "started_at": "2026-12-30T22:49:09Z",
+      "completed_at": "2026-12-30T22:49:28Z",
+      "environment": "ENV-4",
+      "binary_sha256": "5c56cbfa7d643a8d8c1eeb66312b30385c5026ec4e7c9b5f7c931ca9df306632",
+      "actions_log_sha256": "eccae7eb612f9aefa1599187ff77ad6bd337fb62b42c0f2e577ebe41c4309948",
+      "test_ids": [
+        "interop_server_test",
+        "interop_client_test"
+      ],
+      "exit_codes": {
+        "server": 0,
+        "client": 0
+      },
+      "status": "pass",
+      "family": "ipv4",
+      "stopped_by_runner": [],
+      "verdict_lines": {
+        "server.log": [
+          "PASS: SKDP interop server",
+          "Summary: 1/1 passed"
+        ],
+        "client.log": [
+          "PASS: SKDP interop client",
+          "Summary: 1/1 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18284841663,
+        "name": "skdp-RCS512-ipv4-52856238352-1",
+        "size_in_bytes": 3645,
+        "digest": "sha256:a1f0b28afae7195b681ecf45cda040fc736b5d0d12bfd363b33fd3ca8b6c9875",
+        "expires_at": "2027-01-29T22:49:24Z",
+        "members_verified": 6,
+        "checksums_verified": 5,
+        "checksums_sha256": "ccfa79d53937483dac67884b13ac784ea9cfe208409614af811c508b71e27421"
+      }
+    },
+    {
+      "job_id": "IO-RCS512-ipv6",
+      "actual_job_id": 163626116506,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856238352/job/163626116506",
+      "run_id": 52856238352,
+      "attempt": 1,
+      "profile": "RCS512",
+      "wire": "r06-skdp-rcs512-keccak512",
+      "started_at": "2026-12-30T22:49:10Z",
+      "completed_at": "2026-12-30T22:49:24Z",
+      "environment": "ENV-1",
+      "binary_sha256": "5c56cbfa7d643a8d8c1eeb66312b30385c5026ec4e7c9b5f7c931ca9df306632",
+      "actions_log_sha256": "7f5707752a157a499fa398e20ea40075bc2e80246165380793ae04207b9a2c9d",
+      "test_ids": [
+        "interop_server_test",
+        "interop_client_test"
+      ],
+      "exit_codes": {
+        "server": 0,
+        "client": 0
+      },
+      "status": "pass",
+      "family": "ipv6",
+      "stopped_by_runner": [],
+      "verdict_lines": {
+        "server.log": [
+          "PASS: SKDP interop server",
+          "Summary: 1/1 passed"
+        ],
+        "client.log": [
+          "PASS: SKDP interop client",
+          "Summary: 1/1 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18284591398,
+        "name": "skdp-RCS512-ipv6-52856238352-1",
+        "size_in_bytes": 3533,
+        "digest": "sha256:8ce66e535436a77815bc319af146d83b39afc749aa7c65bc889f4e5d488a1342",
+        "expires_at": "2027-01-29T22:49:21Z",
+        "members_verified": 6,
+        "checksums_verified": 5,
+        "checksums_sha256": "0b40d7af5b8517daf6159ed72a35c2c4ead47c6474852485dad061ad99106649"
+      }
+    },
+    {
+      "job_id": "SER-AES256",
+      "actual_job_id": 163626129707,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856242643/job/163626129707",
+      "run_id": 52856242643,
+      "attempt": 1,
+      "profile": "AES256",
+      "wire": "r04-skdp-aes256-keccak256",
+      "started_at": "2026-12-30T22:48:54Z",
+      "completed_at": "2026-12-30T22:49:12Z",
+      "environment": "ENV-5",
+      "binary_sha256": "3f704bb9a8a01e7b96b1c001abcf9fca4da000ebc6e78833dbecd8856f307a40",
+      "actions_log_sha256": "fc108e84b225c4cf3610276e42f9216b46f83883a34d5f423140ea4bd5a83a72",
+      "test_ids": [
+        "serialization_master_test",
+        "serialization_server_test",
+        "serialization_device_test",
+        "serialization_connect_test"
+      ],
+      "exit_codes": {
+        "serialization": 0
+      },
+      "status": "pass",
+      "outcomes": {
+        "serialization_master_test": "pass",
+        "serialization_server_test": "pass",
+        "serialization_device_test": "pass",
+        "serialization_connect_test": "pass"
+      },
+      "verdict_lines": {
+        "serialization.log": [
+          "PASS: SKDP AT-13 master credential codec",
+          "PASS: SKDP AT-13 server credential codec",
+          "PASS: SKDP AT-13 device credential codec",
+          "PASS: SKDP AT-15 connect request codec",
+          "Summary: 4/4 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18283264486,
+        "name": "skdp-serialization-AES256-52856242643-1",
+        "size_in_bytes": 14043,
+        "digest": "sha256:e97bb2afbf0e701eb878ed4e12fe6c5716ce0838feb07c5892f147aeef872a93",
+        "expires_at": "2027-01-29T22:49:08Z",
+        "members_verified": 11,
+        "checksums_verified": 10,
+        "checksums_sha256": "f8ce003d38fb8b04aa19e75e298b272227ffd9517f2f65fd3d6b5a40f6db39f2"
+      },
+      "coverage": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 121,
+          "branches": 104,
+          "taken": 23
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 0,
+          "branches": 16,
+          "taken": 0
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 0,
+          "branches": 130,
+          "taken": 0
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 0,
+          "branches": 136,
+          "taken": 0
+        }
+      }
+    },
+    {
+      "job_id": "SER-RCS256",
+      "actual_job_id": 163626129748,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856242643/job/163626129748",
+      "run_id": 52856242643,
+      "attempt": 1,
+      "profile": "RCS256",
+      "wire": "r05-skdp-rcs256-keccak256",
+      "started_at": "2026-12-30T22:48:54Z",
+      "completed_at": "2026-12-30T22:49:12Z",
+      "environment": "ENV-5",
+      "binary_sha256": "fcd178e924fd8ef1d3f188d49907bcc2a69f0c3a9d92812871fd0803596e75a0",
+      "actions_log_sha256": "376599ae8a2e74b7e0ef8796000d4d9502a8f3aef70b61ba90f834d1954acabb",
+      "test_ids": [
+        "serialization_master_test",
+        "serialization_server_test",
+        "serialization_device_test",
+        "serialization_connect_test"
+      ],
+      "exit_codes": {
+        "serialization": 0
+      },
+      "status": "pass",
+      "outcomes": {
+        "serialization_master_test": "pass",
+        "serialization_server_test": "pass",
+        "serialization_device_test": "pass",
+        "serialization_connect_test": "pass"
+      },
+      "verdict_lines": {
+        "serialization.log": [
+          "PASS: SKDP AT-13 master credential codec",
+          "PASS: SKDP AT-13 server credential codec",
+          "PASS: SKDP AT-13 device credential codec",
+          "PASS: SKDP AT-15 connect request codec",
+          "Summary: 4/4 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18283199642,
+        "name": "skdp-serialization-RCS256-52856242643-1",
+        "size_in_bytes": 14000,
+        "digest": "sha256:2eed72cb87a44ea80baa20fb35b9622219f87c813478686eda65bbb5ddd0e932",
+        "expires_at": "2027-01-29T22:49:09Z",
+        "members_verified": 11,
+        "checksums_verified": 10,
+        "checksums_sha256": "d7af1471112e696b8b92b740b9c13b4a56b247950753e4d0ff6ee442b6fc2a7a"
+      },
+      "coverage": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 121,
+          "branches": 104,
+          "taken": 23
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 0,
+          "branches": 16,
+          "taken": 0
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 0,
+          "branches": 130,
+          "taken": 0
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 0,
+          "branches": 136,
+          "taken": 0
+        }
+      }
+    },
+    {
+      "job_id": "SER-RCS512",
+      "actual_job_id": 163626129466,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856242643/job/163626129466",
+      "run_id": 52856242643,
+      "attempt": 1,
+      "profile": "RCS512",
+      "wire": "r06-skdp-rcs512-keccak512",
+      "started_at": "2026-12-30T22:48:54Z",
+      "completed_at": "2026-12-30T22:49:11Z",
+      "environment": "ENV-5",
+      "binary_sha256": "1b952a637ab9207897b5ebeb9d5c5e1a6a7c7cee80cdfc599496ff1291a13bdb",
+      "actions_log_sha256": "e682a4a7d091a9ef9fe15d1755e51bfc131182a2d773bc877e38fa7dae91c28b",
+      "test_ids": [
+        "serialization_master_test",
+        "serialization_server_test",
+        "serialization_device_test",
+        "serialization_connect_test"
+      ],
+      "exit_codes": {
+        "serialization": 0
+      },
+      "status": "pass",
+      "outcomes": {
+        "serialization_master_test": "pass",
+        "serialization_server_test": "pass",
+        "serialization_device_test": "pass",
+        "serialization_connect_test": "pass"
+      },
+      "verdict_lines": {
+        "serialization.log": [
+          "PASS: SKDP AT-13 master credential codec",
+          "PASS: SKDP AT-13 server credential codec",
+          "PASS: SKDP AT-13 device credential codec",
+          "PASS: SKDP AT-15 connect request codec",
+          "Summary: 4/4 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18284886264,
+        "name": "skdp-serialization-RCS512-52856242643-1",
+        "size_in_bytes": 14012,
+        "digest": "sha256:cf574c1a258d7c009c7945101e60202d766e109306b6bb979562bb606e7b45d6",
+        "expires_at": "2027-01-29T22:49:07Z",
+        "members_verified": 11,
+        "checksums_verified": 10,
+        "checksums_sha256": "0575eda6eed4465bcfab31c39713c04c213e487c27773bf3cf35004cda6a9455"
+      },
+      "coverage": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 121,
+          "branches": 104,
+          "taken": 23
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 0,
+          "branches": 16,
+          "taken": 0
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 0,
+          "branches": 130,
+          "taken": 0
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 0,
+          "branches": 136,
+          "taken": 0
+        }
+      }
+    },
+    {
+      "job_id": "WIRE-AES256",
+      "actual_job_id": 163626143056,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856246733/job/163626143056",
+      "run_id": 52856246733,
+      "attempt": 1,
+      "profile": "AES256",
+      "wire": "r04-skdp-aes256-keccak256",
+      "started_at": "2026-12-30T22:48:56Z",
+      "completed_at": "2026-12-30T22:49:16Z",
+      "environment": "ENV-5",
+      "binary_sha256": "977ffa57097d16a268c3f144b7e1dd7dad3b1e769882d28a9b02e5ea28fdb94f",
+      "actions_log_sha256": "f1d84999792e96501d3933a260ed0f45b0c472a950dba80a11005001188c5ce4",
+      "test_ids": [
+        "wire_connect_response_test",
+        "wire_exchange_request_test",
+        "wire_exchange_response_test",
+        "wire_establish_request_test",
+        "wire_establish_response_test",
+        "wire_empty_data_test",
+        "wire_maximum_data_test"
+      ],
+      "exit_codes": {
+        "wire": 0
+      },
+      "status": "pass",
+      "outcomes": {
+        "wire_connect_response_test": "pass",
+        "wire_exchange_request_test": "pass",
+        "wire_exchange_response_test": "pass",
+        "wire_establish_request_test": "pass",
+        "wire_establish_response_test": "pass",
+        "wire_empty_data_test": "pass",
+        "wire_maximum_data_test": "pass"
+      },
+      "verdict_lines": {
+        "wire.log": [
+          "PASS: SKDP AT-15 connect response layout",
+          "PASS: SKDP AT-15 exchange request layout",
+          "PASS: SKDP AT-15 exchange response layout",
+          "PASS: SKDP AT-15 establish request layout",
+          "PASS: SKDP AT-15 establish response layout",
+          "PASS: SKDP AT-01 empty data frame layout",
+          "PASS: SKDP AT-01 maximum data frame layout",
+          "Summary: 7/7 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18284363092,
+        "name": "skdp-wire-AES256-52856246733-1",
+        "size_in_bytes": 13964,
+        "digest": "sha256:c334b77dbf1ea0253447c8f171880cc50b6fd71d5dae6ceb02fd3c224d34ec07",
+        "expires_at": "2027-01-29T22:49:12Z",
+        "members_verified": 11,
+        "checksums_verified": 10,
+        "checksums_sha256": "af24552a6862bdbfb52047ccb1fb717eeffac04ce5aba10b750469d85138f47f"
+      },
+      "coverage": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 65,
+          "branches": 104,
+          "taken": 21
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 0,
+          "branches": 16,
+          "taken": 0
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 0,
+          "branches": 130,
+          "taken": 0
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 0,
+          "branches": 136,
+          "taken": 0
+        }
+      }
+    },
+    {
+      "job_id": "WIRE-RCS256",
+      "actual_job_id": 163626142599,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856246733/job/163626142599",
+      "run_id": 52856246733,
+      "attempt": 1,
+      "profile": "RCS256",
+      "wire": "r05-skdp-rcs256-keccak256",
+      "started_at": "2026-12-30T22:48:56Z",
+      "completed_at": "2026-12-30T22:49:14Z",
+      "environment": "ENV-6",
+      "binary_sha256": "a5e7d76cca5552c005cb6e2e470a8f08d52b534c8b181cf48a13ce0b4c760053",
+      "actions_log_sha256": "23c65f891d0c4af776eb6fca0dceb8f7668d7febe93ebc99692e429a8217eec1",
+      "test_ids": [
+        "wire_connect_response_test",
+        "wire_exchange_request_test",
+        "wire_exchange_response_test",
+        "wire_establish_request_test",
+        "wire_establish_response_test",
+        "wire_empty_data_test",
+        "wire_maximum_data_test"
+      ],
+      "exit_codes": {
+        "wire": 0
+      },
+      "status": "pass",
+      "outcomes": {
+        "wire_connect_response_test": "pass",
+        "wire_exchange_request_test": "pass",
+        "wire_exchange_response_test": "pass",
+        "wire_establish_request_test": "pass",
+        "wire_establish_response_test": "pass",
+        "wire_empty_data_test": "pass",
+        "wire_maximum_data_test": "pass"
+      },
+      "verdict_lines": {
+        "wire.log": [
+          "PASS: SKDP AT-15 connect response layout",
+          "PASS: SKDP AT-15 exchange request layout",
+          "PASS: SKDP AT-15 exchange response layout",
+          "PASS: SKDP AT-15 establish request layout",
+          "PASS: SKDP AT-15 establish response layout",
+          "PASS: SKDP AT-01 empty data frame layout",
+          "PASS: SKDP AT-01 maximum data frame layout",
+          "Summary: 7/7 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18284467978,
+        "name": "skdp-wire-RCS256-52856246733-1",
+        "size_in_bytes": 13930,
+        "digest": "sha256:5808fa4d2d0ecf7b6844f1a7fb39573f4887de25793eca4a83dd297dcbbf5fe5",
+        "expires_at": "2027-01-29T22:49:09Z",
+        "members_verified": 11,
+        "checksums_verified": 10,
+        "checksums_sha256": "46cd43b3e5101b9e7b8165cc34e3efd6733fe2fbedfc0d43e24b1fa9cf6e326c"
+      },
+      "coverage": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 65,
+          "branches": 104,
+          "taken": 21
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 0,
+          "branches": 16,
+          "taken": 0
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 0,
+          "branches": 130,
+          "taken": 0
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 0,
+          "branches": 136,
+          "taken": 0
+        }
+      }
+    },
+    {
+      "job_id": "WIRE-RCS512",
+      "actual_job_id": 163626142961,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856246733/job/163626142961",
+      "run_id": 52856246733,
+      "attempt": 1,
+      "profile": "RCS512",
+      "wire": "r06-skdp-rcs512-keccak512",
+      "started_at": "2026-12-30T22:48:56Z",
+      "completed_at": "2026-12-30T22:49:13Z",
+      "environment": "ENV-7",
+      "binary_sha256": "93d4b3c30a3b9c98e9e961ecdd6fe724d63fed67baee3fef74ee1e315cd23e59",
+      "actions_log_sha256": "b2f78557e6e13bd18c05cf9bc93ce10729616a3c83aae0e7a8ba1a3b1b63f677",
+      "test_ids": [
+        "wire_connect_response_test",
+        "wire_exchange_request_test",
+        "wire_exchange_response_test",
+        "wire_establish_request_test",
+        "wire_establish_response_test",
+        "wire_empty_data_test",
+        "wire_maximum_data_test"
+      ],
+      "exit_codes": {
+        "wire": 0
+      },
+      "status": "pass",
+      "outcomes": {
+        "wire_connect_response_test": "pass",
+        "wire_exchange_request_test": "pass",
+        "wire_exchange_response_test": "pass",
+        "wire_establish_request_test": "pass",
+        "wire_establish_response_test": "pass",
+        "wire_empty_data_test": "pass",
+        "wire_maximum_data_test": "pass"
+      },
+      "verdict_lines": {
+        "wire.log": [
+          "PASS: SKDP AT-15 connect response layout",
+          "PASS: SKDP AT-15 exchange request layout",
+          "PASS: SKDP AT-15 exchange response layout",
+          "PASS: SKDP AT-15 establish request layout",
+          "PASS: SKDP AT-15 establish response layout",
+          "PASS: SKDP AT-01 empty data frame layout",
+          "PASS: SKDP AT-01 maximum data frame layout",
+          "Summary: 7/7 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18283158669,
+        "name": "skdp-wire-RCS512-52856246733-1",
+        "size_in_bytes": 13945,
+        "digest": "sha256:028a32d09762a063ee6febd22af502feb6ad12d5396f6166480c36d8fb863595",
+        "expires_at": "2027-01-29T22:49:11Z",
+        "members_verified": 11,
+        "checksums_verified": 10,
+        "checksums_sha256": "ddfcd96868c378abbef5986566815d928ef68b32ea01fd98845ee3d9d59e074f"
+      },
+      "coverage": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 65,
+          "branches": 104,
+          "taken": 21
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 0,
+          "branches": 16,
+          "taken": 0
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 0,
+          "branches": 130,
+          "taken": 0
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 0,
+          "branches": 136,
+          "taken": 0
+        }
+      }
+    },
+    {
+      "job_id": "LIFE-AES256",
+      "actual_job_id": 163626159042,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856251207/job/163626159042",
+      "run_id": 52856251207,
+      "attempt": 1,
+      "profile": "AES256",
+      "wire": "r04-skdp-aes256-keccak256",
+      "started_at": "2026-12-30T22:48:58Z",
+      "completed_at": "2026-12-30T22:49:23Z",
+      "environment": "ENV-8",
+      "binary_sha256": "8ec68c03253f4c316562f52d78c8be6acf156d6b42c80cd1ecc4c3567573b95a",
+      "actions_log_sha256": "662dafdd5375f45e038e2678ccbf7c2e0559e128ec2824ba98557f21ea0f3ba8",
+      "test_ids": [
+        "lifecycle_server_test",
+        "lifecycle_client_test"
+      ],
+      "exit_codes": {
+        "server": 0,
+        "client": 0
+      },
+      "status": "pass",
+      "family": "ipv4",
+      "ready_sessions": [
+        1,
+        2
+      ],
+      "stopped_by_runner": [],
+      "verdict_lines": {
+        "server.log": [
+          "Session 1: records 4 and 5 verified, state and descriptor released",
+          "Session 2: records 4 and 5 verified, state and descriptor released",
+          "PASS: SKDP AT-07 AT-12 AT-14 server lifecycle",
+          "Summary: 1/1 passed"
+        ],
+        "client.log": [
+          "Session 1: records 4 and 5 verified, state and descriptor released",
+          "Session 2: records 4 and 5 verified, state and descriptor released",
+          "PASS: SKDP AT-07 AT-12 AT-14 client lifecycle",
+          "Summary: 1/1 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18285260085,
+        "name": "skdp-lifecycle-AES256-52856251207-1",
+        "size_in_bytes": 15305,
+        "digest": "sha256:ea5cf9795323c1479805a67b88c8009308fe338396da6adeedf8f4482e0ce915",
+        "expires_at": "2027-01-29T22:49:18Z",
+        "members_verified": 12,
+        "checksums_verified": 11,
+        "checksums_sha256": "a3797d5770f73943fc8c6e51fb8ac5d4c321d59afb4f698e56ad02a87c492983"
+      },
+      "coverage": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 122,
+          "branches": 104,
+          "taken": 38
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 11,
+          "branches": 16,
+          "taken": 3
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 220,
+          "branches": 130,
+          "taken": 58
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 215,
+          "branches": 136,
+          "taken": 56
+        }
+      }
+    },
+    {
+      "job_id": "LIFE-RCS256",
+      "actual_job_id": 163626158656,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856251207/job/163626158656",
+      "run_id": 52856251207,
+      "attempt": 1,
+      "profile": "RCS256",
+      "wire": "r05-skdp-rcs256-keccak256",
+      "started_at": "2026-12-30T22:48:57Z",
+      "completed_at": "2026-12-30T22:49:14Z",
+      "environment": "ENV-7",
+      "binary_sha256": "aa87fdba2a726ae76b23821fbe0f341d7d57542375f940abdae53db1d04e9bfc",
+      "actions_log_sha256": "4dea99a6009caab321c9046c9d4b9eed1e110e537e12e0b7622fa8ff78309440",
+      "test_ids": [
+        "lifecycle_server_test",
+        "lifecycle_client_test"
+      ],
+      "exit_codes": {
+        "server": 0,
+        "client": 0
+      },
+      "status": "pass",
+      "family": "ipv4",
+      "ready_sessions": [
+        1,
+        2
+      ],
+      "stopped_by_runner": [],
+      "verdict_lines": {
+        "server.log": [
+          "Session 1: records 4 and 5 verified, state and descriptor released",
+          "Session 2: records 4 and 5 verified, state and descriptor released",
+          "PASS: SKDP AT-07 AT-12 AT-14 server lifecycle",
+          "Summary: 1/1 passed"
+        ],
+        "client.log": [
+          "Session 1: records 4 and 5 verified, state and descriptor released",
+          "Session 2: records 4 and 5 verified, state and descriptor released",
+          "PASS: SKDP AT-07 AT-12 AT-14 client lifecycle",
+          "Summary: 1/1 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18284701082,
+        "name": "skdp-lifecycle-RCS256-52856251207-1",
+        "size_in_bytes": 15224,
+        "digest": "sha256:b98a5661f88ee9062165eaf7920bf82065db40c721110e0012bcee96168b381e",
+        "expires_at": "2027-01-29T22:49:11Z",
+        "members_verified": 12,
+        "checksums_verified": 11,
+        "checksums_sha256": "32fb9371b5e89da67ca1412df7c1889ef90a16d70b61df933b3ef8f35d6323de"
+      },
+      "coverage": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 122,
+          "branches": 104,
+          "taken": 38
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 11,
+          "branches": 16,
+          "taken": 3
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 220,
+          "branches": 130,
+          "taken": 58
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 215,
+          "branches": 136,
+          "taken": 56
+        }
+      }
+    },
+    {
+      "job_id": "LIFE-RCS512",
+      "actual_job_id": 163626159025,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52856251207/job/163626159025",
+      "run_id": 52856251207,
+      "attempt": 1,
+      "profile": "RCS512",
+      "wire": "r06-skdp-rcs512-keccak512",
+      "started_at": "2026-12-30T22:48:58Z",
+      "completed_at": "2026-12-30T22:49:19Z",
+      "environment": "ENV-8",
+      "binary_sha256": "5f071b1dfa12dd1855ff0e6fb9265339e99e93a89338546c4cde60d6f5c85575",
+      "actions_log_sha256": "de163122b412198830bf1a1721ce227933aa4bd7a51f93226e989b31d4257434",
+      "test_ids": [
+        "lifecycle_server_test",
+        "lifecycle_client_test"
+      ],
+      "exit_codes": {
+        "server": 0,
+        "client": 0
+      },
+      "status": "pass",
+      "family": "ipv4",
+      "ready_sessions": [
+        1,
+        2
+      ],
+      "stopped_by_runner": [],
+      "verdict_lines": {
+        "server.log": [
+          "Session 1: records 4 and 5 verified, state and descriptor released",
+          "Session 2: records 4 and 5 verified, state and descriptor released",
+          "PASS: SKDP AT-07 AT-12 AT-14 server lifecycle",
+          "Summary: 1/1 passed"
+        ],
+        "client.log": [
+          "Session 1: records 4 and 5 verified, state and descriptor released",
+          "Session 2: records 4 and 5 verified, state and descriptor released",
+          "PASS: SKDP AT-07 AT-12 AT-14 client lifecycle",
+          "Summary: 1/1 passed"
+        ]
+      },
+      "artifact": {
+        "id": 18284666311,
+        "name": "skdp-lifecycle-RCS512-52856251207-1",
+        "size_in_bytes": 15240,
+        "digest": "sha256:5b8ad51273961f3bce2b87ce6510f728680a3e360a275622867a9c1aa03f2b80",
+        "expires_at": "2027-01-29T22:49:16Z",
+        "members_verified": 12,
+        "checksums_verified": 11,
+        "checksums_sha256": "8195443e76b00047f5a2244fd4e289fe63a780d2b4489d4a4c4cb73a5070ec28"
+      },
+      "coverage": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 122,
+          "branches": 104,
+          "taken": 38
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 11,
+          "branches": 16,
+          "taken": 3
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 220,
+          "branches": 130,
+          "taken": 58
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 215,
+          "branches": 136,
+          "taken": 56
+        }
+      }
+    }
+  ]
+}

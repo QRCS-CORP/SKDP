@@ -1,6 +1,6 @@
 {
   "standard": "QRCS-PSAAS-1.1, incorporating the hosted v1.0 catalogues and Amendment 01",
-  "status_key": "Pass on TM, DR or SR denotes the stated inspection only. Blocked means insufficient evidence for the full row. Native group references point to test.groups in GH and to the historical named extracts in R01. No row adds to the execution count.",
+  "status_key": "Pass on TM, DR or SR denotes the specified inspection. Pass on AT denotes the stated public scope. Blocked rows retain their demonstrated subclaims and identify the outstanding part. Each QUAL reference resolves to one hosted job. Native group references resolve to GH and R01 and never add to the 15 jobs.",
   "properties": [
     {
       "requirement_id": "TM-01",
@@ -668,17 +668,26 @@
       "objective": "Valid lifecycle and boundary sizes",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Credential fixtures and bidirectional lengths 1024, 1024, 0 and 1 exercise initialized states.",
-      "method": "Regression evidence review",
-      "status": "blocked",
+      "rationale": "Six loopback pairs established, exchanged distinct authenticated data and closed. All profiles passed exact empty and 1,024-byte data frame layouts. The retained in-memory tests exercise the corresponding plaintext sizes.",
+      "method": "Hosted job and archive review with retained baseline evidence",
+      "status": "pass",
       "evidence_ids": [
         "session_test_credentials",
-        "session_test_records"
+        "session_test_records",
+        "QUAL-IO-AES256-ipv4",
+        "QUAL-IO-AES256-ipv6",
+        "QUAL-IO-RCS256-ipv4",
+        "QUAL-IO-RCS256-ipv6",
+        "QUAL-IO-RCS512-ipv4",
+        "QUAL-IO-RCS512-ipv6",
+        "QUAL-WIRE-AES256",
+        "QUAL-WIRE-RCS256",
+        "QUAL-WIRE-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Full establishment, transfer and close in separate public processes.",
-      "analytical_disposition": "pending"
+      "reuse_decision": "new_execution",
+      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
     },
     {
       "requirement_id": "AT-02",
@@ -774,15 +783,18 @@
       "objective": "Cross-session messages and independent sessions",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Both direction outputs change with each input.",
-      "method": "Regression evidence review",
+      "rationale": "Each process pair reused caller-owned storage across two successive sessions. Both peers received the expected session and direction markers for records 4 and 5.",
+      "method": "Hosted job and archive review with retained baseline evidence",
       "status": "blocked",
       "evidence_ids": [
-        "session_test_traffic_binding"
+        "session_test_traffic_binding",
+        "QUAL-LIFE-AES256",
+        "QUAL-LIFE-RCS256",
+        "QUAL-LIFE-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Distinct simultaneous or successive session isolation evidence.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
+      "residual_obligation": "The successful sessions do not exercise delivery of a record to a different session.",
       "analytical_disposition": "pending"
     },
     {
@@ -808,16 +820,22 @@
       "objective": "Partial I/O, fragmentation, EOF and disconnect",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "QSC transfer evidence has a different scope from the public blocking driver.",
-      "method": "Regression evidence review",
+      "rationale": "The public blocking adapters completed the handshake, bidirectional transfer and local close on both loopback families in every profile.",
+      "method": "Hosted job and archive review with retained baseline evidence",
       "status": "blocked",
       "evidence_ids": [
         "QSC-Networking",
-        "SRC"
+        "SRC",
+        "QUAL-IO-AES256-ipv4",
+        "QUAL-IO-AES256-ipv6",
+        "QUAL-IO-RCS256-ipv4",
+        "QUAL-IO-RCS256-ipv6",
+        "QUAL-IO-RCS512-ipv4",
+        "QUAL-IO-RCS512-ipv6"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Public endpoint framing and disconnect outcomes.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
+      "residual_obligation": "The recorded operations do not isolate partial transfers, fragmentation, early EOF or interrupted disconnects.",
       "analytical_disposition": "pending"
     },
     {
@@ -862,15 +880,18 @@
       "objective": "Resource exhaustion and repeated lifecycle",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Repeated records share one initialized session.",
-      "method": "Regression evidence review",
+      "rationale": "Both endpoints released their descriptors and cleared traffic state twice per profile, including before reinitialization. The instrumented runs reported no leak.",
+      "method": "Hosted job and archive review with retained baseline evidence",
       "status": "blocked",
       "evidence_ids": [
-        "session_test_records"
+        "session_test_records",
+        "QUAL-LIFE-AES256",
+        "QUAL-LIFE-RCS256",
+        "QUAL-LIFE-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Repeated connection lifecycle and resource disposition.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
+      "residual_obligation": "The paired normal closes provide no forced resource-exhaustion outcome.",
       "analytical_disposition": "pending"
     },
     {
@@ -879,16 +900,19 @@
       "objective": "Credential import/export, persistence and rollback",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Serialized derivation fixtures cover server and device records. External storage and rollback policy are excluded.",
-      "method": "Regression evidence review",
-      "status": "blocked",
+      "rationale": "All profiles passed exact encode and decode checks for master, server and device credentials. Credential sizes were 56, 56 and 88 bytes for r04, r05 and r06 respectively. Persistence and rollback belong to external storage.",
+      "method": "Hosted job and archive review with retained baseline evidence",
+      "status": "pass",
       "evidence_ids": [
-        "session_test_credentials"
+        "session_test_credentials",
+        "QUAL-SER-AES256",
+        "QUAL-SER-RCS256",
+        "QUAL-SER-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Full public credential encoding and decoding round trips.",
-      "analytical_disposition": "pending"
+      "reuse_decision": "new_execution",
+      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
     },
     {
       "requirement_id": "AT-14",
@@ -896,17 +920,20 @@
       "objective": "Counter exhaustion and restart",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The final permitted transmit and receive values and the upper bound are exercised.",
-      "method": "Regression evidence review",
-      "status": "blocked",
+      "rationale": "The retained counter-limit group covers final permitted values and the upper bound. The three process pairs restarted after normal close with reset counters, exchanged record 4 first and continued at 5. These are separate observations.",
+      "method": "Hosted job and archive review with retained baseline evidence",
+      "status": "pass",
       "evidence_ids": [
         "session_test_sequence_limit",
-        "session_test_aes_vectors"
+        "session_test_aes_vectors",
+        "QUAL-LIFE-AES256",
+        "QUAL-LIFE-RCS256",
+        "QUAL-LIFE-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Fresh-session restart behavior at the endpoint boundary.",
-      "analytical_disposition": "pending"
+      "reuse_decision": "new_execution",
+      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted"
     },
     {
       "requirement_id": "AT-15",
@@ -914,16 +941,28 @@
       "objective": "Independent wire fixtures and peer interoperability",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "AES includes independent record fixtures. There is no retained public two-process exchange for these profiles.",
-      "method": "Regression evidence review",
+      "rationale": "The six same-implementation loopback pairs passed. Independent layout fixtures matched all six handshake frames and both data boundaries in each profile. Synthetic protected fields check framing. The retained AES vectors cover their specific records.",
+      "method": "Hosted job and archive review with retained baseline evidence",
       "status": "blocked",
       "evidence_ids": [
         "session_test_aes_vectors",
-        "SRC"
+        "SRC",
+        "QUAL-IO-AES256-ipv4",
+        "QUAL-IO-AES256-ipv6",
+        "QUAL-IO-RCS256-ipv4",
+        "QUAL-IO-RCS256-ipv6",
+        "QUAL-IO-RCS512-ipv4",
+        "QUAL-IO-RCS512-ipv6",
+        "QUAL-SER-AES256",
+        "QUAL-SER-RCS256",
+        "QUAL-SER-RCS512",
+        "QUAL-WIRE-AES256",
+        "QUAL-WIRE-RCS256",
+        "QUAL-WIRE-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Three public profiles on IPv4 and IPv6, plus independent full-wire fixture correspondence.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
+      "residual_obligation": "Independent authenticated full-wire reference values for the entire exchange are outside the opaque-body fixtures.",
       "analytical_disposition": "pending"
     },
     {
