@@ -32,7 +32,8 @@
     "SPEC": "BASE.reference_editions[0]",
     "PAPER": "BASE.reference_editions[1]",
     "PA-00": "DEP.hosted_controls",
-    "DISPATCH": "PLAN.hosted_reconciliation"
+    "DISPATCH": "PLAN.hosted_reconciliation",
+    "PUBLIC-DISPATCH": "PLAN.public_dispatch"
   },
   "lookup": {
     "GH-<job_id>": "GH.runs[].jobs[].id",

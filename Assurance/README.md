@@ -2,9 +2,9 @@
 
 **30 December 2026 · Public profiles r04, r05 and r06**
 
-All nine combinations of three public profiles and three hosted operating systems have a passing native regression result. The [job matrix](Components/SKDP/Results/README.md) identifies the selected executions. The [engineering review](Components/SKDP/README.md) covers every native source file and header at [b3b3e5d](https://github.com/QRCS-CORP/SKDP/tree/b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999).
+The [public native regression matrix](Components/SKDP/Results/README.md) has **nine passing jobs** across Linux, Windows and macOS. The [engineering review](Components/SKDP/README.md) covers the public implementation at [b3b3e5d](https://github.com/QRCS-CORP/SKDP/tree/b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999). The [claims register](claims.json) identifies each supported conclusion.
 
-**Decision.** The retained evidence supports the public regression and implementation claims [listed here](claims.json). Full QRCS-PSAAS-1.1 qualification remains open. The [30 December reconciliation](Components/SKDP/Results/README.md#manual-qualification) found no runs or downloadable archives for the six interoperability jobs, three serialization jobs and three wire layout jobs. All twelve results remain pending. Three [successive-session jobs](Components/SKDP/Results/README.md#manual-session-lifecycle-checks) passed local compilation and linking only.
+**Public qualification** uses one [manual launch](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-public.yml) for all 15 planned jobs. The [30 December check](Components/SKDP/Results/README.md#manual-qualification) found no run or downloadable archive for any of the four workflows. The qualification decision remains open.
 
 | Evidence | Supported conclusion | Boundary |
 |---|---|---|
@@ -26,14 +26,7 @@ The review reconciled the December specification, formal paper, Git history, nat
 
 The [dependency map](dependency-map.json) identifies nine QSC component mappings at [9f15214](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880). Historical functional evidence is used only for the identified functions and configurations. In particular, the later AES qualification involves a different implementation file. The shared hosted controls have their own evidence identities. Neither provider results nor synthetic controls count toward the nine jobs.
 
-The [campaign register](campaign.json) records each outstanding requirement. The endpoint run addresses only part of the remaining work.
-
-- **Functional evidence** still needs public endpoint outcomes, complete framing and lifecycle evidence, relevant failure outcomes and full-wire fixture correspondence.
-- **Implementation evidence** still needs integrated sanitizer and leak records, analyzer dispositions, measured line and branch coverage, and the applicable input exercise records.
-- **Analytical evidence** still needs bounded implementation results, configuration-specific timing and optimized-code evidence, and the applicable formal objectives with reachability and source correspondence.
-- **Review closure** still needs the [source documentation disposition](Components/SKDP/Analysis/findings.json), remaining dependency and toolchain decisions and acceptance authority.
-
-The [70-row assessment](applicability.json) distinguishes inspection, partial evidence and out-of-scope properties. The [catalogue](index.json) resolves the evidence identifiers. This publication leaves the December native engineering decision and [evaluation terms](../License.txt) unchanged.
+The [campaign register](campaign.json) tracks the acceptance criteria for the reviewed baseline. The current execution set covers endpoint interoperability, serialization, wire layout and session restart. The [property matrix](applicability.json) records the review, dependency, implementation and formal evidence for all 70 properties. The [catalogue](index.json) resolves the evidence identifiers. The December native engineering decision and [evaluation terms](../License.txt) remain unchanged.
 
 ## Reproduction and integrity
 
@@ -46,4 +39,4 @@ cd Assurance
 sha256sum -c SHA256SUMS
 ```
 
-The [artifact inventory](artifacts.json) identifies the retained extracts. [SHA256SUMS](SHA256SUMS) covers the files in this directory except itself. The [campaign register](campaign.json) pins each workflow and harness by hash.
+The [artifact inventory](artifacts.json) identifies the retained extracts. [SHA256SUMS](SHA256SUMS) covers the files in this directory except itself. The [campaign register](campaign.json) pins the coordinator, four product workflows and four harnesses by hash.

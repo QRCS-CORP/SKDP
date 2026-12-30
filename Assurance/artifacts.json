@@ -4,19 +4,19 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "c3f1308e2a0765c28b2fe9f6563cb28c27ed0fe7f6008f435f4ad5e25e126acf",
-      "bytes": 6138,
+      "sha256": "a3aeb5739777c974877a8367fa9dad98d7ab5fde394906a3bd54ab0fd6bbdbf7",
+      "bytes": 5245,
       "media_type": "text/markdown",
-      "provenance": "Manual workflow reconciliation and lifecycle preparation, 2026-12-30",
+      "provenance": "Consolidated public dispatch and retained evidence review, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "fb66756a938087f51685d8ee19be2bae01a0b4889bc1c9dbb6801fa88f1f82ab",
-      "bytes": 45972,
+      "sha256": "03aed4b8827ed055c97d6c91ffdda061e0e579feca4e904ac5b11abfe5d77c41",
+      "bytes": 49786,
       "media_type": "application/json",
-      "provenance": "Manual workflow reconciliation and lifecycle preparation, 2026-12-30",
+      "provenance": "Consolidated public dispatch and retained evidence review, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -94,10 +94,10 @@
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "a9d2b02ae8aead9c7774717dbf4886ed6baf94e30ac8751aaac25af53fb0f243",
-      "bytes": 9924,
+      "sha256": "05c61a799b744b2c25e92a01f5f959e7eb1fc55c7cce7a633178492f550f8f5b",
+      "bytes": 10007,
       "media_type": "text/markdown",
-      "provenance": "Manual workflow reconciliation and lifecycle preparation, 2026-12-30",
+      "provenance": "Consolidated public dispatch and retained evidence review, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -130,10 +130,10 @@
     {
       "artifact_id": "CAT",
       "path": "Assurance/index.json",
-      "sha256": "afc286947be30ca525de088ccd2a3ba4ab05eb40a6d848127508700b058f90ef",
-      "bytes": 2093,
+      "sha256": "66db58e9e2f552da63eb629dcd76467ec0ea89489632f28f79c1f1406bd5ee0c",
+      "bytes": 2140,
       "media_type": "application/json",
-      "provenance": "Manual workflow reconciliation and lifecycle preparation, 2026-12-30",
+      "provenance": "Consolidated public dispatch and retained evidence review, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -224,6 +224,15 @@
       "bytes": 12732,
       "media_type": "application/yaml",
       "provenance": "Manual jobs in PLAN.lifecycle_manifest",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "PUBLIC-COORDINATOR",
+      "path": ".github/workflows/skdp-public.yml",
+      "sha256": "37bd0d6e19f4cc1fac66507022cc1b9392ea2551e63eb2029ac2c515db6b84ad",
+      "bytes": 5887,
+      "media_type": "application/yaml",
+      "provenance": "Manual coordination of the existing four public manifests. No product verdict.",
       "retention": "verified"
     }
   ]

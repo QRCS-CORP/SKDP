@@ -72,7 +72,7 @@
       "id": "AT",
       "discipline": "Lifecycle and input evidence",
       "disposition": "partial",
-      "basis": "None of the twelve manual endpoint, serialization or wire jobs had a visible execution record. EVD-02 remains open. Lifecycle preflight adds no product verdict.",
+      "basis": "The four existing manifests define one set of fifteen public jobs. The 30 December history check found no execution records for the set. The earlier native regression verdicts retain their original scope.",
       "evidence_ids": [
         "SRC",
         "GH",
@@ -701,24 +701,24 @@
     ]
   },
   "hosted_reconciliation": {
-    "checked_at": "2026-12-30T21:12:52Z",
+    "checked_at": "2026-12-30T21:21:42Z",
     "repository": "QRCS-CORP/SKDP",
-    "reviewed_head": "24701728dd957f5bf0e67b6f545451e37d3932de",
+    "reviewed_head": "96c1a97998bcd1e4f7949d3ebc3eeea3ada99459",
     "queries": [
       {
-        "path": "actions/runs?event=workflow_dispatch&per_page=30",
+        "path": "actions/runs?event=workflow_dispatch&per_page=25",
         "count": 0
       },
       {
-        "path": "actions/artifacts?per_page=38",
+        "path": "actions/artifacts?per_page=45",
         "count": 0
       },
       {
-        "path": "actions/runs?per_page=8",
+        "path": "actions/runs?per_page=7",
         "count": 34
       },
       {
-        "path": "actions/runs?head_sha=24701728dd957f5bf0e67b6f545451e37d3932de",
+        "path": "actions/runs?head_sha=96c1a97998bcd1e4f7949d3ebc3eeea3ada99459",
         "count": 0
       }
     ],
@@ -784,12 +784,36 @@
         "verified_jobs": 0,
         "retained_job_archives": 0,
         "retention": "pending"
+      },
+      {
+        "workflow_id": 474897947,
+        "path": ".github/workflows/skdp-lifecycle.yml",
+        "state": "active",
+        "created_at": "2026-12-30T16:13:46.000-05:00",
+        "history": "https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-lifecycle.yml",
+        "visible_workflow_runs": 0,
+        "manifest": "PLAN.lifecycle_manifest",
+        "pending_job_ids": [
+          "LIFE-AES256",
+          "LIFE-RCS256",
+          "LIFE-RCS512"
+        ],
+        "run_ids": [],
+        "verified_jobs": 0,
+        "retained_job_archives": 0,
+        "retention": "pending"
       }
     ],
-    "disposition": "All three public workflow histories show zero runs. No hosted job, verdict or archive was available to verify. The nine earlier CTest passes have different execution identities and remain unchanged.",
-    "previous_review": "https://github.com/QRCS-CORP/SKDP/blob/24701728dd957f5bf0e67b6f545451e37d3932de/Assurance/campaign.json",
+    "disposition": "All four public histories show zero runs. No product verdict or archive was available for any of the fifteen entries. The nine earlier CTest passes have distinct execution identities.",
+    "previous_review": "https://github.com/QRCS-CORP/SKDP/blob/96c1a97998bcd1e4f7949d3ebc3eeea3ada99459/Assurance/campaign.json",
     "evidence_rule": "Check the original run, attempt, job, workflow hash, source pins, profile, archive digest, extracted checksums and console verdicts before credit. Keep failure evidence. Do not repeat completed jobs.",
-    "check_method": "Checked each unfiltered workflow history, repository Actions runs and artifact inventory. Also checked workflow_dispatch events at ada3f00, fd6c54d and 2470172."
+    "check_method": "Checked all four unfiltered workflow pages, repository Actions runs and artifacts, and workflow_dispatch history at ada3f00, fd6c54d, 2470172 and 96c1a97.",
+    "totals": {
+      "expected_product_jobs": 15,
+      "verified_product_jobs": 0,
+      "retained_job_archives": 0,
+      "unverified_jobs": 15
+    }
   },
   "wire_manifest": {
     "scope": "AT-15 remaining regular handshake frame layouts and AT-01 data frame bounds on public r04–r06. Manual preparation only.",
@@ -1190,5 +1214,38 @@
         "retention_status": "pending"
       }
     ]
+  },
+  "public_dispatch": {
+    "workflow": ".github/workflows/skdp-public.yml",
+    "workflow_sha256": "37bd0d6e19f4cc1fac66507022cc1b9392ea2551e63eb2029ac2c515db6b84ad",
+    "trigger": "workflow_dispatch",
+    "ref": "main",
+    "targets": [
+      "PLAN.execution_manifest",
+      "PLAN.serialization_manifest",
+      "PLAN.wire_manifest",
+      "PLAN.lifecycle_manifest"
+    ],
+    "selection": "Use the defaults already recorded in each referenced manifest. Four existing workflows, fifteen product jobs, no additional product test.",
+    "eligibility": "Select a whole workflow only when GitHub shows no history and every registered job has no execution or retained evidence. Skip workflows with prior activity, including partial, failed and cancelled runs. No retries of dispatch requests.",
+    "controls": "One manual coordinator at a time on the public main branch. Verify registered paths, inputs, job counts and hashes, then match each new run ID to the workflow, trigger, attempt, branch and revision. Do not launch individual workflows in parallel with the coordinator.",
+    "permissions": "The coordinator uses the built-in job token for repository content reads and Actions dispatch. The four product workflows retain read-only access.",
+    "resources": {
+      "product_jobs": 15,
+      "max_product_runner_minutes": 150,
+      "max_coordinator_minutes": 5,
+      "max_product_concurrency": 12,
+      "artifact_retention_days": 30
+    },
+    "preflight": "actionlint 1.7.7, YAML, Bash and embedded Python syntax, target IDs and workflow and harness digests checked. Twelve offline coordinator cases used simulated API responses. No product execution or hosted verdict.",
+    "acceptance": "The coordinator records requests and run identities only. Check each child job and its original archive against the corresponding contract before recording a verdict.",
+    "receipts": {
+      "scope": "Use run ID, attempt, job ID, profile and the applicable family to identify each execution. Verify the source revision and QSC pin. Preserve each ZIP outside Git, record its ID, size and digest, and check every enclosed SHA256SUMS entry. Paths in the manifests are relative to the runner workspace. The archive root corresponds to evidence/.",
+      "IO": "skdp-{profile}-{family}-{run_id}-{run_attempt}. Verify server and client exits, both endpoint logs, profile and family, and the QSC pin in environment.txt.",
+      "SER": "Verify the four named outcomes and exact summary against serialization.log, the selected profile and the hosted job.",
+      "WIRE": "Verify the manifest job ID and seven named outcomes against wire.log and the selected profile.",
+      "LIFE": "Verify the job ID, both endpoint exits, readiness order and both session markers in each role log. A runner-stopped process has no independent verdict.",
+      "instrumentation": "SER, WIRE and LIFE retain per-file coverage and instrumented output for the same invocations. Count each job once. Preserve any incomplete or failed record for review."
+    }
   }
 }

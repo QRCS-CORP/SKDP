@@ -1,0 +1,126 @@
+name: SKDP public qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: skdp-public-initial-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    name: Start unrun SKDP workflows
+    if: github.repository == 'QRCS-CORP/SKDP' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check the four frozen plans and skip workflows with any run history
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import time
+
+          repo = "QRCS-CORP/SKDP"
+          revision = os.environ["GITHUB_SHA"]
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          targets = (
+              ("interop", 473874602, "execution_manifest", 6),
+              ("serialization", 474836970, "serialization_manifest", 3),
+              ("wire", 474885402, "wire_manifest", 3),
+              ("lifecycle", 474897947, "lifecycle_manifest", 3),
+          )
+
+          def api(path, body=None):
+              args = ["gh", "api", "--hostname", "github.com", "-H", "X-GitHub-Api-Version: 2026-03-10",
+                      f"repos/{repo}/{path}"]
+              if body is not None:
+                  args.extend(["--method", "POST", "--input", "-"])
+              response = subprocess.run(args, check=True, text=True, stdout=subprocess.PIPE,
+                                        input=None if body is None else json.dumps(body), timeout=30)
+              return json.loads(response.stdout) if response.stdout.strip() else {}
+
+          def read_file(path):
+              blob = api(f"contents/{path}?ref={revision}")
+              return base64.b64decode(blob["content"])
+
+          def check_head():
+              if api("git/ref/heads/main")["object"]["sha"] != revision:
+                  raise SystemExit("main moved. Review the preflight and run history before continuing.")
+
+          def verify_run(run, workflow_id):
+              # Only retry reads while a newly created run becomes visible.
+              for attempt in range(4):
+                  try:
+                      row = api(f"actions/runs/{run}")
+                  except subprocess.CalledProcessError:
+                      if attempt == 3:
+                          raise
+                      time.sleep(2)
+                      continue
+                  if (row["id"] != run or row["workflow_id"] != workflow_id
+                          or row["event"] != "workflow_dispatch" or row["head_branch"] != "main"
+                          or row["head_sha"] != revision or row["run_attempt"] != 1):
+                      raise SystemExit(f"Review the identity of run {run} before any further dispatch.")
+                  return
+
+          def note(message):
+              print(message)
+              with summary.open("a", encoding="utf-8") as stream:
+                  print(message, file=stream)
+
+          check_head()
+          campaign = json.loads(read_file("Assurance/campaign.json"))
+          note(f"### SKDP public qualification at `{revision}`\n")
+          note("Each linked workflow reports its own job results. This page records dispatch only.\n")
+          plans = []
+          for name, workflow_id, key, size in targets:
+              plan = campaign[key]
+              filename = f"skdp-{name}.yml"
+              route = f"actions/workflows/{workflow_id}"
+              metadata = api(route)
+              inputs = {"profile": "all"}
+              if name == "interop":
+                  inputs["family"] = "both"
+              if (metadata["path"] != f".github/workflows/{filename}" or metadata["state"] != "active"
+                      or plan["workflow"] != metadata["path"] or plan["defaults"] != inputs
+                      or plan["trigger"] != "workflow_dispatch" or len(plan["jobs"]) != size):
+                  raise SystemExit(f"{name} no longer matches its registered workflow or selection")
+              for field in ("workflow", "harness"):
+                  if hashlib.sha256(read_file(plan[field])).hexdigest() != plan[field + "_sha256"]:
+                      raise SystemExit(f"{name} {field} digest mismatch")
+              plans.append((name, workflow_id, route, inputs, plan["jobs"]))
+
+          for name, workflow_id, route, inputs, jobs in plans:
+              history = f"https://github.com/{repo}/actions/workflows/skdp-{name}.yml"
+              if any(j["execution_status"] != "not_run" or j["run_id"] is not None
+                     or j["actual_job_id"] is not None or j["evidence_ids"]
+                     or j["retention_status"] != "pending" for j in jobs):
+                  note(f"- [{name}]({history}) skipped because the manifest records prior activity.")
+                  continue
+              check_head()
+              runs = api(f"{route}/runs?per_page=1")
+              if runs["total_count"] != 0 or runs["workflow_runs"] != []:
+                  note(f"- [{name}]({history}) skipped because GitHub already lists a run.")
+                  continue
+              # No automatic retries. An interrupted response might still have created a run.
+              note(f"- [{name}]({history}) requesting {len(jobs)} jobs.")
+              result = api(f"{route}/dispatches", {"ref": "main", "inputs": inputs})
+              run = result.get("workflow_run_id")
+              if type(run) is not int or run <= 0:
+                  raise SystemExit(f"Check {name} history for an unconfirmed dispatch. Do not retry automatically.")
+              note(f"  - [Run {run}](https://github.com/{repo}/actions/runs/{run})")
+              verify_run(run, workflow_id)
+          PY
