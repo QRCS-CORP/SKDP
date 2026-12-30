@@ -72,12 +72,13 @@
       "id": "AT",
       "discipline": "Lifecycle and input evidence",
       "disposition": "partial",
-      "basis": "No endpoint verdict was available for any of the six combinations. The serialization checks for AT-13 and part of AT-15 have passed build preflight only.",
+      "basis": "Endpoint and serialization histories showed no runs for the nine planned jobs. Wire fixtures passed local build checks only. EVD-02 and the residual AT obligations remain open.",
       "evidence_ids": [
         "SRC",
         "GH",
         "PLAN",
-        "IO-REVIEW"
+        "IO-REVIEW",
+        "DISPATCH"
       ]
     },
     {
@@ -691,6 +692,293 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "SER-REUSE",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      }
+    ]
+  },
+  "hosted_reconciliation": {
+    "checked_at": "2026-12-30T20:58:52Z",
+    "repository": "QRCS-CORP/SKDP",
+    "reviewed_head": "fd6c54ddff3848aed980d1644136705cc3c58672",
+    "queries": [
+      {
+        "path": "actions/runs?event=workflow_dispatch&per_page=50",
+        "count": 0
+      },
+      {
+        "path": "actions/artifacts?per_page=31",
+        "count": 0
+      },
+      {
+        "path": "actions/runs?head_sha=fd6c54ddff3848aed980d1644136705cc3c58672",
+        "count": 0
+      },
+      {
+        "path": "actions/runs?per_page=8",
+        "count": 34
+      }
+    ],
+    "latest_run": {
+      "id": 52057681389,
+      "workflow": "CodeQL",
+      "created_at": "2026-12-27T04:36:43Z"
+    },
+    "workflows": [
+      {
+        "workflow_id": 473874602,
+        "path": ".github/workflows/skdp-interop.yml",
+        "state": "active",
+        "created_at": "2026-12-29T23:14:59.000-05:00",
+        "history": "https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml",
+        "visible_workflow_runs": 0,
+        "manifest": "PLAN.execution_manifest",
+        "pending_job_ids": [
+          "IO-AES256-ipv4",
+          "IO-AES256-ipv6",
+          "IO-RCS256-ipv4",
+          "IO-RCS256-ipv6",
+          "IO-RCS512-ipv4",
+          "IO-RCS512-ipv6"
+        ],
+        "run_ids": [],
+        "verified_jobs": 0,
+        "retained_job_archives": 0,
+        "retention": "pending"
+      },
+      {
+        "workflow_id": 474836970,
+        "path": ".github/workflows/skdp-serialization.yml",
+        "state": "active",
+        "created_at": "2026-12-30T15:10:13.000-05:00",
+        "history": "https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-serialization.yml",
+        "visible_workflow_runs": 0,
+        "manifest": "PLAN.serialization_manifest",
+        "pending_job_ids": [
+          "SER-AES256",
+          "SER-RCS256",
+          "SER-RCS512"
+        ],
+        "run_ids": [],
+        "verified_jobs": 0,
+        "retained_job_archives": 0,
+        "retention": "pending"
+      }
+    ],
+    "disposition": "Both workflow histories show zero runs. No hosted job, verdict or archive was available to verify. The nine earlier CTest passes have different execution identities and remain unchanged.",
+    "evidence_rule": "Check the original run, attempt, job, workflow hash, source pins, profile, archive digest, extracted checksums and console verdicts before credit. Keep failure evidence. Do not repeat completed jobs."
+  },
+  "wire_manifest": {
+    "scope": "AT-15 remaining regular handshake frame layouts and AT-01 data frame bounds on public r04–r06. Manual preparation only.",
+    "workflow": ".github/workflows/skdp-wire.yml",
+    "workflow_sha256": "93401e8f1b097600d189061e4e8c0caacc6a199ae26e10eb9c2e852d82420033",
+    "harness": "Assurance/Components/SKDP/Harness/wire.c",
+    "harness_sha256": "dabac68ee7dd1541fdd120bc600ae31df67d1ceeb12d680fcc4e239f6e0f6f18",
+    "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "trigger": "workflow_dispatch",
+    "defaults": {
+      "profile": "all"
+    },
+    "controls": [
+      "H-01",
+      "H-02",
+      "H-05",
+      "H-12",
+      "H-13"
+    ],
+    "control_limits": "GCC instrumentation records the same invocation. Check hosted compiler and runtime versions before reuse. H-05 concerns LLVM fixtures. No GCC equivalence, full SAN or COV acceptance follows from this check.",
+    "fixture_source": "QRCS-SKDP-TS, 2026-12-05, sections 5.7, 5.8 and 6.2–6.9. The specification digest is recorded in BASE. Synthetic payloads check framing only.",
+    "contracts": {
+      "WIRE-CONTRACT": "Decode each complete fixture at its declared capacity. Check the header, caller-owned payload and complete byte-for-byte encoding. Require the chosen wire profile, all seven distinct PASS markers in order, the 7/7 summary, exit 0 and the complete job archive. This does not demonstrate valid authentication, peer behavior or session establishment.",
+      "WIRE-LIMITS": "Maximum three concurrent jobs of ten minutes each. Allow 30 aggregate runner minutes. Limit the executable to 60 seconds. Retain each job archive for 30 days pending retrieval.",
+      "WIRE-REUSE": "The public session suite exercises record transformations. IO exercises live peers. SER covers credentials and the connect request. None compares the other five handshake frames and both data-size boundaries against these complete encodings. No session, IO, SER or provider test is invoked."
+    },
+    "preflight": {
+      "date": "2026-12-30",
+      "host": "Linux x86-64",
+      "compiler": "GCC 14.2.0",
+      "workflow_syntax": "actionlint 1.7.7, YAML parsing, Bash syntax and embedded Python parsing passed. Static verification of the source, QSC, manifest, profile, output labels and artifact paths.",
+      "harness_syntax": "-std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O1 -Wall -Wextra -Wpedantic -Werror -fsyntax-only",
+      "compile_and_link": [
+        {
+          "profile": "AES256",
+          "status": "pass",
+          "sha256": "4c9273df3b961d407d6154a2ace96a6483843cd025d8dc94e79750bd26a63530"
+        },
+        {
+          "profile": "RCS256",
+          "status": "pass",
+          "sha256": "e4abaed71efccb52dcc309071b9bd3ea6ca0c36e96c81882f9bd389eb7690c52"
+        },
+        {
+          "profile": "RCS512",
+          "status": "pass",
+          "sha256": "f781dd44e21b6e7b696dbe0a707c4c1278986f68772ae991fb22f403306fe22f"
+        }
+      ],
+      "execution": "not_run",
+      "capacity": "Manual only. Hosted image, allocation, tools, runtime and coverage remain unobserved."
+    },
+    "jobs": [
+      {
+        "job_id": "WIRE-AES256",
+        "property_ids": [
+          "AT-15",
+          "AT-01"
+        ],
+        "test_ids": [
+          "wire_connect_response_test",
+          "wire_exchange_request_test",
+          "wire_exchange_response_test",
+          "wire_establish_request_test",
+          "wire_establish_response_test",
+          "wire_empty_data_test",
+          "wire_maximum_data_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "AES256",
+        "wire": "r04-skdp-aes256-keccak256",
+        "frame_bytes_in_test_order": [
+          95,
+          69,
+          69,
+          69,
+          69,
+          37,
+          1061
+        ],
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./build/skdp-wire",
+        "expected": "Seven named checks in order, matching profile, 7/7 and exit 0",
+        "acceptance_criteria": "WIRE-CONTRACT",
+        "resource_limits": "WIRE-LIMITS",
+        "artifact_name": "skdp-wire-AES256-{run_id}-{run_attempt}",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/wire.log",
+          "evidence/result.json",
+          "evidence/gcov.log",
+          "evidence/coverage.json",
+          "evidence/skdp-wire-skdp.gcov.json.gz",
+          "evidence/skdp-wire-skdpplatform.gcov.json.gz",
+          "evidence/skdp-wire-skdpclient.gcov.json.gz",
+          "evidence/skdp-wire-skdpserver.gcov.json.gz",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "WIRE-REUSE",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "WIRE-RCS256",
+        "property_ids": [
+          "AT-15",
+          "AT-01"
+        ],
+        "test_ids": [
+          "wire_connect_response_test",
+          "wire_exchange_request_test",
+          "wire_exchange_response_test",
+          "wire_establish_request_test",
+          "wire_establish_response_test",
+          "wire_empty_data_test",
+          "wire_maximum_data_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "RCS256",
+        "wire": "r05-skdp-rcs256-keccak256",
+        "frame_bytes_in_test_order": [
+          95,
+          85,
+          85,
+          85,
+          85,
+          53,
+          1077
+        ],
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./build/skdp-wire",
+        "expected": "Seven named checks in order, matching profile, 7/7 and exit 0",
+        "acceptance_criteria": "WIRE-CONTRACT",
+        "resource_limits": "WIRE-LIMITS",
+        "artifact_name": "skdp-wire-RCS256-{run_id}-{run_attempt}",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/wire.log",
+          "evidence/result.json",
+          "evidence/gcov.log",
+          "evidence/coverage.json",
+          "evidence/skdp-wire-skdp.gcov.json.gz",
+          "evidence/skdp-wire-skdpplatform.gcov.json.gz",
+          "evidence/skdp-wire-skdpclient.gcov.json.gz",
+          "evidence/skdp-wire-skdpserver.gcov.json.gz",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "WIRE-REUSE",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "WIRE-RCS512",
+        "property_ids": [
+          "AT-15",
+          "AT-01"
+        ],
+        "test_ids": [
+          "wire_connect_response_test",
+          "wire_exchange_request_test",
+          "wire_exchange_response_test",
+          "wire_establish_request_test",
+          "wire_establish_response_test",
+          "wire_empty_data_test",
+          "wire_maximum_data_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "RCS512",
+        "wire": "r06-skdp-rcs512-keccak512",
+        "frame_bytes_in_test_order": [
+          127,
+          149,
+          149,
+          149,
+          149,
+          85,
+          1109
+        ],
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./build/skdp-wire",
+        "expected": "Seven named checks in order, matching profile, 7/7 and exit 0",
+        "acceptance_criteria": "WIRE-CONTRACT",
+        "resource_limits": "WIRE-LIMITS",
+        "artifact_name": "skdp-wire-RCS512-{run_id}-{run_attempt}",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/wire.log",
+          "evidence/result.json",
+          "evidence/gcov.log",
+          "evidence/coverage.json",
+          "evidence/skdp-wire-skdp.gcov.json.gz",
+          "evidence/skdp-wire-skdpplatform.gcov.json.gz",
+          "evidence/skdp-wire-skdpclient.gcov.json.gz",
+          "evidence/skdp-wire-skdpserver.gcov.json.gz",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "WIRE-REUSE",
         "run_id": null,
         "actual_job_id": null,
         "execution_status": "not_run",

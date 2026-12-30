@@ -18,11 +18,21 @@ The [runner](../../../../Source/Tests/skdpsessiontest.c#L694-L803) requires seve
 
 The [scheduled CodeQL run](https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389) used CLI 2.27.7. All three jobs completed uploads. The job ledger distinguishes upload status, dependency compiler warnings and cache messages. A diagnostic review still requires the corresponding reports.
 
+## Manual qualification
+
+On 30 December the [interoperability](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml) and [serialization](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-serialization.yml) histories each showed zero runs. GitHub listed no downloadable job artifacts. The [campaign register](../../../campaign.json) preserves the search time, workflow IDs and nine pending job IDs under `hosted_reconciliation`. The [earlier endpoint check](interop.json) remains available. No verdict was assigned to any missing result.
+
+| Manual workflow | Scope | Jobs | Verified results |
+|---|---|---:|---:|
+| [Interoperability](#manual-endpoint-check) | Three profiles on IPv4 and IPv6 | 6 | 0 |
+| [Serialization](#manual-serialization-checks) | Credential codecs and connect request | 3 | 0 |
+| [Wire layout](#manual-wire-layout-checks) | Other five handshake frames and two data boundaries | 3 | 0 |
+
+The nine CTest passes above belong to the regression suite. Keep those results separate. Check for existing executions before dispatching any manual workflow. Collect completed jobs by run, attempt, job and profile. For interoperability, also match the address family. Preserve the original archives and verify both the GitHub digest and the enclosed checksums before crediting results.
+
 ## Manual endpoint check
 
-The [30 December GitHub check](interop.json) covered all 34 visible runs. All predate [workflow 473874602](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml). GitHub listed no manual run or downloadable artifact. **Zero of six endpoint results could be verified.** All six are pending under EVD-02. No failure or pass is inferred.
-
-If an execution exists, collect its run URL and original artifacts before any further dispatch. The [frozen manifest](../../../campaign.json) identifies the six Ubuntu jobs by profile and address family. The original inputs are `main`, `all` and `both`. Use that combination only for an entirely unexecuted matrix. Preserve completed cells.
+Open [SKDP public interoperability](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml). For an entirely unexecuted matrix, select **main**, **all** profiles and **both** address families. A single profile and family can be selected independently. EVD-02 remains open.
 
 The [workflow](../../../../.github/workflows/skdp-interop.yml) verifies the registered source hashes and QSC revision, then builds the selected profile. It waits for the loopback listener without consuming its single connection. Each endpoint must complete the handshake, observe counters at 3, authenticate a distinct binary payload in each direction at sequence 4, compare the plaintext and verify local cleanup. The check demonstrates same-implementation compatibility if both processes pass. It supplies no independent implementation or remote-host evidence.
 
@@ -41,5 +51,19 @@ Open [SKDP public serialization](https://github.com/QRCS-CORP/SKDP/actions/workf
 The three builds passed local compilation and linking with GCC 14.2.0. Execution remains pending. Each job requires the correct wire identifier, four named passes in order, the 4/4 summary and exit code zero. The request fixture covers one message type. It cannot establish peer interoperability.
 
 Each job records build and runtime output, per-check outcomes, instrumented line and branch counts and checksums. These measurements apply only to that invocation. Verify and retain the original archive within 30 days. Count each job once even when several requirements use the same record.
+
+## Manual wire layout checks
+
+Open [SKDP public wire layout](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-wire.yml), choose **Run workflow**, select **main** and use **all** for the first dispatch. A single profile selects one job. The [workflow](../../../../.github/workflows/skdp-wire.yml) runs the [wire harness](../Harness/wire.c) once per profile. All three builds compiled and linked locally. No execution results have been recorded.
+
+| Profile | Connect response | Each exchange and establish request or response | Empty data frame | Maximum data frame |
+|---|---:|---:|---:|---:|
+| AES256 · r04 | 95 | 69 | 37 | 1,061 |
+| RCS256 · r05 | 95 | 85 | 53 | 1,077 |
+| RCS512 · r06 | 127 | 149 | 85 | 1,109 |
+
+Lengths include the 21-byte header. The five handshake checks cover the remaining AT-15 layouts. The two AT-01 fixtures represent zero and 1,024 plaintext bytes plus the profile tag. The harness treats protected bodies as opaque bytes. A pass establishes framing and byte correspondence only. Authentication and endpoint behavior require separate evidence.
+
+Each job must report the expected profile, seven named passes in order, a 7/7 summary and exit zero. Retain the archive within 30 days. The build log, result, console log, per-file coverage and checksums describe one invocation. The existing tests and workflows are excluded.
 
 [Return to the assurance summary](../../../README.md)

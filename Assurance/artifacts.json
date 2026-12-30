@@ -4,19 +4,19 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "eca752d9bf039a5479c941c1a969958310d55e514649224df62951304677caf1",
-      "bytes": 6093,
+      "sha256": "a33b71aca0d68c497eb1ea0f1bdf34ddea893447fce1437519286e6faf4c4d7b",
+      "bytes": 6121,
       "media_type": "text/markdown",
-      "provenance": "Public evidence reconciliation and runner preparation, 2026-12-30",
+      "provenance": "Manual workflow reconciliation and wire layout preparation, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "489827a28af367fab53373d93042d74ea282d907eb2944a3d674ec6e2f73f992",
-      "bytes": 25766,
+      "sha256": "6ce0246175fa469a6a02ac1c3417d823b9ab9523040efb222a8ece1b3043b717",
+      "bytes": 36673,
       "media_type": "application/json",
-      "provenance": "Public evidence reconciliation and runner preparation, 2026-12-30",
+      "provenance": "Manual workflow reconciliation and wire layout preparation, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -94,10 +94,10 @@
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "a991d99f002490bc152d7048da53149137725d2386685566433c5f032310e7fd",
-      "bytes": 5826,
+      "sha256": "50ae8ba9466208202cab55524365eb74d98030de9d57ffa5bbed0399659acd64",
+      "bytes": 8101,
       "media_type": "text/markdown",
-      "provenance": "Public evidence reconciliation and runner preparation, 2026-12-30",
+      "provenance": "Manual workflow reconciliation and wire layout preparation, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -130,10 +130,10 @@
     {
       "artifact_id": "CAT",
       "path": "Assurance/index.json",
-      "sha256": "f6cf731af5f6626db081e1a025d0cad945361cd60f7cc1abeca6323d919a59ec",
-      "bytes": 1824,
+      "sha256": "80ac95aa52e5a013ba66574281ae3c75e26661afa90ebeff7921e6d56e758daf",
+      "bytes": 1974,
       "media_type": "application/json",
-      "provenance": "Public evidence reconciliation and runner preparation, 2026-12-30",
+      "provenance": "Manual workflow reconciliation and wire layout preparation, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -188,6 +188,24 @@
       "bytes": 9492,
       "media_type": "application/yaml",
       "provenance": "Isolated manual serialization jobs in PLAN.serialization_manifest",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "WIRE",
+      "path": "Assurance/Components/SKDP/Harness/wire.c",
+      "sha256": "dabac68ee7dd1541fdd120bc600ae31df67d1ceeb12d680fcc4e239f6e0f6f18",
+      "bytes": 14939,
+      "media_type": "text/x-c",
+      "provenance": "Public SKDP frame fixtures for AT-15 and AT-01",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "WIRE-WORKFLOW",
+      "path": ".github/workflows/skdp-wire.yml",
+      "sha256": "93401e8f1b097600d189061e4e8c0caacc6a199ae26e10eb9c2e852d82420033",
+      "bytes": 10294,
+      "media_type": "application/yaml",
+      "provenance": "Manual profile jobs in PLAN.wire_manifest",
       "retention": "verified"
     }
   ]
