@@ -72,7 +72,7 @@
       "id": "AT",
       "discipline": "Lifecycle and input evidence",
       "disposition": "partial",
-      "basis": "Endpoint and serialization histories showed no runs for the nine planned jobs. Wire fixtures passed local build checks only. EVD-02 and the residual AT obligations remain open.",
+      "basis": "None of the twelve manual endpoint, serialization or wire jobs had a visible execution record. EVD-02 remains open. Lifecycle preflight adds no product verdict.",
       "evidence_ids": [
         "SRC",
         "GH",
@@ -701,25 +701,25 @@
     ]
   },
   "hosted_reconciliation": {
-    "checked_at": "2026-12-30T20:58:52Z",
+    "checked_at": "2026-12-30T21:12:52Z",
     "repository": "QRCS-CORP/SKDP",
-    "reviewed_head": "fd6c54ddff3848aed980d1644136705cc3c58672",
+    "reviewed_head": "24701728dd957f5bf0e67b6f545451e37d3932de",
     "queries": [
       {
-        "path": "actions/runs?event=workflow_dispatch&per_page=50",
+        "path": "actions/runs?event=workflow_dispatch&per_page=30",
         "count": 0
       },
       {
-        "path": "actions/artifacts?per_page=31",
-        "count": 0
-      },
-      {
-        "path": "actions/runs?head_sha=fd6c54ddff3848aed980d1644136705cc3c58672",
+        "path": "actions/artifacts?per_page=38",
         "count": 0
       },
       {
         "path": "actions/runs?per_page=8",
         "count": 34
+      },
+      {
+        "path": "actions/runs?head_sha=24701728dd957f5bf0e67b6f545451e37d3932de",
+        "count": 0
       }
     ],
     "latest_run": {
@@ -766,10 +766,30 @@
         "verified_jobs": 0,
         "retained_job_archives": 0,
         "retention": "pending"
+      },
+      {
+        "workflow_id": 474885402,
+        "path": ".github/workflows/skdp-wire.yml",
+        "state": "active",
+        "created_at": "2026-12-30T16:00:01.000-05:00",
+        "history": "https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-wire.yml",
+        "visible_workflow_runs": 0,
+        "manifest": "PLAN.wire_manifest",
+        "pending_job_ids": [
+          "WIRE-AES256",
+          "WIRE-RCS256",
+          "WIRE-RCS512"
+        ],
+        "run_ids": [],
+        "verified_jobs": 0,
+        "retained_job_archives": 0,
+        "retention": "pending"
       }
     ],
-    "disposition": "Both workflow histories show zero runs. No hosted job, verdict or archive was available to verify. The nine earlier CTest passes have different execution identities and remain unchanged.",
-    "evidence_rule": "Check the original run, attempt, job, workflow hash, source pins, profile, archive digest, extracted checksums and console verdicts before credit. Keep failure evidence. Do not repeat completed jobs."
+    "disposition": "All three public workflow histories show zero runs. No hosted job, verdict or archive was available to verify. The nine earlier CTest passes have different execution identities and remain unchanged.",
+    "previous_review": "https://github.com/QRCS-CORP/SKDP/blob/24701728dd957f5bf0e67b6f545451e37d3932de/Assurance/campaign.json",
+    "evidence_rule": "Check the original run, attempt, job, workflow hash, source pins, profile, archive digest, extracted checksums and console verdicts before credit. Keep failure evidence. Do not repeat completed jobs.",
+    "check_method": "Checked each unfiltered workflow history, repository Actions runs and artifact inventory. Also checked workflow_dispatch events at ada3f00, fd6c54d and 2470172."
   },
   "wire_manifest": {
     "scope": "AT-15 remaining regular handshake frame layouts and AT-01 data frame bounds on public r04–r06. Manual preparation only.",
@@ -979,6 +999,190 @@
           "evidence/SHA256SUMS"
         ],
         "rerun_rationale": "WIRE-REUSE",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      }
+    ]
+  },
+  "lifecycle_manifest": {
+    "scope": "One successive-session scenario per public profile. Only AT-07 session separation, AT-12 repeat lifecycle and cleanup, and AT-14 restart. Same two processes and same caller-owned objects for both connections.",
+    "workflow": ".github/workflows/skdp-lifecycle.yml",
+    "workflow_sha256": "79b9604d0837d30ad7df1ca858bba33ceb6a9d02222bf0a0fc8196ab84bb71cb",
+    "harness": "Assurance/Components/SKDP/Harness/lifecycle.c",
+    "harness_sha256": "9c09c7d16075b42ab79068412db192ae34bed6c23d5b4d44c8c690cfa5021515",
+    "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "trigger": "workflow_dispatch",
+    "defaults": {
+      "profile": "all"
+    },
+    "controls": [
+      "H-01",
+      "H-02",
+      "H-05",
+      "H-12",
+      "H-13"
+    ],
+    "control_limits": "GCC instrumentation records the same invocation. Check hosted compiler and runtime versions before reuse. H-05 concerns LLVM fixtures. No GCC equivalence, full SAN or COV acceptance follows from this check.",
+    "contracts": {
+      "LIFE-CONTRACT": "Two successive IPv4 loopback sessions per job. Require the expected profile, role, both per-session verdicts and counters, authenticated record markers, released descriptors and cleared state before reinitialization. Both endpoints must exit zero with the named success and 1/1 summary. Match the hosted job and verify every archived file. A runner-stopped peer has no independent verdict.",
+      "LIFE-LIMITS": "Three Ubuntu jobs at most, ten minutes each and 30 aggregate runner minutes. Allow 20 seconds per listener within one 60-second process deadline. Preserve each job archive within its 30-day retention period.",
+      "LIFE-REUSE": "The original endpoints each handle one connection. Existing record and sequence-limit tests use initialized session state. This check follows the same endpoint objects through close and restart in one process pair. It excludes the existing endpoint, record, sequence-limit and fixture tests.",
+      "LIFE-BOUNDARY": "Ordinary successful close followed by a new connection. No forced exhaustion, concurrency, independent peer, general resource guarantee or proof of session independence."
+    },
+    "preflight": {
+      "date": "2026-12-30",
+      "host": "Linux x86-64",
+      "compiler": "GCC 14.2.0",
+      "workflow_syntax": "actionlint 1.7.7, YAML parsing, Bash syntax and embedded Python parsing passed. Static verification of the source, QSC, manifest, profile, output labels and artifact paths.",
+      "harness_syntax": "-std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O1 -Wall -Wextra -Wpedantic -Werror -fsyntax-only",
+      "compile_and_link": [
+        {
+          "profile": "AES256",
+          "status": "pass",
+          "sha256": "b5ec80a6f4b5c672c1cd7efa54940122a6c4ca06e73361fe0b9a034ea87d7edb"
+        },
+        {
+          "profile": "RCS256",
+          "status": "pass",
+          "sha256": "3f53bf1d56019eeed7c11f99fb69503407e61f4ccce04477a0cb06fee8a4ada6"
+        },
+        {
+          "profile": "RCS512",
+          "status": "pass",
+          "sha256": "886ce3901be91e64254f57bb094947199bd60f74d9225b91f658d450f06e4072"
+        }
+      ],
+      "execution": "not_run",
+      "capacity": "Manual only. Hosted image, allocation, tools, runtime and coverage remain unobserved.",
+      "controller": "Synthetic workflow I/O only. Verified ordered readiness signals, rejection of absent verdicts and incomplete status for a runner-stopped peer. No SKDP process executed or product result counted."
+    },
+    "jobs": [
+      {
+        "job_id": "LIFE-AES256",
+        "property_ids": [
+          "AT-07",
+          "AT-12",
+          "AT-14"
+        ],
+        "test_ids": [
+          "lifecycle_server_test",
+          "lifecycle_client_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "AES256",
+        "wire": "r04-skdp-aes256-keccak256",
+        "family": "ipv4",
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./build/skdp-lifecycle {server|client} <first-port> <second-port>",
+        "expected": "Both roles complete two sessions with records 4 and 5, close and release on each, and exit zero. Count one job per profile.",
+        "acceptance_criteria": "LIFE-CONTRACT",
+        "resource_limits": "LIFE-LIMITS",
+        "artifact_name": "skdp-lifecycle-AES256-{run_id}-{run_attempt}",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/server.log",
+          "evidence/client.log",
+          "evidence/result.json",
+          "evidence/gcov.log",
+          "evidence/coverage.json",
+          "evidence/skdp-lifecycle-skdp.gcov.json.gz",
+          "evidence/skdp-lifecycle-skdpplatform.gcov.json.gz",
+          "evidence/skdp-lifecycle-skdpclient.gcov.json.gz",
+          "evidence/skdp-lifecycle-skdpserver.gcov.json.gz",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "LIFE-REUSE",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "LIFE-RCS256",
+        "property_ids": [
+          "AT-07",
+          "AT-12",
+          "AT-14"
+        ],
+        "test_ids": [
+          "lifecycle_server_test",
+          "lifecycle_client_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "RCS256",
+        "wire": "r05-skdp-rcs256-keccak256",
+        "family": "ipv4",
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./build/skdp-lifecycle {server|client} <first-port> <second-port>",
+        "expected": "Both roles complete two sessions with records 4 and 5, close and release on each, and exit zero. Count one job per profile.",
+        "acceptance_criteria": "LIFE-CONTRACT",
+        "resource_limits": "LIFE-LIMITS",
+        "artifact_name": "skdp-lifecycle-RCS256-{run_id}-{run_attempt}",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/server.log",
+          "evidence/client.log",
+          "evidence/result.json",
+          "evidence/gcov.log",
+          "evidence/coverage.json",
+          "evidence/skdp-lifecycle-skdp.gcov.json.gz",
+          "evidence/skdp-lifecycle-skdpplatform.gcov.json.gz",
+          "evidence/skdp-lifecycle-skdpclient.gcov.json.gz",
+          "evidence/skdp-lifecycle-skdpserver.gcov.json.gz",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "LIFE-REUSE",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "evidence_ids": [],
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "LIFE-RCS512",
+        "property_ids": [
+          "AT-07",
+          "AT-12",
+          "AT-14"
+        ],
+        "test_ids": [
+          "lifecycle_server_test",
+          "lifecycle_client_test"
+        ],
+        "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+        "profile": "RCS512",
+        "wire": "r06-skdp-rcs512-keccak512",
+        "family": "ipv4",
+        "runner": "ubuntu-24.04",
+        "tool_version": null,
+        "command": "./build/skdp-lifecycle {server|client} <first-port> <second-port>",
+        "expected": "Both roles complete two sessions with records 4 and 5, close and release on each, and exit zero. Count one job per profile.",
+        "acceptance_criteria": "LIFE-CONTRACT",
+        "resource_limits": "LIFE-LIMITS",
+        "artifact_name": "skdp-lifecycle-RCS512-{run_id}-{run_attempt}",
+        "artifact_paths": [
+          "evidence/environment.txt",
+          "evidence/build.log",
+          "evidence/server.log",
+          "evidence/client.log",
+          "evidence/result.json",
+          "evidence/gcov.log",
+          "evidence/coverage.json",
+          "evidence/skdp-lifecycle-skdp.gcov.json.gz",
+          "evidence/skdp-lifecycle-skdpplatform.gcov.json.gz",
+          "evidence/skdp-lifecycle-skdpclient.gcov.json.gz",
+          "evidence/skdp-lifecycle-skdpserver.gcov.json.gz",
+          "evidence/SHA256SUMS"
+        ],
+        "rerun_rationale": "LIFE-REUSE",
         "run_id": null,
         "actual_job_id": null,
         "execution_status": "not_run",

@@ -20,13 +20,14 @@ The [scheduled CodeQL run](https://github.com/QRCS-CORP/SKDP/actions/runs/520576
 
 ## Manual qualification
 
-On 30 December the [interoperability](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml) and [serialization](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-serialization.yml) histories each showed zero runs. GitHub listed no downloadable job artifacts. The [campaign register](../../../campaign.json) preserves the search time, workflow IDs and nine pending job IDs under `hosted_reconciliation`. The [earlier endpoint check](interop.json) remains available. No verdict was assigned to any missing result.
+On 30 December, GitHub showed **zero workflow runs** for each of the first three workflows below. No result archives were available. All 12 jobs remain pending. The [campaign register](../../../campaign.json) lists the workflow IDs, time of review, queries and pending job IDs under `hosted_reconciliation`. The [earlier endpoint review](interop.json) remains available. Missing evidence carries no pass or failure verdict.
 
-| Manual workflow | Scope | Jobs | Verified results |
-|---|---|---:|---:|
-| [Interoperability](#manual-endpoint-check) | Three profiles on IPv4 and IPv6 | 6 | 0 |
-| [Serialization](#manual-serialization-checks) | Credential codecs and connect request | 3 | 0 |
-| [Wire layout](#manual-wire-layout-checks) | Other five handshake frames and two data boundaries | 3 | 0 |
+| GitHub workflow | Scope | Jobs | Verified results | Initial selection on main |
+|---|---|---:|---:|---|
+| [Interoperability](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-interop.yml) | IPv4 and IPv6 exchange | 6 | 0 | All profiles, both families |
+| [Serialization](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-serialization.yml) | Credential codecs and connect request | 3 | 0 | All profiles |
+| [Wire layout](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-wire.yml) | Five other handshake frames and two data boundaries | 3 | 0 | All profiles |
+| [Session lifecycle](https://github.com/QRCS-CORP/SKDP/actions/workflows/skdp-lifecycle.yml) | Close and restart in the same process pair | 3 | 0 | All profiles |
 
 The nine CTest passes above belong to the regression suite. Keep those results separate. Check for existing executions before dispatching any manual workflow. Collect completed jobs by run, attempt, job and profile. For interoperability, also match the address family. Preserve the original archives and verify both the GitHub digest and the enclosed checksums before crediting results.
 
@@ -65,5 +66,19 @@ Open [SKDP public wire layout](https://github.com/QRCS-CORP/SKDP/actions/workflo
 Lengths include the 21-byte header. The five handshake checks cover the remaining AT-15 layouts. The two AT-01 fixtures represent zero and 1,024 plaintext bytes plus the profile tag. The harness treats protected bodies as opaque bytes. A pass establishes framing and byte correspondence only. Authentication and endpoint behavior require separate evidence.
 
 Each job must report the expected profile, seven named passes in order, a 7/7 summary and exit zero. Retain the archive within 30 days. The build log, result, console log, per-file coverage and checksums describe one invocation. The existing tests and workflows are excluded.
+
+## Manual session lifecycle checks
+
+The [lifecycle workflow](../../../../.github/workflows/skdp-lifecycle.yml) uses one Ubuntu job per profile and runs only the [successive-session harness](../Harness/lifecycle.c). Choose one profile to isolate an outstanding job. No hosted result is claimed. The three variants compiled and linked locally with GCC 14.2.0.
+
+Each job keeps one server process and one client process alive through two IPv4 loopback connections on distinct ports. Each endpoint reuses its caller-owned session and socket storage. The runner signals the client only after the corresponding listener is ready. Each connection must complete both directions of records 4 and 5 and close successfully.
+
+| Existing requirement | What the job checks |
+|---|---|
+| AT-07 | Each connection delivers its own expected session and direction markers. |
+| AT-12 | The endpoint releases its descriptor and clears traffic state at both closes, before any reinitialization. |
+| AT-14 | The next connection starts with reset counters and sends its first application record at sequence 4. The existing counter-limit test remains separate. |
+
+The scope is a normal restart after close. Forced exhaustion and concurrent use are outside this check. Both endpoint logs must show two completed sessions, the matching role, the selected profile, one named pass and a 1/1 summary. Require both zero exits, the job verdict and a verified archive. Retain the environment, build, endpoint, result and coverage records together. Count the process pair once per profile.
 
 [Return to the assurance summary](../../../README.md)

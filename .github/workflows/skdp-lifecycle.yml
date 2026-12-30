@@ -1,0 +1,252 @@
+name: SKDP public session lifecycle
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Public profile
+        type: choice
+        required: true
+        default: all
+        options: [all, AES256, RCS256, RCS512]
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle:
+    name: SKDP / ${{ matrix.profile }} / lifecycle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        profile: ${{ fromJSON(inputs.profile == 'all' && '["AES256","RCS256","RCS512"]' || format('["{0}"]', inputs.profile)) }}
+    env:
+      PROFILE: ${{ matrix.profile }}
+      QSC_PIN: 9f152147ba5cec62b443753dad9df3e1886da880
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - name: Check out the public runner and source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Check out pinned QSC
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: QRCS-CORP/QSC
+          persist-credentials: false
+          path: qsc-pin
+          ref: ${{ env.QSC_PIN }}
+      - name: Verify the reviewed sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C qsc-pin rev-parse HEAD)" = "$QSC_PIN"
+          test "$(git -C qsc-pin rev-parse HEAD:Source/QSC)" = 4809f8b0b964c7618ec392e9144fbffd6b04d1d5
+          (cd Assurance && sha256sum -c SHA256SUMS)
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          root = pathlib.Path("Assurance/Components/SKDP/Configurations")
+          baseline = json.loads((root / "baseline.json").read_text())
+          for record in baseline["source_manifest"]:
+              path = pathlib.Path(record["path"])
+              if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+                  raise SystemExit(f"Baseline mismatch in {path}")
+          plan = json.loads(pathlib.Path("Assurance/campaign.json").read_text())["lifecycle_manifest"]
+          if plan["qsc"] != os.environ["QSC_PIN"]:
+              raise SystemExit("Unexpected QSC pin")
+          for key in ("workflow", "harness"):
+              if hashlib.sha256(pathlib.Path(plan[key]).read_bytes()).hexdigest() != plan[key + "_sha256"]:
+                  raise SystemExit(f"Unexpected {key} revision")
+          PY
+          {
+            echo "run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT revision=$GITHUB_SHA qsc=$QSC_PIN"
+            echo "profile=$PROFILE image=${ImageOS:-unknown} version=${ImageVersion:-unknown}"
+            uname -msr
+            echo "ASAN_OPTIONS=$ASAN_OPTIONS UBSAN_OPTIONS=$UBSAN_OPTIONS"
+            gcc --version
+            gcov --version
+            python3 --version
+            if ! lscpu 2>/dev/null; then
+              grep -m1 '^model name' /proc/cpuinfo
+              grep -m1 '^flags' /proc/cpuinfo
+            fi
+            sha256sum .github/workflows/skdp-lifecycle.yml Assurance/Components/SKDP/Harness/lifecycle.c
+          } > evidence/environment.txt
+      - name: Compile only the lifecycle harness and its dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$PROFILE" in
+            AES256) flags=() ;;
+            RCS256) flags=(-DSKDP_USE_RCS_ENCRYPTION) ;;
+            RCS512) flags=(-DSKDP_USE_RCS_ENCRYPTION -DSKDP_PROTOCOL_SEC512) ;;
+            *) exit 2 ;;
+          esac
+          mkdir -p build
+          qsc=qsc-pin/Source/QSC
+          sources=("$qsc"/{acp,aes,arrayutils,async,consoleutils,cpuidex,csp,intutils,ipinfo,memutils,netutils,rcs,rdp,sha2,sha3,socket,socketbase,socketclient,socketserver,stringutils,sysutils,timerex,timestamp}.c)
+          {
+            set -x
+            gcc -std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O1 -g -fno-omit-frame-pointer -no-pie \
+              -fsanitize=address,undefined -fno-sanitize-recover=all --coverage -I"$qsc" -ISource/SKDP "${flags[@]}" \
+              Source/SKDP/{skdp,skdpplatform,skdpclient,skdpserver}.c \
+              Assurance/Components/SKDP/Harness/lifecycle.c "${sources[@]}" \
+              -pthread -lm -o build/skdp-lifecycle
+          } 2>&1 | tee evidence/build.log
+          sha256sum build/skdp-lifecycle >> evidence/environment.txt
+      - name: Reconnect with the same two endpoint processes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, socket, subprocess, time
+          from pathlib import Path
+
+          profile = os.environ["PROFILE"]
+          source = json.loads(Path("Assurance/Components/SKDP/Configurations/baseline.json").read_text())
+          wire = next(p["wire"] for p in source["profiles"] if p["profile"] == profile)
+          plan = json.loads(Path("Assurance/campaign.json").read_text())["lifecycle_manifest"]
+          job = next(j for j in plan["jobs"] if j["profile"] == profile)
+          if job["wire"] != wire or job["family"] != "ipv4":
+              raise SystemExit("Profile or address family mismatch")
+
+          evidence = Path("evidence")
+          result = dict(job_id=job["job_id"], profile=profile, family="ipv4", wire=wire,
+                        revision=os.environ["GITHUB_SHA"], qsc=os.environ["QSC_PIN"],
+                        run=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                        status="incomplete", endpoints={}, ready_sessions=[], stopped_by_runner=[])
+          children = {}
+
+          def start(role, ports):
+              with (evidence / (role + ".log")).open("wb") as log:
+                  child = subprocess.Popen(["./build/skdp-lifecycle", role, *map(str, ports)],
+                                           stdin=subprocess.PIPE if role == "client" else subprocess.DEVNULL,
+                                           stdout=log, stderr=subprocess.STDOUT)
+              children[role] = child
+              result["endpoints"][role] = dict(pid=child.pid, exit_code=None, status="incomplete")
+
+          def signal_client(number, port):
+              # A connection probe would consume the one accept for this session.
+              until = min(finish_by, time.monotonic() + 20)
+              while time.monotonic() < until:
+                  for role, child in children.items():
+                      if child.poll() is not None:
+                          raise RuntimeError(f"{role} exited before session {number} became ready")
+                  rows = Path("/proc/net/tcp").read_text().splitlines()[1:]
+                  if any(r.split()[1] == f"0100007F:{port:04X}" and r.split()[3] == "0A" for r in rows):
+                      children["client"].stdin.write(str(number).encode("ascii"))
+                      children["client"].stdin.flush()
+                      result["ready_sessions"].append(number)
+                      return
+                  time.sleep(0.05)
+              raise TimeoutError(f"Session {number} listener timed out")
+
+          try:
+              with socket.socket() as first, socket.socket() as second:
+                  first.bind(("127.0.0.1", 0))
+                  second.bind(("127.0.0.1", 0))
+                  ports = (first.getsockname()[1], second.getsockname()[1])
+              finish_by = time.monotonic() + 60
+              start("server", ports)
+              start("client", ports)
+              signal_client(1, ports[0])
+              signal_client(2, ports[1])
+              children["client"].stdin.close()
+              while any(child.poll() is None for child in children.values()):
+                  if any(child.poll() not in (None, 0) for child in children.values()):
+                      raise RuntimeError("Endpoint failed before its peer completed")
+                  if time.monotonic() >= finish_by:
+                      raise TimeoutError("Lifecycle deadline exceeded")
+                  time.sleep(0.05)
+          except Exception as error:
+              result["diagnostic"] = str(error)
+          finally:
+              for role, child in children.items():
+                  if child.poll() is None:
+                      result["stopped_by_runner"].append(role)
+                      child.kill()
+                  endpoint = result["endpoints"][role]
+                  endpoint["exit_code"] = child.wait()
+                  log = (evidence / (role + ".log")).read_text(errors="replace")
+                  print(log)
+                  expected = ["SKDP public successive IPv4 sessions", f"Wire profile: {wire}", f"Endpoint: {role}",
+                              "Session 1: records 4 and 5 verified, state and descriptor released",
+                              "Session 2: records 4 and 5 verified, state and descriptor released",
+                              f"PASS: SKDP AT-07 AT-12 AT-14 {role} lifecycle", "Summary: 1/1 passed"]
+                  if role not in result["stopped_by_runner"]:
+                      if endpoint["exit_code"] != 0:
+                          endpoint["status"] = "fail"
+                      elif log.splitlines() == expected:
+                          endpoint["status"] = "pass"
+              statuses = [item["status"] for item in result["endpoints"].values()]
+              if "fail" in statuses:
+                  result["status"] = "fail"
+              elif statuses == ["pass", "pass"] and result["ready_sessions"] == [1, 2] and "diagnostic" not in result:
+                  result["status"] = "pass"
+              (evidence / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+          if result["status"] != "pass":
+              raise SystemExit(result.get("diagnostic", "Check both exits and the ordered session markers"))
+          PY
+      - name: Retain incremental SKDP line and branch records from this invocation
+        if: always() && hashFiles('build/skdp-lifecycle-skdp.gcda') != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          for unit in skdp skdpplatform skdpclient skdpserver; do
+            test -s "build/skdp-lifecycle-$unit.gcda"
+            gcov -b -c -j "build/skdp-lifecycle-$unit.gcno" | tee -a evidence/gcov.log
+            mv "skdp-lifecycle-$unit.gcov.json.gz" evidence/
+          done
+          python3 - <<'PY'
+          import gzip, json
+          from pathlib import Path
+          counts = {}
+          for unit in ("skdp", "skdpplatform", "skdpclient", "skdpserver"):
+              source = Path("Source/SKDP", unit + ".c")
+              with gzip.open(f"evidence/skdp-lifecycle-{unit}.gcov.json.gz") as stream:
+                  files = json.load(stream)["files"]
+              lines = next(f["lines"] for f in files if Path(f["file"]).resolve() == source.resolve())
+              branches = [b for line in lines for b in line["branches"]]
+              counts[str(source)] = dict(lines=len(lines), executed=sum(line["count"] > 0 for line in lines),
+                                         branches=len(branches), taken=sum(b["count"] > 0 for b in branches))
+          if not all(counts[f"Source/SKDP/{u}.c"]["executed"] for u in ("skdp", "skdpclient", "skdpserver")):
+              raise SystemExit("Missing SKDP endpoint coverage data")
+          Path("evidence/coverage.json").write_text(json.dumps(counts, indent=2) + "\n")
+          PY
+      - name: Record incomplete jobs and hash evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cd evidence
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path("result.json")
+          if not path.exists() or not path.stat().st_size:
+              path.write_text(json.dumps(dict(status="incomplete", profile=os.environ["PROFILE"],
+                  run=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                  revision=os.environ["GITHUB_SHA"], qsc=os.environ["QSC_PIN"],
+                  diagnostic="Review setup and build logs"), indent=2) + "\n")
+          PY
+          sha256sum -- * > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          for record in environment.txt build.log server.log client.log gcov.log coverage.json; do
+            test -s "$record"
+          done
+      - name: Retain job evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: skdp-lifecycle-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

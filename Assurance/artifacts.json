@@ -4,19 +4,19 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "a33b71aca0d68c497eb1ea0f1bdf34ddea893447fce1437519286e6faf4c4d7b",
-      "bytes": 6121,
+      "sha256": "c3f1308e2a0765c28b2fe9f6563cb28c27ed0fe7f6008f435f4ad5e25e126acf",
+      "bytes": 6138,
       "media_type": "text/markdown",
-      "provenance": "Manual workflow reconciliation and wire layout preparation, 2026-12-30",
+      "provenance": "Manual workflow reconciliation and lifecycle preparation, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "6ce0246175fa469a6a02ac1c3417d823b9ab9523040efb222a8ece1b3043b717",
-      "bytes": 36673,
+      "sha256": "fb66756a938087f51685d8ee19be2bae01a0b4889bc1c9dbb6801fa88f1f82ab",
+      "bytes": 45972,
       "media_type": "application/json",
-      "provenance": "Manual workflow reconciliation and wire layout preparation, 2026-12-30",
+      "provenance": "Manual workflow reconciliation and lifecycle preparation, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -94,10 +94,10 @@
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "50ae8ba9466208202cab55524365eb74d98030de9d57ffa5bbed0399659acd64",
-      "bytes": 8101,
+      "sha256": "a9d2b02ae8aead9c7774717dbf4886ed6baf94e30ac8751aaac25af53fb0f243",
+      "bytes": 9924,
       "media_type": "text/markdown",
-      "provenance": "Manual workflow reconciliation and wire layout preparation, 2026-12-30",
+      "provenance": "Manual workflow reconciliation and lifecycle preparation, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -130,10 +130,10 @@
     {
       "artifact_id": "CAT",
       "path": "Assurance/index.json",
-      "sha256": "80ac95aa52e5a013ba66574281ae3c75e26661afa90ebeff7921e6d56e758daf",
-      "bytes": 1974,
+      "sha256": "afc286947be30ca525de088ccd2a3ba4ab05eb40a6d848127508700b058f90ef",
+      "bytes": 2093,
       "media_type": "application/json",
-      "provenance": "Manual workflow reconciliation and wire layout preparation, 2026-12-30",
+      "provenance": "Manual workflow reconciliation and lifecycle preparation, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -206,6 +206,24 @@
       "bytes": 10294,
       "media_type": "application/yaml",
       "provenance": "Manual profile jobs in PLAN.wire_manifest",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "LIFECYCLE",
+      "path": "Assurance/Components/SKDP/Harness/lifecycle.c",
+      "sha256": "9c09c7d16075b42ab79068412db192ae34bed6c23d5b4d44c8c690cfa5021515",
+      "bytes": 21972,
+      "media_type": "text/x-c",
+      "provenance": "Public successive-session check for AT-07, AT-12 and AT-14",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "LIFE-WORKFLOW",
+      "path": ".github/workflows/skdp-lifecycle.yml",
+      "sha256": "79b9604d0837d30ad7df1ca858bba33ceb6a9d02222bf0a0fc8196ab84bb71cb",
+      "bytes": 12732,
+      "media_type": "application/yaml",
+      "provenance": "Manual jobs in PLAN.lifecycle_manifest",
       "retention": "verified"
     }
   ]

@@ -25,7 +25,8 @@
     "INTEGRITY": "SHA256SUMS",
     "IO-REVIEW": "Components/SKDP/Results/interop.json",
     "SERIALIZATION": "Components/SKDP/Harness/serialization.c",
-    "WIRE": "Components/SKDP/Harness/wire.c"
+    "WIRE": "Components/SKDP/Harness/wire.c",
+    "LIFECYCLE": "Components/SKDP/Harness/lifecycle.c"
   },
   "aliases": {
     "SPEC": "BASE.reference_editions[0]",
@@ -42,7 +43,8 @@
     "TM-*, DR-*, SR-*, AT-* and FP-*": "MATRIX.properties[].property_id",
     "SER-<profile>": "PLAN.serialization_manifest.jobs[].job_id",
     "IO-<profile>-<family>": "PLAN.execution_manifest.jobs[].job_id",
-    "WIRE-<profile>": "PLAN.wire_manifest.jobs[].job_id"
+    "WIRE-<profile>": "PLAN.wire_manifest.jobs[].job_id",
+    "LIFE-<profile>": "PLAN.lifecycle_manifest.jobs[].job_id"
   },
   "paths": "Register paths are relative to Assurance. Baseline and workflow paths are repository-relative. Line ranges refer to source_commit."
 }
