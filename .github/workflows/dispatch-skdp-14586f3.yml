@@ -1,0 +1,34 @@
+name: Dispatch SKDP public qualification at 14586f3
+
+on:
+  push:
+    branches: [dispatch/skdp-public-14586f3]
+    paths: [.github/workflows/dispatch-skdp-14586f3.yml]
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  launch:
+    if: >-
+      github.repository == 'QRCS-CORP/SKDP' &&
+      github.ref == 'refs/heads/dispatch/skdp-public-14586f3' &&
+      github.event.before == '14586f392bb14bd76341f04450d5ecb397ed2d4a' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Request the published coordinator once on main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api() {
+            gh api --hostname github.com -H 'X-GitHub-Api-Version: 2026-03-10' "repos/QRCS-CORP/SKDP/$1" "${@:2}"
+          }
+          test "$(api 'actions/workflows/474905954' --jq '.path')" = '.github/workflows/skdp-public.yml'
+          test "$(api 'actions/workflows/474905954/runs?per_page=1' --jq '.total_count')" = 0
+          test "$(api 'git/ref/heads/main' --jq '.object.sha')" = '14586f392bb14bd76341f04450d5ecb397ed2d4a'
+          api 'actions/workflows/474905954/dispatches' --method POST -f ref=main
