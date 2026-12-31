@@ -4,19 +4,19 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "83674f4c02b60935bea6f500a2eb8153af3dc164030c4847b3cca79f1a096bbc",
-      "bytes": 13872,
+      "sha256": "61f27179110d47f9cc6f4b81a24229e24be979f74e1e5faa04d6f7849d7abdfd",
+      "bytes": 14049,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 retained EVD-01 review and public engineering readiness, 2026-12-31",
+      "provenance": "SKDP PA-05 public engineering closure, 2026-12-31. Owner decision on C01–C14 and EVD-01 at 71caae4d324cf0420e9caf76b56eb5adc1b64741.",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "74dbae995c59ffc341f8482338ec4cbc5ab2225c0841e8f56926de25ee65ef52",
-      "bytes": 102390,
+      "sha256": "220f025116caf800c2124a0c8d361fc26f9bcddd9857a233da3fd2076fb087d8",
+      "bytes": 103153,
       "media_type": "application/json",
-      "provenance": "SKDP PA-04 retained EVD-01 review and public engineering readiness, 2026-12-31",
+      "provenance": "SKDP PA-05 public engineering closure, 2026-12-31. Owner decision on C01–C14 and EVD-01 at 71caae4d324cf0420e9caf76b56eb5adc1b64741.",
       "retention": "verified"
     },
     {
@@ -76,10 +76,10 @@
     {
       "artifact_id": "FIND",
       "path": "Assurance/Components/SKDP/Analysis/findings.json",
-      "sha256": "9e2dbc3ccf876c5c397b84c5ad9c59103f30a1bbb73045c12d3df0475afd0088",
-      "bytes": 36784,
+      "sha256": "c361793ebd1edc49a34b7879e9c7778a25755ab6484c911454d50305b359a78d",
+      "bytes": 36889,
       "media_type": "application/json",
-      "provenance": "SKDP PA-04 retained EVD-01 review and public engineering readiness, 2026-12-31",
+      "provenance": "SKDP PA-05 public engineering closure, 2026-12-31. Owner decision on C01–C14 and EVD-01 at 71caae4d324cf0420e9caf76b56eb5adc1b64741.",
       "retention": "verified"
     },
     {
@@ -94,10 +94,10 @@
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "74bd5f1b8b5b6fe0a78781c2aaa285d516b04057bed316d66339fb90f649b322",
+      "sha256": "4eaae6a3c3092044dcb6e9be206773244a49b8c6b36884a3d437cde1004d0930",
       "bytes": 24403,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 retained EVD-01 review and public engineering readiness, 2026-12-31",
+      "provenance": "SKDP PA-05 public engineering closure, 2026-12-31. Owner decision on C01–C14 and EVD-01 at 71caae4d324cf0420e9caf76b56eb5adc1b64741.",
       "retention": "verified"
     },
     {
@@ -130,10 +130,10 @@
     {
       "artifact_id": "CAT",
       "path": "Assurance/index.json",
-      "sha256": "ecdb4d97529a84f2093c3f7335a58f4479248c413dae5e792e99dc55b199b186",
-      "bytes": 4248,
+      "sha256": "51163e8b22be89797d9396e4967407cb8cc8bc1df2f1d7488624a0f573b8a36b",
+      "bytes": 4397,
       "media_type": "application/json",
-      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
+      "provenance": "SKDP PA-05 public engineering closure, 2026-12-31. Owner decision on C01–C14 and EVD-01 at 71caae4d324cf0420e9caf76b56eb5adc1b64741.",
       "retention": "verified"
     },
     {
@@ -256,10 +256,10 @@
     {
       "artifact_id": "PRODUCT-GUIDE",
       "path": "README.md",
-      "sha256": "3fbed704e8a9611eb404be6c1bced6026a05f6b6cf9766266e4ce80f2874fe67",
-      "bytes": 24839,
+      "sha256": "e9c43a0e79f657420441207b8ab567fc282115ef2502089d81c9aa926b45c1b9",
+      "bytes": 24942,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 documentation reconciliation, 2026-12-31. Retained results at 0eb15af09790bf38ba005e66d8c049879574887e.",
+      "provenance": "SKDP PA-05 public engineering closure, 2026-12-31. Owner decision on C01–C14 and EVD-01 at 71caae4d324cf0420e9caf76b56eb5adc1b64741.",
       "retention": "verified"
     },
     {

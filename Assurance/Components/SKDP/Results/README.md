@@ -2,7 +2,7 @@
 
 ## PA-04 public dispatch
 
-The [four-job workflow](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) ran once at [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) with [QSC 9f15214](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880). The [ledger](residual.json) records each job, compares expected and observed values and identifies missing formal evidence. The [retention record](../../../campaign.json#L2198) gives the archive bundle name and digest.
+The [four-job workflow](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) ran once at [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) with [QSC 9f15214](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880). The [ledger](residual.json) records each job, compares expected and observed values and identifies missing formal evidence. The [retention record](../../../campaign.json#L2210) gives the archive bundle name and digest.
 
 | Job | Hosted result | Duration | ZIP artifact ID | Verified files |
 |---|---|---:|---:|---:|
@@ -49,7 +49,7 @@ The [driver](../Harness/residual.py#L219-L239) saved every named result before c
 
 The [case receipt](at12.json) records three wrapper entries including the probe, one client connect and one server listen. State and socket checks preceded teardown. The simulation did not change the host descriptor limit. The result covers the shared r04 IPv4 path. Ordinary close and restart remain supported by the three earlier lifecycle jobs.
 
-The [original ZIP](https://github.com/QRCS-CORP/SKDP/actions/runs/52910958888/artifacts/18307965831) matched the recorded byte count and GitHub digest. All 16 inner checksums matched, including the binary, selected fixture, build and runtime logs, four SKDP coverage reports and fixture counters. The [retained bundle](../../../campaign.json#L2345) also includes the decoded job log, inputs, GitHub metadata and the reconciled receipt.
+The [original ZIP](https://github.com/QRCS-CORP/SKDP/actions/runs/52910958888/artifacts/18307965831) matched the recorded byte count and GitHub digest. All 16 inner checksums matched, including the binary, selected fixture, build and runtime logs, four SKDP coverage reports and fixture counters. The [retained bundle](../../../campaign.json#L2357) also includes the decoded job log, inputs, GitHub metadata and the reconciled receipt.
 
 ### Coverage after PA-04
 
@@ -187,6 +187,6 @@ The run had no attached Actions archive. The reviewed CodeQL product results and
 
 The [QSC review](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/Networking/Analysis/supplemental-review.json#L275-L279) identifies the limits of the event-loop evidence. The [QSC result](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Tests/QSA-14B-S03.json) covers ordinary POSIX wake and timeout. Interrupted reads, failed reads and simultaneous wait and wake remain outside that observation. The SKDP adapters use blocking I/O. This result contributes no additional SKDP execution.
 
-GCC 15.2.0 produced the six earlier sets of warnings. The [QSC utilities archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/Archives/github-actions-artifact-16830043301.zip) used GCC 13.3.0 on matching source. The absence of the two utility warnings under that configuration does not establish a correction. The [QSC networking archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16829692570.zip) reproduces the socket warning. The three later SKDP compile-only observations are recorded separately in [runner preparation](../../../campaign.json#L2032).
+GCC 15.2.0 produced the six earlier sets of warnings. The [QSC utilities archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/Archives/github-actions-artifact-16830043301.zip) used GCC 13.3.0 on matching source. The absence of the two utility warnings under that configuration does not establish a correction. The [QSC networking archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16829692570.zip) reproduces the socket warning. The three later SKDP compile-only observations are recorded separately in [runner preparation](../../../campaign.json#L2044).
 
 [Return to the assurance summary](../../../README.md)

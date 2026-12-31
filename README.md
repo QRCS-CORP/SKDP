@@ -2,9 +2,9 @@
 
 SKDP is a native C protocol for authenticated, encrypted sessions between devices and servers with pre-provisioned symmetric credentials.
 
-**All 15 public qualification jobs passed on their first attempt.** AES256, RCS256 and RCS512 each completed two-process IPv4 and IPv6 loopback, credential serialization, wire layout and session lifecycle checks. The [isolated AT-12 check](Assurance/Components/SKDP/Results/README.md#isolated-at-12-verification) also passed. Both IPv4 endpoints reset their state and released their socket objects after simulated descriptor refusal.
+**All 15 original public qualification jobs passed on their first attempt.** AES256, RCS256 and RCS512 each completed two-process IPv4 and IPv6 loopback, credential serialization, wire layout and session lifecycle checks. The [isolated AT-12 check](Assurance/Components/SKDP/Results/README.md#isolated-at-12-verification) also passed. Both IPv4 endpoints reset their state and released their socket objects after simulated descriptor refusal.
 
-The [assurance assessment](Assurance/README.md) records scoped support for **all 13 applicable functional properties**. The [job matrix](Assurance/Components/SKDP/Results/README.md#manual-qualification) identifies the measured builds. The [engineering claims](Assurance/claims.json) distinguish those results from the wider protocol qualification.
+The [public engineering audit](Assurance/README.md#assessment-and-qualification-decision) closed on 31 December 2026. QRCS accepted [C01–C14](Assurance/claims.json) with the [EVD-01 limitations](Assurance/Components/SKDP/Results/README.md#diagnostic-review). The [property matrix](Assurance/applicability.json) records support for all 13 applicable functional properties within the measured scope. Full protocol qualification remains open.
 
 [Quick start](#quick-start) · [Build instructions](#building-skdp) · [API guide](Source/Documentation/API-INDEX.md) · [Test results](#testing-and-qualification) · [License](License.txt)
 

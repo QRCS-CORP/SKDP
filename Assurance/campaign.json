@@ -8,7 +8,7 @@
     "qsc_revision": "9f152147ba5cec62b443753dad9df3e1886da880",
     "scope": "Public native SKDP only"
   },
-  "stage": "PA-04",
+  "stage": "PA-05",
   "stage_status": {
     "PA-01": "complete",
     "PA-02": "blocked",
@@ -16,7 +16,8 @@
     "PA-04": "blocked",
     "PA-05": "blocked"
   },
-  "publication": "Public engineering evidence for r04–r06. Full protocol qualification and private SDK acceptance are separate decisions.",
+  "stage_status_scope": "Full protocol qualification. The acceptance record gives the separate public engineering decision.",
+  "publication": "Public engineering audit closed on 31 December 2026 for r04, r05 and r06. The acceptance record identifies the approved claims and evidence limits.",
   "reviewer": "OpenAI Codex, AI-assisted internal engineering review with separate source, dependency and job-record checks",
   "recovery": [
     "Public main, repair branch, tracked history and both workflow definitions. No prior Assurance directory or executable formal model located.",
@@ -292,7 +293,7 @@
       "id": "FINDINGS",
       "discipline": "Disposition and release authority",
       "disposition": "blocked",
-      "basis": "Five findings are remediated. EVD-01 has a scoped engineering disposition. None of the six findings requires an additional test for the documented C01–C14 claims. Full-qualification evidence is incomplete.",
+      "basis": "Five findings are remediated. The owner accepted the documented EVD-01 limitations for C01–C14. All six findings have a disposition for the public engineering audit.",
       "evidence_ids": [
         "FIND",
         "QUAL",
@@ -303,7 +304,7 @@
         "EVD-03",
         "AT12-RESULT"
       ],
-      "remaining": "The owner has not accepted the scoped claims. STATIC and QSC retain the full-qualification obligations for EVD-01. No risk acceptance or release authorization is recorded."
+      "remaining": "For full qualification, STATIC and QSC still require product analyzer results and provider dispositions under EVD-01. No risk waiver or release authorization was granted."
     }
   ],
   "blockers": [
@@ -330,11 +331,22 @@
     "EVD-03"
   ],
   "acceptance": {
-    "disposition": "blocked",
-    "authority": null,
-    "date": null,
-    "accepted_scope": "The previously accepted native baseline stands. The scoped engineering claims are documented for review. Full protocol acceptance has no recorded authorization.",
-    "open_obligations": "See assessment.remaining_properties, assessment.remaining_findings and required_gates[].remaining. Counts describe overlapping evidence requirements, not additional jobs.",
+    "disposition": "scoped_accepted",
+    "authority": "QRCS project owner",
+    "date": "2026-12-31",
+    "engineering_audit": "closed",
+    "publication_status": "complete",
+    "accepted_scope": "The QRCS project owner accepted C01–C14 for public native SKDP r04, r05 and r06 with the assumptions and limits in CLAIMS and the documented EVD-01 limitations in FIND. The previously accepted native baseline stands.",
+    "accepted_revision": "71caae4d324cf0420e9caf76b56eb5adc1b64741",
+    "claims_sha256": "0df0c74e8236dcebdfda025261dbf9c1fdda46ed505cf84c5eb933c4bf5f305a",
+    "evidence": "See PA-04 engineering_readiness for the reviewed source tree, QSC revision, claim and finding identifiers, exclusions and retained verdicts. ART and INTEGRITY cover the published records.",
+    "full_qualification": "blocked",
+    "open_obligations": "Full qualification only. See assessment.remaining_properties, assessment.remaining_findings and required_gates[].remaining. These overlapping obligations do not authorize additional work.",
+    "kex_execution": "deferred",
+    "private_execution": "deferred",
+    "new_executions": 0,
+    "retests": 0,
+    "risk_accepted": false,
     "commercial_release": false
   },
   "execution_manifest": {
@@ -1369,7 +1381,7 @@
       "instrumentation": "SER, WIRE and LIFE retain per-file coverage and instrumented output for the same invocations. Count each job once. Preserve any incomplete or failed record for review."
     }
   },
-  "stage_scope": "PA-04 retained EVD-01 review and public engineering readiness assessment. No new builds, tests, scans or proofs. KEX and private execution remain deferred.",
+  "stage_scope": "PA-05 publication of the scoped engineering decision based on PA-04. KEX and private execution remain deferred.",
   "assessment": {
     "stage": "PA-04",
     "date": "2026-12-31",
@@ -1383,7 +1395,7 @@
       "sha256": "2daecbfde2bf61249947f574a20ff935e910908d1fbd800c420144d6fa905f50"
     },
     "method": "Applied the QRCS Assurance Project Template to the retained public evidence. Verified job receipts, annotation records, warning locations, QSC file identity and catalogue limits. Checked the engineering claims separately from all full-qualification gates. A second internal AI-assisted review checked the scope and provider limitations.",
-    "scope": "Current review covers EVD-01 and readiness only. The four cumulative PA-04 native invocations are the three original public jobs and the previous isolated AT-12 verification. The cancelled formal job is separate. This review added no execution.",
+    "scope": "PA-04 assessed the retained results and EVD-01 evidence for the public engineering decision. The four cumulative native invocations comprise three original jobs and the isolated AT-12 verification. The cancelled formal job is separate. The final review added no execution.",
     "new_product_executions": 4,
     "retests": 0,
     "private_executions": 0,
@@ -1473,7 +1485,7 @@
       {
         "number": 8,
         "objective": "Resolve and publish",
-        "decision": "All 14 public engineering claims are ready for owner review within their recorded limits. EVD-01 accounts for all 37 compiler messages and five workflow notices. The raw CodeQL diagnostic counts have no individual records here. No full qualification, risk acceptance or commercial release is recorded.",
+        "decision": "The owner accepted C01–C14 with the documented EVD-01 limits on 31 December 2026. PA-05 closes the public engineering audit. The record covers 37 compiler messages and five workflow notices. C03 covers CodeQL upload completion only. Product analyzer verdicts remain unverified.",
         "evidence_ids": [
           "CLAIMS",
           "FIND",
@@ -1567,7 +1579,7 @@
       "diagnostics": "EVD-01.diagnostic_reconciliation.cumulative_review.retained_bundle"
     },
     "recovery": "The retained evidence and retrieval history are recorded in GH, QUAL, RES-RUN, RES-REVIEW, AT12-RUN and EVD-01. The diagnostic review checked six hosted logs, 19 job archives, three CodeQL annotation records and three archived QSC results. No additional product result or provider approval was established.",
-    "recommendation": "Submit C01–C14 and the documented EVD-01 limits for owner acceptance of the public engineering scope. No additional execution is needed for that decision. Leave full qualification open and defer KEX and private execution.",
+    "recommendation": "No further action is required for the accepted public engineering scope. Preserve the original results and full qualification obligations. KEX and private execution remain deferred.",
     "decision_basis": {
       "execution": "First attempt of a single public dispatch. Both RCS jobs succeeded. AES256 failed its last assertion after eight matches. GitHub cancelled RES-KEX before evidence upload. All 16 assigned statements are inconclusive. No proof or witness is credited. A separate one-job public verification passed AT-12 with no other case selected.",
       "retention": "Original archives, downloaded job logs and Actions metadata are retained in the bundle identified by RES-RUN. All archived bytes passed integrity checks. Absent files are identified in RES-RESULTS. AT12-RUN retains the isolated archive, job log, inputs, workflow metadata and reconciliation.",
@@ -1577,12 +1589,12 @@
     "proof_jobs_started": 1,
     "proof_executions": null,
     "completed_proofs": 0,
-    "remaining_findings_scope": "Full qualification only. See engineering_readiness for the separate owner decision.",
+    "remaining_findings_scope": "Full qualification only. PLAN.acceptance records the closed engineering decision.",
     "engineering_readiness": {
-      "status": "ready_for_owner_review",
-      "decision": "pending",
-      "authority": null,
-      "acceptance_date": null,
+      "status": "closed",
+      "decision": "scoped_accepted",
+      "authority": "QRCS project owner",
+      "acceptance_date": "2026-12-31",
       "review_date": "2026-12-31",
       "reviewed_head": "5601d2370acbe5e643ab3d3e9fcc2d5d11cbec1c",
       "evidence_revision": "0eb15af09790bf38ba005e66d8c049879574887e",
@@ -1621,7 +1633,7 @@
       "scoped_limits": [
         "EVD-01"
       ],
-      "basis": "The 14 public claims are scoped to their recorded configurations, assumptions and prior evidence. The engineering disposition for EVD-01 concerns the observed messages and C03 upload status only. The owner decision is outstanding.",
+      "basis": "The owner accepted the 14 claims within their recorded configurations, assumptions and evidence limits. EVD-01 covers the observed messages and C03 upload status only. PLAN.acceptance identifies the approved package revision.",
       "exclusions": "No acceptance of unknown product analyzer results, broad QSC behavior, the failed original AES256 group, the 16 inconclusive KEX properties, full qualification, private SDK behavior or commercial release.",
       "original_result": "RES-RESULTS retains the failed AES256 8/9 and cancelled KEX job. AT12-RESULT retains the separate 1/1. No substitution or repeat.",
       "current_review": {

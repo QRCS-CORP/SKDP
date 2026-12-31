@@ -81,7 +81,7 @@
       "remediation": "Retain the attribution and separate product assurance obligations under STATIC and QSC. For full qualification, reconcile reviewed results for the three CodeQL profiles at b3b3e5d, the matching Clang Static Analyzer report and the outstanding provider decisions. No warning was suppressed and no source change or exception was approved.",
       "retest": "Evidence recovery only. Do not rerun the hosted suites, CodeQL uploads, qualification jobs or QSC tests.",
       "disposition": "scoped_accepted",
-      "authority": null,
+      "authority": "QRCS project owner",
       "review_date": "2026-12-31",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
       "provider_review": [
@@ -499,7 +499,7 @@
         }
       },
       "decision_scope": {
-        "engineering": "Disposition complete for the public engineering claims C01–C14. This is an evidence assessment. Owner acceptance remains pending.",
+        "engineering": "On 31 December 2026 the QRCS project owner accepted the documented EVD-01 limitations for public claims C01–C14. See PLAN.acceptance. Product analyzer verdicts and broader QSC dispositions remain outside this decision.",
         "full_qualification": "pending",
         "obligations": [
           "STATIC",
