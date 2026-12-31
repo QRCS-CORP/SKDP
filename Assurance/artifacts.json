@@ -4,37 +4,37 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "6c39191bd1826a2d59135c3d6789fc258b18c38f09906f8f7da350db63373569",
-      "bytes": 7429,
+      "sha256": "572038e73322528a9e08b17df6de03e410a2e231fa7b50a4a59277b7802b4cb5",
+      "bytes": 9650,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 retained evidence assessment, 2026-12-30",
+      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "77f476188fead1394ddb3e72be72b9dde7f8453bc57ddb4e8f9e5d7ccae951fd",
-      "bytes": 61839,
+      "sha256": "154d0e4dc5aaf210372a104fd4ef6a832dcee8e7307ef113cf005f7411ba097a",
+      "bytes": 80156,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 retained evidence assessment, 2026-12-30",
+      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "CLAIMS",
       "path": "Assurance/claims.json",
-      "sha256": "7e744fc7d149bb459ba982a3515894ed305d1cdc7f73d3d91f2a26710a21007a",
-      "bytes": 9214,
+      "sha256": "5dfbb76da12094c980e9729228e6a75f6e09a3f4e2b17a35be6d32337d057546",
+      "bytes": 9522,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 retained evidence assessment, 2026-12-30",
+      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "MATRIX",
       "path": "Assurance/applicability.json",
-      "sha256": "4172f2346cd9058332c964de73a0701d0a6944967955e5f4f5175b51e65938d0",
-      "bytes": 64983,
+      "sha256": "31f1a78692deee6e92675774abfda3ee551e55a76b7096e9e0ec5b0a16aacfd6",
+      "bytes": 65012,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 retained evidence assessment, 2026-12-30",
+      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -49,10 +49,10 @@
     {
       "artifact_id": "CORE",
       "path": "Assurance/Components/SKDP/README.md",
-      "sha256": "a77dc5bd62d011d3219280249224241740f81b0ae1f54ede57f1c714ffe38e5b",
-      "bytes": 8415,
+      "sha256": "7120e0af8646c76d3a8f7ed3f426754777efa37965b420d6812c7de766a09f66",
+      "bytes": 8822,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 retained evidence assessment, 2026-12-30",
+      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -67,19 +67,19 @@
     {
       "artifact_id": "SRC",
       "path": "Assurance/Components/SKDP/Analysis/source-review.json",
-      "sha256": "2cf3f57fce77ecd58451d64447b1f8927045492a4a1449b4d606d3dad54ab703",
-      "bytes": 56811,
+      "sha256": "bf781a52aa3d655059451de2542cfae49dc7bf2693cfb51ba14a424aee052ea4",
+      "bytes": 73133,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 retained evidence assessment, 2026-12-30",
+      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "FIND",
       "path": "Assurance/Components/SKDP/Analysis/findings.json",
-      "sha256": "03243f775e8a9a4042301829901d1d333bfba4a64ca75d81ce1e69c916e26d20",
-      "bytes": 8640,
+      "sha256": "b995ca8efb30fbd3df6cfbf8ab5add0a9753939da2a4a5040d10cd72e769153f",
+      "bytes": 13562,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 retained evidence assessment, 2026-12-30",
+      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -94,10 +94,10 @@
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "509be0519a5a20c36919017f88918744ad3af0efae01381fbdd1f518ae83e363",
-      "bytes": 10969,
+      "sha256": "98414e8c6fea0df814ff0855f16ceb154c72a56e7e17436be01ef5fdbac5714a",
+      "bytes": 12701,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 retained evidence assessment, 2026-12-30",
+      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -130,10 +130,10 @@
     {
       "artifact_id": "CAT",
       "path": "Assurance/index.json",
-      "sha256": "4450c8ebba0e58c7feb98b7921f131fe1501e3e81ca8725829d96d488cd2852e",
-      "bytes": 2548,
+      "sha256": "ad87eb7ac39ecd8c44d6f308c339cee646e85cca82d87df983a5f29b3845b259",
+      "bytes": 2826,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 retained evidence assessment, 2026-12-30",
+      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
       "retention": "verified"
     },
     {

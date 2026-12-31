@@ -14,7 +14,7 @@
 
 The [qualification ledger](qualification.json) ties each [manifest entry](../../../campaign.json) to its job ID, run and attempt, environment, executable digest, exit codes, verdict lines and artifact record. Both dispatch steps are administrative. The 15 jobs used 267 runner-seconds in total, with at most 12 product jobs active at once.
 
-All 15 ZIP digests and sizes matched the GitHub metadata and upload logs. Each archive contains a checksum manifest. The 123 checksums covered all other files, including the logs, results and raw coverage reports. The original ZIPs, decoded Actions logs and matching metadata are retained outside Git. The campaign register records the bundle digest. The preflight entries describe the earlier compile-only checks. All hosted jobs in this set are complete.
+All 15 ZIP digests and sizes matched the GitHub metadata and upload logs. Each archive contains a checksum manifest. The 123 checksums covered all other files, including the logs, results and raw coverage reports. The original ZIPs, decoded Actions logs and matching metadata are retained outside Git. The campaign register records the bundle digest. The preflight entries describe the earlier compile-only checks. All hosted jobs in this set are complete. Their workflows enforce the original file digests. Keep the original run records with the measured revision.
 
 ## Manual endpoint check
 
@@ -90,6 +90,16 @@ The [integration run](https://github.com/QRCS-CORP/SKDP/actions/runs/51882840528
 
 The [runner](../../../../Source/Tests/skdpsessiontest.c#L694-L803) requires seven checks in every profile and an eighth AES record-vector check. The exit code requires all expected checks to pass. CTest suppresses successful console output. The [R01 named extracts](named.json) preserve 22 group and profile combinations from an earlier Linux run. Each profile list appears twice in the original log. One copy is retained here.
 
-The [scheduled CodeQL run](https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389) used CLI 2.27.7. All three jobs completed uploads. The job ledger distinguishes upload status, dependency compiler warnings and cache messages. A diagnostic review still requires the corresponding reports.
+The [scheduled CodeQL run](https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389) used CLI 2.27.7 and the C/C++ query pack 1.10.2. Each of the three logs lists the same 61 interpreted queries, including 50 problem or path queries, three diagnostics and eight metrics. Query counts describe the analysis performed. Alert counts are unknown. All three uploads completed. No corresponding reviewed SARIF or Clang report was recovered.
+
+The [warning reconciliation](../Analysis/findings.json#L179) uses one build record per job. The three selected Linux CTest builds and three CodeQL builds each report all three warnings. The 15 qualification builds add one socket warning apiece.
+
+| QSC diagnostic | Earlier builds | Qualification builds | Provider evidence |
+|---|---:|---:|---|
+| [consoleutils.c](https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/consoleutils.c#L27) · feature macro redefinition | 6 | 0 | Individual disposition missing |
+| [socketbase.c](https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/socketbase.c#L2507) · unused read result | 6 | 15 | [Partial review](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Analysis/supplemental-review.json#L275) on a matching file |
+| [stringutils.c](https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/stringutils.c#L1116) · discarded qualifier | 6 | 0 | Individual disposition missing |
+
+The [QSC result](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Tests/QSA-14B-S03.json) covers ordinary POSIX wake and timeout. Interrupted reads, failed reads and simultaneous wait and wake remain outside that observation. The SKDP adapters use blocking I/O. This result contributes no additional SKDP execution.
 
 [Return to the assurance summary](../../../README.md)

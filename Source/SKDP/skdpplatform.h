@@ -53,8 +53,9 @@
  * \brief Build-selected platform entropy and clock contract for native SKDP.
  * \details Default builds use QSC entropy/UTC and OS monotonic milliseconds.
  * Define SKDP_PLATFORM_CUSTOM when building all SKDP modules and link exactly
- * one trusted implementation of the three skdp_port_* functions. No mutable
- * global provider or runtime fallback is installed. This is not the C ABI.
+ * one trusted implementation of the three skdp_port_* functions. The provider
+ * owns synchronization for concurrent calls from independent sessions.
+ * There is no runtime fallback. These hooks belong to the native port interface.
  */
 #ifndef SKDP_PLATFORM_H
 /*! \brief Platform interface include guard. */
@@ -66,17 +67,18 @@ QSC_CPLUSPLUS_ENABLED_START
 
 #if defined(SKDP_PLATFORM_CUSTOM)
 /*! \brief Fill a cryptographic random buffer from the selected trusted provider.
- * \param output: Writable length-byte buffer, disjoint from provider state.
- * \param length: Positive byte count.
- * \return True only on complete cryptographically secure generation.
- * \note Called concurrently by independent sessions/authorities. Must be bounded,
- * thread-safe, initialized before use, and fail closed on entropy failure.
+ * \param output Exclusive caller-owned buffer of at least length bytes,
+ * disjoint from provider state. The provider must not retain the pointer.
+ * \param length Positive byte count.
+ * \return True only on complete cryptographically secure generation. Return
+ * false on failure so skdp_platform_entropy can erase the output span.
+ * \note The provider must be bounded, thread-safe and initialized before use.
  * No fallback or deterministic test source is permitted in a deployed build.
  */
 bool skdp_port_entropy(uint8_t* output, size_t length);
 
 /*! \brief Obtain trusted UTC Unix seconds from the selected platform.
- * \return Positive UTC seconds, zero on untrusted/unavailable time.
+ * \return Positive UTC seconds below UINT64_MAX, or zero if time is unavailable or untrusted.
  * \note Thread-safe and bounded. Do not use untrusted network timestamps,
  * reboot-relative uptime, or a fixed value. The port owns clock trust.
  */
@@ -85,26 +87,30 @@ uint64_t skdp_port_utc_seconds(void);
 /*! \brief Obtain a continuous nondecreasing millisecond counter.
  * \return Milliseconds, including zero, or UINT64_MAX on failure.
  * \note Thread-safe and bounded. Use a wide counter with no reset or wrap while
- * SKDP is active; account for any suspend interval required by local policy.
+ * SKDP is active. Account for any suspend interval required by local policy.
  */
 uint64_t skdp_port_monotonic_ms(void);
 #endif
 
-/*! \brief Generate the exact requested cryptographic bytes using the build-selected port.
- * \param output: Writable length-byte output.
- * \param length: Positive byte count.
- * \return True on success, false on invalid input or provider failure.
- * \note Erases the supplied output on provider failure. No fallback.
+/*! \brief Generate cryptographic random bytes using the selected provider.
+ * \param output Exclusive caller-owned buffer of at least length bytes.
+ * \param length Positive byte count.
+ * \return True for a complete fill. A null output or zero length returns
+ * false without writing. Provider failure erases the span and returns false.
+ * \note Concurrent calls require distinct buffers and a thread-safe provider.
  */
 bool skdp_platform_entropy(uint8_t* output, size_t length);
 
 /*! \brief Read trusted UTC seconds using the build-selected port.
- * \return Positive seconds, or zero if unavailable or invalid.
+ * \return Unix seconds, or zero if the provider returns zero or UINT64_MAX.
+ * \note Concurrent reads depend on the selected provider's synchronization.
  */
 uint64_t skdp_platform_utc_seconds(void);
 
 /*! \brief Read a single monotonic timestamp in milliseconds.
- * \return Nonnegative milliseconds, or UINT64_MAX on failure.
+ * \return Milliseconds from the selected clock's origin, including zero,
+ * or UINT64_MAX on failure or unsupported platforms.
+ * \note Compare readings from the same clock. Custom ports own synchronization.
  */
 uint64_t skdp_platform_monotonic_ms(void);
 

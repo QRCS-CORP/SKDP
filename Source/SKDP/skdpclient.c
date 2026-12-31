@@ -96,11 +96,11 @@ static void client_kex_reset(skdp_client_state* ctx)
 	}
 }
 
-/*! \brief Construct the initial connection request and device session hash.
+/*! \brief Build the connection request and hash its serialized header and payload.
  * \param ctx: Borrowed client session state, under exclusive ownership.
- * \param packetout: Output packet with writable storage for the expected handshake payload.
- * \param profile: SKDP_CONFIG_SIZE-byte wire profile.
- * \return Success or credential/entropy failure.
+ * \param packetout: Caller packet with at least SKDP_CONNECT_REQUEST_MESSAGE_SIZE writable payload bytes.
+ * \param profile: Borrowed SKDP_CONFIG_SIZE-byte wire profile.
+ * \return Success or an input, clock, credential expiry or entropy error.
  */
 static skdp_errors client_connect_request_profile(skdp_client_state* ctx, skdp_network_packet* packetout, const char* profile)
 {
@@ -155,11 +155,11 @@ static skdp_errors client_connect_request_profile(skdp_client_state* ctx, skdp_n
 
 /*! \brief Construct the authenticated client token-key exchange request.
  * \param ctx: Borrowed client session state, under exclusive ownership.
- * \param packetin: Validated handshake packet with the required payload length.
- * \param packetout: Output packet with writable storage for the expected handshake payload.
+ * \param packetin: Borrowed connection response with SKDP_CONNECT_RESPONSE_MESSAGE_SIZE payload bytes.
+ * \param packetout: Caller packet with at least SKDP_EXCHANGE_REQUEST_MESSAGE_SIZE writable payload bytes.
  * \param dtk: Writable SKDP_DTK_SIZE-byte secret token, erased by the caller.
  * \param transcript: Writable SKDP_STH_SIZE-byte ordered hello digest.
- * \return Success or entropy or packet construction failure.
+ * \return Success or an entropy or packet construction error.
  */
 static skdp_errors client_exchange_request(skdp_client_state* ctx, const skdp_network_packet* packetin, skdp_network_packet* packetout, uint8_t* dtk, uint8_t* transcript)
 {
@@ -196,11 +196,12 @@ static skdp_errors client_exchange_request(skdp_client_state* ctx, const skdp_ne
 
 /*! \brief Verify the server token and construct the encrypted establishment request.
  * \param ctx: Borrowed client session state, under exclusive ownership.
- * \param packetin: Validated handshake packet with the required payload length.
- * \param packetout: Output packet with writable storage for the expected handshake payload.
+ * \param packetin: Borrowed exchange response with SKDP_EXCHANGE_RESPONSE_MESSAGE_SIZE payload bytes.
+ * \param packetout: Caller packet with at least SKDP_ESTABLISH_REQUEST_MESSAGE_SIZE writable payload bytes.
  * \param dtk: Borrowed SKDP_DTK_SIZE-byte secret client token.
  * \param transcript: Borrowed SKDP_STH_SIZE-byte ordered hello digest.
- * \return Success or authentication, freshness, or entropy error.
+ * \return Success or a freshness, authentication, entropy or establishment error.
+ * \note The random challenge replaces the client hello digest in ctx->dsh.
  */
 static skdp_errors client_establish_request(skdp_client_state* ctx, const skdp_network_packet* packetin, skdp_network_packet* packetout, const uint8_t* dtk, const uint8_t* transcript)
 {
@@ -254,8 +255,8 @@ static skdp_errors client_establish_request(skdp_client_state* ctx, const skdp_n
 
 /*! \brief Authenticate the encrypted response and verify the establishment challenge.
  * \param ctx: Borrowed client session state, under exclusive ownership.
- * \param packetin: Validated handshake packet with the required payload length.
- * \return Success or authentication/establishment error.
+ * \param packetin: Borrowed response with SKDP_ESTABLISH_RESPONSE_MESSAGE_SIZE payload bytes.
+ * \return Success on a matching challenge digest or a framing, freshness, authentication or establishment error.
  */
 static skdp_errors client_establish_verify(skdp_client_state* ctx, const skdp_network_packet* packetin)
 {
@@ -340,11 +341,24 @@ static skdp_errors client_key_exchange(skdp_client_state* ctx, qsc_socket* sock)
 	return err;
 }
 
+/*! \brief Build the initial request with the compiled wire profile and save the client hello digest.
+ * \param ctx: Initialized, exclusively owned client state.
+ * \param packetout: Caller packet with at least SKDP_CONNECT_REQUEST_MESSAGE_SIZE writable payload bytes.
+ * \return Success or an input, clock, credential expiry or entropy error. Use the packet only on success.
+ * \note This externally linked helper has no public header declaration. It neither sends nor advances the sequence.
+ */
 skdp_errors client_connect_request(skdp_client_state* ctx, skdp_network_packet* packetout)
 {
 	return client_connect_request_profile(ctx, packetout, SKDP_CONFIG_STRING);
 }
 
+/*! \brief Run the three request and response pairs and verify the server's confirmation.
+ * \param ctx: Freshly initialized client state under exclusive ownership.
+ * \param io: Borrowed transport with synchronous exact reads and writes and a SKDP_CONFIG_SIZE-byte profile.
+ * \return Success after local verification or a protocol or transport error.
+ * \note Callbacks borrow their buffers only for the call. The caller owns the transport and closes it on failure.
+ * The driver clears exchange material on return and disposes both traffic states on failure.
+ */
 skdp_errors skdp_client_exchange_io(skdp_client_state* ctx, const skdp_exchange_io* io)
 {
 	skdp_network_packet reqt = { 0 };
@@ -455,6 +469,10 @@ skdp_errors skdp_client_exchange_io(skdp_client_state* ctx, const skdp_exchange_
 	return err;
 }
 
+/*! \brief Attempt to send an unauthenticated error frame when connected.
+ * \param sock: Borrowed initialized socket with serialized writes.
+ * \param error: Reason encoded as one byte. Delivery failures are not reported.
+ */
 void skdp_client_send_error(const qsc_socket* sock, skdp_errors error)
 {
 	SKDP_ASSERT(sock != NULL);
@@ -476,6 +494,10 @@ void skdp_client_send_error(const qsc_socket* sock, skdp_errors error)
 	}
 }
 
+/*! \brief Clear the client state and copy the device identity, derivation key and expiry for setup.
+ * \param ctx: Exclusively owned fresh or closed client state, disjoint from ckey.
+ * \param ckey: Borrowed device credential. The caller retains the original.
+ */
 void skdp_client_initialize(skdp_client_state* ctx, const skdp_device_key* ckey)
 {
 	SKDP_ASSERT(ctx != NULL);
@@ -495,6 +517,14 @@ void skdp_client_initialize(skdp_client_state* ctx, const skdp_device_key* ckey)
 	}
 }
 
+/*! \brief Connect over IPv4 and run the blocking client exchange.
+ * \param ctx: Freshly initialized, exclusively owned client state.
+ * \param sock: Unused caller storage for the connected socket.
+ * \param address: Borrowed IPv4 server address.
+ * \param port: Server port.
+ * \return Success with an established session or an input, connection or exchange error.
+ * \note A failed connection or exchange closes the socket and disposes the session.
+ */
 skdp_errors skdp_client_connect_ipv4(skdp_client_state* ctx, qsc_socket* sock, const qsc_ipinfo_ipv4_address* address, uint16_t port)
 {
 	SKDP_ASSERT(ctx != NULL);
@@ -530,6 +560,14 @@ skdp_errors skdp_client_connect_ipv4(skdp_client_state* ctx, qsc_socket* sock, c
 	return err;
 }
 
+/*! \brief Connect over IPv6 and run the blocking client exchange.
+ * \param ctx: Freshly initialized, exclusively owned client state.
+ * \param sock: Unused caller storage for the connected socket.
+ * \param address: Borrowed IPv6 server address.
+ * \param port: Server port.
+ * \return Success with an established session or an input, connection or exchange error.
+ * \note A failed connection or exchange closes the socket and disposes the session.
+ */
 skdp_errors skdp_client_connect_ipv6(skdp_client_state* ctx, qsc_socket* sock, const qsc_ipinfo_ipv6_address* address, uint16_t port)
 {
 	SKDP_ASSERT(ctx != NULL);
@@ -565,6 +603,11 @@ skdp_errors skdp_client_connect_ipv6(skdp_client_state* ctx, qsc_socket* sock, c
 	return err;
 }
 
+/*! \brief Close the socket and dispose of client state after all other users have stopped.
+ * \param ctx: Caller-owned state to clear, or NULL for socket cleanup only.
+ * \param sock: Initialized socket to close, or NULL for state cleanup only.
+ * \param error: Reason for the best-effort termination frame sent when connected.
+ */
 void skdp_client_connection_close(skdp_client_state* ctx, qsc_socket* sock, skdp_errors error)
 {
 	if (sock != NULL)
@@ -585,6 +628,15 @@ void skdp_client_connection_close(skdp_client_state* ctx, qsc_socket* sock, skdp
 	}
 }
 
+/*! \brief Check and decrypt the next server record, advancing the receive sequence only on success.
+ * \param ctx: Established client state under exclusive ownership.
+ * \param packetin: Borrowed packet with packetin->msglen readable payload bytes including the tag.
+ * \param message: Caller-owned plaintext output disjoint from the input payload.
+ * \param message_capacity: Writable bytes in message.
+ * \param msglen: Required writable pointer. Receives the plaintext byte count on success or zero on error.
+ * \return Success or a validation, channel or cipher error.
+ * \note A failed record transform erases the attempted plaintext span and invalidates both directions.
+ */
 skdp_errors skdp_client_decrypt_packet(skdp_client_state* ctx, const skdp_network_packet* packetin, uint8_t* message, size_t message_capacity, size_t* msglen)
 {
 	SKDP_ASSERT(ctx != NULL);
@@ -661,6 +713,14 @@ skdp_errors skdp_client_decrypt_packet(skdp_client_state* ctx, const skdp_networ
 	return err;
 }
 
+/*! \brief Protect a client record and advance the transmit sequence only on success.
+ * \param ctx: Established client state under exclusive ownership.
+ * \param message: Non-null borrowed plaintext disjoint from the output payload.
+ * \param msglen: Plaintext byte count, at most SKDP_MESSAGE_SIZE.
+ * \param packetout: Caller packet with at least msglen + SKDP_MACTAG_SIZE writable payload bytes.
+ * \return Success or a validation, channel or cipher error. Errors leave packet metadata cleared.
+ * \note A failed record transform clears the attempted payload and invalidates both directions.
+ */
 skdp_errors skdp_client_encrypt_packet(skdp_client_state* ctx, const uint8_t* message, size_t msglen, skdp_network_packet* packetout)
 {
 	SKDP_ASSERT(ctx != NULL);

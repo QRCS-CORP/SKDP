@@ -7,18 +7,19 @@
       "finding_id": "DOC-01",
       "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
       "severity": "low",
-      "location": "Source/SKDP/skdpclient.c:343–346, skdpclient.h:85–90, skdpserver.h:193–209, skdp.h:254–263 and 701–709. SRC.documentation_review lists all four affected C files.",
-      "description": "38 of 66 definitions lack a dedicated function block. Of those, 37 have a documented declaration. The legacy client_connect_request helper has neither a declaration nor an in-tree caller. The header issues concern digest origin, expiry, receive failure semantics and legacy identity and state names.",
+      "location": "Source/SKDP/skdpclient.c:343–346, skdpclient.h:85–90, skdpserver.h:193–209, skdp.h:254–263 and 701–709. SRC.baseline_documentation_review lists all four affected C files.",
+      "description": "At BASE, 38 of 66 definitions lacked dedicated contracts. All but client_connect_request had a documented declaration. Several header descriptions also misstated identity, digest origin, expiry, state names or receive behavior.",
       "impact": "API readers can infer the wrong lifetime, wire scope or synchronization contract. No change to symbol visibility, public tags or constants is implied.",
       "evidence_ids": [
         "SRC",
         "SPEC",
         "CORE",
-        "API"
+        "API",
+        "DOC-REVIEW"
       ],
-      "remediation": "The API and component guides define the current contract. Correct the header descriptions and the 38 definition comments under source change control. Keep the existing symbols, tag, values and PREL notices.",
-      "retest": "Documentation review only. Compare declarations and noncomment tokens to BASE and check the revised line references. Reuse unaffected executions.",
-      "disposition": "open",
+      "remediation": "Added 18 core, nine client, eight server and three platform definition contracts. Corrected the related headers and clarified caller ownership, lifetime, error outputs and cleanup. Kept the legacy tag, public typedef, helper linkage and identity constants. DOC-REVIEW gives current locations and hashes.",
+      "retest": "Documentation inspection completed. All 66 definition blocks, 41 declarations and three callbacks checked. Ordered noncomment lines match BASE in all 11 native files. All 17 notices match. No executable change or retest.",
+      "disposition": "remediated",
       "authority": null,
       "review_date": "2026-12-30",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review"
@@ -63,15 +64,15 @@
       "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
       "severity": "informational",
       "location": ".github/workflows/codeql-analysis.yml and hosted warning_groups",
-      "description": "The original three QSC compiler diagnostics remain in GH. All 15 qualification builds repeated one of them, the unused read result at QSC socketbase.c:2507. The three CodeQL uploads completed. Analyzer exports and diagnostic dispositions remain open.",
-      "impact": "These are three distinct QSC compiler messages. Cache notices and upload completion describe workflow behavior. The analyzer disposition remains open.",
+      "description": "Six earlier selected builds contain three distinct QSC compiler warnings. Each of the 15 qualification jobs repeats only the socket warning. All three CodeQL analyses completed uploads. The retained logs identify the query set but do not include the reviewed alerts.",
+      "impact": "Attribution is complete for the selected builds. None of the three warnings identifies an SKDP source location. Lack of a direct call limits the public claim and cannot establish absence of indirect effects. No provider waiver or clean analyzer conclusion.",
       "evidence_ids": [
         "GH",
         "DEP",
         "QUAL"
       ],
-      "remediation": "Keep the pinned QSC attribution and obtain the provider disposition for each diagnostic. Recover the query metadata, SARIF and reviewed dispositions for run 52057681389 and the matching Clang Static Analyzer report. Separate tool control evidence from product diagnostics.",
-      "retest": "Use retained reports first. No repeat of the three analysis uploads or the 15 product builds.",
+      "remediation": "Recover the remaining console and string provider decisions and resolve the limits of the socket review. Obtain the three existing profile reports or equivalent reviewed Code Scanning records for run 52057681389 and the corresponding Clang Static Analyzer report with dispositions. Keep missing reports open.",
+      "retest": "Evidence recovery only. Do not rerun the hosted suites, CodeQL uploads, qualification jobs or QSC tests.",
       "disposition": "open",
       "authority": null,
       "review_date": "2026-12-30",
@@ -90,7 +91,9 @@
             "GH-160963173349"
           ],
           "qualification_observations": 0,
-          "assessment": "Feature macro redefinition in the QSC console unit. No direct console call in the native SKDP core."
+          "assessment": "Feature macro redefinition in the QSC console unit. No direct console call in the native SKDP core. No matching individual provider disposition was recovered.",
+          "total_observations": 6,
+          "provider_disposition": null
         },
         {
           "group": "socketbase.c",
@@ -105,7 +108,28 @@
             "GH-160963173349"
           ],
           "qualification_observations": 15,
-          "assessment": "Unused read result in qsc_socket_event_loop_wait. The public SKDP adapters use blocking I/O and do not call this event loop directly."
+          "assessment": "Unused read result in qsc_socket_event_loop_wait. The public SKDP adapters use blocking I/O and do not call this event loop directly.",
+          "total_observations": 21,
+          "provider_disposition": {
+            "status": "partial",
+            "review": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Analysis/supplemental-review.json#L275",
+            "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+            "result": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Tests/QSA-14B-S03.json",
+            "test_id": "QSA-14B-S03",
+            "run_id": 49456340494,
+            "job_id": 152242197029,
+            "profile": "QSA-14B-supplemental-ubuntu-24.04-gcc-BASELINE-native",
+            "artifact_id": 16839364332,
+            "archive": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16839364332.zip",
+            "sha256": "df6c3ba40dd4b014d5065b43e8defebae934955bcc449c71844876b8e8bd8cf7",
+            "observation": {
+              "status": "PASS",
+              "label": "QSA-14B-S03: POSIX event readiness wake and timeout",
+              "line": 20,
+              "primary_member": "evidence/tests.txt"
+            },
+            "limit": "The provider review established no runtime defect from this warning. Normal POSIX wake and timeout passed. Interrupted or failed reads and simultaneous wait and wake remain unverified. This is provider context only. It supplies no SKDP transport verdict."
+          }
         },
         {
           "group": "stringutils.c",
@@ -120,7 +144,9 @@
             "GH-160963173349"
           ],
           "qualification_observations": 0,
-          "assessment": "Discarded const qualifier in qsc_stringutils_sub_string. No direct call in the native SKDP core."
+          "assessment": "Discarded const qualifier in qsc_stringutils_sub_string. No direct call in the native SKDP core. No matching individual provider disposition was recovered.",
+          "total_observations": 6,
+          "provider_disposition": null
         }
       ],
       "analyzer_review": {
@@ -133,9 +159,73 @@
         "codeql_cli": "2.27.7",
         "uploaded": 3,
         "attached_archives": 0,
-        "report": "All three job logs show processing of cpp.sarif and successful upload. Two cache notices and three full database fallbacks concern tooling. No reviewed report was recovered.",
+        "report": "The three cpp.sarif processing and upload confirmations are verified. Two cache notices and three full database fallbacks describe tooling. No reviewed CodeQL or Clang diagnostic report was available.",
         "sarif_disposition": null,
-        "clang_analyzer_disposition": null
+        "clang_analyzer_disposition": null,
+        "pack": "codeql/cpp-queries",
+        "pack_version": "1.10.2",
+        "interpreted_ids_per_profile": 61,
+        "query_kinds": {
+          "diagnostic": 3,
+          "metric": 8,
+          "pathproblem": 18,
+          "problem": 32
+        },
+        "query_set_sha256": "1b31dfaf99ac50d2c8dfd007292a176242df849900bcbcb01c0f515b1593fd02",
+        "method": "Extract the cpp/ identifiers from the interpreted query lines in each hosted log. Sort the 61 distinct identifiers in ascending ASCII order with one LF each. The same SHA-256 applies to all three jobs. Query counts are not alert counts.",
+        "alerts": null,
+        "retention_status": "unavailable"
+      },
+      "diagnostic_reconciliation": {
+        "scope": "Three selected Linux CTest jobs, three CodeQL builds and 15 qualification build logs. Count each compiler message once per build. Exclude cache notices and overlay fallbacks. Do not sum repeated copies of the same log.",
+        "method": "Matched six hosted log byte counts and SHA-256 values to GH. Verified the build logs inside all 15 archives against their SHA256SUMS and QUAL receipts. Log line numbers are one-based. See GH.warning_groups for exact wording.",
+        "hosted_log_lines": {
+          "GH-160406019700": {
+            "consoleutils.c": 251,
+            "socketbase.c": 275,
+            "stringutils.c": 281
+          },
+          "GH-160406019997": {
+            "consoleutils.c": 251,
+            "socketbase.c": 274,
+            "stringutils.c": 282
+          },
+          "GH-160406020017": {
+            "consoleutils.c": 251,
+            "socketbase.c": 275,
+            "stringutils.c": 281
+          },
+          "GH-160963172987": {
+            "consoleutils.c": 1203,
+            "socketbase.c": 1227,
+            "stringutils.c": 1233
+          },
+          "GH-160963173286": {
+            "consoleutils.c": 1203,
+            "socketbase.c": 1227,
+            "stringutils.c": 1233
+          },
+          "GH-160963173349": {
+            "consoleutils.c": 1203,
+            "socketbase.c": 1227,
+            "stringutils.c": 1233
+          }
+        },
+        "qualification_member": "build.log",
+        "distinct_warnings": 3,
+        "observations": {
+          "socketbase.c": 21,
+          "consoleutils.c": 6,
+          "stringutils.c": 6
+        },
+        "total_observations": 33,
+        "additional_executions": 0,
+        "provider_pin": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "comparison_revisions": [
+          "4889ff080750cbbe490b18253040201a38863736",
+          "afa3f060f58397181ecb115b35e7ce38d414e0d4"
+        ],
+        "comparison": "All three provider_blob identifiers match the pin at both comparison revisions. No assertion of whole-build equivalence."
       }
     },
     {

@@ -62,16 +62,11 @@
  * \brief The SKDP listener.
  *
  * \details
- * This header defines the internal server functions for the Symmetric Key Distribution Protocol (SKDP).
- * The SKDP listener is responsible for handling incoming connections from SKDP clients, managing the key
- * exchange process, and maintaining secure communications. The functions in this header support both IPv4
- * and IPv6 connections and manage encryption and decryption of messages using independently established direction keys.
+ * The native SKDP server accepts one IPv4 or IPv6 connection per blocking listen call and performs
+ * the key exchange. The caller manages subsequent record transfers and optional control messages.
  *
- * The server operates by accepting incoming connection requests, performing the key exchange with each client,
- * and then maintaining an encrypted tunnel. The server also manages keep-alive messages and error reporting to
- * ensure robust communication.
- *
- * \note This is the native server interface. Each state is owned by a single session.
+ * \note The caller owns each state and socket for one session. Serialize access to the state and
+ * socket writes. Stop all users before closing or reinitializing the session.
  */
 
 /*!
@@ -79,38 +74,37 @@
  * \brief The SKDP server state structure.
  *
  * \details
- * This structure maintains the state of an SKDP server connection during the key exchange and secure communication session.
- * It includes the cipher states for both the receive and transmit channels, identity and session hashes, as well as the
- * server derivation key. The structure also holds expiration information and packet sequence numbers for both receiving
- * and transmitting messages. The \c exflag field indicates the current position within the key exchange process.
+ * The server computes both hello digests locally over each serialized header and payload.
+ * The server credential expiry is checked when constructing the connection response.
+ * The exchange driver clears the credential, expiry and temporary handshake fields on return.
+ * Established traffic has no session deadline derived from this field.
  */
 SKDP_EXPORT_API typedef struct skdp_server_state
 {
 	skdp_record_state rxcpr;			/*!< The receive channel record state */
 	skdp_record_state txcpr;			/*!< The transmit channel record state */
-	QSC_SIMD_ALIGN uint8_t did[SKDP_KID_SIZE];	/*!< The device identity string */
-	QSC_SIMD_ALIGN uint8_t dsh[SKDP_STH_SIZE];	/*!< The device session hash */
-	QSC_SIMD_ALIGN uint8_t kid[SKDP_KID_SIZE];	/*!< The key identity string */
-	QSC_SIMD_ALIGN uint8_t ssh[SKDP_STH_SIZE];	/*!< The server session hash */
+	QSC_SIMD_ALIGN uint8_t did[SKDP_KID_SIZE];	/*!< Binary device identity claimed in the connection request */
+	QSC_SIMD_ALIGN uint8_t dsh[SKDP_STH_SIZE];	/*!< Locally computed client hello digest */
+	QSC_SIMD_ALIGN uint8_t kid[SKDP_KID_SIZE];	/*!< Binary server key identity */
+	QSC_SIMD_ALIGN uint8_t ssh[SKDP_STH_SIZE];	/*!< Locally computed server hello digest */
 	QSC_SIMD_ALIGN uint8_t sdk[SKDP_SDK_SIZE];	/*!< The server derivation key */
-	uint64_t expiration;				/*!< The expiration time in seconds from epoch */
+	uint64_t expiration;				/*!< Server credential expiry in UTC seconds since the epoch */
 	uint64_t rxseq;						/*!< The receive channel packet sequence number */
 	uint64_t txseq;						/*!< The transmit channel packet sequence number */
 	skdp_flags exflag;					/*!< The key exchange position flag */
 } skdp_server_state;
 
 /*!
- * \brief Close the remote session and dispose of server resources.
+ * \brief Close the socket and dispose of the server session.
  *
  * \details
- * This function gracefully closes the SKDP server session by terminating the connection on the given socket and
- * releasing any resources associated with the server state. It sends an error code to the remote host (if applicable)
- * before closing the connection.
+ * When connected, the server attempts to send an unauthenticated termination frame before shutdown.
+ * The call reports no delivery or close status. The caller retains the storage.
  *
- * \param ctx A pointer to the SKDP server state structure.
+ * \param ctx Server state to clear, or NULL for socket cleanup only.
  * \param sock A pointer to the initialized socket structure, or NULL to dispose only state.
- * \note Stop and join all users of the socket and state before closing.
  * \param error The SKDP error code indicating the reason for closure.
+ * \note Stop and join all users of the socket and state before closing.
  */
 SKDP_EXPORT_API void skdp_server_connection_close(skdp_server_state* ctx, qsc_socket* sock, skdp_errors error);
 
@@ -118,9 +112,10 @@ SKDP_EXPORT_API void skdp_server_connection_close(skdp_server_state* ctx, qsc_so
  * \brief Send an error code to the remote host.
  *
  * \details
- * This function sends a specified SKDP error code over the given socket to notify the remote host of an error condition.
+ * If connected, the server attempts to send an unauthenticated, one-byte status in an error frame.
+ * The call leaves the socket open and reports no delivery status.
  *
- * \param sock A pointer to the initialized socket structure.
+ * \param sock Borrowed initialized socket. Serialize writes to this socket.
  * \param error The SKDP error code to be transmitted.
  */
 SKDP_EXPORT_API void skdp_server_send_error(const qsc_socket* sock, skdp_errors error);
@@ -129,13 +124,15 @@ SKDP_EXPORT_API void skdp_server_send_error(const qsc_socket* sock, skdp_errors 
  * \brief Send a keep-alive message to the remote host.
  *
  * \details
- * This function sends a keep-alive message using the current SKDP keep-alive state over the provided socket.
- * This mechanism is used to verify that the connection is still active and to maintain the session.
+ * On a connected socket the server stores the UTC reading in kctx->etime before attempting the write.
+ * The payload carries the eight-byte reading or zero if unavailable. The header carries the caller's
+ * sequence and a zero timestamp. The call leaves kctx->seqctr
+ * and kctx->recd unchanged. A complete write alone does not confirm peer liveness.
  *
- * \param kctx A pointer to the SKDP keep-alive state structure.
- * \param sock A pointer to the initialized socket structure.
+ * \param kctx Exclusively owned keep-alive state with an initialized sequence.
+ * \param sock Borrowed connected socket. Serialize writes to this socket.
  *
- * \return Returns a value of type \c skdp_errors indicating the result of the keep-alive send operation.
+ * \return \c skdp_error_none for a complete write or \c skdp_error_bad_keep_alive otherwise.
  */
 SKDP_EXPORT_API skdp_errors skdp_server_send_keep_alive(skdp_keep_alive_state* kctx, const qsc_socket* sock);
 
@@ -143,68 +140,67 @@ SKDP_EXPORT_API skdp_errors skdp_server_send_keep_alive(skdp_keep_alive_state* k
  * \brief Initialize the SKDP server state.
  *
  * \details
- * This function initializes the SKDP server state structure using the provided server key. It configures the
- * necessary cipher states and copies key information into the server state, preparing it for the key exchange
- * process and subsequent secure communications.
+ * Initialization clears the state and copies the server identity, derivation key and expiry.
+ * The subsequent exchange initializes the traffic keys.
  *
- * \param ctx A pointer to fresh or disposed server state storage; must not overlap skey.
- * \note Initialization overwrites the state. Close an active connection before reinitializing.
- * \param skey [const] A pointer to the SKDP server key structure.
+ * \param ctx Fresh or disposed server state storage, disjoint from skey.
+ * \param skey Borrowed server credential. The caller retains the original.
+ * \note Close an active connection before reinitializing.
  */
 SKDP_EXPORT_API void skdp_server_initialize(skdp_server_state* ctx, const skdp_server_key* skey);
 
 /*!
- * \brief Run the IPv4 networked key exchange function.
+ * \brief Accept one IPv4 connection and perform the SKDP key exchange.
  *
  * \details
- * This function starts the SKDP server listener on an IPv4 interface. It waits for a client connection,
- * performs the key exchange, and, upon successful completion, returns a connected socket along with an updated
- * SKDP server state.
+ * The server closes the listener before the exchange. Success follows the final response write.
+ * The server receives no acknowledgement of the client's verification.
  *
- * \param ctx A pointer to the SKDP server state structure.
- * \param sock A pointer to the socket structure that will hold the connected socket.
- * \param address A pointer to the server's IPv4 network address.
+ * \param ctx Freshly initialized server state under exclusive ownership.
+ * \param sock Unused caller storage for the accepted socket. Close it with skdp_server_connection_close().
+ * \param address Borrowed local IPv4 address.
  * \param port The server's port number.
- * \note Initialize a fresh state before each attempt. The call blocks and exclusively owns
- * the socket during the exchange. A failed network or handshake attempt closes its socket.
+ * \note The call blocks and requires exclusive socket access. A failed connection or exchange
+ * closes the socket and disposes the session. Initialize the state before another attempt.
  *
- * \return Returns a value of type \c skdp_errors indicating the success or failure of the IPv4 key exchange.
+ * \return \c skdp_error_none on success or an input, connection or exchange error.
  */
 SKDP_EXPORT_API skdp_errors skdp_server_listen_ipv4(skdp_server_state* ctx, qsc_socket* sock, const qsc_ipinfo_ipv4_address* address, uint16_t port);
 
 /*!
- * \brief Run the IPv6 networked key exchange function.
+ * \brief Accept one IPv6 connection and perform the SKDP key exchange.
  *
  * \details
- * This function starts the SKDP server listener on an IPv6 interface. It accepts a client connection, performs the key
- * exchange protocol, and returns a connected socket along with an updated SKDP server state.
+ * The server closes the listener before the exchange. Success follows the final response write.
+ * The server receives no acknowledgement of the client's verification.
  *
- * \param ctx A pointer to the SKDP server state structure.
- * \param sock A pointer to the socket structure that will hold the connected socket.
- * \param address A pointer to the server's IPv6 network address.
+ * \param ctx Freshly initialized server state under exclusive ownership.
+ * \param sock Unused caller storage for the accepted socket. Close it with skdp_server_connection_close().
+ * \param address Borrowed local IPv6 address.
  * \param port The server's port number.
- * \note Initialize a fresh state before each attempt. The call blocks and exclusively owns
- * the socket during the exchange. A failed network or handshake attempt closes its socket.
+ * \note The call blocks and requires exclusive socket access. A failed connection or exchange
+ * closes the socket and disposes the session. Initialize the state before another attempt.
  *
- * \return Returns a value of type \c skdp_errors indicating the outcome of the IPv6 key exchange.
+ * \return \c skdp_error_none on success or an input, connection or exchange error.
  */
 SKDP_EXPORT_API skdp_errors skdp_server_listen_ipv6(skdp_server_state* ctx, qsc_socket* sock, const qsc_ipinfo_ipv6_address* address, uint16_t port);
 
 /*!
- * \brief Decrypt a received SKDP packet.
+ * \brief Authenticate and decrypt the next client data record.
  *
  * \details
- * This function decrypts the message contained in an incoming SKDP network packet using the server's current
- * decryption state. The decrypted plaintext is copied into the provided output buffer, and its length is returned
- * through the msglen parameter.
+ * The receive sequence advances only on success. The plaintext size is the payload size
+ * minus \c SKDP_MACTAG_SIZE and cannot exceed \c SKDP_MESSAGE_SIZE.
  *
- * \param ctx A pointer to the SKDP server state structure.
- * \param packetin [const] A pointer to the incoming SKDP network packet.
- * \param message The output buffer where the decrypted message will be stored.
- * \param message_capacity The size of the output message buffer in bytes.
- * \param msglen A pointer to a variable that will receive the length of the decrypted message.
+ * \param ctx Established server state. Serialize all access to this state.
+ * \param packetin Borrowed packet with at least packetin->msglen readable bytes in packetin->pmessage.
+ * \param message Non-null caller-owned plaintext buffer disjoint from the input payload.
+ * \param message_capacity Writable bytes in message.
+ * \param msglen Required writable pointer. Receives the plaintext byte count on success or zero on error.
  *
- * \return Returns a value of type \c skdp_errors indicating the result of the decryption operation.
+ * \return \c skdp_error_none on success or a validation, channel or cipher error.
+ * \note A failed record transform erases the attempted plaintext span and invalidates both directions.
+ * Close the session and initialize a new one after \c skdp_error_cipher_auth_failure.
  */
 SKDP_EXPORT_API skdp_errors skdp_server_decrypt_packet(skdp_server_state* ctx, const skdp_network_packet* packetin, uint8_t* message, size_t message_capacity, size_t* msglen);
 
@@ -212,19 +208,19 @@ SKDP_EXPORT_API skdp_errors skdp_server_decrypt_packet(skdp_server_state* ctx, c
  * \brief Encrypt a message into an SKDP packet.
  *
  * \details
- * This function encrypts a plaintext message using the server's current transmit cipher state. It then builds an
- * SKDP network packet with the encrypted data, including appropriate header information (e.g., message length,
- * sequence number, and UTC timestamp).
+ * The server sets the sequence and UTC timestamp, authenticates the header and writes the
+ * ciphertext and tag into the caller's payload buffer. The caller handles transmission.
  *
- * \param ctx A pointer to the SKDP server state structure.
- * \param message [const] The plaintext message to be encrypted.
+ * \param ctx Established server state. Serialize all access to this state.
+ * \param message Non-null borrowed plaintext, including for an empty message.
  * \param msglen The length of the plaintext message in bytes. The length must not exceed \c SKDP_MESSAGE_SIZE.
  * \param packetout A pointer to the output packet with caller-owned writable pmessage storage
  * of at least msglen + SKDP_MACTAG_SIZE bytes, disjoint from message.
- * \note Calls sharing a session state must be serialized. On cipher failure the state must be closed
- * and initialized for a new session; packet metadata is cleared.
+ * \note Only success advances the transmit sequence. Errors clear the packet metadata.
+ * A failed record transform also clears the attempted payload and invalidates both directions.
+ * Close the session and initialize a new one after \c skdp_error_cipher_auth_failure.
  *
- * \return Returns a value of type \c skdp_errors indicating the success or failure of the encryption process.
+ * \return \c skdp_error_none on success or a validation, channel or cipher error.
  */
 SKDP_EXPORT_API skdp_errors skdp_server_encrypt_packet(skdp_server_state* ctx, const uint8_t* message, size_t msglen, skdp_network_packet* packetout);
 

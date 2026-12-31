@@ -14,7 +14,10 @@
       "disposition": "inspected",
       "finding_ids": [],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "02fca2301bbfbd64f93a5df8264607d6828eb2042b83f40f955442131b9b8012",
+      "noncomment_lines": 3,
+      "code_sha256": "989402ce1f49ba2a9bb6970606c87be26553df773026cb25e6ccfabeeb2030b0"
     },
     {
       "file": "Source/SKDP/skdp.c",
@@ -57,7 +60,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            110,
+            125
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:786",
+          "documentation": "added"
         },
         {
           "function": "skdp_serialize_device_key",
@@ -80,7 +89,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            132,
+            147
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:793",
+          "documentation": "added"
         },
         {
           "function": "skdp_deserialize_master_key",
@@ -103,7 +118,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            154,
+            169
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:801",
+          "documentation": "added"
         },
         {
           "function": "skdp_serialize_master_key",
@@ -126,7 +147,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            176,
+            191
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:808",
+          "documentation": "added"
         },
         {
           "function": "skdp_deserialize_server_key",
@@ -149,7 +176,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            198,
+            213
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:816",
+          "documentation": "added"
         },
         {
           "function": "skdp_serialize_server_key",
@@ -172,7 +205,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            220,
+            235
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:823",
+          "documentation": "added"
         },
         {
           "function": "skdp_generate_master_key",
@@ -196,7 +235,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            243,
+            276
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:832",
+          "documentation": "added"
         },
         {
           "function": "skdp_generate_server_key",
@@ -220,7 +265,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            285,
+            315
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:842",
+          "documentation": "added"
         },
         {
           "function": "skdp_generate_device_key",
@@ -244,7 +295,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            324,
+            354
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:852",
+          "documentation": "added"
         },
         {
           "function": "skdp_error_to_string",
@@ -266,7 +323,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            360,
+            372
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:874",
+          "documentation": "added"
         },
         {
           "function": "skdp_message_to_error",
@@ -288,7 +351,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            379,
+            391
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:867",
+          "documentation": "added"
         },
         {
           "function": "skdp_packet_clear",
@@ -310,7 +379,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            398,
+            414
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:860",
+          "documentation": "added"
         },
         {
           "function": "skdp_packet_header_deserialize",
@@ -332,7 +407,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            423,
+            442
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:883",
+          "documentation": "added"
         },
         {
           "function": "skdp_packet_header_serialize",
@@ -354,7 +435,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            449,
+            461
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:890",
+          "documentation": "added"
         },
         {
           "function": "skdp_packet_set_utc_time",
@@ -375,7 +462,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            467,
+            475
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:896",
+          "documentation": "added"
         },
         {
           "function": "skdp_packet_time_valid",
@@ -397,7 +490,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            483,
+            506
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:903",
+          "documentation": "added"
         },
         {
           "function": "skdp_packet_to_stream",
@@ -420,7 +519,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            514,
+            537
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:913",
+          "documentation": "added"
         },
         {
           "function": "skdp_stream_to_packet",
@@ -444,7 +549,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            547,
+            585
+          ],
+          "current_declaration": "Source/SKDP/skdp.h:924",
+          "documentation": "added"
         }
       ],
       "disposition": "inspected",
@@ -452,7 +563,10 @@
         "DOC-01"
       ],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "6156da7d7ba4725b0cd93b36479dedeac3dfbc52202c3760413afd48fd0c2595",
+      "noncomment_lines": 340,
+      "code_sha256": "26253acaef8d63df5e38e9b42b67f4a03a07eb22e195e11599722d6685f462c3"
     },
     {
       "file": "Source/SKDP/skdp.h",
@@ -479,7 +593,10 @@
         "DOC-01"
       ],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "ee5e01e31327c93e2b315db3374a3cd49ee165562812d8d377fa696c08871d1b",
+      "noncomment_lines": 223,
+      "code_sha256": "bad2f5249c3ffa54c1eff2b08101381af1c2c45281cb3af2a2bc140cf80b3e0b"
     },
     {
       "file": "Source/SKDP/skdpclient.c",
@@ -522,7 +639,13 @@
           "inspection": "Disposes both directional states, resets counters and clears the exchange flag under exclusive ownership.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            68,
+            80
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "client_kex_reset",
@@ -542,7 +665,13 @@
           "inspection": "Clears handshake identifiers, hashes, expiration and DDK.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            85,
+            97
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "client_connect_request_profile",
@@ -563,7 +692,13 @@
           "inspection": "Checks device expiry, draws a public token, emits identity, profile and token with initial sequence and zero UTC. Hashes the full frame.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            105,
+            154
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "client_exchange_request",
@@ -584,7 +719,13 @@
           "inspection": "Computes the server hello digest locally and combines ordered hello digests. Generates and wraps the client contribution using the outbound role.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            164,
+            195
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "client_establish_request",
@@ -607,7 +748,13 @@
           "inspection": "Checks server token time and authentication, derives both states and protects a fresh challenge. Erases its local server token on return.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            206,
+            254
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "client_establish_verify",
@@ -630,7 +777,13 @@
           "inspection": "Checks the response frame and authenticates before comparing the challenge digest. Only equality sets established. Erases both working buffers.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            261,
+            316
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "client_key_exchange",
@@ -650,7 +803,13 @@
           "inspection": "Adapts blocking QSC transport to the selected profile with no admission callback. Reports failure to a connected peer, shuts down and closes on error.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            323,
+            342
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "client_connect_request",
@@ -671,7 +830,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            350,
+            353
+          ],
+          "current_declaration": null,
+          "documentation": "added"
         },
         {
           "function": "skdp_client_exchange_io",
@@ -699,7 +864,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            362,
+            470
+          ],
+          "current_declaration": "Source/SKDP/skdpinternal.h:109",
+          "documentation": "added"
         },
         {
           "function": "skdp_client_send_error",
@@ -722,7 +893,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            476,
+            495
+          ],
+          "current_declaration": "Source/SKDP/skdpclient.h:107",
+          "documentation": "added"
         },
         {
           "function": "skdp_client_initialize",
@@ -745,7 +922,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            501,
+            518
+          ],
+          "current_declaration": "Source/SKDP/skdpclient.h:120",
+          "documentation": "added"
         },
         {
           "function": "skdp_client_connect_ipv4",
@@ -770,7 +953,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            528,
+            561
+          ],
+          "current_declaration": "Source/SKDP/skdpclient.h:137",
+          "documentation": "added"
         },
         {
           "function": "skdp_client_connect_ipv6",
@@ -795,7 +984,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            571,
+            604
+          ],
+          "current_declaration": "Source/SKDP/skdpclient.h:154",
+          "documentation": "added"
         },
         {
           "function": "skdp_client_connection_close",
@@ -819,7 +1014,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            611,
+            629
+          ],
+          "current_declaration": "Source/SKDP/skdpclient.h:168",
+          "documentation": "added"
         },
         {
           "function": "skdp_client_decrypt_packet",
@@ -848,7 +1049,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            640,
+            714
+          ],
+          "current_declaration": "Source/SKDP/skdpclient.h:187",
+          "documentation": "added"
         },
         {
           "function": "skdp_client_encrypt_packet",
@@ -875,7 +1082,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            724,
+            781
+          ],
+          "current_declaration": "Source/SKDP/skdpclient.h:207",
+          "documentation": "added"
         }
       ],
       "disposition": "inspected",
@@ -883,7 +1096,10 @@
         "DOC-01"
       ],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "b2564d2c73ecabf9e77441934588d3d38706a4dc2698c5a695abe6ce79ab952c",
+      "noncomment_lines": 532,
+      "code_sha256": "248aebe8819a2d03a403c3823dfdf95bad7680e5a9e5d1a4321e83cccdd4f3d4"
     },
     {
       "file": "Source/SKDP/skdpclient.h",
@@ -911,7 +1127,10 @@
         "DOC-01"
       ],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "09edbf3069cc222f6927f69f584d692078bfe695041d719ba689b08583fb1c1b",
+      "noncomment_lines": 26,
+      "code_sha256": "cd0ad89838b62b15abf87728aae87f7e2e37d6de7f4e014abe74c2f00b0e278e"
     },
     {
       "file": "Source/SKDP/skdpcommon.h",
@@ -925,7 +1144,10 @@
       "disposition": "inspected",
       "finding_ids": [],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "a5ea774b8090b8b1f4d6298434def18d9921a8c1e795b298a6b406ff33706e2e",
+      "noncomment_lines": 50,
+      "code_sha256": "eba325ea1c25c21596d04f8942f7b1de5bdac8dc12d5dbf6aee69a5dc16c8ad4"
     },
     {
       "file": "Source/SKDP/skdpinternal.h",
@@ -966,7 +1188,13 @@
           "inspection": "The exact-transfer callback succeeds only on the requested byte count. The blocking socket is borrowed.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            124,
+            127
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_legacy_write",
@@ -986,7 +1214,13 @@
           "inspection": "The exact-transfer callback succeeds only on the requested byte count. The blocking socket is borrowed.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            135,
+            138
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_hello_hash",
@@ -1006,7 +1240,13 @@
           "inspection": "Hashes serialized header followed by the exact payload. Erases the temporary Keccak state.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            144,
+            155
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_transcript_hash",
@@ -1025,7 +1265,13 @@
           "inspection": "Hashes the transcript label without its C terminator, then the client and server digests in order.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            162,
+            173
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_kdf_expand",
@@ -1045,7 +1291,13 @@
           "inspection": "Profile selects the QSC cSHAKE variant. Explicit input, name, customization and output lengths pass through.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            185,
+            192
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_token_crypt",
@@ -1070,7 +1322,13 @@
           "inspection": "Uses a role-specific expansion with transcript customization. Authenticates header and masked token. Checks the tag before recovery. Erases failed output and working material.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            205,
+            256
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_record_dispose",
@@ -1089,7 +1347,13 @@
           "inspection": "Invokes RCS disposal where selected and erases the entire record state for either representation.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            261,
+            267
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_record_initialize",
@@ -1109,7 +1373,13 @@
           "inspection": "Binds the direction and splits initial material into key and nonce components. Resets AES sequence tracking or initializes continuous RCS state.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            275,
+            291
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_record_transform",
@@ -1134,7 +1404,13 @@
           "inspection": "Checks nonzero time, bounded lengths and sequence. Supplies the canonical header as associated data. AES uses an increasing sequence with a four-byte prefix. RCS uses the persistent state.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            302,
+            345
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_traffic_initialize",
@@ -1154,7 +1430,13 @@
           "inspection": "Combines the client and server contributions in the same order at both peers. Assigns opposite transmit and receive labels, then clears both local buffers.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            356,
+            372
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_receive_exchange_io",
@@ -1178,7 +1460,13 @@
           "inspection": "Reads a fixed header, handles one terminal error format or requires expected sequence, flag, length and capacity. The exact read borrows storage. The transcript includes the received hello header.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            386,
+            426
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_receive_exchange",
@@ -1198,7 +1486,13 @@
           "inspection": "Supplies the default profile and legacy I/O adapter to the shared reader. No independent production call site in this tree.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            438,
+            443
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_receive_frame",
@@ -1220,7 +1514,13 @@
           "inspection": "Checks available space before the body read and handles empty payloads. Borrowed buffer is valid for the caller-owned lifetime. Inline helper is outside the regression dispatch.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            453,
+            470
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_send_termination",
@@ -1240,13 +1540,22 @@
           "inspection": "Writes a fixed unprotected terminal frame with a single status byte and checks the transfer length.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            477,
+            489
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         }
       ],
       "disposition": "inspected",
       "finding_ids": [],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "c263f479a2b287c5d3b31abcc036c72199edc58da7c3aeb229bb15750f435638",
+      "noncomment_lines": 249,
+      "code_sha256": "943174a0cd56900a2ba413a180ab52b075a4233b104467389cdaead2c2004790"
     },
     {
       "file": "Source/SKDP/skdpplatform.c",
@@ -1286,7 +1595,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            76,
+            97
+          ],
+          "current_declaration": "Source/SKDP/skdpplatform.h:102",
+          "documentation": "added"
         },
         {
           "function": "skdp_platform_utc_seconds",
@@ -1308,7 +1623,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            103,
+            114
+          ],
+          "current_declaration": "Source/SKDP/skdpplatform.h:108",
+          "documentation": "added"
         },
         {
           "function": "skdp_platform_monotonic_ms",
@@ -1329,7 +1650,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            121,
+            177
+          ],
+          "current_declaration": "Source/SKDP/skdpplatform.h:115",
+          "documentation": "added"
         }
       ],
       "disposition": "inspected",
@@ -1337,7 +1664,10 @@
         "DOC-01"
       ],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "b45fab86b37dfaca793e5ee776635ea57cdb33e4868f5bbf81992ac843c536d9",
+      "noncomment_lines": 87,
+      "code_sha256": "cc771cafd43f91e82513258435691537480b6d339dda16b209ca0961f7d22ecc"
     },
     {
       "file": "Source/SKDP/skdpplatform.h",
@@ -1358,7 +1688,10 @@
       "disposition": "inspected",
       "finding_ids": [],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "3bed1b5a4fab7c4f379daebd334a49a73cda8d32179ca7e7cecc2c915818728e",
+      "noncomment_lines": 14,
+      "code_sha256": "2e394e5e49641be4c37315580f84042776eb1be4d8c0a4fa606d7f84613e2277"
     },
     {
       "file": "Source/SKDP/skdpserver.c",
@@ -1401,7 +1734,13 @@
           "inspection": "Disposes both directional states, resets counters and clears the exchange flag under exclusive ownership.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            69,
+            81
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "server_kex_reset",
@@ -1421,7 +1760,13 @@
           "inspection": "Clears handshake identifiers, hashes, expiration and server derivation key.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            86,
+            99
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "server_connect_response",
@@ -1442,7 +1787,13 @@
           "inspection": "Compares 12 scope bytes and the 26-byte profile, checks credential expiry, hashes the client hello and emits the server hello with fresh token and zero UTC.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            108,
+            173
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "server_exchange_response",
@@ -1465,7 +1816,13 @@
           "inspection": "Derives the scoped device material, checks the client contribution, then draws and protects the server token. Initializes both directions and erases temporary material.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            181,
+            237
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "server_establish_response",
@@ -1488,7 +1845,13 @@
           "inspection": "Authenticates the challenge before hashing. Protects the digest in the opposite direction and clears the working buffers. Final write belongs to the driver.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            246,
+            310
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_server_exchange_io",
@@ -1514,7 +1877,13 @@
           "inspection": "Receives and answers three exact frames. Optional admission distinguishes a claimed identity from a verified token. Reports success after the final write. Failure disposes both states.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            320,
+            423
+          ],
+          "current_declaration": "Source/SKDP/skdpinternal.h:116",
+          "documentation": "present"
         },
         {
           "function": "server_key_exchange",
@@ -1534,7 +1903,13 @@
           "inspection": "Adapts blocking QSC transport to the selected profile with no admission callback. Reports failure to a connected peer, shuts down and closes on error.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [],
+          "current_lines": [
+            430,
+            449
+          ],
+          "current_declaration": null,
+          "documentation": "present"
         },
         {
           "function": "skdp_server_send_error",
@@ -1557,7 +1932,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            455,
+            474
+          ],
+          "current_declaration": "Source/SKDP/skdpserver.h:121",
+          "documentation": "added"
         },
         {
           "function": "skdp_server_send_keep_alive",
@@ -1580,7 +1961,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            482,
+            521
+          ],
+          "current_declaration": "Source/SKDP/skdpserver.h:137",
+          "documentation": "added"
         },
         {
           "function": "skdp_server_connection_close",
@@ -1604,7 +1991,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            528,
+            546
+          ],
+          "current_declaration": "Source/SKDP/skdpserver.h:109",
+          "documentation": "added"
         },
         {
           "function": "skdp_server_initialize",
@@ -1627,7 +2020,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            552,
+            567
+          ],
+          "current_declaration": "Source/SKDP/skdpserver.h:150",
+          "documentation": "added"
         },
         {
           "function": "skdp_server_listen_ipv4",
@@ -1652,7 +2051,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            577,
+            615
+          ],
+          "current_declaration": "Source/SKDP/skdpserver.h:168",
+          "documentation": "added"
         },
         {
           "function": "skdp_server_listen_ipv6",
@@ -1677,7 +2082,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            625,
+            662
+          ],
+          "current_declaration": "Source/SKDP/skdpserver.h:186",
+          "documentation": "added"
         },
         {
           "function": "skdp_server_decrypt_packet",
@@ -1706,7 +2117,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            673,
+            747
+          ],
+          "current_declaration": "Source/SKDP/skdpserver.h:205",
+          "documentation": "added"
         },
         {
           "function": "skdp_server_encrypt_packet",
@@ -1733,7 +2150,13 @@
           "disposition": "inspected",
           "finding_ids": [
             "DOC-01"
-          ]
+          ],
+          "current_lines": [
+            757,
+            814
+          ],
+          "current_declaration": "Source/SKDP/skdpserver.h:225",
+          "documentation": "added"
         }
       ],
       "disposition": "inspected",
@@ -1741,7 +2164,10 @@
         "DOC-01"
       ],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "38f911a41735a2fea343478ae04da9669c6d6aebc3f2739a84a2aa034b70529e",
+      "noncomment_lines": 555,
+      "code_sha256": "0bdf9a7c25a9786170eb40e6cb2586a649a780badd24340fb353b3eb9c7a1ab5"
     },
     {
       "file": "Source/SKDP/skdpserver.h",
@@ -1769,7 +2195,10 @@
         "DOC-01"
       ],
       "reviewer": "OpenAI Codex, internal engineering inspection",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "current_sha256": "03424859e3629c0fb47da4d81d18fdd19953bc270ec40c5c8bcccd6e95229c86",
+      "noncomment_lines": 28,
+      "code_sha256": "d22f15ab8c93c5775c636163fd5a42222ce91ac3c7130d55882657af0a2ac2b9"
     }
   ],
   "conditional_port_hooks": [
@@ -1789,25 +2218,6 @@
     "undeclared_external": [
       "client_connect_request"
     ]
-  },
-  "documentation_review": {
-    "date": "2026-12-30",
-    "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-    "criterion": "QRCS Universal Software Engineering and Coding Standard v1.0 §6",
-    "finding_id": "DOC-01",
-    "method": "Inspect the comment immediately attached to each of 66 production definitions. File comments and separate header declarations do not count as definition contracts.",
-    "attached_blocks": 28,
-    "missing_definition_blocks": {
-      "Source/SKDP/skdp.c": 18,
-      "Source/SKDP/skdpclient.c": 9,
-      "Source/SKDP/skdpplatform.c": 3,
-      "Source/SKDP/skdpserver.c": 8
-    },
-    "documented_declarations_among_missing": 37,
-    "without_header_declaration": [
-      "client_connect_request"
-    ],
-    "notice": "The 13 baseline C and header files and four qualification harnesses retain the BASE notice digest."
   },
   "observable_behavior_review": {
     "date": "2026-12-30",
@@ -1839,5 +2249,76 @@
       "The record adapters select the configured provider. Authentication failures return zero output length and retire traffic state on cipher rejection. A legacy error notification may expose the reason code. Failure classes are distinguishable by contract."
     ],
     "limit": "Source correspondence only. No claim of equal timing, machine-code equivalence, complete provider coverage or verified binary erasure. TIME and BIN remain separate requirements."
+  },
+  "baseline_documentation_review": {
+    "date": "2026-12-30",
+    "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+    "criterion": "QRCS Universal Software Engineering and Coding Standard v1.0 §6",
+    "finding_id": "DOC-01",
+    "method": "Inspect the comment immediately attached to each of 66 production definitions. File comments and separate header declarations do not count as definition contracts.",
+    "attached_blocks": 28,
+    "missing_definition_blocks": {
+      "Source/SKDP/skdp.c": 18,
+      "Source/SKDP/skdpclient.c": 9,
+      "Source/SKDP/skdpplatform.c": 3,
+      "Source/SKDP/skdpserver.c": 8
+    },
+    "documented_declarations_among_missing": 37,
+    "without_header_declaration": [
+      "client_connect_request"
+    ],
+    "notice": "The 13 baseline C and header files and four qualification harnesses retain the BASE notice digest."
+  },
+  "documentation_review": {
+    "date": "2026-12-30",
+    "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+    "criterion": "QRCS Universal Software Engineering and Coding Standard v1.0 §6. Review the native contracts, declarations, definition comments and authorized notices.",
+    "finding_id": "DOC-01",
+    "property_id": "SR-15",
+    "disposition": "scoped_accepted",
+    "parent": "11190d1295c26cacd608c39c22504c78f874f3a5",
+    "source_path": "Source/SKDP",
+    "source_tree": "974690d162615fce0fd2577df9e3268d9313d040",
+    "locations": "The original lines, declarations, hashes, finding links and behavioral review refer to BASE. The current_ fields refer to this source tree. A null declaration denotes a definition without a separate prototype.",
+    "method": "Check the immediately preceding Doxygen function block for a brief, every parameter in signature order and a return entry for non-void results. Exclude file blocks. Cross-check ownership, sizes, setup expiry, identity, error and state wording against the implementation in a second internal review.",
+    "attached_blocks": 66,
+    "blocks_added": 38,
+    "missing_definition_blocks": {},
+    "matched_declarations": 38,
+    "exported_declarations": 33,
+    "conditional_port_declarations": 3,
+    "callback_typedefs": 3,
+    "documented_declarations_checked": 41,
+    "other_contracts": "Reviewed the 72 distinct active or conditional macro names written as directives, two commented profile selectors, types, 48 member declarations and 30 enumerators. The legacy helper remains externally linked without a public prototype.",
+    "header_locations": [
+      "skdp.h:256–267",
+      "skdp.h:699–709",
+      "skdpclient.h:78–95",
+      "skdpserver.h:77–95",
+      "skdpclient.h:181",
+      "skdpserver.h:199",
+      "skdpplatform.h:68–118"
+    ],
+    "equivalence": {
+      "files": 11,
+      "changed_files": 8,
+      "changed_code_lines": 0,
+      "noncomment_lines": 2107,
+      "algorithm": "Compare each complete ordered list of nonblank source lines to BASE. Replace comments with a space while preserving newlines and quoted literals. Trim trailing whitespace, retain indentation and directives, and check backslash continuations separately. Hash UTF-8 nonblank lines with one LF each for code_sha256.",
+      "result": "All lists match. No declaration, literal, macro, function body, profile or build input changed outside comments. Debug line references and raw file digests can move. No new binary identity or ABI result."
+    },
+    "notices": {
+      "algorithm": "SHA-256 from byte zero through the first closing */ inclusive",
+      "sha256": "e0f50703edc71b7c6201277cae1ccbb4d06f33ab14e2dc21c6e5ce2906160b17",
+      "baseline_c_and_headers": 13,
+      "unchanged_harnesses": [
+        "INTEROP",
+        "SERIALIZATION",
+        "WIRE",
+        "LIFECYCLE"
+      ],
+      "matched": 17
+    },
+    "decision": "Accept the reviewed documentation and notice criterion. Only source-level evidence transfers. Keep measured executions at their original hashes. No compilation, Doxygen generation or product execution in this review."
   }
 }

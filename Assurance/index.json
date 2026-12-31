@@ -38,7 +38,9 @@
     "PA-00": "DEP.hosted_controls",
     "DISPATCH": "PLAN.hosted_reconciliation",
     "PUBLIC-DISPATCH": "PLAN.public_dispatch",
-    "PA-04": "PLAN.assessment"
+    "PA-04": "PLAN.assessment",
+    "DOC-REVIEW": "SRC.documentation_review",
+    "RESIDUAL": "PLAN.residual_manifest"
   },
   "lookup": {
     "GH-<job_id>": "GH.runs[].jobs[].id",
@@ -52,7 +54,8 @@
     "WIRE-<profile>": "PLAN.wire_manifest.jobs[].job_id",
     "LIFE-<profile>": "PLAN.lifecycle_manifest.jobs[].job_id",
     "QUAL-<job_id>": "QUAL.jobs[].job_id after removing the QUAL- prefix",
-    "C<nn>": "CLAIMS.claims[].claim_id"
+    "C<nn>": "CLAIMS.claims[].claim_id",
+    "RES-<group>": "RESIDUAL.jobs[].job_id"
   },
-  "paths": "Register paths are relative to Assurance. Baseline and workflow paths are repository-relative. Line ranges refer to source_commit."
+  "paths": "Register paths are relative to Assurance. Source and workflow paths are repository-relative. Historical ranges including MATRIX, FORMAL, DEP and SRC refer to source_commit. SRC current_ fields, DOC-REVIEW and the implementation guide refer to the documented Source/SKDP tree."
 }

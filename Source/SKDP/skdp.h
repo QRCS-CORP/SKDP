@@ -58,14 +58,13 @@
 
 /*!
 * \def SKDP_USE_RCS_ENCRYPTION
-* \brief If the RCS encryption option is chosen SKDP uses the more modern RCS stream cipher with KMAC/QMAC authentication.
-* The default symmetric cipher/authenticator is AES-256/GCM (Galois/Counter Mode).
+* \brief Select authenticated RCS. The default profile uses AES-256-GCM.
 */
 //#define SKDP_USE_RCS_ENCRYPTION
 
 /*!
 * \def SKDP_PROTOCOL_SEC512
-* \brief Use 512-bit end-to-end encryption with the RCS-512 cipher.
+* \brief Select the RCS-512 profile. Requires SKDP_USE_RCS_ENCRYPTION.
 */
 //#define SKDP_PROTOCOL_SEC512
 
@@ -124,7 +123,7 @@
 
 /**
  * \file skdp.h
- * \brief The SKDP settings.
+ * \brief SKDP profiles, credential derivation, error mapping and packet codecs.
  *
  * \details
  * This header defines the configuration parameters, macros, and constants used in the
@@ -137,11 +136,11 @@
  *
  * SKDP is structured into several phases:
  *
- * - **Connect Request:** The client sends its identity string, configuration string, and a random session token
+ * - **Connect Request:** The client sends its binary identity, wire profile and a random public token
  *   to the server. The client hashes the full serialized connection request, including its header.
  *
- * - **Connect Response:** The server verifies the client's configuration and key identity, generates its own session token,
- *   hashes the complete connection response, and sends its server ID, configuration string, and token.
+ * - **Connect Response:** The server compares the profile and server prefix, generates its own public token,
+ *   hashes the complete response and sends its 16-byte server key identity, wire profile and token.
  *
  * - **Exchange Request:** The client generates a secret random token key, derives encryption and MAC keys using a combination
  *   of the ordered connection transcript and embedded key, and then encrypts and MACs the secret token before sending it to the server.
@@ -164,13 +163,16 @@
  * In addition, this header defines sizes for configuration strings, error messages, expiration fields, packet headers,
  * keepalive messages, and various key and identity fields, ensuring consistency across SKDP implementations.
  *
- * \note The SKDP settings provided herein are critical for the proper operation and security of the key distribution
- * process.
+ * \note The caller owns all credential, packet and buffer storage. Keep inputs stable
+ * and outputs disjoint from inputs. Serialize access to each mutable object.
+ * Required pointers must be non-null. Debug builds may assert on null arguments.
+ * With assertions disabled, a null argument to a credential codec leaves
+ * the destination untouched. Protect credentials and erase them after use.
  */
 
 /*!
  * \def SKDP_CONFIG_SIZE
- * \brief The size of the protocol configuration string.
+ * \brief Profile field width in bytes, including the terminating zero.
  */
 #define SKDP_CONFIG_SIZE 26U
 
@@ -212,7 +214,7 @@
 
 /*!
  * \def SKDP_MESSAGE_SIZE
- * \brief The message size (in bytes) used during a communications session.
+ * \brief Maximum plaintext bytes in one application record.
  */
 #define SKDP_MESSAGE_SIZE 1024U
 
@@ -240,37 +242,39 @@
 
 /*!
  * \def SKDP_MID_SIZE
- * \brief The master key identity size in bytes.
+ * \brief Length of the master prefix in bytes 0 through 3 of the key identity.
  */
 #define SKDP_MID_SIZE 4U
 
 /*!
  * \def SKDP_SID_SIZE
- * \brief The server ID size in bytes.
+ * \brief Length of the server component in bytes 4 through 11 of the key identity.
  */
 #define SKDP_SID_SIZE 8U
 
 /*!
  * \def SKDP_DID_SIZE
- * \brief The device ID size in bytes.
+ * \brief Legacy span equal to the 12-byte master and server prefix.
+ * \note Use SKDP_KID_SIZE for the complete device identity.
  */
 #define SKDP_DID_SIZE 12U
 
 /*!
  * \def SKDP_TID_SIZE
- * \brief The session ID size in bytes.
+ * \brief Legacy width of the terminal component in bytes 12 through 15.
+ * \note These bytes identify the device within its server scope.
  */
 #define SKDP_TID_SIZE 4U
 
 /*!
  * \def SKDP_KID_SIZE
- * \brief The SKDP key identity size in bytes.
+ * \brief Binary identity width including four master, eight server and four terminal bytes.
  */
 #define SKDP_KID_SIZE 16
 
 /*!
  * \def SKDP_SEQUENCE_TERMINATOR
- * \brief The sequence number of a packet that closes a connection.
+ * \brief Reserved sequence for termination and terminal error frames.
  */
 #define SKDP_SEQUENCE_TERMINATOR 0xFFFFFFFFUL
 
@@ -459,7 +463,7 @@ extern const char SKDP_CREDENTIAL_CONFIG_STRING[SKDP_CONFIG_SIZE];
 /*!
  * \def SKDP_RECORD_SEQUENCE_MAX
  * \brief Highest usable record sequence number, including establishment.
- * A new session is required before another record can be sent.
+ * Start a new session before sending beyond this limit.
  */
 #if defined(SKDP_USE_RCS_ENCRYPTION)
 #	define SKDP_RECORD_SEQUENCE_MAX (SKDP_SEQUENCE_TERMINATOR - 1U)
@@ -499,11 +503,7 @@ typedef struct skdp_record_state
 
 /*!
  * \def SKDP_PACKET_TIME_THRESHOLD
- * \brief The maximum number of seconds a packet is considered valid.
- *
- * \details
- * On networks with a shared (NTP) time source, this may be set to as low as 1 second.
- * On exterior networks, it should be adjusted (typically between 30 and 100 seconds) to account for clock differences.
+ * \brief Inclusive UTC tolerance in seconds on either side of a checked timestamp.
  */
 #define SKDP_PACKET_TIME_THRESHOLD 60U
 
@@ -627,16 +627,14 @@ typedef struct skdp_record_state
 
 /*!
  * \def SKDP_ESTABLISH_VERIFY_MESSAGE_SIZE
- * \brief The size (in bytes) of the establish verify message.
+ * \brief Legacy payload size for local verification of the establishment response.
  */
 #define SKDP_ESTABLISH_VERIFY_MESSAGE_SIZE (SKDP_HASH_SIZE + SKDP_MACTAG_SIZE)
 
 /*!
  * \def SKDP_ESTABLISH_VERIFY_PACKET_SIZE
- * \brief The size (in bytes) of the establish verify packet.
- *
- * \details
- * This value is the sum of the establish verify message size and the SKDP packet header size.
+ * \brief Legacy frame size corresponding to the establishment response.
+ * \note The client verifies the response locally. No further frame is sent.
  */
 #define SKDP_ESTABLISH_VERIFY_PACKET_SIZE (SKDP_ESTABLISH_VERIFY_MESSAGE_SIZE + SKDP_HEADER_SIZE)
 
@@ -648,6 +646,7 @@ typedef struct skdp_record_state
 /*! \brief Maximum storage for one error string, including its terminator. */
 #define SKDP_ERROR_STRING_WIDTH 128U
 
+/*! \brief Read-only error descriptions indexed by skdp_errors. */
 extern const char SKDP_ERROR_STRINGS[SKDP_ERROR_STRING_DEPTH][SKDP_ERROR_STRING_WIDTH];
 /** \endcond DOXYGEN_NO_DOCUMENT */
 
@@ -661,7 +660,7 @@ extern const char SKDP_ERROR_STRINGS[SKDP_ERROR_STRING_DEPTH][SKDP_ERROR_STRING_
  */
 SKDP_EXPORT_API typedef struct skdp_master_key
 {
-	QSC_SIMD_ALIGN uint8_t kid[SKDP_KID_SIZE];	/*!< The key identity string */
+	QSC_SIMD_ALIGN uint8_t kid[SKDP_KID_SIZE];	/*!< Master identity. Generation zeroes the trailing 12 bytes. */
 	QSC_SIMD_ALIGN uint8_t mdk[SKDP_MDK_SIZE];	/*!< The master derivation key */
 	uint64_t expiration;						/*!< The expiration time in seconds from epoch */
 } skdp_master_key;
@@ -676,7 +675,7 @@ SKDP_EXPORT_API typedef struct skdp_master_key
  */
 SKDP_EXPORT_API typedef struct skdp_server_key
 {
-	QSC_SIMD_ALIGN uint8_t kid[SKDP_KID_SIZE];	/*!< The key identity string */
+	QSC_SIMD_ALIGN uint8_t kid[SKDP_KID_SIZE];	/*!< Server identity. Derivation zeroes the trailing four bytes. */
 	QSC_SIMD_ALIGN uint8_t sdk[SKDP_SDK_SIZE];	/*!< The server derivation key */
 	uint64_t expiration;						/*!< The expiration time in seconds from epoch */
 } skdp_server_key;
@@ -691,24 +690,22 @@ SKDP_EXPORT_API typedef struct skdp_server_key
  */
 SKDP_EXPORT_API typedef struct skdp_device_key
 {
-	QSC_SIMD_ALIGN uint8_t kid[SKDP_KID_SIZE];	/*!< The key identity string */
+	QSC_SIMD_ALIGN uint8_t kid[SKDP_KID_SIZE];	/*!< Full binary device identity, including the terminal component. */
 	QSC_SIMD_ALIGN uint8_t ddk[SKDP_DDK_SIZE];	/*!< The device derivation key */
 	uint64_t expiration;						/*!< The expiration time in seconds from epoch */
 } skdp_device_key;
 
 /*!
  * \struct qsmp_keep_alive_state
- * \brief The SKDP keep alive state structure.
- *
- * \details
- * This structure tracks the state of keep alive messages within SKDP. It includes the epoch time when the last
- * keep alive message was sent, a packet sequence counter, and a flag indicating whether a response has been received.
+ * \brief Caller-owned SKDP keepalive state.
+ * \details Use the public typedef skdp_keep_alive_state. The legacy tag qsmp_keep_alive_state
+ * is retained for source compatibility. Serialize access to this state and the associated socket.
  */
 SKDP_EXPORT_API typedef struct qsmp_keep_alive_state
 {
-	uint64_t etime;								/*!< The keep alive epoch time */
-	uint64_t seqctr;							/*!< The keep alive packet sequence number */
-	bool recd;									/*!< Indicates whether a keep alive response was received */
+	uint64_t etime;								/*!< UTC seconds sampled before a send attempt, or zero if unavailable. */
+	uint64_t seqctr;							/*!< Caller-supplied sequence copied into the request. */
+	bool recd;									/*!< Response indicator managed by the caller. */
 } skdp_keep_alive_state;
 
 /*!
@@ -722,10 +719,10 @@ SKDP_EXPORT_API typedef struct qsmp_keep_alive_state
 SKDP_EXPORT_API typedef struct skdp_network_packet
 {
 	uint8_t flag;								/*!< The packet flag */
-	uint32_t msglen;							/*!< The message length in bytes */
+	uint32_t msglen;							/*!< Payload bytes, including any authentication tag. */
 	uint64_t sequence;							/*!< The packet sequence number */
-	uint64_t utctime;							/*!< The packet creation time in UTC seconds from epoch */
-	uint8_t* pmessage;							/*!< A pointer to the packet's message data */
+	uint64_t utctime;							/*!< UTC epoch seconds. Connect frames use zero. */
+	uint8_t* pmessage;							/*!< Borrowed payload storage. The address is never serialized. */
 } skdp_network_packet;
 
 /*!
@@ -774,233 +771,155 @@ SKDP_EXPORT_API typedef enum skdp_flags
 	skdp_flag_exchange_response = 0x06U,		/*!< The packet contains an exchange response */
 	skdp_flag_establish_request = 0x07U,		/*!< The packet contains an establish request */
 	skdp_flag_establish_response = 0x08U,		/*!< The packet contains an establish response */
-	skdp_flag_establish_verify = 0x09U,			/*!< The packet contains an establish verify message */
+	skdp_flag_establish_verify = 0x09U,			/*!< Legacy verification value. The current client verifies locally. */
 	skdp_flag_keepalive_request = 0x0AU,		/*!< The packet is a keep alive request */
 	skdp_flag_session_established = 0x0BU,		/*!< Indicates that the session has been established */
 	skdp_flag_error_condition = 0x0CU,			/*!< Indicates that the connection experienced an error */
 } skdp_flags;
 
-/**
- * \brief Deserialize a client device key.
- *
- * \details
- * This function deserializes a byte array into a SKDP device key structure.
- *
- * \param dkey The output SKDP device key structure.
- * \param input The input serialized device key array of size \c SKDP_DEVKEY_ENCODED_SIZE.
+/*! \brief Decode a device credential for the selected profile.
+ * \param dkey Exclusive caller-owned device key output.
+ * \param input Borrowed SKDP_DEVKEY_ENCODED_SIZE bytes disjoint from dkey.
+ * \note Verify length and provenance before decoding. The codec copies the
+ * expiry without checking validity and returns no status.
  */
 SKDP_EXPORT_API void skdp_deserialize_device_key(skdp_device_key* dkey, const uint8_t input[SKDP_DEVKEY_ENCODED_SIZE]);
 
-/**
- * \brief Serialize a client device key.
- *
- * \details
- * This function serializes a SKDP device key structure into a byte array.
- *
- * \param output The output byte array to hold the serialized device key.
- * \param dkey The input SKDP device key structure.
+/*! \brief Encode a device credential, including the secret device key.
+ * \param output Exclusive buffer of at least SKDP_DEVKEY_ENCODED_SIZE bytes.
+ * \param dkey Borrowed device credential disjoint from output.
+ * \note The caller verifies capacity and protects the unencrypted encoding.
  */
 SKDP_EXPORT_API void skdp_serialize_device_key(uint8_t output[SKDP_DEVKEY_ENCODED_SIZE], const skdp_device_key* dkey);
 
-/**
- * \brief Deserialize a master key from a byte array.
- *
- * \details
- * This function deserializes a byte array into a SKDP master key structure.
- *
- * \param mkey The output SKDP master key structure.
- * \param input The input serialized master key array of size \c SKDP_MSTKEY_ENCODED_SIZE.
+/*! \brief Decode a master credential for the selected profile.
+ * \param mkey Exclusive caller-owned master key output.
+ * \param input Borrowed SKDP_MSTKEY_ENCODED_SIZE bytes disjoint from mkey.
+ * \note Verify length and provenance before decoding. The codec copies the
+ * expiry without checking validity and returns no status.
  */
 SKDP_EXPORT_API void skdp_deserialize_master_key(skdp_master_key* mkey, const uint8_t input[SKDP_MSTKEY_ENCODED_SIZE]);
 
-/**
- * \brief Serialize a master key into a byte array.
- *
- * \details
- * This function serializes a SKDP master key structure into a byte array.
- *
- * \param output The output byte array to hold the serialized master key.
- * \param mkey The input SKDP master key structure.
+/*! \brief Encode a master credential, including the secret master key.
+ * \param output Exclusive buffer of at least SKDP_MSTKEY_ENCODED_SIZE bytes.
+ * \param mkey Borrowed master credential disjoint from output.
+ * \note The caller verifies capacity and protects the unencrypted encoding.
  */
 SKDP_EXPORT_API void skdp_serialize_master_key(uint8_t output[SKDP_MSTKEY_ENCODED_SIZE], const skdp_master_key* mkey);
 
-/**
- * \brief Deserialize a server key from a byte array.
- *
- * \details
- * This function deserializes a byte array into a SKDP server key structure.
- *
- * \param skey The output SKDP server key structure.
- * \param input The input serialized server key array of size \c SKDP_SRVKEY_ENCODED_SIZE.
+/*! \brief Decode a server credential for the selected profile.
+ * \param skey Exclusive caller-owned server key output.
+ * \param input Borrowed SKDP_SRVKEY_ENCODED_SIZE bytes disjoint from skey.
+ * \note Verify length and provenance before decoding. The codec copies the
+ * expiry without checking validity and returns no status.
  */
 SKDP_EXPORT_API void skdp_deserialize_server_key(skdp_server_key* skey, const uint8_t input[SKDP_SRVKEY_ENCODED_SIZE]);
 
-/**
- * \brief Serialize a server key into a byte array.
- *
- * \details
- * This function serializes a SKDP server key structure into a byte array.
- *
- * \param output The output byte array to hold the serialized server key.
- * \param skey The input SKDP server key structure.
+/*! \brief Encode a server credential, including the secret server key.
+ * \param output Exclusive buffer of at least SKDP_SRVKEY_ENCODED_SIZE bytes.
+ * \param skey Borrowed server credential disjoint from output.
+ * \note The caller verifies capacity and protects the unencrypted encoding.
  */
 SKDP_EXPORT_API void skdp_serialize_server_key(uint8_t output[SKDP_SRVKEY_ENCODED_SIZE], const skdp_server_key* skey);
 
-/**
- * \brief Generate a master key-set.
- *
- * \details
- * This function generates a new SKDP master key-set. It populates the provided master key structure with a randomly
- * generated master derivation key and the key identity, and sets the expiration time. The master key serves as the root
- * from which branch keys are derived.
- *
- * \param mkey A pointer to the SKDP master key structure.
- * \param kid [const] The key identity string.
- *
- * \return True on success; false for invalid input, clock or entropy failure.
- * The destination is erased on failure when non-null.
+/*! \brief Generate a master credential valid for SKDP_KEY_DURATION_SECONDS.
+ * \param mkey Exclusive caller-owned output disjoint from kid.
+ * \param kid Borrowed SKDP_KID_SIZE bytes. The first SKDP_MID_SIZE bytes
+ * identify the master. Remaining output identity bytes are zero.
+ * \return True on success. Invalid input, unavailable UTC, expiry overflow
+ * or entropy failure returns false and clears any supplied output.
  */
 SKDP_EXPORT_API bool skdp_generate_master_key(skdp_master_key* mkey, const uint8_t kid[SKDP_KID_SIZE]);
 
-/**
- * \brief Generate a server key-set.
- *
- * \details
- * This function generates a new SKDP server key-set based on the provided master key. It populates the server key structure
- * with a derived server key and sets the key identity and expiration time.
- *
- * \param skey A pointer to the SKDP server key structure.
- * \param mkey [const] A pointer to the SKDP master key structure.
- * \param kid [const] The key identity string (master prefix must match).
- * \note Invalid or expired parent credentials clear the destination, including its expiration.
+/*! \brief Derive a server credential with the master credential's expiry.
+ * \param skey Exclusive caller-owned server output disjoint from both inputs.
+ * \param mkey Borrowed, unexpired master credential.
+ * \param kid Borrowed SKDP_KID_SIZE bytes. The first four bytes must match
+ * the master. The next eight identify the server. The last four output identity bytes are zero.
+ * \note A missing input, prefix mismatch, unavailable UTC or expired parent
+ * clears any supplied output. An expiry of zero indicates failure.
  */
 SKDP_EXPORT_API void skdp_generate_server_key(skdp_server_key* skey, const skdp_master_key* mkey, const uint8_t kid[SKDP_KID_SIZE]);
 
-/**
- * \brief Generate a device key-set.
- *
- * \details
- * This function generates a new SKDP device key-set using the provided server key. It derives the device key from the server
- * key and sets the key identity and expiration time.
- *
- * \param dkey A pointer to the SKDP device key structure.
- * \param skey [const] A pointer to the SKDP server key structure.
- * \param kid [const] The key identity string (master/server prefix must match).
- * \note Invalid or expired parent credentials clear the destination, including its expiration.
+/*! \brief Derive a device credential with the server credential's expiry.
+ * \param dkey Exclusive caller-owned device output disjoint from both inputs.
+ * \param skey Borrowed, unexpired server credential.
+ * \param kid Borrowed SKDP_KID_SIZE bytes. The first 12 bytes must match
+ * the server. All 16 bytes enter device derivation.
+ * \note A missing input, prefix mismatch, unavailable UTC or expired parent
+ * clears any supplied output. An expiry of zero indicates failure.
  */
 SKDP_EXPORT_API void skdp_generate_device_key(skdp_device_key* dkey, const skdp_server_key* skey, const uint8_t kid[SKDP_KID_SIZE]);
 
-/**
- * \brief Clear a SKDP network packet.
- *
- * \details
- * This function resets the fields of a SKDP network packet to zero, effectively clearing its state.
- *
- * \param packet A pointer to the SKDP network packet to clear.
- * The caller must provide writable message storage for the valid message length.
- * \warning Do not clear payload memory based only on an unvalidated wire header.
+/*! \brief Reset packet metadata and preserve the caller's payload pointer.
+ * \param packet Exclusive packet with writable storage for its declared payload.
+ * \note A non-null payload is erased only for lengths from one through
+ * SKDP_MESSAGE_SIZE + SKDP_MACTAG_SIZE. No storage is freed.
+ * \warning Validate msglen against the actual writable capacity before clearing.
  */
 SKDP_EXPORT_API void skdp_packet_clear(skdp_network_packet* packet);
 
-/**
- * \brief Convert a raw byte to an error enumerator.
- *
- * \details
- * This function converts a raw byte to a valid error enumerator.
- *
- * \param message The message byte.
- *
- * \return Returns an error enumerator.
+/*! \brief Interpret a byte from a received error payload.
+ * \param message One error byte.
+ * \return The defined nonzero error. Zero and unknown codes map to
+ * skdp_error_general_failure. The conversion uses no shared mutable state.
  */
 SKDP_EXPORT_API skdp_errors skdp_message_to_error(uint8_t message);
 
-/**
- * \brief Return a string description of an SKDP error code.
- *
- * \details
- * This function returns a human-readable string corresponding to the provided SKDP error code.
- *
- * \param error The SKDP error code.
- *
- * \return Returns a pointer to the error description string, or NULL if the error code is not recognized.
+/*! \brief Look up the description of a native SKDP result.
+ * \param error Local code, including skdp_error_none.
+ * \return Shared read-only string with static lifetime, or NULL for an
+ * unknown code. The caller must leave the string intact.
  */
 SKDP_EXPORT_API const char* skdp_error_to_string(skdp_errors error);
 
-/**
- * \brief Deserialize a byte array into a SKDP packet header.
- *
- * \details
- * This function converts a serialized byte array representing a SKDP packet header into a structured SKDP network packet.
- *
- * \param header A pointer to the input header byte array.
- * \param headerlen The length of the input header byte array.
- * \param packet A pointer to the SKDP network packet structure to populate.
- *
- * \return Returns true if the header was deserialized; otherwise, returns false.
+/*! \brief Read metadata from the first SKDP_HEADER_SIZE bytes.
+ * \param header Borrowed header bytes disjoint from packet.
+ * \param headerlen Number of readable bytes.
+ * \param packet Exclusive caller-owned output. The payload pointer is preserved.
+ * \return True on a complete header. A short header or null pointer returns false
+ * without changing packet. Validate decoded fields before using the payload.
  */
 SKDP_EXPORT_API bool skdp_packet_header_deserialize(const uint8_t* header, size_t headerlen, skdp_network_packet* packet);
 
-/**
- * \brief Serialize a SKDP packet header into a byte array.
- *
- * \details
- * This function converts a structured SKDP network packet header into a serialized byte array for transmission.
- *
- * \param packet A pointer to the SKDP network packet structure to serialize.
- * \param header The output header byte array of at least SKDP_HEADER_SIZE bytes.
+/*! \brief Write the flag, length, sequence and UTC fields in wire order.
+ * \param packet Borrowed packet. The payload is unused.
+ * \param header Exclusive output of at least SKDP_HEADER_SIZE bytes disjoint
+ * from packet. The caller checks capacity before the call.
  */
 SKDP_EXPORT_API void skdp_packet_header_serialize(const skdp_network_packet* packet, uint8_t* header);
 
-/**
- * \brief Set the local UTC seconds time in a SKDP packet header.
- *
- * \details
- * This function updates the SKDP packet header with the current UTC time (in seconds).
- *
- * \param packet A pointer to the SKDP network packet structure.
+/*! \brief Store local UTC epoch seconds in the packet.
+ * \param packet Exclusive caller-owned packet. Only utctime changes.
+ * \note The timestamp is zero when the clock is unavailable.
  */
 SKDP_EXPORT_API void skdp_packet_set_utc_time(skdp_network_packet* packet);
 
-/**
- * \brief Check if a SKDP packet is received within the valid time threshold.
- *
- * \details
- * This function compares the UTC time in the SKDP packet header against the local time to verify that the packet
- * was received within the allowed time threshold.
- *
- * \param packet A pointer to the SKDP network packet structure.
- *
- * \return Returns true if the packet was received within the valid time threshold; otherwise, returns false.
+/*! \brief Compare the packet timestamp with local UTC.
+ * \param packet Borrowed packet with a stable timestamp.
+ * \return True within the inclusive SKDP_PACKET_TIME_THRESHOLD window.
+ * Invalid input, unavailable UTC or an unrepresentable window returns false.
  */
 SKDP_EXPORT_API bool skdp_packet_time_valid(const skdp_network_packet* packet);
 
-/**
- * \brief Serialize a SKDP packet into a byte array.
- *
- * \details
- * This function converts a SKDP network packet into a contiguous byte stream suitable for network transmission.
- *
- * \param packet A pointer to the SKDP network packet structure.
- * \param pstream The output byte stream buffer, at least SKDP_HEADER_SIZE + packet->msglen bytes.
- * The caller owns the buffer and must ensure that it does not overlap packet->pmessage.
- *
- * \return Returns the size (in bytes) of the serialized packet, or zero for invalid input.
+/*! \brief Encode the header and payload as one frame.
+ * \param packet Borrowed packet. A nonzero msglen requires that many readable bytes.
+ * \param pstream Exclusive caller-owned output of at least SKDP_HEADER_SIZE +
+ * msglen bytes, disjoint from packet and its payload.
+ * \return Bytes written, or zero for a missing required pointer or a payload
+ * larger than SKDP_MESSAGE_SIZE + SKDP_MACTAG_SIZE.
+ * \note The caller checks output capacity before the call.
  */
 SKDP_EXPORT_API size_t skdp_packet_to_stream(const skdp_network_packet* packet, uint8_t* pstream);
 
-/**
- * \brief Deserialize a byte stream into a SKDP network packet.
- *
- * \details
- * This function converts a contiguous byte stream into a structured SKDP network packet.
- *
- * \param pstream A pointer to the input byte stream.
- * \param streamlen The length of the input byte stream.
- * \param packet A pointer to the SKDP network packet structure to populate.
- * \param message_capacity The size of the packet message buffer in bytes.
- *
- * \return Returns true if exactly one complete frame was deserialized; otherwise, returns false
- * with packet metadata reset and message storage unchanged.
+/*! \brief Decode one complete frame into caller-owned storage.
+ * \param pstream Borrowed input disjoint from packet and its payload storage.
+ * \param streamlen Number of readable bytes including the header.
+ * \param packet Exclusive output. Set pmessage to writable storage for a nonempty payload.
+ * \param message_capacity Available bytes at pmessage, excluding the header.
+ * \return True if the declared length matches the exact remainder and fits both
+ * the protocol limit and the buffer. Failure returns false, resets any supplied
+ * packet metadata and leaves the payload pointer and bytes unchanged.
  */
 SKDP_EXPORT_API bool skdp_stream_to_packet(const uint8_t* pstream, size_t streamlen, skdp_network_packet* packet, size_t message_capacity);
 

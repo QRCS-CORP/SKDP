@@ -98,12 +98,12 @@ static void server_kex_reset(skdp_server_state* ctx)
 	}
 }
 
-/*! \brief Validate the device identity and profile, then produce the connection response.
+/*! \brief Check the claimed server prefix, profile and credential expiry before constructing the server hello.
  * \param ctx: Borrowed server session state, under exclusive ownership.
- * \param packetin: Validated handshake packet with the required payload length.
- * \param packetout: Output packet with writable storage for the expected handshake payload.
- * \param profile: SKDP_CONFIG_SIZE-byte wire profile.
- * \return Success or hierarchy, profile, credential or entropy error.
+ * \param packetin: Borrowed request with SKDP_CONNECT_REQUEST_MESSAGE_SIZE payload bytes.
+ * \param packetout: Caller packet with at least SKDP_CONNECT_RESPONSE_MESSAGE_SIZE writable payload bytes.
+ * \param profile: Borrowed SKDP_CONFIG_SIZE-byte wire profile.
+ * \return Success or an identity, profile, clock, credential expiry or entropy error.
  */
 static skdp_errors server_connect_response(skdp_server_state* ctx, const skdp_network_packet* packetin, skdp_network_packet* packetout, const char* profile)
 {
@@ -174,9 +174,9 @@ static skdp_errors server_connect_response(skdp_server_state* ctx, const skdp_ne
 
 /*! \brief Authenticate the device token and create the authenticated server exchange response.
  * \param ctx: Borrowed server session state, under exclusive ownership.
- * \param packetin: Validated handshake packet with the required payload length.
- * \param packetout: Output packet with writable storage for the expected handshake payload.
- * \return Success or authentication, freshness, or entropy error.
+ * \param packetin: Borrowed request with SKDP_EXCHANGE_REQUEST_MESSAGE_SIZE payload bytes.
+ * \param packetout: Caller packet with at least SKDP_EXCHANGE_RESPONSE_MESSAGE_SIZE writable payload bytes.
+ * \return Success with both traffic states initialized or a freshness, authentication, entropy or construction error.
  */
 static skdp_errors server_exchange_response(skdp_server_state* ctx, const skdp_network_packet* packetin, skdp_network_packet* packetout)
 {
@@ -238,9 +238,10 @@ static skdp_errors server_exchange_response(skdp_server_state* ctx, const skdp_n
 
 /*! \brief Authenticate the establishment challenge and encrypt its digest.
  * \param ctx: Borrowed server session state, under exclusive ownership.
- * \param packetin: Validated handshake packet with the required payload length.
- * \param packetout: Output packet with writable storage for the expected handshake payload.
- * \return Success or authentication/establishment error.
+ * \param packetin: Borrowed request with SKDP_ESTABLISH_REQUEST_MESSAGE_SIZE payload bytes.
+ * \param packetout: Caller packet with at least SKDP_ESTABLISH_RESPONSE_MESSAGE_SIZE writable payload bytes.
+ * \return Success or a framing, freshness, authentication or establishment error.
+ * \note The exchange driver must still write the entire response before reporting success.
  */
 static skdp_errors server_establish_response(skdp_server_state* ctx, const skdp_network_packet* packetin, skdp_network_packet* packetout)
 {
@@ -308,10 +309,13 @@ static skdp_errors server_establish_response(skdp_server_state* ctx, const skdp_
 	return err;
 }
 
-/*! \brief Perform the three-stage exchange over an exclusive exact-I/O transport.
- * \param ctx: Borrowed server session state, under exclusive ownership.
- * \param io: Borrowed exchange transport and profile.
- * \return Exchange result; on failure clears state; transport cleanup remains with the caller.
+/*! \brief Run the three request and response pairs over the supplied transport.
+ * \param ctx: Freshly initialized server state under exclusive ownership.
+ * \param io: Borrowed transport with synchronous exact reads and writes and a SKDP_CONFIG_SIZE-byte profile.
+ * \return Success after the final write or an admission, protocol or transport error.
+ * \note The optional admission callback sees the claimed identity first and the token-authenticated identity
+ * before challenge processing. Callbacks borrow buffers only for the call. The caller closes a failed transport.
+ * The driver clears exchange material on return and disposes both traffic states on failure.
  */
 skdp_errors skdp_server_exchange_io(skdp_server_state* ctx, const skdp_exchange_io* io)
 {
@@ -444,6 +448,10 @@ static skdp_errors server_key_exchange(skdp_server_state* ctx, qsc_socket* sock)
 	return err;
 }
 
+/*! \brief Attempt to send an unauthenticated error frame when connected.
+ * \param sock: Borrowed initialized socket with serialized writes.
+ * \param error: Reason encoded as one byte. Delivery failures are not reported.
+ */
 void skdp_server_send_error(const qsc_socket* sock, skdp_errors error)
 {
 	SKDP_ASSERT(sock != NULL);
@@ -465,6 +473,12 @@ void skdp_server_send_error(const qsc_socket* sock, skdp_errors error)
 	}
 }
 
+/*! \brief Send a keep-alive request with the supplied sequence and an eight-byte UTC payload.
+ * The header time stays zero. An unavailable clock produces a zero payload.
+ * \param kctx: Exclusively owned keep-alive state. The send attempt sets etime and leaves seqctr unchanged.
+ * \param sock: Borrowed connected socket with serialized writes.
+ * \return skdp_error_none for a complete write or skdp_error_bad_keep_alive otherwise.
+ */
 skdp_errors skdp_server_send_keep_alive(skdp_keep_alive_state* kctx, const qsc_socket* sock)
 {
 	SKDP_ASSERT(kctx != NULL);
@@ -506,6 +520,11 @@ skdp_errors skdp_server_send_keep_alive(skdp_keep_alive_state* kctx, const qsc_s
 	return err;
 }
 
+/*! \brief Close the socket and dispose of server state after all other users have stopped.
+ * \param ctx: Caller-owned state to clear, or NULL for socket cleanup only.
+ * \param sock: Initialized socket to close, or NULL for state cleanup only.
+ * \param error: Reason for the best-effort termination frame sent when connected.
+ */
 void skdp_server_connection_close(skdp_server_state* ctx, qsc_socket* sock, skdp_errors error)
 {
 	if (sock != NULL)
@@ -526,6 +545,10 @@ void skdp_server_connection_close(skdp_server_state* ctx, qsc_socket* sock, skdp
 	}
 }
 
+/*! \brief Clear the server state and copy the server identity, derivation key and expiry for setup.
+ * \param ctx: Exclusively owned fresh or closed server state, disjoint from skey.
+ * \param skey: Borrowed server credential. The caller retains the original.
+ */
 void skdp_server_initialize(skdp_server_state* ctx, const skdp_server_key* skey)
 {
 	SKDP_ASSERT(ctx != NULL);
@@ -543,6 +566,14 @@ void skdp_server_initialize(skdp_server_state* ctx, const skdp_server_key* skey)
 	}
 }
 
+/*! \brief Accept one IPv4 connection, close the listener and run the blocking server exchange.
+ * \param ctx: Freshly initialized, exclusively owned server state.
+ * \param sock: Unused caller storage for the accepted socket.
+ * \param address: Borrowed local IPv4 address.
+ * \param port: Local listening port.
+ * \return Success after the final response write or an input, connection or exchange error.
+ * \note A failed connection or exchange closes the socket and disposes the session.
+ */
 skdp_errors skdp_server_listen_ipv4(skdp_server_state* ctx, qsc_socket* sock, const qsc_ipinfo_ipv4_address* address, uint16_t port)
 {
 	SKDP_ASSERT(ctx != NULL);
@@ -583,6 +614,14 @@ skdp_errors skdp_server_listen_ipv4(skdp_server_state* ctx, qsc_socket* sock, co
 	return err;
 }
 
+/*! \brief Accept one IPv6 connection, close the listener and run the blocking server exchange.
+ * \param ctx: Freshly initialized, exclusively owned server state.
+ * \param sock: Unused caller storage for the accepted socket.
+ * \param address: Borrowed local IPv6 address.
+ * \param port: Local listening port.
+ * \return Success after the final response write or an input, connection or exchange error.
+ * \note A failed connection or exchange closes the socket and disposes the session.
+ */
 skdp_errors skdp_server_listen_ipv6(skdp_server_state* ctx, qsc_socket* sock, const qsc_ipinfo_ipv6_address* address, uint16_t port)
 {
 	SKDP_ASSERT(ctx != NULL);
@@ -622,6 +661,15 @@ skdp_errors skdp_server_listen_ipv6(skdp_server_state* ctx, qsc_socket* sock, co
 	return err;
 }
 
+/*! \brief Check and decrypt the next client record, advancing the receive sequence only on success.
+ * \param ctx: Established server state under exclusive ownership.
+ * \param packetin: Borrowed packet with packetin->msglen readable payload bytes including the tag.
+ * \param message: Caller-owned plaintext output disjoint from the input payload.
+ * \param message_capacity: Writable bytes in message.
+ * \param msglen: Required writable pointer. Receives the plaintext byte count on success or zero on error.
+ * \return Success or a validation, channel or cipher error.
+ * \note A failed record transform erases the attempted plaintext span and invalidates both directions.
+ */
 skdp_errors skdp_server_decrypt_packet(skdp_server_state* ctx, const skdp_network_packet* packetin, uint8_t* message, size_t message_capacity, size_t* msglen)
 {
 	SKDP_ASSERT(ctx != NULL);
@@ -698,6 +746,14 @@ skdp_errors skdp_server_decrypt_packet(skdp_server_state* ctx, const skdp_networ
 	return err;
 }
 
+/*! \brief Protect a server record and advance the transmit sequence only on success.
+ * \param ctx: Established server state under exclusive ownership.
+ * \param message: Non-null borrowed plaintext disjoint from the output payload.
+ * \param msglen: Plaintext byte count, at most SKDP_MESSAGE_SIZE.
+ * \param packetout: Caller packet with at least msglen + SKDP_MACTAG_SIZE writable payload bytes.
+ * \return Success or a validation, channel or cipher error. Errors leave packet metadata cleared.
+ * \note A failed record transform clears the attempted payload and invalidates both directions.
+ */
 skdp_errors skdp_server_encrypt_packet(skdp_server_state* ctx, const uint8_t* message, size_t msglen, skdp_network_packet* packetout)
 {
 	SKDP_ASSERT(ctx != NULL);

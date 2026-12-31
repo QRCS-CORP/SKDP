@@ -45,23 +45,27 @@
       "evidence_ids": [
         "GH-160963172987",
         "GH-160963173286",
-        "GH-160963173349"
+        "GH-160963173349",
+        "EVD-01"
       ],
-      "residual_obligations": "Diagnostic review remains open.",
+      "residual_obligations": "EVD-01 records the common 61-query inventory. Analyzer reports and dispositions remain outstanding.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
       "review_date": "2026-12-30"
     },
     {
       "claim_id": "C04",
-      "statement": "All 33 exported function declarations have corresponding definitions.",
+      "statement": "All 33 exported prototypes have definitions. All 66 native definitions have attached contracts. The 17 checked notices retain their authorized text.",
       "scope": "Eleven reviewed native files, including the protocol overview",
-      "assumptions": "Source-level signatures, excluding conditional custom port hooks.",
+      "assumptions": "DOC-REVIEW binds the revised source to BASE. The three conditional platform hooks remain provider declarations.",
       "status": "scoped_accepted",
       "evidence_ids": [
         "SRC",
-        "BASE"
+        "BASE",
+        "DOC-REVIEW",
+        "DOC-01",
+        "SR-15"
       ],
-      "residual_obligations": "DOC-01 and separate platform ABI considerations.",
+      "residual_obligations": "Source-level decision only. Platform ABI and binary identity require their own evidence.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
       "review_date": "2026-12-30"
     },

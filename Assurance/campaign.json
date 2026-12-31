@@ -57,15 +57,16 @@
     {
       "id": "SOURCE",
       "discipline": "Source contracts",
-      "disposition": "partial",
-      "basis": "All 11 files and 66 definitions have inspection dispositions. SR-12 covers the reviewed source and QSC call contract.",
+      "disposition": "scoped_accepted",
+      "basis": "All 11 files and 66 definitions reviewed. SRC records the code comparison and corrected documentation. SR-12 and SR-15 meet the source inspection criteria.",
       "evidence_ids": [
         "SRC",
         "DOC-01",
         "SR-12",
-        "SR-15"
+        "SR-15",
+        "DOC-REVIEW"
       ],
-      "remaining": "DOC-01 and SR-15 require definition and header documentation correction and verification of unchanged native semantics."
+      "remaining": null
     },
     {
       "id": "NATIVE",
@@ -90,7 +91,8 @@
         "DISPATCH",
         "QUAL",
         "MATRIX",
-        "AT-15"
+        "AT-15",
+        "RESIDUAL"
       ],
       "remaining": "Use the nine individual residuals in MATRIX. Preserve the already observed token, record, fixture and restart verdicts."
     },
@@ -103,7 +105,8 @@
         "BASE",
         "DEP",
         "QUAL",
-        "COV-OBS"
+        "COV-OBS",
+        "RESIDUAL"
       ],
       "remaining": "Limit any additional integrated instrumentation to applicable paths without recorded results and establish control equivalence. Do not repeat the nine workloads."
     },
@@ -121,14 +124,14 @@
       "id": "STATIC",
       "discipline": "Compiler and analyzer diagnostics",
       "disposition": "partial",
-      "basis": "All three CodeQL uploads completed. EVD-01 separates the three pinned QSC warnings from the cache and database notices.",
+      "basis": "The six earlier warning-bearing logs and 15 additional build logs identify three QSC diagnostics. EVD-01 records the partial socket disposition and identical 61-query inventory in the three CodeQL logs.",
       "evidence_ids": [
         "GH",
         "EVD-01",
         "QUAL",
         "FIND"
       ],
-      "remaining": "Recover and disposition the existing CodeQL and Clang analyzer reports and provider decisions. Successful uploads provide no alert verdict."
+      "remaining": "Recover and review the existing profile reports, corresponding Clang analyzer results and remaining provider decisions in EVD-01. No analyzer rerun is in the manifest."
     },
     {
       "id": "COV",
@@ -138,7 +141,8 @@
       "evidence_ids": [
         "BASE",
         "QUAL",
-        "COV-OBS"
+        "COV-OBS",
+        "RESIDUAL"
       ],
       "remaining": "Establish justified feasible denominators and account for the remaining critical paths. Measure only residual coverage where required."
     },
@@ -161,7 +165,8 @@
         "SRC",
         "AT-09",
         "AT-10",
-        "AT-12"
+        "AT-12",
+        "RESIDUAL"
       ],
       "remaining": "Resolve applicable provider and transport postconditions through AT-09, AT-10 and AT-12. Do not count them as additional groups."
     },
@@ -207,7 +212,8 @@
       "evidence_ids": [
         "FORMAL",
         "PAPER",
-        "MATRIX"
+        "MATRIX",
+        "RESIDUAL"
       ],
       "remaining": "Use one key-exchange model and retain objective-specific statements, non-vacuity, assumptions, proof and source correspondence. Assess the subsequent record-state portion of FP-20 separately."
     },
@@ -248,11 +254,12 @@
       "id": "INTEGRITY",
       "discipline": "Evidence package",
       "disposition": "scoped_accepted",
-      "basis": "The archived qualification ledger matches the published bytes. All 15 ZIP digests, 123 internal file hashes and the original manifest and log links were checked again. The package inventory and checksums cover the published records.",
+      "basis": "The archived qualification ledger matches the published bytes. All 15 ZIP digests, 123 internal file hashes and the original manifest and log links were checked again. The package inventory and checksums cover the published records. DOC-REVIEW maps the original source to current lines without rewriting measurement inputs.",
       "evidence_ids": [
         "ART",
         "QUAL",
-        "COV-OBS"
+        "COV-OBS",
+        "DOC-REVIEW"
       ],
       "remaining": null
     },
@@ -260,7 +267,7 @@
       "id": "FINDINGS",
       "discipline": "Disposition and release authority",
       "disposition": "blocked",
-      "basis": "DOC-01 is low severity and EVD-01 is informational. Neither is a failed product execution. No critical, high or medium finding is recorded.",
+      "basis": "DOC-01 is remediated. One informational evidence issue remains. No recorded critical, high or medium finding.",
       "evidence_ids": [
         "FIND",
         "QUAL",
@@ -268,12 +275,11 @@
         "EVD-01",
         "EVD-02"
       ],
-      "remaining": "Close the two documentation and evidence dispositions for full acceptance. Record the owner, scope and date for any engineering acceptance. No commercial decision is implied."
+      "remaining": "Resolve EVD-01 within its evidence scope. Record the acceptance authority, date and scope for any owner decision."
     }
   ],
   "blockers": [
     "CAP",
-    "SOURCE",
     "AT",
     "SAN",
     "STATIC",
@@ -1335,20 +1341,21 @@
       "instrumentation": "SER, WIRE and LIFE retain per-file coverage and instrumented output for the same invocations. Count each job once. Preserve any incomplete or failed record for review."
     }
   },
-  "stage_scope": "PA-04 reviewed all 29 outstanding properties and both findings. The assessment is recorded. PA-02 remains the earliest unresolved full-campaign gate. The PA-03 completion applies to the frozen 15 public jobs. Full PA-04 exit awaits the remaining dispositions.",
+  "stage_scope": "PA-04 documentation remediation and retained diagnostic review. PA-02 is the earliest incomplete gate for full qualification. PA-03 completion applies only to the original 15 jobs. The residual plan is frozen and unexecuted.",
   "assessment": {
     "stage": "PA-04",
     "date": "2026-12-30",
     "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-    "reviewed_head": "b97dcdfc8ffa4e5ffb9d7efdf14e71b0ed314f7f",
+    "reviewed_head": "11190d1295c26cacd608c39c22504c78f874f3a5",
     "standard": "QRCS-PSAAS-1.1, including the hosted catalogues, Amendment 01 and the QRCS Assurance Project Template",
     "template": {
-      "name": "QRCS_Assurance_Project_Template.pdf",
-      "bytes": 62612,
-      "sha256": "2daecbfde2bf61249947f574a20ff935e910908d1fbd800c420144d6fa905f50"
+      "name": "QRCS_Assurance_Project_Template.md",
+      "edition": "Adopted companion to QRCS-PSAAS 1.1, 30 December 2026",
+      "bytes": 9278,
+      "sha256": "8e14cdd9f302d55f561f293152a2fb1fc6e0a01a0f25ed8e7a3160ac1e790258"
     },
-    "method": "Compare the retained specification, paper, named results, source review and hosted records. An additional internal pass checked inheritance, property boundaries, diagnostic attribution and evidence identities. No independent third-party sign-off.",
-    "scope": "The 29 previously blocked rows and two open findings. The original manifests remain unchanged. Private execution is deferred.",
+    "method": "Reconcile retained primary records, the prior design review and the documented native tree. A second internal review challenged the changed contracts, warning attribution, evidence inheritance and scope of the decision. No independent third-party sign-off.",
+    "scope": "Follow-up to the 29-property review and its two open findings. Only SR-15 changes disposition. Preserve the completed manifests and defer all private execution.",
     "new_product_executions": 0,
     "retests": 0,
     "private_executions": 0,
@@ -1356,10 +1363,11 @@
       {
         "number": 1,
         "objective": "Define the scope",
-        "decision": "Retain the original public profiles, native and QSC pins, operating assumptions and frozen execution set.",
+        "decision": "Keep the public profiles, QSC pin, provider assumptions and original executions. Bind residual work to the documented native tree.",
         "evidence_ids": [
           "BASE",
-          "PLAN"
+          "PLAN",
+          "DOC-REVIEW"
         ]
       },
       {
@@ -1375,12 +1383,13 @@
       {
         "number": 3,
         "objective": "Review the implementation",
-        "decision": "All production definitions inspected. The documentation exception remains in DOC-01.",
+        "decision": "Reviewed all 11 production files. All 66 definitions have attached contracts. Closed DOC-01 and accepted SR-15 by inspection.",
         "evidence_ids": [
           "SRC",
           "SR-12",
           "SR-15",
-          "DOC-01"
+          "DOC-01",
+          "DOC-REVIEW"
         ]
       },
       {
@@ -1397,7 +1406,7 @@
       {
         "number": 5,
         "objective": "Establish robustness",
-        "decision": "Review the remaining diagnostic, coverage, input and service evidence under the existing gates.",
+        "decision": "Reconciled three distinct QSC warnings and the CodeQL query inventory. EVD-01 remains open for report and provider decisions. Retain the existing coverage and instrumentation limits.",
         "evidence_ids": [
           "COV-OBS",
           "EVD-01",
@@ -1427,22 +1436,23 @@
       {
         "number": 8,
         "objective": "Resolve and publish",
-        "decision": "Recommend only the scoped claims in CLAIMS. Two findings and full acceptance remain with their named gates.",
+        "decision": "Publish the scoped evidence and one frozen public manifest. EVD-01 and the remaining property and technical decisions prevent full qualification. Owner acceptance remains separate.",
         "evidence_ids": [
           "CLAIMS",
           "FIND",
           "PLAN",
-          "ART"
+          "ART",
+          "RESIDUAL"
         ]
       }
     ],
     "scoped_acceptance": [
       "DR-10",
       "SR-12",
+      "SR-15",
       "AT-15"
     ],
     "remaining_properties": [
-      "SR-15",
       "AT-02",
       "AT-03",
       "AT-04",
@@ -1470,18 +1480,18 @@
       "FP-20"
     ],
     "remaining_findings": [
-      "DOC-01",
       "EVD-01"
     ],
     "counts": {
       "reviewed": 29,
-      "new_scoped_dispositions": 3,
-      "outstanding": 26,
+      "new_scoped_dispositions": 4,
+      "outstanding": 25,
       "all_properties": {
-        "pass": 37,
+        "pass": 38,
         "not_applicable": 7,
-        "blocked": 26
-      }
+        "blocked": 25
+      },
+      "basis": "Cumulative across the original 29 rows. Three decisions were already recorded at the parent. This revision adds SR-15 only."
     },
     "retention": {
       "qualification": "DISPATCH.retained_bundle",
@@ -1497,12 +1507,403 @@
       },
       "verified": "Archive hashes, 13 historical source digests, both BASE reference editions, R01 session log, 15 job archives and 123 inner file hashes agree. The private SDK observations in the historical collection supply no public execution credit."
     },
-    "recovery": "Checked retained public and extended evidence inventories, the earlier engineering review and revision archives, the public Actions and artifact histories, all three selected CodeQL upload logs, the shared controls and corresponding QSC records. No additional equivalent formal, analyzer or runtime result was identified.",
-    "recommendation": "Submit the supported public engineering claims for the owner’s dated decision. No further execution is required to describe those results. For full qualification use the existing gate residuals and MATRIX. No stage or execution request is added.",
+    "recovery": "Checked retained public and extended evidence inventories, the earlier engineering review and revision archives, the public Actions and artifact histories, all three selected CodeQL upload logs, the shared controls and corresponding QSC records. No additional equivalent formal, analyzer or runtime result was identified. In this follow-up, the six warning-bearing GH logs matched their hashes. The QUAL archive and 15 build records matched their receipts. EVD-01 adds the shared query inventory and the matching QSC socket review.",
+    "recommendation": "Keep the accepted native baseline and the stated engineering claims. Recover missing diagnostic dispositions and prepare only RESIDUAL inputs. No dispatch, full qualification, risk acceptance or commercial release is authorized here.",
     "decision_basis": {
       "execution": "No new execution. QUAL, GH and R01 retain actual observations. FORMAL records unexecuted proof status.",
       "retention": "Use the original receipts in QUAL and DISPATCH for the verified archives. Stored excerpts, a paper or an analysis upload give no retention credit for absent proof or analyzer files.",
-      "analysis": "Each of the 29 rows has a criterion, method, named review, evidence IDs and decision in MATRIX. DR-10 and SR-12 are inspection decisions. FORMAL, TIME and BIN keep the full technical obligations."
+      "analysis": "Four of the original 29 rows meet their stated criteria. DR-10, SR-12 and SR-15 use inspection. AT-15 uses the retained public peers and layout evidence. FORMAL, TIME and BIN keep their separate obligations."
+    }
+  },
+  "residual_manifest": {
+    "manifest_id": "SKDP-PA-04-PUBLIC",
+    "revision": 1,
+    "date": "2026-12-30",
+    "scope": "Public native SKDP only. One group per compiled profile for outstanding behavioral observations and one shared key-exchange proof group. No repeat of a completed outcome.",
+    "status": "frozen",
+    "ready_for_dispatch": false,
+    "dispatch_authorized": false,
+    "private_execution": "deferred",
+    "baseline": {
+      "repository": "QRCS-CORP/SKDP",
+      "reviewed_commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+      "parent_commit": "11190d1295c26cacd608c39c22504c78f874f3a5",
+      "documentation_path": "Source/SKDP",
+      "source_tree": "974690d162615fce0fd2577df9e3268d9313d040",
+      "source_sha256": "SRC.files[].current_sha256",
+      "original_build_inputs": "BASE.source_manifest",
+      "qsc_revision": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "qsc_source_tree": "4809f8b0b964c7618ec392e9144fbffd6b04d1d5",
+      "configuration": "BASE.profiles",
+      "matching_rule": "Require the exact documented subtree, QSC pin and original build inputs. Preserve BASE and the 15 job hashes. Register the future runner revision separately before dispatch."
+    },
+    "exclusions": {
+      "completed_jobs": [
+        "IO-AES256-ipv4",
+        "IO-AES256-ipv6",
+        "IO-RCS256-ipv4",
+        "IO-RCS256-ipv6",
+        "IO-RCS512-ipv4",
+        "IO-RCS512-ipv6",
+        "SER-AES256",
+        "SER-RCS256",
+        "SER-RCS512",
+        "WIRE-AES256",
+        "WIRE-RCS256",
+        "WIRE-RCS512",
+        "LIFE-AES256",
+        "LIFE-RCS256",
+        "LIFE-RCS512"
+      ],
+      "reused": [
+        "GH",
+        "R01",
+        "QUAL",
+        "COV-OBS",
+        "PA-00",
+        "DEP"
+      ],
+      "policy": "Exclude CTest, CodeQL, completed peer, fixture and lifecycle cases, provider suites, completed capability controls and private SDK runs. Exclude inapplicable rows and accepted subcases. Any setup needed to reach a missing state earns no fresh pass credit. Do not use the original coordinator for this plan."
+    },
+    "trigger": "One future manual public dispatch only after readiness review and authorization. No scheduled or push trigger, automatic retry or extra coordinator job.",
+    "resources": {
+      "runner": "ubuntu-24.04",
+      "architecture": "x86_64",
+      "runner_class": "standard GitHub-hosted",
+      "jobs": 4,
+      "maximum_parallel": 3,
+      "max_runner_minutes": 90,
+      "max_total_artifact_MiB": 250,
+      "retention_days": 30,
+      "attempts_per_job": 1,
+      "policy": "Ceilings for planning. Verify available CPU, memory, software pins and artifact space before release. Do not lower a criterion or retry a timeout."
+    },
+    "readiness": {
+      "workflow": null,
+      "workflow_sha256": null,
+      "runner_commit": null,
+      "harness_sha256": null,
+      "model_sha256": null,
+      "commands_validated": false,
+      "reason": "The commands below define the planned entry points. Their executables and model have not been supplied or validated. This freezes scope and budgets only. No job is dispatchable.",
+      "checks": [
+        "Match the source tree, source file digests, profile flags, provider tree, runner pins and applicable hosted controls. Resolve any mismatch before use.",
+        "Bind the reviewed harness and model hashes, exact workflow, named cases, command paths, output schema and tool versions to this manifest before scheduling. Do not modify the four completed harnesses.",
+        "Apply the retained-evidence check at case level. Suppress any case already satisfied by an equivalent record. Withhold any unsupported shared-path inference. Do not add a substitute job.",
+        "Validate the key-exchange statements, assumptions, source correspondence and reachable witness requirement. A model whose scope or resource requirements differ stays on hold."
+      ]
+    },
+    "accounting": "Each run, attempt, actual job, profile and case is counted once. Store expected and observed outcomes, logs, exit codes, artifact ID, size, SHA-256, reviewer, date and analytical disposition. Retrieve and verify the archive independently of Actions retention. A missing verdict remains open. A timeout is inconclusive.",
+    "contracts": {
+      "native": {
+        "gap_source": "MATRIX.residual_obligation for each listed AT property. Preserve named results already credited in the rationale.",
+        "observations": {
+          "AT-02": "Complete-frame rejection with bounds and destination state recorded.",
+          "AT-03": "Endpoint credential and confirmation failures with no established channel or released plaintext.",
+          "AT-04": "Unexpected exchange phase with the actual return code and final state.",
+          "AT-05": "Whole-exchange freshness decision and state after rejection.",
+          "AT-06": "Public profile mismatch decision and both endpoint states.",
+          "AT-07": "Session isolation decision and state of each affected session.",
+          "AT-09": "Transfer completion where allowed and bounded cleanup after interrupted or incomplete I/O.",
+          "AT-10": "Applicable endpoint service failure results and state cleanup.",
+          "AT-12": "Applicable endpoint resource-limit outcome with resource release and final state."
+        },
+        "configuration": "GCC and gcov 13.3.0, Ubuntu x86-64. Use the retained instrumentation configuration for SKDP and linked QSC.",
+        "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "flags": "-std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O1 -g -fno-omit-frame-pointer -no-pie -fsanitize=address,undefined -fno-sanitize-recover=all --coverage",
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+        },
+        "assignment": "Apply the compiled-profile checks once for each distinct cipher or width. Use r04 alone for shared blocking transfer and endpoint resource handling, subject to source and configuration equivalence. Count shared service or transport outcomes once. For AT-10 keep only configuration-dependent service outcomes on r05 and r06. No duplicate AT-09 or AT-12 work.",
+        "expected": "Exit zero with every assigned named criterion in MATRIX satisfied. Record the exact expected and observed return, output extent, state and cleanup. Require all applicable postconditions, no sanitizer or leak reports and complete per-unit coverage records. Missing or skipped assertions confer no credit.",
+        "instrumentation": "Use one invocation. Reconcile per-source locations with DOC-REVIEW and the original code before merging coverage. Retain raw and justified feasible denominators and review critical paths against 95% lines and 90% branches. Keep SAN, COV and FAULT separate decisions. H-05 covers LLVM only.",
+        "dependencies": [
+          "BASE",
+          "DOC-REVIEW",
+          "MATRIX",
+          "GH",
+          "R01",
+          "QUAL",
+          "COV-OBS",
+          "H-01",
+          "H-02",
+          "H-05",
+          "H-12",
+          "H-13"
+        ],
+        "artifact_members": [
+          "environment.txt",
+          "build.log",
+          "binary.sha256",
+          "cases.json",
+          "run.log",
+          "sanitizers.log",
+          "gcov.log",
+          "*.gcov.json.gz",
+          "coverage.json",
+          "SHA256SUMS"
+        ]
+      },
+      "exchange": {
+        "gap_source": "FORMAL.objectives and MATRIX for the 16 applicable exchange statements. No model witness or machine proof was retained.",
+        "scope": "A single symbolic key-exchange model for r04, r05 and r06, conditional on an explicit common abstraction and the distinct public profile labels. FP-20 ends at initialization here. Assess subsequent record progression separately. No new proof objectives.",
+        "tools": {
+          "Tamarin": "1.12.0",
+          "Maude": "3.5.1"
+        },
+        "dependencies": [
+          "H-10",
+          "H-12",
+          "H-13",
+          "FORMAL",
+          "PAPER",
+          "SPEC",
+          "SRC",
+          "MATRIX"
+        ],
+        "expected": "Retain a reachable honest witness and an individual verified result for every assigned statement under the reviewed assumptions. Relate each exact statement to the public implementation. No finite session cutoff or weakened premise. Report incomplete or timed out objectives separately. Process exit alone gives no proof credit.",
+        "artifact_members": [
+          "environment.txt",
+          "skdp-kex.spthy",
+          "model.sha256",
+          "correspondence.json",
+          "proof.log",
+          "witness.txt",
+          "verdicts.json",
+          "SHA256SUMS"
+        ]
+      }
+    },
+    "jobs": [
+      {
+        "job_id": "RES-AES256",
+        "contract": "native",
+        "property_ids": [
+          "AT-02",
+          "AT-03",
+          "AT-04",
+          "AT-05",
+          "AT-06",
+          "AT-07",
+          "AT-09",
+          "AT-10",
+          "AT-12"
+        ],
+        "test_ids": [
+          "RES-AES256-AT-02",
+          "RES-AES256-AT-03",
+          "RES-AES256-AT-04",
+          "RES-AES256-AT-05",
+          "RES-AES256-AT-06",
+          "RES-AES256-AT-07",
+          "RES-AES256-AT-09",
+          "RES-AES256-AT-10",
+          "RES-AES256-AT-12"
+        ],
+        "baseline": "RESIDUAL.baseline",
+        "runner": "ubuntu-24.04",
+        "profile": "AES256",
+        "wire": "r04-skdp-aes256-keccak256",
+        "defines": [],
+        "command": "./build/skdp-residual-AES256",
+        "resource_limits": {
+          "job_minutes": 10,
+          "process_seconds": 60,
+          "artifact_MiB": 50
+        },
+        "expected": "RESIDUAL.contracts.native.expected",
+        "reuse_rationale": "Reuse the valid exchanges, layout, credential, normal restart and existing rejection observations for AES256. Collect only the missing state and result assertions assigned in the native contract.",
+        "artifact_name": "skdp-res-aes256-{run_id}-{run_attempt}",
+        "execution_status": "planned",
+        "analytical_disposition": "pending",
+        "retention_status": "pending",
+        "run_id": null,
+        "run_attempt": null,
+        "actual_job_id": null,
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "actual_result": null
+      },
+      {
+        "job_id": "RES-RCS256",
+        "contract": "native",
+        "property_ids": [
+          "AT-02",
+          "AT-03",
+          "AT-04",
+          "AT-05",
+          "AT-06",
+          "AT-07",
+          "AT-10"
+        ],
+        "test_ids": [
+          "RES-RCS256-AT-02",
+          "RES-RCS256-AT-03",
+          "RES-RCS256-AT-04",
+          "RES-RCS256-AT-05",
+          "RES-RCS256-AT-06",
+          "RES-RCS256-AT-07",
+          "RES-RCS256-AT-10"
+        ],
+        "baseline": "RESIDUAL.baseline",
+        "runner": "ubuntu-24.04",
+        "profile": "RCS256",
+        "wire": "r05-skdp-rcs256-keccak256",
+        "defines": [
+          "-DSKDP_USE_RCS_ENCRYPTION"
+        ],
+        "command": "./build/skdp-residual-RCS256",
+        "resource_limits": {
+          "job_minutes": 10,
+          "process_seconds": 60,
+          "artifact_MiB": 50
+        },
+        "expected": "RESIDUAL.contracts.native.expected",
+        "reuse_rationale": "Reuse the valid exchanges, layout, credential, normal restart and existing rejection observations for RCS256. Collect only the missing state and result assertions assigned in the native contract.",
+        "artifact_name": "skdp-res-rcs256-{run_id}-{run_attempt}",
+        "execution_status": "planned",
+        "analytical_disposition": "pending",
+        "retention_status": "pending",
+        "run_id": null,
+        "run_attempt": null,
+        "actual_job_id": null,
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "actual_result": null
+      },
+      {
+        "job_id": "RES-RCS512",
+        "contract": "native",
+        "property_ids": [
+          "AT-02",
+          "AT-03",
+          "AT-04",
+          "AT-05",
+          "AT-06",
+          "AT-07",
+          "AT-10"
+        ],
+        "test_ids": [
+          "RES-RCS512-AT-02",
+          "RES-RCS512-AT-03",
+          "RES-RCS512-AT-04",
+          "RES-RCS512-AT-05",
+          "RES-RCS512-AT-06",
+          "RES-RCS512-AT-07",
+          "RES-RCS512-AT-10"
+        ],
+        "baseline": "RESIDUAL.baseline",
+        "runner": "ubuntu-24.04",
+        "profile": "RCS512",
+        "wire": "r06-skdp-rcs512-keccak512",
+        "defines": [
+          "-DSKDP_USE_RCS_ENCRYPTION",
+          "-DSKDP_PROTOCOL_SEC512"
+        ],
+        "command": "./build/skdp-residual-RCS512",
+        "resource_limits": {
+          "job_minutes": 10,
+          "process_seconds": 60,
+          "artifact_MiB": 50
+        },
+        "expected": "RESIDUAL.contracts.native.expected",
+        "reuse_rationale": "Reuse the valid exchanges, layout, credential, normal restart and existing rejection observations for RCS512. Collect only the missing state and result assertions assigned in the native contract.",
+        "artifact_name": "skdp-res-rcs512-{run_id}-{run_attempt}",
+        "execution_status": "planned",
+        "analytical_disposition": "pending",
+        "retention_status": "pending",
+        "run_id": null,
+        "run_attempt": null,
+        "actual_job_id": null,
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "actual_result": null
+      },
+      {
+        "job_id": "RES-KEX",
+        "contract": "exchange",
+        "property_ids": [
+          "FP-01",
+          "FP-02",
+          "FP-03",
+          "FP-04",
+          "FP-05",
+          "FP-06",
+          "FP-07",
+          "FP-08",
+          "FP-09",
+          "FP-13",
+          "FP-14",
+          "FP-16",
+          "FP-17",
+          "FP-18",
+          "FP-19",
+          "FP-20"
+        ],
+        "test_ids": [
+          "RES-KEX-FP-01",
+          "RES-KEX-FP-02",
+          "RES-KEX-FP-03",
+          "RES-KEX-FP-04",
+          "RES-KEX-FP-05",
+          "RES-KEX-FP-06",
+          "RES-KEX-FP-07",
+          "RES-KEX-FP-08",
+          "RES-KEX-FP-09",
+          "RES-KEX-FP-13",
+          "RES-KEX-FP-14",
+          "RES-KEX-FP-16",
+          "RES-KEX-FP-17",
+          "RES-KEX-FP-18",
+          "RES-KEX-FP-19",
+          "RES-KEX-FP-20"
+        ],
+        "baseline": "RESIDUAL.baseline",
+        "runner": "ubuntu-24.04",
+        "profile": "r04–r06 shared key exchange",
+        "command": "tamarin-prover --prove skdp-kex.spthy",
+        "resource_limits": {
+          "job_minutes": 60,
+          "process_seconds": 3000,
+          "artifact_MiB": 100
+        },
+        "expected": "RESIDUAL.contracts.exchange.expected",
+        "reuse_rationale": "Reuse the paper and H-10 within scope. Neither supplies a product witness or verified statement. Share one model across the three public profiles.",
+        "artifact_name": "skdp-res-kex-{run_id}-{run_attempt}",
+        "execution_status": "planned",
+        "analytical_disposition": "pending",
+        "retention_status": "pending",
+        "run_id": null,
+        "run_attempt": null,
+        "actual_job_id": null,
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "actual_result": null
+      }
+    ],
+    "no_separate_dispatch": {
+      "CAP / PLATFORM / QSC": "Reconcile exact control, compiler, ISA and provider correspondence. Keep unsubstantiated claims open.",
+      "STATIC / FINDINGS": "EVD-01 is recovery and review only. Do not repeat uploads or schedule a replacement scan.",
+      "SAN / COV / FAULT": "Collect evidence in the assigned native invocations. Exclusions, critical paths and adequacy remain review decisions.",
+      "FUZZ / BOUND / TIME / BIN": "Existing full-qualification gates remain open. No approved, ready product-specific target and budget combination was established for this manifest. No execution or waiver inferred.",
+      "FP-20": "Review post-establishment record-state evidence separately. Do not extend the key-exchange model or repeat the lifecycle jobs.",
+      "THREAD / SDK": "Retain the original applicability decisions. No private build or execution."
+    },
+    "record_sha256": {
+      "BASE": "b210a8e89ccdc8fe0ccaf1064881c07c015c985d23a41c72ef0912721f454d74",
+      "SRC": "bf781a52aa3d655059451de2542cfae49dc7bf2693cfb51ba14a424aee052ea4",
+      "MATRIX": "31f1a78692deee6e92675774abfda3ee551e55a76b7096e9e0ec5b0a16aacfd6",
+      "FORMAL": "7a5a77571f49d1b01205eeb88917b9c00efebaaf26976d31bee7086cbb244cda",
+      "QUAL": "545f8472bd4f3df78183b49826931f4381296382ae7a000447a39bc799bffebf",
+      "GH": "f3a29a860d5fbde031ca5aa9196842b0ebc163beca62111d23979b97ffdb8e7c",
+      "DEP": "a4691b1f6b94d5e16c84b5f149e39fd583dcf6b67af376fb05176b7fffca30ea",
+      "FIND": "b995ca8efb30fbd3df6cfbf8ab5add0a9753939da2a4a5040d10cd72e769153f"
+    },
+    "binding": "Use the register hashes from the freeze revision for the exact gaps, statements, evidence and limits. Append readiness and actual results outside this immutable object in PLAN, keyed by manifest digest and job ID. No second execution manifest.",
+    "integrity": {
+      "encoding": "SHA-256 over the manifest without integrity, UTF-8 JSON with recursively sorted object keys, literal Unicode, compact separators and no trailing newline.",
+      "sha256": "970a047792d038b4c8fddae36ddbc52c81770df9d222cd55b11df44eb395c586"
     }
   }
 }

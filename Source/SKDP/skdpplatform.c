@@ -66,6 +66,13 @@
  * \brief Default and build-selected native platform services.
  */
 
+/*! \brief Fill the requested span using the selected entropy provider.
+ * \param output Exclusive caller-owned output of at least length bytes.
+ * \param length Positive byte count.
+ * \return True on complete generation. A null output or zero length returns
+ * false without calling the provider. Provider failure erases the span and returns false.
+ * \note Concurrent requests require disjoint buffers and a thread-safe provider.
+ */
 bool skdp_platform_entropy(uint8_t* output, size_t length)
 {
 	bool res;
@@ -89,6 +96,10 @@ bool skdp_platform_entropy(uint8_t* output, size_t length)
 	return res;
 }
 
+/*! \brief Read the selected UTC clock without caching its value.
+ * \return Unix seconds, with zero and UINT64_MAX readings mapped to zero.
+ * \note Concurrent callers rely on the clock provider's synchronization.
+ */
 uint64_t skdp_platform_utc_seconds(void)
 {
 	uint64_t now;
@@ -102,6 +113,11 @@ uint64_t skdp_platform_utc_seconds(void)
 	return now != UINT64_MAX ? now : 0U;
 }
 
+/*! \brief Read the custom counter or convert the native monotonic clock to milliseconds.
+ * \return Milliseconds from the clock's own origin, or UINT64_MAX for an
+ * unavailable clock, a failed read or an invalid conversion.
+ * \note Native conversions use local state. Custom ports own synchronization.
+ */
 uint64_t skdp_platform_monotonic_ms(void)
 {
 #if defined(SKDP_PLATFORM_CUSTOM)
