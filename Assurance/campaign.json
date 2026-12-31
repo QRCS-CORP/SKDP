@@ -82,8 +82,8 @@
     {
       "id": "AT",
       "discipline": "Lifecycle and input evidence",
-      "disposition": "partial",
-      "basis": "Twelve of 13 applicable AT rows have scoped functional support. AT-08 and AT-11 remain inapplicable. The 22 matching outputs span eight new behaviors. The r04 job failed the AT-12 assertion.",
+      "disposition": "scoped_accepted",
+      "basis": "All 13 applicable AT rows have scoped support. AT-08 and AT-11 remain inapplicable. The original 22 matches covered eight PA-04 criteria. The separate AT-12 pass supplies the missing shared endpoint observation. The original AES256 group still failed.",
       "evidence_ids": [
         "SRC",
         "GH",
@@ -96,15 +96,16 @@
         "RESIDUAL",
         "RES-PREP",
         "RES-RESULTS",
-        "EVD-03"
+        "EVD-03",
+        "AT12-RESULT"
       ],
-      "remaining": "AT-12 requires actual endpoint and cleanup observations from the corrected fixture. The original AES256 group failed and has no new counters. No other functional result is reopened."
+      "remaining": null
     },
     {
       "id": "SAN",
       "discipline": "Memory, undefined behavior and leaks",
       "disposition": "partial",
-      "basis": "The nine prior instrumented jobs and three PA-04 invocations reported no sanitizer diagnostic. Each native PA-04 archive contains a zero-byte sanitizers.log. AES256 exited 1 on an assertion.",
+      "basis": "Nine earlier instrumented jobs, three native PA-04 jobs and the isolated AT-12 process reported no sanitizer diagnostic. The original AES256 job exited 1 on an assertion. AT-12 alone exited 0 with ASan, UBSan and leak detection enabled.",
       "evidence_ids": [
         "BASE",
         "DEP",
@@ -112,7 +113,8 @@
         "COV-OBS",
         "RESIDUAL",
         "RES-PREP",
-        "RES-RESULTS"
+        "RES-RESULTS",
+        "AT12-RESULT"
       ],
       "remaining": "Preserve the scope of the exercised paths and the r04 job failure. Integrated sanitizer and applicable control decisions remain separate."
     },
@@ -130,13 +132,14 @@
       "id": "STATIC",
       "discipline": "Compiler and analyzer diagnostics",
       "disposition": "partial",
-      "basis": "The three new build logs add one existing QSC socket warning each, bringing the selected hosted total to 36 across three distinct sites. EVD-01 retains the five public annotations and provider context.",
+      "basis": "The isolated build repeated the known QSC socket warning once. The 37 hosted messages map to three locations. EVD-01 retains the five public annotation decisions and provider context.",
       "evidence_ids": [
         "GH",
         "EVD-01",
         "QUAL",
         "FIND",
-        "RES-RESULTS"
+        "RES-RESULTS",
+        "AT12-RESULT"
       ],
       "remaining": "Recover and review the existing profile reports, corresponding Clang analyzer results and remaining provider decisions in EVD-01. No analyzer rerun is in the manifest."
     },
@@ -144,14 +147,15 @@
       "id": "COV",
       "discipline": "Protocol coverage",
       "disposition": "partial",
-      "basis": "Each RCS union reached 766 of 963 lines and 218 of 442 branches. AES256 retains its earlier 763 of 977 and 194 of 452. No residual AES256 counters are available.",
+      "basis": "AES256 now reaches 771 of 977 lines and 198 of 452 branches. The isolated run added eight lines and four branches to the earlier measurements. No counters came from the failed group. Each RCS union remains at 766 of 963 lines and 218 of 442 branches.",
       "evidence_ids": [
         "BASE",
         "QUAL",
         "COV-OBS",
         "RESIDUAL",
         "RES-PREP",
-        "RES-RESULTS"
+        "RES-RESULTS",
+        "AT12-RESULT"
       ],
       "remaining": "The 95% line and 90% branch criteria remain unmet on raw counts. No exclusions, adjusted denominator or waiver have been approved. Review outstanding critical paths and feasibility at the measured configurations."
     },
@@ -168,8 +172,8 @@
     {
       "id": "FAULT",
       "discipline": "Failure handling",
-      "disposition": "partial",
-      "basis": "AT-09 and AT-10 support the assigned transport and service outcomes. AT-12 lacks evidence of both endpoint calls under simulated descriptor exhaustion. Earlier LIFE observations remain valid.",
+      "disposition": "scoped_accepted",
+      "basis": "AT-09 and AT-10 cover assigned transport and service outcomes. The isolated r04 AT-12 case confirmed two connection errors, zeroed states and released sockets after modeled EMFILE. LIFE covers ordinary repeated close in each profile.",
       "evidence_ids": [
         "SRC",
         "AT-09",
@@ -178,9 +182,10 @@
         "RESIDUAL",
         "RES-PREP",
         "RES-RESULTS",
-        "EVD-03"
+        "EVD-03",
+        "AT12-RESULT"
       ],
-      "remaining": "Verify both endpoint outcomes and resource postconditions only after authorization. A failed probe now reports HOLD without assigning endpoint results."
+      "remaining": null
     },
     {
       "id": "BOUND",
@@ -268,21 +273,22 @@
       "id": "INTEGRITY",
       "discipline": "Evidence package",
       "disposition": "partial",
-      "basis": "All 15 original archives and 123 checksums stand. Three additional original ZIPs match upload logs and GitHub digests. All 30 new inner digests match. KEX job and cancellation records are verified. Its proof archive and job log are unavailable. AES256 counters are absent.",
+      "basis": "Verified 15 earlier qualification archives and 123 inner checksums, three original PA-04 native archives with 30 inner checksums, and the separate AT-12 archive with 16 inner checksums. The latter retains the binary, selected source and five gcov records. KEX cancellation is documented.",
       "evidence_ids": [
         "ART",
         "QUAL",
         "COV-OBS",
         "DOC-REVIEW",
-        "RES-RESULTS"
+        "RES-RESULTS",
+        "AT12-RESULT"
       ],
-      "remaining": "No KEX output was available for retention. Archive verification covers the three native uploads and the earlier baseline only."
+      "remaining": "The earlier KEX job has no retained proof output or job log. The original AES256 job has no counters. The new receipt applies only to AT-12."
     },
     {
       "id": "FINDINGS",
       "discipline": "Disposition and release authority",
       "disposition": "blocked",
-      "basis": "DOC-01 is closed. EVD-01 remains open. EVD-03 records a confirmed preflight fixture defect and a source correction awaiting verification. No product defect has been established from AT-12.",
+      "basis": "DOC-01 and EVD-03 are remediated. The isolated result confirms the corrected fixture. EVD-01 is the sole open finding.",
       "evidence_ids": [
         "FIND",
         "QUAL",
@@ -290,19 +296,18 @@
         "EVD-01",
         "EVD-02",
         "RES-RESULTS",
-        "EVD-03"
+        "EVD-03",
+        "AT12-RESULT"
       ],
-      "remaining": "Resolve EVD-01 and EVD-03 within their scopes. No risk acceptance or release authority recorded."
+      "remaining": "Recover the remaining EVD-01 records. No risk acceptance or release authority recorded."
     }
   ],
   "blockers": [
     "CAP",
-    "AT",
     "SAN",
     "STATIC",
     "COV",
     "FUZZ",
-    "FAULT",
     "BOUND",
     "TIME",
     "BIN",
@@ -1360,12 +1365,12 @@
       "instrumentation": "SER, WIRE and LIFE retain per-file coverage and instrumented output for the same invocations. Count each job once. Preserve any incomplete or failed record for review."
     }
   },
-  "stage_scope": "PA-04 retained evidence review of AT-12 and the 16 outstanding key-exchange statements. Only the AT-12 fixture was edited. No compilation, testing, proof run, workflow dispatch or private execution in this review.",
+  "stage_scope": "SKDP-PA-04. Isolated public verification of the corrected AT-12 fixture. No repeat of completed cases or expansion of the frozen property set. KEX and private execution deferred.",
   "assessment": {
     "stage": "PA-04",
     "date": "2026-12-31",
     "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-    "reviewed_head": "20b0e9cfc84f5c05cda987ce7d66c8170c12afb0",
+    "reviewed_head": "8778041110bfbee07e78ff44bb7cccbddeb7695d",
     "standard": "QRCS-PSAAS-1.1, including the hosted catalogues, Amendment 01 and the QRCS Assurance Project Template",
     "template": {
       "name": "QRCS_Assurance_Project_Template.md",
@@ -1373,9 +1378,9 @@
       "bytes": 9278,
       "sha256": "8e14cdd9f302d55f561f293152a2fb1fc6e0a01a0f25ed8e7a3160ac1e790258"
     },
-    "method": "The execution assessment covers the earlier public dispatch. The subsequent static review checked the retained preflight executable, the failed case, the isolated fixture correction and all 16 mapped KEX statements. Internal challenge review confirmed the distinction between the two binaries and between engineering observations and formal verdicts.",
-    "scope": "Cumulative PA-04 counts refer to the single earlier dispatch at reviewed_head. The follow-up at PLAN.retained_review revisits only AT-12 and 16 formal obligations. No additional execution.",
-    "new_product_executions": 3,
+    "method": "Reviewed the frozen contract, source and selected call, GitHub metadata and job log, original archive, binary digest, sanitizer output and gcov function entries. Reconciled the matched r04 source locations against earlier retained data. Original dispatch and static review decisions remain traceable in RES-RUN and RES-REVIEW.",
+    "scope": "Cumulative PA-04 product invocations comprise the three original native jobs and one isolated AT-12 case. The cancelled proof job is accounted for separately. Retests count repeated completed cases. The original AT-12 fixture did not establish its required observation.",
+    "new_product_executions": 4,
     "retests": 0,
     "private_executions": 0,
     "objectives": [
@@ -1414,25 +1419,27 @@
       {
         "number": 4,
         "objective": "Demonstrate correct behavior",
-        "decision": "The 15 earlier manual passes remain distinct. In PA-04, 22 of 23 native vectors matched. Eight criteria have scoped support. AT-12 remains blocked after a failed assertion in r04.",
+        "decision": "The 15 earlier manual passes stand. The first PA-04 dispatch matched 22 of 23 native vectors. The isolated AT-12 result supplies the ninth PA-04 functional criterion. All 13 applicable AT rows have scoped support.",
         "evidence_ids": [
           "GH",
           "R01",
           "QUAL",
           "MATRIX",
-          "RES-RESULTS"
+          "RES-RESULTS",
+          "AT12-RESULT"
         ]
       },
       {
         "number": 5,
         "objective": "Establish robustness",
-        "decision": "The three sanitizer logs were empty. The compiler warnings and coverage decisions stand. The retained preflight image confirms the AT-12 fixture defect. The corrected fixture has no execution result. EVD-01 and EVD-03 remain open.",
+        "decision": "Four PA-04 native invocations produced empty sanitizer logs. The isolated verification confirmed both endpoint entries and cleanup. EVD-03 is remediated. EVD-01 and the coverage criteria remain open.",
         "evidence_ids": [
           "COV-OBS",
           "EVD-01",
           "PLAN",
           "RES-RESULTS",
-          "EVD-03"
+          "EVD-03",
+          "AT12-RESULT"
         ]
       },
       {
@@ -1462,14 +1469,15 @@
       {
         "number": 8,
         "objective": "Resolve and publish",
-        "decision": "Record the isolated source correction and limits of all 16 formal objectives. The original execution receipts stand. No release, risk acceptance or new execution authorization.",
+        "decision": "Published the isolated receipt separately from the failed group, retained the executable and verified the archive. Preserve the KEX dispositions and the full qualification limits. No release or risk acceptance.",
         "evidence_ids": [
           "CLAIMS",
           "FIND",
           "PLAN",
           "ART",
           "RESIDUAL",
-          "RES-RESULTS"
+          "RES-RESULTS",
+          "AT12-RESULT"
         ]
       }
     ],
@@ -1485,10 +1493,10 @@
       "AT-06",
       "AT-07",
       "AT-09",
-      "AT-10"
+      "AT-10",
+      "AT-12"
     ],
     "remaining_properties": [
-      "AT-12",
       "FP-01",
       "FP-02",
       "FP-03",
@@ -1507,23 +1515,22 @@
       "FP-20"
     ],
     "remaining_findings": [
-      "EVD-01",
-      "EVD-03"
+      "EVD-01"
     ],
     "counts": {
       "reviewed": 29,
-      "new_scoped_dispositions": 12,
-      "outstanding": 17,
+      "new_scoped_dispositions": 13,
+      "outstanding": 16,
       "all_properties": {
-        "pass": 46,
+        "pass": 47,
         "not_applicable": 7,
-        "blocked": 17
+        "blocked": 16
       },
-      "basis": "Cumulative across the original 29 properties. Preserve the four earlier dispositions. PA-04 records named functional observations independently of the failed AES256 group.",
+      "basis": "Cumulative across the original 29 properties. Four earlier dispositions, eight from the original dispatch and one isolated AT-12 verification. The 16 remaining properties are the unchanged KEX set.",
       "current_review": {
-        "reviewed": 17,
-        "scoped_support": 0,
-        "open": 17
+        "reviewed": 1,
+        "scoped_support": 1,
+        "open": 0
       },
       "dispatch_review": {
         "reviewed": 25,
@@ -1543,15 +1550,16 @@
         "bytes": 1742352,
         "sha256": "16df49a75d837dba91a84f949866ab33d8315b34a977d1821da326be343aa246"
       },
-      "verified": "Archive hashes, 13 historical source digests, both BASE reference editions, R01 session log, 15 job archives and 123 inner file hashes agree. The private SDK observations in the historical collection supply no public execution credit. PA-04 retained the three native archives, three job logs and the cancellation record for RES-KEX. Each available upload matches GitHub and the internal file checksums. Missing counters or proof results receive no credit. EVD-03 records the preserved original preflight image and build log separately from the hosted archive.",
-      "residual": "RES-RUN.retained_bundle"
+      "verified": "Archive hashes, 13 historical source digests, both BASE reference editions, R01 session log, 15 job archives and 123 inner file hashes agree. The private SDK observations in the historical collection supply no public execution credit. PA-04 retained the three native archives, three job logs and the cancellation record for RES-KEX. Each available upload matches GitHub and the internal file checksums. Missing counters or proof results receive no credit. EVD-03 records the preserved original preflight image and build log separately from the hosted archive. The separate AT-12 archive and all 16 member checksums match the retained upload and execution evidence.",
+      "residual": "RES-RUN.retained_bundle",
+      "at12": "AT12-RUN.retained_bundle"
     },
     "recovery": "Checked retained public and extended evidence inventories, the earlier engineering review and revision archives, the public Actions and artifact histories, all three selected CodeQL upload logs, the shared controls and corresponding QSC records. No additional equivalent formal, analyzer or runtime result was identified. In this follow-up, the six warning-bearing GH logs matched their hashes. The QUAL archive and 15 build records matched their receipts. EVD-01 adds the shared query inventory and the matching QSC socket review. All five publicly recorded job annotations have tooling dispositions. The matching provider archive extracts and their limits are in EVD-01. This PA-04 assessment also reconciles the four jobs of run 52903927124 against the preparation revision. No earlier execution was replaced.",
-    "recommendation": "Keep PA-04 open. The fixture correction awaits verification. The 16 formal verdicts remain unavailable. Preserve the original results and prior claims. All execution is deferred pending authorization.",
+    "recommendation": "Keep full qualification open. Review EVD-01 using retained diagnostics and provider records. Preserve all completed cases. KEX and private execution remain deferred.",
     "decision_basis": {
-      "execution": "First attempt of a single public dispatch. Both RCS jobs succeeded. AES256 failed its last assertion after eight matches. GitHub cancelled RES-KEX before evidence upload. All 16 assigned statements are inconclusive. No proof or witness is credited.",
-      "retention": "Original archives, downloaded job logs and Actions metadata are retained in the bundle identified by RES-RUN. All archived bytes passed integrity checks. Absent files are identified in RES-RESULTS.",
-      "analysis": "Named behavior and job acceptance are distinct. Retain matching outputs and state assertions individually. AES256 exited 1 and has no new coverage. Its group contract remains failed. No coverage, analyzer, qualification or release exception was granted. GitHub cancelled RES-KEX before evidence upload. All 16 assigned statements are inconclusive. No proof or witness is credited. The preflight binary shows why the AT-12 probe could suppress both endpoint calls. Its correction has no execution credit. FORMAL now separates the existing observations for each statement from the missing proof."
+      "execution": "First attempt of a single public dispatch. Both RCS jobs succeeded. AES256 failed its last assertion after eight matches. GitHub cancelled RES-KEX before evidence upload. All 16 assigned statements are inconclusive. No proof or witness is credited. A separate one-job public verification passed AT-12 with no other case selected.",
+      "retention": "Original archives, downloaded job logs and Actions metadata are retained in the bundle identified by RES-RUN. All archived bytes passed integrity checks. Absent files are identified in RES-RESULTS. AT12-RUN retains the isolated archive, job log, inputs, workflow metadata and reconciliation.",
+      "analysis": "The isolated 1/1 verification closes EVD-03 and supports AT-12. The failed 8/9 group remains unchanged. No original counters were inferred. The 16 KEX statements still lack verdicts. No qualification, coverage or release exception was granted."
     },
     "proof_jobs_started": 1,
     "proof_executions": null,
@@ -2260,5 +2268,46 @@
       "newly_accepted": 0,
       "open": 17
     }
+  },
+  "at12_verification": {
+    "evidence_id": "AT12-RESULT",
+    "review_date": "2026-12-31",
+    "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+    "authorization": "Owner authorized a single isolated public verification of the corrected fixture. All completed cases excluded.",
+    "test_id": "RES-AES256-AT-12",
+    "property_id": "AT-12",
+    "gap": "EVD-03. Confirm both endpoint results and cleanup after the corrected probe.",
+    "manifest_sha256": "970a047792d038b4c8fddae36ddbc52c81770df9d222cd55b11df44eb395c586",
+    "reviewed_revision": "8778041110bfbee07e78ff44bb7cccbddeb7695d",
+    "revision": "8d25370e8cc35d321adb547ad57798e8b0eb8e69",
+    "workflow": ".github/workflows/skdp-at12.yml",
+    "workflow_id": 475276331,
+    "trigger": "Branch-only push from the reviewed parent, restricted to the first run and attempt. Retired after use. The original four-job workflow was unchanged.",
+    "retirement_commit": "5ae37db2d3d43e9d6bfdb8ee95291292896b3a3d",
+    "run_id": 52910958888,
+    "run_attempt": 1,
+    "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52910958888/job/163808024965",
+    "actual_job_id": 163808024965,
+    "execution_status": "pass",
+    "analytical_disposition": "scoped_accepted",
+    "retention_status": "verified",
+    "artifact_id": 18307965831,
+    "artifact_sha256": "8a10fbb68fb0089947a57f6ab95a2200c8a1fff378a7c4313513e22a1eae52ca",
+    "retained_bundle": {
+      "name": "SKDP_PA04_AT12_Evidence_52910958888.zip",
+      "sha256": "611e2b5f87311ee4747ccabde062f28f2ca06d529ab94dff4838353742293654",
+      "bytes": 1000700,
+      "member_checksums": 17,
+      "storage": "Project evidence collection outside Git",
+      "retention_status": "verified",
+      "contents": "Original Actions artifact with selected source, binary and reports, decoded log, GitHub metadata, input records, reviewed receipt and checksum manifest."
+    },
+    "prior_result": "RES-RESULTS.jobs.RES-AES256",
+    "new_invocations": 1,
+    "completed_cases_repeated": 0,
+    "kex_executions": 0,
+    "private_executions": 0,
+    "remaining_authorized_executions": 0,
+    "decision": "Credit AT-12 and close EVD-03. Keep the original failed group. No other property or release decision changed."
   }
 }

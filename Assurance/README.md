@@ -2,7 +2,7 @@
 
 **31 December 2026 · Public profiles r04, r05 and r06**
 
-**Full qualification remains open.** The [PA-04 dispatch](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) ended with two successful RCS jobs, one failed AES256 job and a cancelled key-exchange job. Of 23 native cases, 22 matched their expected results. [AT-12 and the 16 formal properties](#pa-04-results) remain open.
+**[AT-12 passed in isolation](https://github.com/QRCS-CORP/SKDP/actions/runs/52910958888/job/163808024965).** Both public IPv4 endpoints returned connection failure, reset state and released their socket objects under simulated descriptor refusal. All 13 applicable functional properties now have scoped support. [Full qualification remains open](#full-qualification).
 
 **All 15 earlier qualification jobs passed on their first attempt.** The [coordinator](https://github.com/QRCS-CORP/SKDP/actions/runs/52856217414) dispatched six two-process exchanges, three serialization jobs, three wire layout jobs and three session lifecycle jobs at [14586f3](https://github.com/QRCS-CORP/SKDP/tree/14586f392bb14bd76341f04450d5ecb397ed2d4a). All 15 original archives and their 123 internal checksums were verified and retained.
 
@@ -18,7 +18,8 @@ The [engineering review](Components/SKDP/README.md) covers the public implementa
 | [Named results](Components/SKDP/Results/named.json) | Historical output shows 8 AES256, 7 RCS256 and 7 RCS512 group passes | The 22 results overlap the hosted suite. |
 | [Source review](Components/SKDP/Analysis/source-review.json) | 11 files reviewed, 66 definitions documented and 33 exported declarations matched | The inspection covers the reviewed native files. The coverage record includes four C files and the shared inline header. |
 | [CodeQL](https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389) | Three analyses reached upload completion | Diagnostic acceptance remains open. |
-| [PA-04 results](Components/SKDP/Results/residual.json) | Eight additional functional criteria have scoped support | The AES256 group failed AT-12. It supplied no new coverage. |
+| [Original PA-04 results](Components/SKDP/Results/residual.json) | 22 of 23 native vectors matched across eight functional criteria | The AES256 group failed AT-12 and supplied no coverage. |
+| [Isolated AT-12 result](Components/SKDP/Results/at12.json) | The corrected r04 fixture passed 1 of 1 and closed EVD-03 | Only the common IPv4 descriptor refusal path was exercised. |
 | [Formal objectives](Components/SKDP/Formal/objectives.json) | The model maps 16 applicable statements to the reviewed public exchange | Cancellation left no retained witness or proof verdict. |
 
 ## Security contract
@@ -29,17 +30,17 @@ The public contract assumes trusted provisioning, fresh entropy, usable UTC, sou
 
 ## Assessment and qualification decision
 
-The [PA-04 assessment](campaign.json#L1364) applies the eight objectives of the adopted QRCS Assurance Project Template with PSAAS 1.1. An internal, AI-assisted review reconciled the retained records. A second review checked the wording against the source and challenged the limits of the inherited evidence.
+The [PA-04 assessment](campaign.json#L1369) applies the eight objectives of the adopted QRCS Assurance Project Template with PSAAS 1.1. An internal, AI-assisted review reconciled the retained records. A second review checked the wording against the source and challenged the limits of the inherited evidence.
 
-**46 of 70 [properties](applicability.json) have scoped support, seven are inapplicable and 17 remain open.** Of the 29 originally pending properties, DR-10, SR-12, AT-15 and SR-15 were resolved earlier. The four-job review covered the remaining 25. It credited the observed behavior for AT-02 through AT-07, AT-09 and AT-10. Native job acceptance still requires every assigned case to pass, a zero exit and all required evidence.
+**47 of 70 [properties](applicability.json) have scoped support, seven are inapplicable and 16 remain open.** Of the 29 originally pending properties, four were resolved in the earlier review, eight in the four-job assessment and one in the isolated AT-12 verification. The remaining 16 are key-exchange statements. Separate qualification gates remain open.
 
 **DOC-01 is closed.** The [source review](Components/SKDP/Analysis/source-review.json#L2272) accounts for 38 added definition contracts and the related header corrections. All 11 native files match the reviewed code after comment removal. All 17 PREL notices match. This inspection required no product execution.
 
-**Two evidence findings remain open.** [EVD-01](Components/SKDP/Analysis/findings.json#L63) covers provider decisions and missing product analyzer dispositions. The three PA-04 builds each repeat one known QSC socket warning. Across the selected hosted builds, 36 messages map to three warning sites. [EVD-03](Components/SKDP/Analysis/findings.json#L338) records the AT-12 fixture correction and pending verification.
+**[EVD-03](Components/SKDP/Analysis/findings.json#L352) is remediated.** [EVD-01](Components/SKDP/Analysis/findings.json#L63) remains open for provider decisions and product analyzer records. The latest build repeated one known QSC socket warning. The 37 compiler messages from the selected hosted builds map to three warning sites.
 
 ## PA-04 results
 
-[Run 52903927124](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) used [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) on its first attempt. The [frozen manifest](campaign.json#L1560) and [preparation record](campaign.json#L1951) preserve the planning decisions. The [execution record](campaign.json#L2117) and [case ledger](Components/SKDP/Results/residual.json) give the actual results. No previous job was repeated.
+[Run 52903927124](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) used [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) on its first attempt. The [frozen manifest](campaign.json#L1568) and [preparation record](campaign.json#L1959) preserve the planning decisions. The [execution record](campaign.json#L2125) and [case ledger](Components/SKDP/Results/residual.json) give the actual results. No previous job was repeated.
 
 | Job | GitHub status | Retained result |
 |---|---|---|
@@ -48,11 +49,11 @@ The [PA-04 assessment](campaign.json#L1364) applies the eight objectives of the 
 | [RES-RCS512](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067834) | Passed | Seven of seven matched. Exit 0 and four coverage reports. |
 | [RES-KEX](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067661) | Cancelled | GitHub retained a cancellation annotation. No job log, archive, witness or individual verdict was recoverable. |
 
-**AT-12 was corrected in the [public fixture](Components/SKDP/Harness/residual.c#L969-L1038). Verification is deferred.** The retained preflight executable omitted both endpoint calls. The hosted observation matches that path, but its binary was unavailable. The revised probe reports a setup failure separately and preserves the original pass criteria. The earlier failed job stands. Ordinary close and restart remain supported.
+**[AT-12 verification](https://github.com/QRCS-CORP/SKDP/actions/runs/52910958888/job/163808024965) passed on the first attempt.** The [corrected fixture](Components/SKDP/Harness/residual.c#L969-L1038) excluded its probe before measuring two endpoint refusals. Both calls returned error 5. Both cleanup indicators were set. The [isolated receipt](Components/SKDP/Results/at12.json) records exit 0 and an empty sanitizer log. The earlier 8-of-9 group remains failed.
 
 **All 16 KEX statements remain inconclusive.** The [property review](Components/SKDP/Formal/objectives.json) identifies the engineering support for each [mapped statement](Components/SKDP/Formal/correspondence.json). The cancelled job left no honest model witness or individual verdict. FP-20 separates the unproved initialization claim from the earlier record-limit and restart observations.
 
-The [evidence review](Components/SKDP/Results/README.md#pa-04-public-dispatch) records the three hosted archives, coverage and verification limits. The [follow-up review](campaign.json#L2225) used only retained records. All execution is deferred pending authorization.
+The [evidence review](Components/SKDP/Results/README.md#pa-04-public-dispatch) separates the original dispatch, the [static review](campaign.json#L2233) and the [isolated verification](campaign.json#L2272). All completed cases were preserved. The temporary trigger was retired. KEX and private execution remain deferred.
 
 ### Full qualification
 
@@ -61,8 +62,7 @@ The [campaign register](campaign.json) retains the remaining decisions.
 | Remaining decision | Minimum evidence for full qualification |
 |---|---|
 | Diagnostics | Recover the existing CodeQL and Clang review records and complete the [provider dispositions](Components/SKDP/Analysis/findings.json#L63). |
-| Functional behavior | AT-12 requires both endpoint decisions and their resource and state postconditions. The AES256 job remains failed. |
-| Instrumentation and coverage | Review [coverage and feasibility](Components/SKDP/Results/residual.json) and residual critical paths against the existing 95% line and 90% branch targets. Account for the applicable input budgets, integrated sanitizer and service-failure evidence. |
+| Instrumentation and coverage | Review [coverage and feasibility](Components/SKDP/Results/README.md#coverage-after-pa-04) and residual critical paths against the existing 95% line and 90% branch targets. Account for the applicable input budgets and integrated sanitizer evidence. |
 | Protocol analysis | Reconcile the selected bounded, timing and binary records with the actual configurations. The [applicable formal objectives](Components/SKDP/Formal/objectives.json) require individual results and a reachable witness. Separate subsequent record progression from exchange initialization. |
 | Platforms and dependencies | Confirm the compiler and ISA evidence for advertised configurations, the applicable shared control versions and the [pinned QSC dispositions](dependency-map.json). |
 

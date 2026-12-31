@@ -4,37 +4,37 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "4130c50a8dfdd6a436867690aec79c9bc7d523ff056f6fdac8bcc5b53480d19c",
-      "bytes": 11241,
+      "sha256": "6f620fbf2a3d73ed44fff4d276bd47382ac21a9760bf57a605a4f92a9978ce00",
+      "bytes": 11266,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
+      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "6a69dab9e6338fcd83d4cb56a3dfadd9924624e5d411a08dcdc3206553b5e1ab",
-      "bytes": 97286,
+      "sha256": "c7082ee22565445fcc7f15565c98092a453b46ae33f2b3bbb960ffdb853635bc",
+      "bytes": 99605,
       "media_type": "application/json",
-      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
+      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "CLAIMS",
       "path": "Assurance/claims.json",
-      "sha256": "005f5cec1a482d91bc53da73f2b71b7643874529b3c9e625bb2aa2cc4eb786b5",
-      "bytes": 10465,
+      "sha256": "87f20fb9c98ec9964359ee6f11e9c7e47dd3d9e700c6ef895d0f67d4a8ff016b",
+      "bytes": 10742,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "MATRIX",
       "path": "Assurance/applicability.json",
-      "sha256": "88dbc15e175abf198f5f31fb84dc4fa5e79d106cd6101727aef7c09c919c8482",
-      "bytes": 79636,
+      "sha256": "4e376abfef48f2bd35b42d5e305e777b3b8de1f0980d3cab2c793be8390dd14b",
+      "bytes": 79489,
       "media_type": "application/json",
-      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
+      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -49,10 +49,10 @@
     {
       "artifact_id": "CORE",
       "path": "Assurance/Components/SKDP/README.md",
-      "sha256": "075995c1524c45945cc4a27b78165f864efdefb5064974b7074ff6492078bc4e",
-      "bytes": 9054,
+      "sha256": "5fe49ac7d57e862a1cb999a166e35f968f95d8b2eff4f40d496803d9cccfd55d",
+      "bytes": 9055,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
+      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -76,10 +76,10 @@
     {
       "artifact_id": "FIND",
       "path": "Assurance/Components/SKDP/Analysis/findings.json",
-      "sha256": "f640fed12dc5d76b6f8581e2a73373ff3ef104989864dabdfa11c77b1a9d51c7",
-      "bytes": 24918,
+      "sha256": "72bf828c0b962093e0b6aaf11da3901c4578d36a321b41007d072fd626d7fa4c",
+      "bytes": 25959,
       "media_type": "application/json",
-      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
+      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -94,10 +94,10 @@
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "dad167e2888f708e43c4b64308b17936013efbb197d9e29c59d66e02d587305a",
-      "bytes": 20257,
+      "sha256": "55d19c3202b9973dcde88ab8419e88dbd1be1c445499320c08e49a5fc65e022b",
+      "bytes": 22326,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
+      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -130,10 +130,10 @@
     {
       "artifact_id": "CAT",
       "path": "Assurance/index.json",
-      "sha256": "707e885841b3ae7e25b91a157b09137b5e74e79c924c04861162d565cef02b1c",
-      "bytes": 3934,
+      "sha256": "ecdb4d97529a84f2093c3f7335a58f4479248c413dae5e792e99dc55b199b186",
+      "bytes": 4248,
       "media_type": "application/json",
-      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
+      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -256,10 +256,10 @@
     {
       "artifact_id": "PRODUCT-GUIDE",
       "path": "README.md",
-      "sha256": "a341283efaf25e2fc77c2ba51bf846c27b6feba85bcc7e06cc28b1cd34b76744",
-      "bytes": 28476,
+      "sha256": "8f8e240af22e14bb697c6138b3b835bb8b9ac285a7e03d114c3727049870140a",
+      "bytes": 28691,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -286,7 +286,7 @@
       "sha256": "35b034855e912f6777bf1160f2c7b9525b1c80204bf2a7594f698f4572dadb5a",
       "bytes": 44059,
       "media_type": "text/x-c",
-      "provenance": "AT-12 fixture source correction, uncompiled and unexecuted, 2026-12-31",
+      "provenance": "Reviewed AT-12 fixture at 8778041. Run 52910958888 selected only its corrected AT-12 body. AT12-RESULT binds the source before and after main selection.",
       "retention": "verified"
     },
     {
@@ -314,6 +314,15 @@
       "bytes": 39539,
       "media_type": "application/json",
       "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "AT12-RESULT",
+      "path": "Assurance/Components/SKDP/Results/at12.json",
+      "sha256": "c1c1cd9cad76321dca86ba3e1a103d3ef05ce72bc72eaac8e902e9d162669d7b",
+      "bytes": 14636,
+      "media_type": "application/json",
+      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
       "retention": "verified"
     }
   ]

@@ -2,7 +2,7 @@
 
 ## PA-04 public dispatch
 
-The [four-job workflow](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) ran once at [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) with [QSC 9f15214](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880). The [ledger](residual.json) records each job, compares expected and observed values and identifies missing formal evidence. The [retention record](../../../campaign.json#L2117) gives the archive bundle name and digest.
+The [four-job workflow](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) ran once at [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) with [QSC 9f15214](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880). The [ledger](residual.json) records each job, compares expected and observed values and identifies missing formal evidence. The [retention record](../../../campaign.json#L2125) gives the archive bundle name and digest.
 
 | Job | Hosted result | Duration | ZIP artifact ID | Verified files |
 |---|---|---:|---:|---:|
@@ -27,23 +27,39 @@ The three native jobs used GCC 13.3.0 and the frozen sanitizer flags on Ubuntu 2
 | AT-07 | 3 / 3 | The unrelated context released nothing. The intended context accepted five bytes. |
 | AT-09 | 1 / 1 | Shared blocking I/O on r04 handled scripted partial transfers, interruptions, EOF and disconnect. |
 | AT-10 | 3 / 3 | Entropy refusal for 32, 32 and 64 bytes. Shared clock and short-write checks ran only on r04. |
-| AT-12 | 0 / 1 | The resource-limit fixture missed its required result. The endpoint postconditions remain unknown. |
+| AT-12 | 0 / 1 | The resource-limit fixture missed its required result. The original job supplied no endpoint confirmation. See the [isolated verification](#isolated-at-12-verification). |
 
-The [original fixture](https://github.com/QRCS-CORP/SKDP/blob/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0/Assurance/Components/SKDP/Harness/residual.c#L988-L1020) expected two denied socket calls, two status codes of 5, reset and release. It recorded one denial, two initial values of 16 and neither indicator. The [preflight inspection](../Analysis/findings.json#L338) found that the compiler had removed both endpoint calls. The counter changed inside the socket wrapper, which the linker substituted after compilation. The original guard could therefore miss the change. The preflight and hosted compiler commands match after path normalization, but the executable hashes differ. The hosted record alone cannot establish which instructions ran or whether endpoint cleanup succeeded.
+The [original fixture](https://github.com/QRCS-CORP/SKDP/blob/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0/Assurance/Components/SKDP/Harness/residual.c#L988-L1020) expected two denied socket calls, two status codes of 5, reset and release. It recorded one denial, two initial values of 16 and neither indicator. The [preflight inspection](../Analysis/findings.json#L352) found that the compiler had removed both endpoint calls. The counter changed inside the socket wrapper, which the linker substituted after compilation. The original guard could therefore miss the change. The preflight and hosted compiler commands match after path normalization, but the executable hashes differ. The hosted record alone cannot establish which instructions ran or whether endpoint cleanup succeeded.
 
-The [corrected fixture](../Harness/residual.c#L969-L1038) preserves reads of the main-thread counter. It captures the probe result, error and count before calling either endpoint. An invalid probe reports `HOLD` with zero endpoint calls and earns no pass. A valid probe is excluded from the denial count. The original endpoint expectations and cleanup checks remain unchanged. Only the source was reviewed. No compilation or execution followed.
+The [corrected fixture](../Harness/residual.c#L969-L1038) preserves reads of the main-thread counter. It captures the probe result, error and count before calling either endpoint. An invalid probe reports `HOLD` with zero endpoint calls and earns no pass. A valid probe is excluded from the denial count. The original endpoint expectations and cleanup checks remain unchanged.
 
 The [driver](../Harness/residual.py#L219-L239) saved every named result before checking the process exit. It stopped before collecting AES256 coverage. All eight matching r04 vectors agree with the saved case file. The r04 job still fails the frozen aggregate requirements. The [property matrix](../../../applicability.json) distinguishes the matching functional observations from that job decision.
+
+### Isolated AT-12 verification
+
+**[Job 163808024965](https://github.com/QRCS-CORP/SKDP/actions/runs/52910958888/job/163808024965) passed 1 of 1 on attempt 1.** The [one-use workflow](https://github.com/QRCS-CORP/SKDP/blob/8d25370e8cc35d321adb547ad57798e8b0eb8e69/.github/workflows/skdp-at12.yml) selected only `residual_limit_test()` in a disposable copy of the [reviewed fixture](https://github.com/QRCS-CORP/SKDP/blob/8778041110bfbee07e78ff44bb7cccbddeb7695d/Assurance/Components/SKDP/Harness/residual.c#L969-L1038). The fixture body, endpoint code, QSC revision, build command and sanitizer settings matched their reviewed inputs. The original four-job workflow stayed unchanged. The branch trigger was [retired](https://github.com/QRCS-CORP/SKDP/commit/5ae37db2d3d43e9d6bfdb8ee95291292896b3a3d).
+
+| Measured condition | Expected | Observed |
+|---|---|---|
+| Endpoint refusals after the probe | 2 | 2 |
+| Client and server errors | 5 and 5 | 5 and 5 |
+| Both states reset | Yes | Yes |
+| Both socket objects released | Yes | Yes |
+| Process exit and sanitizer output | 0 and empty | 0 and empty |
+
+The [case receipt](at12.json) records three wrapper entries including the probe, one client connect and one server listen. State and socket checks preceded teardown. The simulation did not change the host descriptor limit. The result covers the shared r04 IPv4 path. Ordinary close and restart remain supported by the three earlier lifecycle jobs.
+
+The [original ZIP](https://github.com/QRCS-CORP/SKDP/actions/runs/52910958888/artifacts/18307965831) matched the recorded byte count and GitHub digest. All 16 inner checksums matched, including the binary, selected fixture, build and runtime logs, four SKDP coverage reports and fixture counters. The [retained bundle](../../../campaign.json#L2272) also includes the decoded job log, inputs, GitHub metadata and the reconciled receipt.
 
 ### Coverage after PA-04
 
 | Profile | Executed lines | Taken branches | New hits, lines / branches |
 |---|---:|---:|---:|
-| AES256 | 763 / 977 (78.10%) | 194 / 452 (42.92%) | Earlier data only |
+| AES256 | 771 / 977 (78.92%) | 198 / 452 (43.81%) | 8 / 4 |
 | RCS256 | 766 / 963 (79.54%) | 218 / 442 (49.32%) | 17 / 29 |
 | RCS512 | 766 / 963 (79.54%) | 218 / 442 (49.32%) | 17 / 29 |
 
-The [review](residual.json) matched 24 prior RCS reports and eight new reports by profile, source location, function and ordered branch position. It aligned the comment-only source changes and counted shared inline locations once per profile. No counter transfers across profiles. All raw results remain below 95% lines and 90% branches. No exclusions or adjusted denominators were approved.
+The [AES256 review](at12.json) matched 12 earlier reports against four from AT-12. The [RCS review](residual.json) matched 24 earlier reports and eight from the original PA-04 run. Both reviews matched source locations, functions and ordered branch positions after aligning the documentation edits. Shared inline locations count once per profile. No counters came from the failed AES256 group or another profile. All raw results remain below 95% lines and 90% branches. No exclusions or adjusted denominators were approved.
 
 ### Formal evidence
 
@@ -141,9 +157,9 @@ The [integration run](https://github.com/QRCS-CORP/SKDP/actions/runs/51882840528
 
 The [runner](../../../../Source/Tests/skdpsessiontest.c#L694-L803) requires seven checks in every profile and an eighth AES record-vector check. The exit code requires all expected checks to pass. CTest suppresses successful console output. The [R01 named extracts](named.json) preserve 22 group and profile combinations from an earlier Linux run. Each profile list appears twice in the original log. One copy is retained here.
 
-The [scheduled CodeQL run](https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389) used CLI 2.27.7 and the C/C++ query pack 1.10.2. Each of the three logs lists the same 61 interpreted queries, including 50 problem or path queries, three diagnostics and eight metrics. Query counts describe the analysis performed. Alert counts are unknown. All three uploads completed. The [five public annotations](../Analysis/findings.json#L182) describe two unavailable cache reservations and three full database fallbacks. The reviewed SARIF or equivalent Code Scanning records and the matching Clang report remain unavailable.
+The [scheduled CodeQL run](https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389) used CLI 2.27.7 and the C/C++ query pack 1.10.2. Each of the three logs lists the same 61 interpreted queries, including 50 problem or path queries, three diagnostics and eight metrics. Query counts describe the analysis performed. Alert counts are unknown. All three uploads completed. The [five public annotations](../Analysis/findings.json#L183) describe two unavailable cache reservations and three full database fallbacks. The reviewed SARIF or equivalent Code Scanning records and the matching Clang report remain unavailable.
 
-The [warning reconciliation](../Analysis/findings.json#L226) uses one build record per job. The three selected Linux CTest builds and three CodeQL builds each report all three warnings. The 15 earlier qualification builds add one socket warning apiece. The table covers those original 33 observations. The three PA-04 native builds add three socket warnings, bringing the selected hosted total to 36.
+The [warning reconciliation](../Analysis/findings.json#L227) uses one build record per job. The three selected Linux CTest builds and three CodeQL builds each report all three warnings. The 15 earlier qualification builds add one socket warning apiece. The table covers those original 33 observations. The three original PA-04 builds and the isolated AT-12 build each added one socket warning. The selected hosted total is now 37 across the same three sites.
 
 | QSC diagnostic | Earlier builds | Qualification builds | Provider evidence |
 |---|---:|---:|---|
@@ -153,6 +169,6 @@ The [warning reconciliation](../Analysis/findings.json#L226) uses one build reco
 
 The [QSC result](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Tests/QSA-14B-S03.json) covers ordinary POSIX wake and timeout. Interrupted reads, failed reads and simultaneous wait and wake remain outside that observation. The SKDP adapters use blocking I/O. This result contributes no additional SKDP execution.
 
-GCC 15.2.0 produced the six earlier sets of warnings. The [QSC utilities archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/Archives/github-actions-artifact-16830043301.zip) used GCC 13.3.0 on matching source. The absence of the two utility warnings under that configuration does not establish a correction. The [QSC networking archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16829692570.zip) reproduces the socket warning. The three later SKDP compile-only observations are recorded separately in [runner preparation](../../../campaign.json#L1951).
+GCC 15.2.0 produced the six earlier sets of warnings. The [QSC utilities archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/Archives/github-actions-artifact-16830043301.zip) used GCC 13.3.0 on matching source. The absence of the two utility warnings under that configuration does not establish a correction. The [QSC networking archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16829692570.zip) reproduces the socket warning. The three later SKDP compile-only observations are recorded separately in [runner preparation](../../../campaign.json#L1959).
 
 [Return to the assurance summary](../../../README.md)

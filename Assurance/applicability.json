@@ -1038,9 +1038,9 @@
       "objective": "Resource exhaustion and repeated lifecycle",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "LIFE checked connected descriptor release and traffic-state clearing through two closes in each profile. The same runs reported no sanitizer error. The r04 fixture reported one denial, two status values of 16 and zero reset and release indicators. The expected values were two denials, two connection failures (5) and both indicators set. See EVD-03. Normal lifecycle results stand. Endpoint behavior at exhaustion remains unconfirmed. EVD-03 confirms that the original preflight build omitted both endpoint calls. The hosted output is consistent with this fixture defect. No hosted binary was retained for comparison.",
-      "method": "Review RES-AES256 output alongside the retained preflight executable, original guard and endpoint contracts. Inspect the revised fixture without building it.",
-      "status": "blocked",
+      "rationale": "Earlier LIFE jobs observed two ordinary closes on each profile. In the isolated r04 job, the probe succeeded and the two subsequent EMFILE refusals each produced connection failure (5). Both endpoint states were zeroed and both socket objects had the uninitialized handle and no connection. The measurements precede final teardown. The common IPv4 failure paths return before cipher-specific exchange. Only r04 directly exercised the modeled limit.",
+      "method": "Verify the one-case source against the corrected fixture, the binary against its digest and the five gcov reports against the exact build. Compare the original vector, job log, cases.json and run.log. Reuse the LIFE observations without repetition.",
+      "status": "pass",
       "evidence_ids": [
         "session_test_records",
         "QUAL-LIFE-AES256",
@@ -1053,22 +1053,23 @@
         "RES-AES256",
         "EVD-03",
         "RES-PREP",
-        "RES-HARNESS"
+        "RES-HARNESS",
+        "AT12-RESULT"
       ],
       "reuse_decision": "new_execution",
-      "change_impact": "The isolated r04 probe now distinguishes setup failure from endpoint observations and preserves counter reads. No production code, expected result or prior execution changes. Verification deferred.",
-      "residual_obligation": "Observe both endpoint connection errors, reset and resource release on the corrected fixture. The failed historical case and missing r04 coverage remain unchanged.",
-      "analytical_disposition": "pending",
+      "change_impact": "Only the disposable main selected one existing case. Production files, endpoint checks, QSC pin, commands and criterion are unchanged.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
       "criterion": "Bound resources and demonstrate stable repeated cleanup",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
       "review_date": "2026-12-31",
       "test_ids": [
         "RES-AES256-AT-12"
       ],
-      "execution_status": "fail",
+      "execution_status": "pass",
       "retention_status": "verified",
-      "job_limit": "RES-AES256 failed AT-12 and exited before gcov. The r04 group and coverage criteria remain unmet.",
-      "fixture_disposition": "Source correction recorded in EVD-03. No qualification credit before verification."
+      "job_limit": "Original RES-AES256 exited 1 at 8/9 with no coverage. The isolated 1/1 pass supplies only its own counters. No original group pass, physical descriptor depletion or wider capacity claim.",
+      "fixture_disposition": "EVD-03 remediated. AT12-RESULT establishes the two endpoint observations. The initial failed case remains in RES-RESULTS."
     },
     {
       "requirement_id": "AT-13",

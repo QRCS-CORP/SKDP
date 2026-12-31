@@ -70,7 +70,8 @@
         "GH",
         "DEP",
         "QUAL",
-        "RES-PREP"
+        "RES-PREP",
+        "AT12-RESULT"
       ],
       "remediation": "Obtain the provider decisions on the console and string warnings and resolve the limits of the socket review. Recover the existing three profile-level SARIF or equivalent reviewed Code Scanning results for 52057681389 and the corresponding Clang Static Analyzer review. Do not schedule another scan.",
       "retest": "Evidence recovery only. Do not rerun the hosted suites, CodeQL uploads, qualification jobs or QSC tests.",
@@ -307,6 +308,19 @@
           "combined_observations": 36,
           "distinct_warnings": 3,
           "assessment": "One additional unused read result per hosted native build. The 24 socket messages and six each in the two utility files exclude the three preparation builds. No new diagnostic group or analyzer disposition."
+        },
+        "at12_review": {
+          "evidence_id": "AT12-RESULT",
+          "run_id": 52910958888,
+          "job_id": 163808024965,
+          "member": "build.log",
+          "line": 5,
+          "source": "qsc-pin/Source/QSC/socketbase.c:2507",
+          "additional_observations": 1,
+          "previous_observations": 36,
+          "combined_observations": 37,
+          "distinct_warnings": 3,
+          "assessment": "25 socket warnings and six each in consoleutils.c and stringutils.c. The additional socket warning is at the same pinned provider location. No new site or analyzer decision. The three local preparation builds remain excluded."
         }
       }
     },
@@ -338,22 +352,23 @@
       "finding_id": "EVD-03",
       "baseline": "20b0e9cfc84f5c05cda987ce7d66c8170c12afb0",
       "severity": "low",
-      "classification": "Confirmed fixture control-flow defect in the retained preflight build. Hosted endpoint evidence remains missing. No product severity assigned.",
+      "classification": "Preflight fixture control flow corrected and verified in the isolated public build. No product defect assigned.",
       "location": "Assurance/Components/SKDP/Harness/residual.c:707–716, 971–1020 and residual.py:219–239 at the executed revision.",
       "description": "AT-12 failed its resource-limit assertion in RES-AES256. One denial was recorded. Both status fields held the initial general-failure value (16). Neither reset nor release was confirmed.",
-      "impact": "The preflight executable cannot enter the two endpoint calls. Its wrapper reports a single denial, while both result fields keep their initial value of 16. The hosted values match that path. The hosted binary was not retained, so the exact hosted instructions are unknown. The failed assertion establishes neither an endpoint leak nor successful cleanup.",
+      "impact": "The original preflight executable omitted both endpoint calls. The original hosted values match that path, but its executable was unavailable. The corrected build now has a retained binary and counters for both endpoints. The initial aggregate result remains failed.",
       "evidence_ids": [
         "AT-12",
         "RES-AES256",
         "RES-RESULTS",
         "RES-HARNESS",
         "RES-DRIVER",
-        "QUAL-LIFE-AES256"
+        "QUAL-LIFE-AES256",
+        "AT12-RESULT"
       ],
       "test_id": "RES-AES256-AT-12",
       "remediation": "Made the main-thread refusal counter volatile across the link-time socket substitution. Capture the probe return, errno and count before the guard. Report HOLD with endpoints:0 and no pass credit on a failed probe. Exclude a valid probe before calling the client and server. Preserve the original endpoint vector, state checks and cleanup.",
-      "retest": "Deferred pending authorization. Static review only. The source correction has no build or execution receipt. The historical failed case remains recorded.",
-      "disposition": "open",
+      "retest": "Authorized isolated verification on 31 December 2026. Run 52910958888, job 163808024965, attempt 1. One case passed with exit 0. Both endpoint entries and both postconditions were observed. No completed case was repeated.",
+      "disposition": "remediated",
       "authority": null,
       "review_date": "2026-12-31",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
@@ -361,8 +376,8 @@
         "date": "2026-12-31",
         "method": "Compared the original source, build commands, binary hashes, archived output and the disassembly of two functions in the retained compile-only executable. Neither executable was invoked.",
         "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-        "status": "corrected_in_source",
-        "verification": "pending",
+        "status": "corrected_and_verified",
+        "verification": "AT12-RESULT",
         "fixture_sha256_at_execution": "41e5ab2994f7e111a98f68172ffec0fdf8bb6735afd74355518333c6f23e4caf",
         "corrected_fixture_sha256": "35b034855e912f6777bf1160f2c7b9525b1c80204bf2a7594f698f4572dadb5a",
         "corrected_location": "Assurance/Components/SKDP/Harness/residual.c:697–701 and 969–1038",
@@ -403,7 +418,18 @@
           "QSC at DEP pin, Source/QSC/socketclient.c:87–107, socketserver.c:132–164, socketbase.c:693–732"
         ],
         "change_impact": "Only the r04 AT-12 fixture is affected. Preserve the native tree, QSC pin, other cases, flags, workflow, frozen manifest, original result, model and preparation hashes. The original four-job dispatch remains guarded against repetition.",
-        "remaining": "AT-12 requires both endpoint observations and their cleanup assertions on the corrected path. Verification, any build and any execution are deferred. The earlier LIFE results still cover ordinary close and restart."
+        "remaining": null
+      },
+      "verification": {
+        "evidence_id": "AT12-RESULT",
+        "run_id": 52910958888,
+        "job_id": 163808024965,
+        "revision": "8d25370e8cc35d321adb547ad57798e8b0eb8e69",
+        "selected_sha256": "974161c75fabdd64a71434863a6cd47595a6b90995097ea35e734c797e4a5711",
+        "binary_sha256": "f47bd2825652363ce1fe0debf5aaade38f4793112e3a4df8f30faa66ba092bcb",
+        "observed": "emfile:2,client:5,server:5,reset:1,released:1",
+        "outcome": "pass",
+        "scope": "AT-12 only. Failures modeled with a wrapped socket call. No native product change."
       }
     }
   ]

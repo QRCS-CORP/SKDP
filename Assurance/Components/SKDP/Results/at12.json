@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.1",
+  "campaign_id": "SKDP-PA",
+  "stage": "PA-04",
+  "evidence_id": "AT12-RESULT",
+  "review_date": "2026-12-31",
+  "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+  "scope": "Only RES-AES256-AT-12 on r04, as assigned for shared descriptor handling. No other case, profile, private job or formal execution.",
+  "authorization": "Owner authorized a single isolated public verification of the corrected fixture. All completed cases excluded.",
+  "prior_result": "RES-RESULTS.jobs.RES-AES256.cases[8] in run 52903927124 remains failed. Eight other matches and the original missing counters stand.",
+  "workflow_id": 475276331,
+  "run_number": 1,
+  "run_attempt": 1,
+  "event": "push",
+  "head_branch": "dispatch/skdp-at12-8778041",
+  "workflow": ".github/workflows/skdp-at12.yml",
+  "workflow_sha256": "63d0db6923b12f86010cfb4cbbe9ed1784f7239d55133d633d3c97939362a3c0",
+  "run_id": 52910958888,
+  "run_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52910958888",
+  "actual_job_id": 163808024965,
+  "job_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52910958888/job/163808024965",
+  "started_at": "2026-12-31T05:47:01Z",
+  "completed_at": "2026-12-31T05:47:32Z",
+  "seconds": 31,
+  "reviewed_revision": "8778041110bfbee07e78ff44bb7cccbddeb7695d",
+  "revision": "8d25370e8cc35d321adb547ad57798e8b0eb8e69",
+  "retirement_commit": "5ae37db2d3d43e9d6bfdb8ee95291292896b3a3d",
+  "isolation": "One branch-only workflow added to the reviewed parent, then removed. Only main(void) in a disposable copy of residual.c was reduced to a single direct call and a one-case summary. All other function bytes match. One new run, one job and one attempt. All 41 prior run identities, attempts and outcomes agree.",
+  "source_tree": "974690d162615fce0fd2577df9e3268d9313d040",
+  "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "qsc_source_tree": "4809f8b0b964c7618ec392e9144fbffd6b04d1d5",
+  "manifest_sha256": "970a047792d038b4c8fddae36ddbc52c81770df9d222cd55b11df44eb395c586",
+  "fixture_sha256": "35b034855e912f6777bf1160f2c7b9525b1c80204bf2a7594f698f4572dadb5a",
+  "selected_source_sha256": "974161c75fabdd64a71434863a6cd47595a6b90995097ea35e734c797e4a5711",
+  "driver_sha256": "0130a070dedaa91329090df92583f745752b5bd0c28b057c5b6b2836253f9941",
+  "profile": "AES256",
+  "wire": "r04-skdp-aes256-keccak256",
+  "runner": "ubuntu-24.04",
+  "image": "20261129.29.1",
+  "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "gcov": "gcov (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "build_command": "gcc -std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O1 -g -fno-omit-frame-pointer -no-pie -fsanitize=address,undefined -fno-sanitize-recover=all --coverage -Iqsc-pin/Source/QSC -ISource/SKDP Source/SKDP/skdp.c Source/SKDP/skdpplatform.c Source/SKDP/skdpclient.c Source/SKDP/skdpserver.c Assurance/Components/SKDP/Harness/residual.c qsc-pin/Source/QSC/acp.c qsc-pin/Source/QSC/aes.c qsc-pin/Source/QSC/arrayutils.c qsc-pin/Source/QSC/async.c qsc-pin/Source/QSC/consoleutils.c qsc-pin/Source/QSC/cpuidex.c qsc-pin/Source/QSC/csp.c qsc-pin/Source/QSC/intutils.c qsc-pin/Source/QSC/ipinfo.c qsc-pin/Source/QSC/memutils.c qsc-pin/Source/QSC/netutils.c qsc-pin/Source/QSC/rcs.c qsc-pin/Source/QSC/rdp.c qsc-pin/Source/QSC/sha2.c qsc-pin/Source/QSC/sha3.c qsc-pin/Source/QSC/socket.c qsc-pin/Source/QSC/socketbase.c qsc-pin/Source/QSC/socketclient.c qsc-pin/Source/QSC/socketserver.c qsc-pin/Source/QSC/stringutils.c qsc-pin/Source/QSC/sysutils.c qsc-pin/Source/QSC/timerex.c qsc-pin/Source/QSC/timestamp.c -Wl,--wrap=qsc_acp_generate -Wl,--wrap=qsc_timestamp_epochtime_seconds -Wl,--wrap=recv -Wl,--wrap=send -Wl,--wrap=socket -pthread -lm -o build/skdp-residual-AES256",
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "command": "./build/skdp-residual-AES256",
+  "limits": {
+    "job_minutes": 10,
+    "process_seconds": 60,
+    "artifact_MiB": 50
+  },
+  "hosted_conclusion": "success",
+  "execution_status": "pass",
+  "process_exit_code": 0,
+  "case": {
+    "property_id": "AT-12",
+    "test_id": "RES-AES256-AT-12",
+    "verdict": "PASS",
+    "expected": "emfile:2,client:5,server:5,reset:1,released:1",
+    "observed": "emfile:2,client:5,server:5,reset:1,released:1"
+  },
+  "summary": "SUMMARY 1/1 PASS",
+  "sanitizer_bytes": 0,
+  "diagnostics": [
+    "qsc-pin/Source/QSC/socketbase.c:2507:47: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]"
+  ],
+  "diagnostic_ref": "EVD-01",
+  "binary_sha256": "f47bd2825652363ce1fe0debf5aaade38f4793112e3a4df8f30faa66ba092bcb",
+  "binary_bytes": 3043696,
+  "verification": "The decoded job log, case file and run log agree. GitHub metadata and upload log match the archive. All member hashes, selected source and executable digest match. GCC counters confirm one probe, two endpoint refusals and both endpoint entries. The probe guard took no HOLD path.",
+  "executed_functions": {
+    "Assurance/Components/SKDP/Harness/residual.c": {
+      "__wrap_qsc_timestamp_epochtime_seconds": 1,
+      "residual_result": 1,
+      "residual_key": 1,
+      "__wrap_socket": 3,
+      "residual_limit_test": 1,
+      "main": 1
+    },
+    "Source/SKDP/skdp.c": {
+      "skdp_generate_device_key": 1
+    },
+    "Source/SKDP/skdpclient.c": {
+      "client_dispose": 2,
+      "client_kex_reset": 2,
+      "skdp_client_initialize": 1,
+      "skdp_client_connect_ipv4": 1,
+      "skdp_client_connection_close": 1
+    },
+    "Source/SKDP/skdpplatform.c": {
+      "skdp_platform_utc_seconds": 1
+    },
+    "Source/SKDP/skdpserver.c": {
+      "server_dispose": 2,
+      "server_kex_reset": 2,
+      "skdp_server_connection_close": 1,
+      "skdp_server_initialize": 1,
+      "skdp_server_listen_ipv4": 1
+    }
+  },
+  "coverage": {
+    "prior_revision": "14586f392bb14bd76341f04450d5ecb397ed2d4a",
+    "revision": "8d25370e8cc35d321adb547ad57798e8b0eb8e69",
+    "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "run_id": 52910958888,
+    "method": [
+      "Verify ZIP digests, member hashes, profile flags and the GCC and gcov 13.3.0 records. Reconcile each C unit against its coverage.json. Compare 12 prior and four isolated gzip reports within profile only.",
+      "Match all 11 native file hashes to SRC at both revisions. Align nonblank noncomment source lines in order under DOC-REVIEW. Reproduce prior COV-OBS counts for each profile.",
+      "Require identical ordered mapped lines, function names, branch counts and branch fallthrough and throw flags. Check function extents and block counts. Count each source line and each branch position once per profile, combining hits from matching reports. Merge the client and server views of skdpinternal.h by source location.",
+      "Report source hits across distinct harnesses with and without service wrappers. These measurements confer no equivalence of binaries, service behavior, native platform variants or independently compiled peers. No counters credited from the earlier failed AES256 job. Exclude harnesses and QSC from the SKDP denominator."
+    ],
+    "targets_percent": {
+      "lines": 95,
+      "branches": 90
+    },
+    "exclusions": [],
+    "feasible_adjusted_result": null,
+    "disposition": "Below both raw targets for each profile. Raw denominators remain in force. No feasible denominator or exception has been approved.",
+    "profiles": [
+      {
+        "profile": "AES256",
+        "evidence_ids": [
+          "QUAL-SER-AES256",
+          "QUAL-WIRE-AES256",
+          "QUAL-LIFE-AES256",
+          "AT12-RESULT"
+        ],
+        "prior_raw": {
+          "lines": 977,
+          "executed": 763,
+          "line_percent": 78.1,
+          "branches": 452,
+          "taken": 194,
+          "branch_percent": 42.92
+        },
+        "residual_only": {
+          "raw": {
+            "lines": 977,
+            "executed": 136,
+            "line_percent": 13.92,
+            "branches": 452,
+            "taken": 22,
+            "branch_percent": 4.87
+          },
+          "files": {
+            "Source/SKDP/skdp.c": {
+              "lines": 223,
+              "executed": 20,
+              "line_percent": 8.97,
+              "branches": 104,
+              "taken": 5,
+              "branch_percent": 4.81
+            },
+            "Source/SKDP/skdpclient.c": {
+              "lines": 287,
+              "executed": 54,
+              "line_percent": 18.82,
+              "branches": 130,
+              "taken": 8,
+              "branch_percent": 6.15
+            },
+            "Source/SKDP/skdpinternal.h": {
+              "lines": 135,
+              "executed": 2,
+              "line_percent": 1.48,
+              "branches": 66,
+              "taken": 0,
+              "branch_percent": 0.0
+            },
+            "Source/SKDP/skdpplatform.c": {
+              "lines": 23,
+              "executed": 4,
+              "line_percent": 17.39,
+              "branches": 16,
+              "taken": 1,
+              "branch_percent": 6.25
+            },
+            "Source/SKDP/skdpserver.c": {
+              "lines": 309,
+              "executed": 56,
+              "line_percent": 18.12,
+              "branches": 136,
+              "taken": 8,
+              "branch_percent": 5.88
+            }
+          },
+          "reported_functions_without_entry": [
+            "client_connect_request",
+            "client_connect_request_profile",
+            "client_establish_request",
+            "client_establish_verify",
+            "client_exchange_request",
+            "client_key_exchange",
+            "server_connect_response",
+            "server_establish_response",
+            "server_exchange_response",
+            "server_key_exchange",
+            "skdp_client_connect_ipv6",
+            "skdp_client_decrypt_packet",
+            "skdp_client_encrypt_packet",
+            "skdp_client_exchange_io",
+            "skdp_client_send_error",
+            "skdp_deserialize_device_key",
+            "skdp_deserialize_master_key",
+            "skdp_deserialize_server_key",
+            "skdp_error_to_string",
+            "skdp_generate_master_key",
+            "skdp_generate_server_key",
+            "skdp_hello_hash",
+            "skdp_legacy_read",
+            "skdp_legacy_write",
+            "skdp_message_to_error",
+            "skdp_packet_clear",
+            "skdp_packet_header_deserialize",
+            "skdp_packet_header_serialize",
+            "skdp_packet_set_utc_time",
+            "skdp_packet_time_valid",
+            "skdp_packet_to_stream",
+            "skdp_platform_entropy",
+            "skdp_platform_monotonic_ms",
+            "skdp_receive_exchange_io",
+            "skdp_record_initialize",
+            "skdp_record_transform",
+            "skdp_send_termination",
+            "skdp_serialize_device_key",
+            "skdp_serialize_master_key",
+            "skdp_serialize_server_key",
+            "skdp_server_decrypt_packet",
+            "skdp_server_encrypt_packet",
+            "skdp_server_exchange_io",
+            "skdp_server_listen_ipv6",
+            "skdp_server_send_error",
+            "skdp_server_send_keep_alive",
+            "skdp_stream_to_packet",
+            "skdp_token_crypt",
+            "skdp_traffic_initialize",
+            "skdp_transcript_hash"
+          ]
+        },
+        "combined": {
+          "raw": {
+            "lines": 977,
+            "executed": 771,
+            "line_percent": 78.92,
+            "branches": 452,
+            "taken": 198,
+            "branch_percent": 43.81
+          },
+          "files": {
+            "Source/SKDP/skdp.c": {
+              "lines": 223,
+              "executed": 188,
+              "line_percent": 84.3,
+              "branches": 104,
+              "taken": 44,
+              "branch_percent": 42.31
+            },
+            "Source/SKDP/skdpclient.c": {
+              "lines": 287,
+              "executed": 224,
+              "line_percent": 78.05,
+              "branches": 130,
+              "taken": 60,
+              "branch_percent": 46.15
+            },
+            "Source/SKDP/skdpinternal.h": {
+              "lines": 135,
+              "executed": 129,
+              "line_percent": 95.56,
+              "branches": 66,
+              "taken": 33,
+              "branch_percent": 50.0
+            },
+            "Source/SKDP/skdpplatform.c": {
+              "lines": 23,
+              "executed": 11,
+              "line_percent": 47.83,
+              "branches": 16,
+              "taken": 3,
+              "branch_percent": 18.75
+            },
+            "Source/SKDP/skdpserver.c": {
+              "lines": 309,
+              "executed": 219,
+              "line_percent": 70.87,
+              "branches": 136,
+              "taken": 58,
+              "branch_percent": 42.65
+            }
+          },
+          "reported_functions_without_entry": [
+            "client_connect_request",
+            "skdp_client_connect_ipv6",
+            "skdp_client_send_error",
+            "skdp_error_to_string",
+            "skdp_generate_master_key",
+            "skdp_message_to_error",
+            "skdp_platform_monotonic_ms",
+            "skdp_server_listen_ipv6",
+            "skdp_server_send_error",
+            "skdp_server_send_keep_alive"
+          ]
+        },
+        "additional_hits": {
+          "additional_lines": 8,
+          "additional_branches": 4
+        },
+        "without_adjustment": {
+          "minimum_additional_line_hits": 158,
+          "minimum_additional_branch_hits": 209
+        }
+      }
+    ]
+  },
+  "analytical_disposition": "scoped_accepted",
+  "decision": "AT-12 receives scoped functional credit. EVD-03 is remediated. Under modeled EMFILE both IPv4 endpoints returned skdp_error_connection_failure (5), cleared state and left no live socket. Earlier LIFE jobs cover ordinary repeated close for each profile. No wall-clock load or real descriptor depletion claim. The failed group and separate coverage criteria stand.",
+  "retention_status": "verified",
+  "log": {
+    "path": "logs/163808024965.txt",
+    "bytes": 31480,
+    "sha256": "d7f7aa89018bfa77ce200d9c5e6645d9c3bd607cd4df71ea2f23c3607a059e37"
+  },
+  "archive": {
+    "artifact_id": 18307965831,
+    "path": "artifacts/skdp-at12-52910958888-1.zip",
+    "hosted_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52910958888/artifacts/18307965831",
+    "expires_at": "2027-01-30T05:47:27Z",
+    "bytes": 961854,
+    "sha256": "8a10fbb68fb0089947a57f6ab95a2200c8a1fff378a7c4313513e22a1eae52ca",
+    "members": 17,
+    "member_checksums": 16
+  }
+}
