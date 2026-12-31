@@ -64,18 +64,23 @@
       "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
       "severity": "informational",
       "location": ".github/workflows/codeql-analysis.yml and hosted warning_groups",
-      "description": "The three QSC compiler messages and all five public CodeQL job annotations have SKDP-level dispositions. Two provider decisions and the limits of the third still require attention. Product analyzer dispositions are missing.",
-      "impact": "Attribution is complete for the selected builds. None of the three warnings identifies an SKDP source location. Lack of a direct call limits the public claim and cannot establish absence of indirect effects. No provider waiver or clean analyzer conclusion.",
+      "description": "37 compiler messages from 25 selected public builds map to three pinned QSC sites. Five GitHub workflow annotations concern database selection or caching. The SKDP engineering review accounts for those 37 compiler messages and five annotations. Product analyzer results and broader QSC acceptance remain outside the supported claims.",
+      "impact": "C03 establishes three completed uploads at the reviewed revision. No clean analyzer, zero-alert, exceptional wake behavior or blanket provider claim is supported. The other 13 claims retain their measured or inspected limits.",
       "evidence_ids": [
         "GH",
         "DEP",
         "QUAL",
         "RES-PREP",
-        "AT12-RESULT"
+        "AT12-RESULT",
+        "RES-RESULTS",
+        "SRC",
+        "H-03",
+        "H-04",
+        "C03"
       ],
-      "remediation": "Obtain the provider decisions on the console and string warnings and resolve the limits of the socket review. Recover the existing three profile-level SARIF or equivalent reviewed Code Scanning results for 52057681389 and the corresponding Clang Static Analyzer review. Do not schedule another scan.",
+      "remediation": "Retain the attribution and separate product assurance obligations under STATIC and QSC. For full qualification, reconcile reviewed results for the three CodeQL profiles at b3b3e5d, the matching Clang Static Analyzer report and the outstanding provider decisions. No warning was suppressed and no source change or exception was approved.",
       "retest": "Evidence recovery only. Do not rerun the hosted suites, CodeQL uploads, qualification jobs or QSC tests.",
-      "disposition": "open",
+      "disposition": "scoped_accepted",
       "authority": null,
       "review_date": "2026-12-31",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
@@ -94,9 +99,14 @@
           ],
           "qualification_observations": 0,
           "assessment": "Feature macro redefinition in the QSC console unit. No direct console call in the native SKDP core. No matching individual provider disposition was recovered.",
-          "total_observations": 6,
           "provider_disposition": null,
-          "public_impact_review": "GCC 15.2.0 sees _XOPEN_SOURCE at 800 in features.h and 700 in the QSC console unit. This is a provider build configuration warning. The new isolated harness uses console output only for verdict text. No change to the native contract or suppression."
+          "public_impact_review": "Configuration diagnostic. GCC 15.2.0 reported _XOPEN_SOURCE 800 from features.h and 700 in the console translation unit. The public native files contain no direct console call. Harness output is corroborated by recorded exits and results. Accept the observed results only. The separate GCC 13.3.0 build cannot demonstrate that the warning was fixed.",
+          "original_observations": 6,
+          "pa04_observations": 0,
+          "total_observations": 6,
+          "skdp_disposition": "scoped_accepted",
+          "provider_scope": "SystemUtilities",
+          "provider_remaining": "Provider disposition of the feature macro definitions for the affected configuration."
         },
         {
           "group": "socketbase.c",
@@ -112,7 +122,6 @@
           ],
           "qualification_observations": 15,
           "assessment": "Unused read result in qsc_socket_event_loop_wait. The public SKDP adapters use blocking I/O and do not call this event loop directly.",
-          "total_observations": 21,
           "provider_disposition": {
             "status": "partial",
             "review": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Analysis/supplemental-review.json#L275",
@@ -133,7 +142,13 @@
             },
             "limit": "The provider review established no runtime defect from this warning. Normal POSIX wake and timeout passed. Interrupted or failed reads and simultaneous wait and wake remain unverified. This is provider context only. It supplies no SKDP transport verdict."
           },
-          "public_impact_review": "Only ordinary POSIX wake and timeout have the recorded provider result. The native blocking adapters and prepared transfer fixtures use a separate synchronous path. No event-loop qualification or waiver."
+          "public_impact_review": "The event-loop wake path discards the read result. The SKDP evidence covers synchronous blocking adapters. Normal POSIX wake and timeout are separate QSC evidence. The event-loop case is outside the measured transport claim. The AT-12 socket refusal does not resolve this diagnostic.",
+          "original_observations": 21,
+          "pa04_observations": 4,
+          "total_observations": 25,
+          "skdp_disposition": "scoped_accepted",
+          "provider_scope": "Networking",
+          "provider_remaining": "The QSC review leaves interrupted and failed wake reads and simultaneous wait and wake unresolved. No event-loop guarantee transfers to SKDP."
         },
         {
           "group": "stringutils.c",
@@ -149,9 +164,14 @@
           ],
           "qualification_observations": 0,
           "assessment": "Discarded const qualifier in qsc_stringutils_sub_string. No direct call in the native SKDP core. No matching individual provider disposition was recovered.",
-          "total_observations": 6,
           "provider_disposition": null,
-          "public_impact_review": "The qualifier warning concerns the return of strstr in qsc_stringutils_sub_string. The isolated harness compares verdicts with a different function, qsc_stringutils_strings_equal. No direct native caller and no provider acceptance inferred."
+          "public_impact_review": "Type qualifier diagnostic. The assignment of the strstr result in qsc_stringutils_sub_string discards const. No direct native reference was found. The PA-04 result comparison calls qsc_stringutils_strings_equal. Retain the measured comparisons without making any claim about mutable access through the substring API.",
+          "original_observations": 6,
+          "pa04_observations": 0,
+          "total_observations": 6,
+          "skdp_disposition": "scoped_accepted",
+          "provider_scope": "SystemUtilities",
+          "provider_remaining": "Provider determination for the const contract at the pinned function and affected build."
         }
       ],
       "analyzer_review": {
@@ -164,7 +184,7 @@
         "codeql_cli": "2.27.7",
         "uploaded": 3,
         "attached_archives": 0,
-        "report": "The three cpp.sarif processing and upload confirmations are verified. Two cache notices and three full database fallbacks describe tooling. No reviewed CodeQL or Clang diagnostic report was available.",
+        "report": "All three uploads completed at b3b3e5d. All five workflow notices have tooling dispositions. No retained profile-level SARIF review, equivalent reviewed export or matching SKDP Clang Static Analyzer report was established.",
         "sarif_disposition": null,
         "clang_analyzer_disposition": null,
         "pack": "codeql/cpp-queries",
@@ -222,10 +242,103 @@
           "reviewed": 5,
           "product_alert_count": null,
           "limit": "The public job annotations are all workflow notices. They contain no product alert review. The Code Scanning analysis endpoint required authentication and no corresponding reviewed export or product Clang report was available in the retained records."
+        },
+        "profile_records": [
+          {
+            "profile": "RCS256",
+            "job_id": 160963172987,
+            "job_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389/job/160963172987",
+            "log_lines": {
+              "diagnostics": 1712,
+              "processing": 1713,
+              "files": 1718,
+              "sarif": 1720,
+              "upload": 1724,
+              "completion": 1740
+            },
+            "workflow_annotations": [
+              "cache",
+              "overlay"
+            ],
+            "execution_status": "pass",
+            "scope": "C03 upload only",
+            "raw_diagnostics": 3,
+            "summary_diagnostics_created": 0,
+            "product_alert_count": null,
+            "reviewed_report": null
+          },
+          {
+            "profile": "AES256",
+            "job_id": 160963173286,
+            "job_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389/job/160963173286",
+            "log_lines": {
+              "diagnostics": 1712,
+              "processing": 1713,
+              "files": 1718,
+              "sarif": 1720,
+              "upload": 1724,
+              "completion": 1740
+            },
+            "workflow_annotations": [
+              "cache",
+              "overlay"
+            ],
+            "execution_status": "pass",
+            "scope": "C03 upload only",
+            "raw_diagnostics": 3,
+            "summary_diagnostics_created": 0,
+            "product_alert_count": null,
+            "reviewed_report": null
+          },
+          {
+            "profile": "RCS512",
+            "job_id": 160963173349,
+            "job_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389/job/160963173349",
+            "log_lines": {
+              "diagnostics": 1712,
+              "processing": 1713,
+              "files": 1718,
+              "sarif": 1720,
+              "upload": 1724,
+              "completion": 1740
+            },
+            "workflow_annotations": [
+              "overlay"
+            ],
+            "execution_status": "pass",
+            "scope": "C03 upload only",
+            "raw_diagnostics": 3,
+            "summary_diagnostics_created": 0,
+            "product_alert_count": null,
+            "reviewed_report": null
+          }
+        ],
+        "review_limits": {
+          "upload_claim": "C03 only. The execution status of each profile refers to the CodeQL analysis and upload step. No per-alert result is credited.",
+          "logged_counts": "Each log lists 61 interpreted query IDs, three raw diagnostic messages and zero generated summary diagnostics. The per-invocation file report is 61 of 585 C files. No file attribution to all SKDP units is available from that count. These measures have different denominators. No raw message was equated with a compiler warning, workflow annotation or alert.",
+          "codeql": "The Actions run has no attached artifact. Its logs confirm processing and upload. The public summary reports only the five workflow annotations. The reviewed product export was unavailable. Alert counts stay null.",
+          "clang": "A Clang build and the H-03 and H-04 tool controls do not establish a matching SKDP static analysis. The retained records supply no product verdict or verified product execution identity.",
+          "retention": "The six build logs and three annotation responses are preserved in the EVD-01 bundle. Analyzer retention status refers to the missing product review records."
+        },
+        "product_review": {
+          "codeql": {
+            "analytical_disposition": "pending",
+            "retention_status": "unavailable",
+            "finding_count": null,
+            "reviewed_report": null,
+            "full_qualification_credit": false
+          },
+          "clang_static_analyzer": {
+            "analytical_disposition": "pending",
+            "retention_status": "unavailable",
+            "finding_count": null,
+            "reviewed_report": null,
+            "full_qualification_credit": false
+          }
         }
       },
       "diagnostic_reconciliation": {
-        "scope": "Three selected Linux CTest jobs, three CodeQL builds and 15 qualification build logs. Count each compiler message once per build. Exclude cache notices and overlay fallbacks. Do not sum repeated copies of the same log.",
+        "scope": "Historical counts below cover six Linux builds and the 15 qualification jobs. residual_review and at12_review add four builds. cumulative_review reconciles all 25 without recounting copies, preflight builds, provider controls or workflow notices.",
         "method": "Matched six hosted log byte counts and SHA-256 values to GH. Verified the build logs inside all 15 archives against their SHA256SUMS and QUAL receipts. Log line numbers are one-based. See GH.warning_groups for exact wording.",
         "hosted_log_lines": {
           "GH-160406019700": {
@@ -321,7 +434,81 @@
           "combined_observations": 37,
           "distinct_warnings": 3,
           "assessment": "25 socket warnings and six each in consoleutils.c and stringutils.c. The additional socket warning is at the same pinned provider location. No new site or analyzer decision. The three local preparation builds remain excluded."
+        },
+        "cumulative_review": {
+          "reviewed_head": "0eb15af09790bf38ba005e66d8c049879574887e",
+          "builds": 25,
+          "observations": {
+            "consoleutils.c": 6,
+            "socketbase.c": 25,
+            "stringutils.c": 6
+          },
+          "total": 37,
+          "distinct_sites": 3,
+          "workflow_notices": 5,
+          "references": [
+            "GH",
+            "QUAL",
+            "RES-RESULTS",
+            "AT12-RESULT"
+          ],
+          "method": "Compared six complete decoded logs to their registered sizes, hashes and warning lines. Verified 19 original job archives and 169 internal checksums against the three retained bundle receipts. In the 15 QUAL jobs the socket warning is on build.log line 3. All four PA-04 native build logs record it on line 5. Verified the three public annotation response hashes. Counts refer to this selected population.",
+          "source_boundary": "All 11 public native file digests match SRC. Those files contain no direct references to the QSC console functions, qsc_stringutils_sub_string or the QSC socket event loop. Indirect use remains possible. Existing QSC evidence controls all provider conclusions.",
+          "recovery": "Checked the retained public job archives, decoded logs and workflow metadata, earlier engineering review and available assurance catalogues. No recovered report supplied a product-level analyzer disposition. A missing record supplies no pass and is not proof that analysis never occurred.",
+          "retained_bundle": {
+            "name": "SKDP_PA04_EVD01_Retained_Diagnostics.zip",
+            "bytes": 116347,
+            "sha256": "3fae7f0a5f24fb2c6de94638913ba474626ff70655153b50195ee379000a3111",
+            "member_checksums": 16,
+            "storage": "Project evidence collection outside Git",
+            "retention_status": "verified",
+            "contents": "Six decoded job logs, three public annotation responses, Actions metadata, provider file identities and the 25-build review. The other 19 build logs remain in their original retained archives."
+          }
+        },
+        "provider_catalogue": {
+          "revision": "58fcb80c538a777565c114372eb74ced3dc500fe",
+          "prior_revision": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+          "assurance_tree": "fd7b9f09e3ba39771f1b469a9d7ae57db0201793",
+          "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+          "qualification_sha256": "a8a300e1d773633870ef6f181d3ff45d6e1cbd5a1fdb78282c8ee5b5b4893c0f",
+          "identity": "The three provider file blob IDs agree at the SKDP pin, QSC review source, prior publication and current publication. The last two publications have the same Assurance tree. No whole-build equivalence is inferred.",
+          "check": "Verified 13 QSC review and result documents against the two component checksum manifests and the three referenced QSC archives against their recorded SHA-256 values. The provider targets are outside the SKDP execution counts.",
+          "components": [
+            {
+              "name": "SystemUtilities",
+              "campaign": "QSA-13B",
+              "targets": "13/13 initial and supplemental targets",
+              "static": "scoped_recorded",
+              "broader_acceptance": "held",
+              "catalogue": "https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/qualification-status.json#L708-L732",
+              "applicability": "https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/SystemUtilities/Results/applicability.json#L29-L34",
+              "supplemental_review": "https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/SystemUtilities/Analysis/supplemental-review.json#L95-L122"
+            },
+            {
+              "name": "Networking",
+              "campaign": "QSA-14B",
+              "targets": "22/22 initial and supplemental targets",
+              "static": "scoped_recorded",
+              "broader_acceptance": "held",
+              "catalogue": "https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/qualification-status.json#L762-L786",
+              "applicability": "https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/Networking/Results/applicability.json#L29-L34",
+              "supplemental_review": "https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/Networking/Analysis/supplemental-review.json#L275-L279"
+            }
+          ],
+          "limit": "QSA-13B contains selected utility evidence without individual compiler dispositions for these two sites. QSA-14B limits the wake result to the reviewed ordinary case. Both catalogues hold broader technical acceptance."
         }
+      },
+      "decision_scope": {
+        "engineering": "Disposition complete for the public engineering claims C01–C14. This is an evidence assessment. Owner acceptance remains pending.",
+        "full_qualification": "pending",
+        "obligations": [
+          "STATIC",
+          "QSC",
+          "FINDINGS"
+        ],
+        "risk_accepted": false,
+        "source_changes": 0,
+        "new_executions": 0
       }
     },
     {

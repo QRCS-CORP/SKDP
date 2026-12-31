@@ -4,7 +4,7 @@ QRCS Corporation · 31 December 2026 · QRCS-PSAAS 1.1 and the adopted QRCS Assu
 
 **All 13 applicable functional properties have scoped support for the public implementation.** The original [15-job qualification](Components/SKDP/Results/README.md#manual-qualification) passed across r04, r05 and r06. The [isolated AT-12 verification](Components/SKDP/Results/README.md#isolated-at-12-verification) subsequently confirmed that both r04 IPv4 endpoints reset state and released their socket objects after simulated descriptor refusal. This closed EVD-03.
 
-The [accepted native baseline](campaign.json#L328-L335) stands. The internal PA-04 review supports all [14 engineering claims](claims.json) within their stated limits. These claims draw on the same evidence as the [70 protocol properties](applicability.json). An owner decision on the additional claims is pending. The [full qualification criteria](#full-qualification) remain separate.
+The [accepted native baseline](campaign.json#L332-L339) stands. The internal PA-04 review supports all [14 engineering claims](claims.json) within their stated limits. These claims draw on the same evidence as the [70 protocol properties](applicability.json). The [scope is ready for owner review](campaign.json#L1581). Acceptance is pending. The [full qualification criteria](#full-qualification) remain separate.
 
 ## Scope and measured results
 
@@ -17,7 +17,7 @@ The [engineering review](Components/SKDP/README.md) covers the native public pro
 | [Native regression](Components/SKDP/Results/hosted.json) | Nine selected passing CTest jobs across Linux, Windows and macOS | Two runs contribute to the matrix. Both contain cancellations. |
 | [Named results](Components/SKDP/Results/named.json) | Historical output shows 8 AES256, 7 RCS256 and 7 RCS512 group passes | The 22 results overlap the hosted suite. |
 | [Source review](Components/SKDP/Analysis/source-review.json) | 11 files reviewed, 66 definitions documented and 33 exported declarations matched | The inspection covers the reviewed native files. The coverage record includes four C files and the shared inline header. |
-| [CodeQL](https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389) | Three analyses reached upload completion | Diagnostic acceptance remains open. |
+| [CodeQL](Components/SKDP/Results/README.md#diagnostic-review) | Three uploads completed at `b3b3e5d`. The five workflow notices were reviewed. | C03 covers upload completion. Product alert counts and the Clang Static Analyzer verdict remain unknown. |
 | [Original PA-04 results](Components/SKDP/Results/residual.json) | 22 of 23 native cases matched, supporting eight functional criteria | The AES256 group failed AT-12 and supplied no coverage. |
 | [Isolated AT-12 result](Components/SKDP/Results/at12.json) | The corrected r04 fixture passed 1 of 1 and closed EVD-03 | Only the common IPv4 descriptor refusal path was exercised. |
 | [Formal objectives](Components/SKDP/Formal/objectives.json) | The model maps 16 applicable statements to the reviewed public exchange | Cancellation left no retained witness or proof verdict. |
@@ -30,19 +30,21 @@ The public contract assumes trusted provisioning, fresh entropy, usable UTC, sou
 
 ## Assessment and qualification decision
 
-The [PA-04 assessment](campaign.json#L1369) applies the eight template objectives. OpenAI Codex performed the internal review of source, dependency and job records. A second pass checked the wording against the source and the limits of inherited results. The 31 December documentation reconciliation used the retained evidence and preserved the original verdicts.
+The [PA-04 assessment](campaign.json#L1373) applies the eight template objectives. OpenAI Codex performed the internal review of source, dependency and job records. A second pass checked the wording against the source and the limits of inherited results. The 31 December documentation reconciliation used the retained evidence and preserved the original verdicts.
 
 | Register | Disposition |
 |---|---|
 | [Property matrix](applicability.json) | **47 supported within scope, seven inapplicable and 16 inconclusive.** The 16 are the key-exchange statements. Of 29 previously pending properties, the earlier assessment credited four, the four-job dispatch supported eight and isolated AT-12 supported one. |
 | [DOC-01 through DOC-03](Components/SKDP/Analysis/findings.json) | All three documentation findings are resolved. The review confirmed contracts for all 66 definitions, including 38 additions. The 11 native files match the reviewed implementation after comment removal. All 17 PREL notices match. |
 | [EVD-02](Components/SKDP/Analysis/findings.json) | All six profile and address-family pairs completed the two-process exchange. The [endpoint record](Components/SKDP/Results/README.md#manual-endpoint-check) closes the loopback evidence gap. |
-| [EVD-03](Components/SKDP/Analysis/findings.json#L352) | The corrected fixture reached both endpoints. The separate AT-12 result resolves the resource-limit case while preserving the original job outcome. |
-| [EVD-01](Components/SKDP/Analysis/findings.json#L63) | The sole open finding concerns retained diagnostic decisions. The 37 compiler messages map to three QSC sites. The console and string warnings need provider dispositions and the socket review needs its scope confirmed. Recover the existing review decisions for the three CodeQL uploads and the corresponding Clang report. No repeat scan is planned. |
+| [EVD-03](Components/SKDP/Analysis/findings.json#L539) | The corrected fixture reached both endpoints. The separate AT-12 result resolves the resource-limit case while preserving the original job outcome. |
+| [EVD-01](Components/SKDP/Analysis/findings.json#L63) | The [diagnostic review](Components/SKDP/Results/README.md#diagnostic-review) accounts for 37 compiler messages at three QSC sites across 25 builds and five GitHub workflow notices. The engineering disposition preserves the limits of C01–C14. Broader QSC decisions and product analyzer results remain open for full qualification. |
+
+**Owner decision pending.** The proposed scope covers the documented public claims on r04–r06. No additional execution is needed for that decision. It excludes unverified analyzer results, the original failed AES256 group, the 16 inconclusive KEX statements, private SDK behavior and commercial release. No risk exception is recorded.
 
 ## PA-04 results
 
-[Run 52903927124](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) used [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) on its first attempt. The [frozen manifest](campaign.json#L1568) and [preparation record](campaign.json#L1959) preserve the planning decisions. The [execution record](campaign.json#L2125) and [case ledger](Components/SKDP/Results/residual.json) give the actual results. No previous job was repeated.
+[Run 52903927124](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) used [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) on its first attempt. The [frozen manifest](campaign.json#L1641) and [preparation record](campaign.json#L2032) preserve the planning decisions. The [execution record](campaign.json#L2198) and [case ledger](Components/SKDP/Results/residual.json) give the actual results. No previous job was repeated.
 
 | Job | GitHub status | Retained result |
 |---|---|---|
@@ -55,7 +57,7 @@ The [PA-04 assessment](campaign.json#L1369) applies the eight template objective
 
 **All 16 KEX statements remain inconclusive.** The [property review](Components/SKDP/Formal/objectives.json) identifies the engineering support for each [mapped statement](Components/SKDP/Formal/correspondence.json). The cancelled job left no honest model witness or individual verdict. FP-20 separates the unproved initialization claim from the earlier record-limit and restart observations.
 
-The [evidence review](Components/SKDP/Results/README.md#pa-04-public-dispatch) separates the original dispatch, the [static review](campaign.json#L2233) and the [isolated verification](campaign.json#L2272). All completed cases were preserved. The temporary trigger was retired. KEX and private execution remain deferred.
+The [evidence review](Components/SKDP/Results/README.md#pa-04-public-dispatch) separates the original dispatch, the [static review](campaign.json#L2306) and the [isolated verification](campaign.json#L2345). All completed cases were preserved. The temporary trigger was retired. KEX and private execution remain deferred.
 
 ### Coverage by profile
 
@@ -73,7 +75,7 @@ All three raw results are below the 95% line and 90% branch targets. The [campai
 
 | Remaining decision | Minimum evidence for full qualification |
 |---|---|
-| Diagnostics | Recover the existing CodeQL and Clang review records and complete the [provider dispositions](Components/SKDP/Analysis/findings.json#L63). |
+| Diagnostics | Review the three CodeQL profile results for run 52057681389 and the matching SKDP Clang Static Analyzer report. Complete the [QSC warning decisions](Components/SKDP/Analysis/findings.json#L63) within their provider scope. |
 | Instrumentation and coverage | Review [coverage and feasibility](Components/SKDP/Results/README.md#coverage-after-pa-04) and residual critical paths against the existing 95% line and 90% branch targets. Account for the applicable input budgets and integrated sanitizer evidence. |
 | Protocol analysis | Reconcile the selected bounded, timing and binary records with the actual configurations. The [applicable formal objectives](Components/SKDP/Formal/objectives.json) require individual results and a reachable witness. Separate subsequent record progression from exchange initialization. |
 | Platforms and dependencies | Confirm the compiler and ISA evidence for advertised configurations, the applicable shared control versions and the [pinned QSC dispositions](dependency-map.json). |
@@ -84,7 +86,7 @@ Full protocol qualification remains open. Commercial release and SDK execution h
 
 ## Reproduction and integrity
 
-The [15 original artifacts](Components/SKDP/Results/qualification.json) matched their recorded byte counts and SHA-256 digests. All 123 internal checksums matched. The [four-job evidence bundle](campaign.json#L2125) and the [isolated AT-12 bundle](campaign.json#L2272) also matched their recorded digests. The three original PA-04 archives contained 30 verified payload checksums. The isolated AT-12 archive contained another 16. The raw archives remain outside Git. The [results guide](Components/SKDP/Results/README.md) links the original jobs and explains how to read the counters.
+The [15 original artifacts](Components/SKDP/Results/qualification.json) matched their recorded byte counts and SHA-256 digests. All 123 internal checksums matched. The [four-job evidence bundle](campaign.json#L2198) and the [isolated AT-12 bundle](campaign.json#L2345) also matched their recorded digests. The three original PA-04 archives contained 30 verified payload checksums. The isolated AT-12 archive contained another 16. The [EVD-01 evidence](Components/SKDP/Analysis/findings.json#L63) preserves six decoded logs, three annotation records and the diagnostic inventory. The raw archives remain outside Git. The [results guide](Components/SKDP/Results/README.md) links the original jobs and explains how to read the counters.
 
 Use the [selected commands, source IDs and environment records](Components/SKDP/Results/hosted.json) for the historical jobs. The [test guide](../Source/Tests/README.md) describes the in-memory runner. The [job guide](Components/SKDP/Results/README.md#manual-qualification) links each completed job to its workflow and evidence. Verify the retained records without repeating the tests.
 
@@ -95,4 +97,4 @@ cd Assurance
 sha256sum -c SHA256SUMS
 ```
 
-The [artifact inventory](artifacts.json) identifies the retained extracts. [SHA256SUMS](SHA256SUMS) covers the files in this directory except itself. The original coordinator and workflows check historical byte hashes. Use each historical workflow with its measured revision. The [PA-04 preparation record](campaign.json#L1959) pins the documented source tree separately.
+The [artifact inventory](artifacts.json) identifies the retained extracts. [SHA256SUMS](SHA256SUMS) covers the files in this directory except itself. The original coordinator and workflows check historical byte hashes. Use each historical workflow with its measured revision. The [PA-04 preparation record](campaign.json#L2032) pins the documented source tree separately.

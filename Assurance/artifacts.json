@@ -4,28 +4,28 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "beac8b91357f67c78037b28f56b529cb4e075d74adcf8dff97423500c15339b5",
-      "bytes": 13192,
+      "sha256": "83674f4c02b60935bea6f500a2eb8153af3dc164030c4847b3cca79f1a096bbc",
+      "bytes": 13872,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 documentation reconciliation, 2026-12-31. Retained results at 0eb15af09790bf38ba005e66d8c049879574887e.",
+      "provenance": "SKDP PA-04 retained EVD-01 review and public engineering readiness, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "c7082ee22565445fcc7f15565c98092a453b46ae33f2b3bbb960ffdb853635bc",
-      "bytes": 99605,
+      "sha256": "74dbae995c59ffc341f8482338ec4cbc5ab2225c0841e8f56926de25ee65ef52",
+      "bytes": 102390,
       "media_type": "application/json",
-      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
+      "provenance": "SKDP PA-04 retained EVD-01 review and public engineering readiness, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "CLAIMS",
       "path": "Assurance/claims.json",
-      "sha256": "87f20fb9c98ec9964359ee6f11e9c7e47dd3d9e700c6ef895d0f67d4a8ff016b",
-      "bytes": 10742,
+      "sha256": "0df0c74e8236dcebdfda025261dbf9c1fdda46ed505cf84c5eb933c4bf5f305a",
+      "bytes": 11056,
       "media_type": "application/json",
-      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
+      "provenance": "SKDP PA-04 retained EVD-01 review and public engineering readiness, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -49,10 +49,10 @@
     {
       "artifact_id": "CORE",
       "path": "Assurance/Components/SKDP/README.md",
-      "sha256": "5fe49ac7d57e862a1cb999a166e35f968f95d8b2eff4f40d496803d9cccfd55d",
-      "bytes": 9055,
+      "sha256": "5d7e845a3bd1ff259e261372f333a83f7505828206c1586b6a0232c8984cd582",
+      "bytes": 9212,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
+      "provenance": "SKDP PA-04 retained EVD-01 review and public engineering readiness, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -76,10 +76,10 @@
     {
       "artifact_id": "FIND",
       "path": "Assurance/Components/SKDP/Analysis/findings.json",
-      "sha256": "72bf828c0b962093e0b6aaf11da3901c4578d36a321b41007d072fd626d7fa4c",
-      "bytes": 25959,
+      "sha256": "9e2dbc3ccf876c5c397b84c5ad9c59103f30a1bbb73045c12d3df0475afd0088",
+      "bytes": 36784,
       "media_type": "application/json",
-      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
+      "provenance": "SKDP PA-04 retained EVD-01 review and public engineering readiness, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -94,10 +94,10 @@
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "55d19c3202b9973dcde88ab8419e88dbd1be1c445499320c08e49a5fc65e022b",
-      "bytes": 22326,
+      "sha256": "74bd5f1b8b5b6fe0a78781c2aaa285d516b04057bed316d66339fb90f649b322",
+      "bytes": 24403,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
+      "provenance": "SKDP PA-04 retained EVD-01 review and public engineering readiness, 2026-12-31",
       "retention": "verified"
     },
     {

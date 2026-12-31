@@ -132,16 +132,19 @@
       "id": "STATIC",
       "discipline": "Compiler and analyzer diagnostics",
       "disposition": "partial",
-      "basis": "The isolated build repeated the known QSC socket warning once. The 37 hosted messages map to three locations. EVD-01 retains the five public annotation decisions and provider context.",
+      "basis": "The public engineering review accounts for the three QSC compiler sites and five tooling annotations. The 25 selected builds contain 37 compiler messages. C03 covers upload completion only.",
       "evidence_ids": [
         "GH",
         "EVD-01",
         "QUAL",
         "FIND",
         "RES-RESULTS",
-        "AT12-RESULT"
+        "AT12-RESULT",
+        "C03",
+        "H-03",
+        "H-04"
       ],
-      "remaining": "Recover and review the existing profile reports, corresponding Clang analyzer results and remaining provider decisions in EVD-01. No analyzer rerun is in the manifest."
+      "remaining": "Reviewed profile-level CodeQL results and matching SKDP Clang Static Analyzer evidence remain unavailable. No favorable product verdict is inferred. Retain the provider limits in EVD-01. No rerun is authorized."
     },
     {
       "id": "COV",
@@ -262,12 +265,13 @@
       "id": "QSC",
       "discipline": "Provider correspondence",
       "disposition": "partial",
-      "basis": "The nine inherited mappings were checked against the pinned public records. 52 of 55 file/revision pairs match and the three differences are dispositioned in DEP.",
+      "basis": "The nine inherited mappings were checked against the pinned public records. 52 of 55 file/revision pairs match and the three differences are dispositioned in DEP. The three warning sites match the pinned blobs. QSA-13B and QSA-14B support only their recorded scopes.",
       "evidence_ids": [
         "DEP",
-        "BASE"
+        "BASE",
+        "EVD-01"
       ],
-      "remaining": "Preserve the selected provider scopes. Obtain applicable pinned-provider dispositions, including the historical AES component and RCS review, without repeating QSC qualification."
+      "remaining": "Preserve the selected provider scopes. Obtain applicable pinned-provider dispositions, including the historical AES component and RCS review, without repeating QSC qualification. Keep the two utility decisions and the limits of exceptional event-loop handling in EVD-01 with QSC."
     },
     {
       "id": "INTEGRITY",
@@ -288,7 +292,7 @@
       "id": "FINDINGS",
       "discipline": "Disposition and release authority",
       "disposition": "blocked",
-      "basis": "DOC-01 and EVD-03 are remediated. The isolated result confirms the corrected fixture. EVD-01 is the sole open finding.",
+      "basis": "Five findings are remediated. EVD-01 has a scoped engineering disposition. None of the six findings requires an additional test for the documented C01–C14 claims. Full-qualification evidence is incomplete.",
       "evidence_ids": [
         "FIND",
         "QUAL",
@@ -299,7 +303,7 @@
         "EVD-03",
         "AT12-RESULT"
       ],
-      "remaining": "Recover the remaining EVD-01 records. No risk acceptance or release authority recorded."
+      "remaining": "The owner has not accepted the scoped claims. STATIC and QSC retain the full-qualification obligations for EVD-01. No risk acceptance or release authorization is recorded."
     }
   ],
   "blockers": [
@@ -1365,21 +1369,21 @@
       "instrumentation": "SER, WIRE and LIFE retain per-file coverage and instrumented output for the same invocations. Count each job once. Preserve any incomplete or failed record for review."
     }
   },
-  "stage_scope": "SKDP-PA-04. Isolated public verification of the corrected AT-12 fixture. No repeat of completed cases or expansion of the frozen property set. KEX and private execution deferred.",
+  "stage_scope": "PA-04 retained EVD-01 review and public engineering readiness assessment. No new builds, tests, scans or proofs. KEX and private execution remain deferred.",
   "assessment": {
     "stage": "PA-04",
     "date": "2026-12-31",
     "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-    "reviewed_head": "8778041110bfbee07e78ff44bb7cccbddeb7695d",
+    "reviewed_head": "5601d2370acbe5e643ab3d3e9fcc2d5d11cbec1c",
     "standard": "QRCS-PSAAS-1.1, including the hosted catalogues, Amendment 01 and the QRCS Assurance Project Template",
     "template": {
-      "name": "QRCS_Assurance_Project_Template.md",
-      "edition": "Adopted companion to QRCS-PSAAS 1.1, 30 December 2026",
-      "bytes": 9278,
-      "sha256": "8e14cdd9f302d55f561f293152a2fb1fc6e0a01a0f25ed8e7a3160ac1e790258"
+      "name": "QRCS_Assurance_Project_Template.pdf",
+      "edition": "QRCS-PSAAS 1.1 companion, 30 December 2026",
+      "bytes": 62612,
+      "sha256": "2daecbfde2bf61249947f574a20ff935e910908d1fbd800c420144d6fa905f50"
     },
-    "method": "Reviewed the frozen contract, source and selected call, GitHub metadata and job log, original archive, binary digest, sanitizer output and gcov function entries. Reconciled the matched r04 source locations against earlier retained data. Original dispatch and static review decisions remain traceable in RES-RUN and RES-REVIEW.",
-    "scope": "Cumulative PA-04 product invocations comprise the three original native jobs and one isolated AT-12 case. The cancelled proof job is accounted for separately. Retests count repeated completed cases. The original AT-12 fixture did not establish its required observation.",
+    "method": "Applied the QRCS Assurance Project Template to the retained public evidence. Verified job receipts, annotation records, warning locations, QSC file identity and catalogue limits. Checked the engineering claims separately from all full-qualification gates. A second internal AI-assisted review checked the scope and provider limitations.",
+    "scope": "Current review covers EVD-01 and readiness only. The four cumulative PA-04 native invocations are the three original public jobs and the previous isolated AT-12 verification. The cancelled formal job is separate. This review added no execution.",
     "new_product_executions": 4,
     "retests": 0,
     "private_executions": 0,
@@ -1432,7 +1436,7 @@
       {
         "number": 5,
         "objective": "Establish robustness",
-        "decision": "Four PA-04 native invocations produced empty sanitizer logs. The isolated verification confirmed both endpoint entries and cleanup. EVD-03 is remediated. EVD-01 and the coverage criteria remain open.",
+        "decision": "EVD-03 remains remediated. All 37 selected compiler messages and five workflow notices have scoped dispositions. Product analyzer verdicts, wider provider acceptance and coverage thresholds remain open for full qualification.",
         "evidence_ids": [
           "COV-OBS",
           "EVD-01",
@@ -1469,7 +1473,7 @@
       {
         "number": 8,
         "objective": "Resolve and publish",
-        "decision": "Published the isolated receipt separately from the failed group, retained the executable and verified the archive. Preserve the KEX dispositions and the full qualification limits. No release or risk acceptance.",
+        "decision": "All 14 public engineering claims are ready for owner review within their recorded limits. EVD-01 accounts for all 37 compiler messages and five workflow notices. The raw CodeQL diagnostic counts have no individual records here. No full qualification, risk acceptance or commercial release is recorded.",
         "evidence_ids": [
           "CLAIMS",
           "FIND",
@@ -1477,7 +1481,8 @@
           "ART",
           "RESIDUAL",
           "RES-RESULTS",
-          "AT12-RESULT"
+          "AT12-RESULT",
+          "EVD-01"
         ]
       }
     ],
@@ -1528,14 +1533,20 @@
       },
       "basis": "Cumulative across the original 29 properties. Four earlier dispositions, eight from the original dispatch and one isolated AT-12 verification. The 16 remaining properties are the unchanged KEX set.",
       "current_review": {
-        "reviewed": 1,
-        "scoped_support": 1,
-        "open": 0
+        "reviewed": 0,
+        "scoped_support": 0,
+        "open": 0,
+        "basis": "No property re-evaluation. The current decision covers the single informational finding and the scope of the 14 existing claims."
       },
       "dispatch_review": {
         "reviewed": 25,
         "scoped_support": 8,
         "open": 17
+      },
+      "at12_review": {
+        "reviewed": 1,
+        "scoped_support": 1,
+        "open": 0
       }
     },
     "retention": {
@@ -1552,18 +1563,80 @@
       },
       "verified": "Archive hashes, 13 historical source digests, both BASE reference editions, R01 session log, 15 job archives and 123 inner file hashes agree. The private SDK observations in the historical collection supply no public execution credit. PA-04 retained the three native archives, three job logs and the cancellation record for RES-KEX. Each available upload matches GitHub and the internal file checksums. Missing counters or proof results receive no credit. EVD-03 records the preserved original preflight image and build log separately from the hosted archive. The separate AT-12 archive and all 16 member checksums match the retained upload and execution evidence.",
       "residual": "RES-RUN.retained_bundle",
-      "at12": "AT12-RUN.retained_bundle"
+      "at12": "AT12-RUN.retained_bundle",
+      "diagnostics": "EVD-01.diagnostic_reconciliation.cumulative_review.retained_bundle"
     },
-    "recovery": "Checked retained public and extended evidence inventories, the earlier engineering review and revision archives, the public Actions and artifact histories, all three selected CodeQL upload logs, the shared controls and corresponding QSC records. No additional equivalent formal, analyzer or runtime result was identified. In this follow-up, the six warning-bearing GH logs matched their hashes. The QUAL archive and 15 build records matched their receipts. EVD-01 adds the shared query inventory and the matching QSC socket review. All five publicly recorded job annotations have tooling dispositions. The matching provider archive extracts and their limits are in EVD-01. This PA-04 assessment also reconciles the four jobs of run 52903927124 against the preparation revision. No earlier execution was replaced.",
-    "recommendation": "Keep full qualification open. Review EVD-01 using retained diagnostics and provider records. Preserve all completed cases. KEX and private execution remain deferred.",
+    "recovery": "The retained evidence and retrieval history are recorded in GH, QUAL, RES-RUN, RES-REVIEW, AT12-RUN and EVD-01. The diagnostic review checked six hosted logs, 19 job archives, three CodeQL annotation records and three archived QSC results. No additional product result or provider approval was established.",
+    "recommendation": "Submit C01–C14 and the documented EVD-01 limits for owner acceptance of the public engineering scope. No additional execution is needed for that decision. Leave full qualification open and defer KEX and private execution.",
     "decision_basis": {
       "execution": "First attempt of a single public dispatch. Both RCS jobs succeeded. AES256 failed its last assertion after eight matches. GitHub cancelled RES-KEX before evidence upload. All 16 assigned statements are inconclusive. No proof or witness is credited. A separate one-job public verification passed AT-12 with no other case selected.",
       "retention": "Original archives, downloaded job logs and Actions metadata are retained in the bundle identified by RES-RUN. All archived bytes passed integrity checks. Absent files are identified in RES-RESULTS. AT12-RUN retains the isolated archive, job log, inputs, workflow metadata and reconciliation.",
-      "analysis": "The isolated 1/1 verification closes EVD-03 and supports AT-12. The failed 8/9 group remains unchanged. No original counters were inferred. The 16 KEX statements still lack verdicts. No qualification, coverage or release exception was granted."
+      "analysis": "The isolated 1/1 verification closes EVD-03 and supports AT-12. The failed 8/9 group remains unchanged. No original counters were inferred. The 16 KEX statements still lack verdicts. No qualification, coverage or release exception was granted.",
+      "diagnostics": "EVD-01 is dispositioned for attribution and for C03 upload completion. The unavailable product analyses and limited QSC decisions confer no full-gate credit."
     },
     "proof_jobs_started": 1,
     "proof_executions": null,
-    "completed_proofs": 0
+    "completed_proofs": 0,
+    "remaining_findings_scope": "Full qualification only. See engineering_readiness for the separate owner decision.",
+    "engineering_readiness": {
+      "status": "ready_for_owner_review",
+      "decision": "pending",
+      "authority": null,
+      "acceptance_date": null,
+      "review_date": "2026-12-31",
+      "reviewed_head": "5601d2370acbe5e643ab3d3e9fcc2d5d11cbec1c",
+      "evidence_revision": "0eb15af09790bf38ba005e66d8c049879574887e",
+      "source_tree": "974690d162615fce0fd2577df9e3268d9313d040",
+      "qsc_revision": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "public_profiles": [
+        "r04",
+        "r05",
+        "r06"
+      ],
+      "claim_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14"
+      ],
+      "finding_ids": [
+        "DOC-01",
+        "DOC-02",
+        "DOC-03",
+        "EVD-01",
+        "EVD-02",
+        "EVD-03"
+      ],
+      "undispositioned_findings_in_scope": [],
+      "scoped_limits": [
+        "EVD-01"
+      ],
+      "basis": "The 14 public claims are scoped to their recorded configurations, assumptions and prior evidence. The engineering disposition for EVD-01 concerns the observed messages and C03 upload status only. The owner decision is outstanding.",
+      "exclusions": "No acceptance of unknown product analyzer results, broad QSC behavior, the failed original AES256 group, the 16 inconclusive KEX properties, full qualification, private SDK behavior or commercial release.",
+      "original_result": "RES-RESULTS retains the failed AES256 8/9 and cancelled KEX job. AT12-RESULT retains the separate 1/1. No substitution or repeat.",
+      "current_review": {
+        "findings": 1,
+        "claim_limits": 14,
+        "new_executions": 0,
+        "retests": 0,
+        "kex_executions": 0,
+        "private_executions": 0
+      },
+      "risk_accepted": false,
+      "full_qualification": "blocked",
+      "full_gate_references": "PLAN.blockers",
+      "commercial_release": false
+    }
   },
   "residual_manifest": {
     "manifest_id": "SKDP-PA-04-PUBLIC",

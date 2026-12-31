@@ -39,8 +39,8 @@
     {
       "claim_id": "C03",
       "statement": "All three scheduled CodeQL uploads completed at the reviewed commit.",
-      "scope": "C/C++ manual-build Linux profiles",
-      "assumptions": "Upload status only.",
+      "scope": "Scheduled run 52057681389, attempt 1 at b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999. Linux C/C++ manual builds for AES256, RCS256 and RCS512.",
+      "assumptions": "Each logged upload reached processing completion. The five workflow notices were reconciled separately from product diagnostics.",
       "status": "scoped_accepted",
       "evidence_ids": [
         "GH-160963172987",
@@ -48,9 +48,9 @@
         "GH-160963173349",
         "EVD-01"
       ],
-      "residual_obligations": "EVD-01 records the common 61-query inventory. Analyzer reports and dispositions remain outstanding.",
+      "residual_obligations": "C03 stops at upload completion. EVD-01 retains the reviewed evidence and the unavailable CodeQL product dispositions and matching Clang Static Analyzer result. No alert count or clean analysis claim.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31"
     },
     {
       "claim_id": "C04",
