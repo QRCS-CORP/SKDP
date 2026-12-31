@@ -4,10 +4,10 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "6f620fbf2a3d73ed44fff4d276bd47382ac21a9760bf57a605a4f92a9978ce00",
-      "bytes": 11266,
+      "sha256": "beac8b91357f67c78037b28f56b529cb4e075d74adcf8dff97423500c15339b5",
+      "bytes": 13192,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
+      "provenance": "SKDP PA-04 documentation reconciliation, 2026-12-31. Retained results at 0eb15af09790bf38ba005e66d8c049879574887e.",
       "retention": "verified"
     },
     {
@@ -256,10 +256,10 @@
     {
       "artifact_id": "PRODUCT-GUIDE",
       "path": "README.md",
-      "sha256": "8f8e240af22e14bb697c6138b3b835bb8b9ac285a7e03d114c3727049870140a",
-      "bytes": 28691,
+      "sha256": "3fbed704e8a9611eb404be6c1bced6026a05f6b6cf9766266e4ce80f2874fe67",
+      "bytes": 24839,
       "media_type": "text/markdown",
-      "provenance": "SKDP PA-04 isolated AT-12 verification and reconciliation, run 52910958888, 2026-12-31",
+      "provenance": "SKDP PA-04 documentation reconciliation, 2026-12-31. Retained results at 0eb15af09790bf38ba005e66d8c049879574887e.",
       "retention": "verified"
     },
     {

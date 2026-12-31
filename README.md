@@ -1,33 +1,20 @@
-# SKDP: Symmetric Key Distribution Protocol
+# SKDP | Symmetric Key Distribution Protocol
 
-[![Build](https://github.com/QRCS-CORP/SKDP/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/QRCS-CORP/SKDP/actions/workflows/build.yml)
-[![CodeQL](https://github.com/QRCS-CORP/SKDP/actions/workflows/codeql-analysis.yml/badge.svg?branch=main)](https://github.com/QRCS-CORP/SKDP/actions/workflows/codeql-analysis.yml)
-[![CodeFactor](https://www.codefactor.io/repository/github/qrcs-corp/skdp/badge)](https://www.codefactor.io/repository/github/qrcs-corp/skdp)
-[![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-blue)](#building-skdp)
-[![docs](https://img.shields.io/badge/docs-online-brightgreen)](#documentation)
-[![Security Policy](https://img.shields.io/badge/security-policy-blue)](https://github.com/QRCS-CORP/SKDP/security/policy)
-[![License: QRCS-PREL](https://img.shields.io/badge/License-QRCS--PREL-blue.svg)](License.txt)
-[![Language](https://img.shields.io/badge/Language-C%2011%2F17-blue)](#building-skdp)
-[![GitHub release](https://img.shields.io/github/v/release/QRCS-CORP/SKDP?sort=date)](https://github.com/QRCS-CORP/SKDP/releases)
-[![GitHub Last Commit](https://img.shields.io/github/last-commit/QRCS-CORP/SKDP/main)](https://github.com/QRCS-CORP/SKDP/commits/main)
-[![Custom: Standard](https://img.shields.io/badge/Security%20Standard-MISRA--adjacent-blue)](https://misra.org.uk/)
-[![Custom: Target](https://img.shields.io/static/v1?label=Target%20Industry&message=Financial&color=brightgreen)](#applications)
+SKDP is a native C protocol for authenticated, encrypted sessions between devices and servers with pre-provisioned symmetric credentials.
 
-**All 15 [public qualification jobs](Assurance/Components/SKDP/Results/README.md#manual-qualification) passed** across AES256, RCS256 and RCS512. The checks cover authenticated IPv4 and IPv6 loopback, serialization, wire layouts and session restart. The [assurance package](Assurance/README.md) documents the measured configurations, claims and evidence.
+**All 15 public qualification jobs passed on their first attempt.** AES256, RCS256 and RCS512 each completed two-process IPv4 and IPv6 loopback, credential serialization, wire layout and session lifecycle checks. The [isolated AT-12 check](Assurance/Components/SKDP/Results/README.md#isolated-at-12-verification) also passed. Both IPv4 endpoints reset their state and released their socket objects after simulated descriptor refusal.
 
-**A symmetric-only, post-quantum-oriented key distribution protocol with hierarchical credential derivation, mutual authentication and fresh, independent directional session keys — no certificates or public-key infrastructure required.**
+The [assurance assessment](Assurance/README.md) records scoped support for **all 13 applicable functional properties**. The [job matrix](Assurance/Components/SKDP/Results/README.md#manual-qualification) identifies the measured builds. The [engineering claims](Assurance/claims.json) distinguish those results from the wider protocol qualification.
 
----
+[Quick start](#quick-start) · [Build instructions](#building-skdp) · [API guide](Source/Documentation/API-INDEX.md) · [Test results](#testing-and-qualification) · [License](License.txt)
 
 ## Public proof of concept and commercial SDK
 
-> **This is the public SKDP proof-of-concept repository.** It contains the native C protocol library and standalone regression tests for non-commercial research, cryptographic analysis, interoperability testing and evaluation. It is not the commercial SDK, is not a production implementation, and is not licensed for operational deployment. Public source availability does not confer commercial or patent rights.
+This public distribution contains the native C library, regression suite and assurance fixtures. [QRCS-PREL](License.txt) permits non-commercial research and evaluation. Production use and commercial distribution require a separate written agreement.
 
 ### SKDP Extended (SKDPE) — licensable SDK
 
-**SKDP Extended** is the separately distributed, private commercial SDK edition of SKDP. It builds upon the same hardened symmetric protocol core and extends it with the APIs, credential lifecycle, administration, integration and qualification facilities needed to evaluate and integrate SKDP into a controlled deployment. The SDK is available only through QRCS Corporation under the applicable written agreement.
-
-The SDK includes:
+SKDP Extended adds credential management, admission controls, session APIs and consumer bindings. Its r07, r08 and r09 session profiles use a different wire contract from the public r04, r05 and r06 profiles. A public endpoint cannot act as an SDK session peer.
 
 | Capability | SKDP Extended |
 |---|---|
@@ -42,9 +29,7 @@ The SDK includes:
 | SDK qualification | Native protocol and session suites, credential and registry tests, C/C++ ABI, provisioning, embedded and interoperability tests, wrapper and example tests, and extended negative/fault-injection, fuzz, load and cross-platform qualification tooling |
 | Integration materials | Documented native/ABI APIs, SDK integration and operational guidance, example build instructions and qualification records, provided through authorized distribution channels |
 
-These capabilities introduce the SDK-specific r07/r08/r09 wire profiles. The public evaluation profiles r04/r05/r06 and the SDK profiles are deliberately distinct: the public proof of concept cannot act as an SDK wire peer. The commercial SDK is a separate release candidate/distribution; access does not itself imply completed platform qualification, certification, or licensing for production. Deployment requires a suitable security architecture, trusted storage/rollback anchors and key custody, release qualification and an executed QRCS agreement.
-
-**Commercial licensing, supported implementations and integration inquiries:** [licensing@qrcscorp.ca](mailto:licensing@qrcscorp.ca?subject=SKDP%20Extended%20SDK%20licensing%20inquiry) · [QRCS Corporation](https://www.qrcscorp.ca) · [General inquiries](mailto:contact@qrcscorp.ca).
+Deployment requires protected key custody, an independent rollback anchor, target qualification and an executed QRCS agreement. Contact [QRCS licensing](mailto:licensing@qrcscorp.ca?subject=SKDP%20Extended%20SDK%20licensing%20inquiry) for SDK integration and distribution terms.
 
 ---
 
@@ -69,13 +54,11 @@ These capabilities introduce the SDK-specific r07/r08/r09 wire profiles. The pub
 
 ## Overview
 
-SKDP establishes authenticated, encrypted duplex channels using only symmetric cryptographic primitives and pre-provisioned derivation keys. It is designed for environments where certificate infrastructure is impractical, computationally expensive, or a long-term governance liability — such as embedded fleets, payment systems, industrial control networks and enterprise service meshes.
+A trusted provisioner assigns identities and derives scoped credentials for each server and device. The endpoints use these credentials to authenticate fresh token contributions. Both tokens and the ordered connection transcript contribute to the two directional traffic states.
 
-A three-stage handshake binds both parties to a shared transcript, protects the exchanged secret tokens, derives independent transmit and receive session keys from both token contributions, and mutually confirms traffic keys before protected application traffic is accepted. This reduces reliance on a single static traffic key while preserving a hierarchical symmetric trust architecture.
+The server verifies the client's challenge and completes its part of the exchange when it sends the protected response. The client completes after verifying the returned digest. The server receives no final acknowledgement of that verification. The [implementation review](Assurance/Components/SKDP/README.md#design-correspondence) maps these steps to the protocol specification and analysis.
 
-The hardened native protocol authenticates the complete canonical header of encrypted records and binds exchange messages to the ordered connection transcript. Connection headers use zero sequence and UTC values; their authenticity is established by later transcript-bound exchange verification. The legacy demonstration profiles retain unauthenticated keepalive, termination and error control frames. SKDPE adds authenticated control records and explicit session and credential lifecycle controls.
-
-Because SKDP avoids public-key operations entirely, the cryptographic design relies on the security of its selected symmetric primitives, key lengths, key custody and protocol composition. It avoids the public-key migration problem inherent in conventional public-key-only key establishment, but does not confer immunity to quantum attacks, side-channel resistance, or certified security.
+The public profiles authenticate the header of each encrypted data record. Legacy keepalive, termination and error frames are unauthenticated. Applications supply admission policy, transport deadlines, reliable time and exclusive access to mutable connection state.
 
 ## Why SKDP
 
@@ -95,32 +78,13 @@ Different trust and key-establishment models have different operational and secu
 
 ## How It Works
 
-SKDP completes a three-stage handshake before application traffic flows. This conceptual sequence describes the revised native protocol; see the technical specification for the canonical byte-level encoding and verification rules.
+The exchange has three request and response pairs. Both endpoints must select the same [wire profile](#protocol-profiles) at build time.
 
-```text
-Device (client)                                  Server
-  |                                                 |
-  |---- Connect Request (CH) ---------------------->|  KID, profile, client nonce
-  |                                                 |  Validate scope and configuration
-  |<--- Connect Response (SH) ----------------------|  server identity/profile/nonce
-  |                                                 |
-  |    Both: T = H("SKDP-v2-transcript" || H(CH) || H(SH))
-  |                                                 |
-  |---- Exchange Request -------------------------->|  masked DTK || KMAC
-  |                                                 |  Derive DDK, verify tag, unmask DTK
-  |<--- Exchange Response --------------------------|  masked STK || KMAC
-  |    Verify tag, unmask STK                       |
-  |                                                 |
-  |    Both: derive C2S and S2C key/nonce material
-  |          from DTK || STK and T (separate labels)
-  |                                                 |
-  |---- Establish Request ------------------------->|  Authenticated random challenge
-  |<--- Establish Response -------------------------|  Authenticated hash(challenge)
-  |    Verify returned hash                         |
-  |                                                 |
-  |<=========== Authenticated duplex data =========>|
-  |              Independent directional states     |
-```
+| Stage | Device | Server |
+|---|---|---|
+| Connect | Sends the key identity, profile and client nonce. | Checks the requested scope and returns the server identity, profile and nonce. |
+| Exchange | Sends its protected token and verifies the server token. | Verifies the device token and returns its own protected contribution. |
+| Establish | Sends a protected challenge and verifies the returned digest. | Verifies the challenge and sends its protected digest. |
 
 - The connection frames use a canonical 21-byte little-endian header (flag, payload length, sequence and UTC) and an exact 26-byte zero-padded configuration field. SHA3-256 or SHA3-512 hashes the ordered connection frames; the transcript binds their contents and the wire profile to subsequent exchange authentication.
 - cSHAKE provides domain-separated expansion of the device derivation key (DDK) to distinct directional token masks and MAC keys. KMAC authenticates the canonical exchange header and masked token before unmasking. Both fresh secret tokens (DTK and STK) enter the derivation of *both* traffic states.
@@ -130,21 +94,7 @@ Device (client)                                  Server
 
 ## Key Hierarchy
 
-A trusted offline master key can derive large fleets of scoped server and device keys without requiring a server to retain all device secrets.
-
-```text
-Master Key  (MID: 4-byte prefix)
-    |
-    +-- Server Key  (MID || SID: 12-byte prefix)
-    |       |
-    |       +-- Device Key (MID || SID || DID: 16 bytes)
-    |               |
-    |               +-- Fresh independent directional session keys
-    |
-    +-- Server Key  (different SID) ...
-```
-
-The canonical KID is 16 bytes: a four-byte master component, eight-byte server component and four-byte device component. Master and server identities use zero for unused suffixes.
+A 16-byte key identifier (KID) contains a four-byte master component, an eight-byte server component and a four-byte device component. A master identity uses the first four bytes and a server identity uses the first twelve. Unused suffix bytes are zero. Each server can derive credentials for its assigned devices.
 
 - The master credential can be kept offline; provision scoped server credentials independently.
 - A compromised device derivation key can expose sessions for that device, including recorded sessions, but does not normally reveal the server derivation key or independently derived peer device keys.
@@ -160,7 +110,7 @@ The canonical KID is 16 bytes: a four-byte master component, eight-byte server c
 | RCS256 | `r05-skdp-rcs256-keccak256` | `r08-skdp-rcs256-keccak256` | `SKDP_USE_RCS_ENCRYPTION` |
 | RCS512 | `r06-skdp-rcs512-keccak512` | `r09-skdp-rcs512-keccak512` | `SKDP_USE_RCS_ENCRYPTION`, `SKDP_PROTOCOL_SEC512` |
 
-Select one profile at compile time. Both peers must use the identical wire profile; no automatic negotiation or fallback is provided. The r01/r02/r03 labels remain the corresponding credential derivation labels, not supported public wire peers. The protocol and credential identifiers describe different contracts.
+The peers must use identical wire profiles. SKDP has no automatic negotiation or fallback. The labels r01, r02 and r03 identify credential derivation formats. They do not select a wire profile.
 
 ---
 
@@ -186,7 +136,7 @@ The public native library and tests are under `Source/`. Run CMake from the repo
 | Path | Contents |
 |---|---|
 | `Source/SKDP/` | Native C protocol, client/server interfaces, common internals and platform services |
-| `Source/Tests/` | Independent standalone protocol/session regression runner |
+| `Source/Tests/` | Standalone native protocol and session regression runner |
 | `Source/SKDP.sln` | Visual Studio native library and separate test project |
 | `CMakeLists.txt` | Native static library and CTest build |
 | `cmake/QSCDependency.cmake` | External QSC source/prebuilt static library selection |
@@ -286,9 +236,16 @@ Use the same flags and feature macros for QSC, SKDP and dependent native transla
 
 The public [test runner](Source/Tests/README.md) covers stable serialized credential fixtures, ordered transcript binding, authenticated token wrapping and replay rejection, both secret token contributions, repeated bidirectional records including zero/max lengths, header authentication and sequence exhaustion. The AES case also compares independent AES-GCM vectors and checks nonce reuse rejection.
 
-The [native matrix](Assurance/Components/SKDP/Results/README.md#earlier-native-regression) identifies nine passing operating system and profile combinations on Linux, macOS and Windows. All 15 [earlier Ubuntu jobs](Assurance/Components/SKDP/Results/qualification.json) passed. In the separate [PA-04 dispatch](Assurance/Components/SKDP/Results/README.md#pa-04-public-dispatch), both RCS jobs passed. The original AES256 job failed at the resource-limit check. After the fixture correction, [AT-12 passed in isolation](Assurance/Components/SKDP/Results/at12.json). Both endpoints reset and released their socket objects after simulated descriptor refusal. The formal job was cancelled and full qualification remains open. The [diagnostics record](Assurance/Components/SKDP/Analysis/findings.json) distinguishes completed CodeQL uploads from reviewed analyzer results.
+| Evidence | Result |
+|---|---|
+| [Native regression](Assurance/Components/SKDP/Results/README.md#earlier-native-regression) | Nine selected CTest passes cover AES256, RCS256 and RCS512 on Linux, macOS and Windows. |
+| [Public qualification](Assurance/Components/SKDP/Results/qualification.json) | Six loopback exchanges, three serialization jobs, three wire layout jobs and three lifecycle jobs passed on Ubuntu 24.04. The peers ran separate processes using the same implementation. |
+| [PA-04 native results](Assurance/Components/SKDP/Results/README.md#pa-04-public-dispatch) | Both RCS jobs passed. The original AES256 job stopped after eight matches and one fixture discrepancy. The [corrected AT-12 case](Assurance/Components/SKDP/Results/at12.json) passed separately and closed EVD-03. |
+| [Key-exchange model](Assurance/Components/SKDP/Results/README.md#formal-evidence) | The hosted job was cancelled before it supplied a witness or individual verdicts. Its 16 statements remain inconclusive. |
 
-Tests use QSC console utilities and a named result summary. Set `SKDP_TEST_NO_PAUSE=1` or a nonempty `CI` variable for non-interactive runs. The tests contain no production credentials. The full SDK qualification suite and extended results are separately distributed; production validation and cryptographic review remain separate obligations.
+See the [assessment and qualification decision](Assurance/README.md#assessment-and-qualification-decision) for the accepted native baseline, diagnostic review and coverage limits. The [public catalogue](Assurance/index.json) maps each record to its evidence.
+
+The local runner prints a result for each named test and a final summary. Set `SKDP_TEST_NO_PAUSE=1` or a nonempty `CI` variable for non-interactive use. Test fixtures use disposable credentials.
 
 ---
 
