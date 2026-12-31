@@ -1,8 +1,8 @@
 {
-  "scope": "Conditional design and source review of the 5 December paper. Sixteen formal objectives apply. A hosted trace supports the implementation observation only. No machine proof, model witness or executable model was recovered. Four unsupported claims stay outside scope.",
+  "scope": "Conditional design and source review of the December paper. Sixteen exchange statements are now bound to a parser-checked model. Four exclusions are unchanged. No proof or witness has been executed or accepted.",
   "objectives": [
     {
-      "lemma_id": null,
+      "lemma_id": "FP_01",
       "property_id": "FP-01",
       "statement": "A matching pair reaches both completion events in order.",
       "analysis_section": "§§3.1, 6.1, 7.1",
@@ -11,7 +11,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§6.1–6.7, 7.1–7.7",
@@ -19,7 +19,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_02",
       "property_id": "FP-02",
       "statement": "Each accepted exchange identifies its counterpart in the provisioned scope.",
       "analysis_section": "§§6.2, 7.2, 7.5",
@@ -31,7 +31,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§6.3–6.7",
@@ -39,7 +39,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_03",
       "property_id": "FP-03",
       "statement": "Client confirmation and server completion are distinct events. Server completion does not assert receipt of the last frame.",
       "analysis_section": "§§2.9, 6.2, 7.5",
@@ -49,7 +49,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§6.5–6.7, 7.5–7.7",
@@ -57,7 +57,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_04",
       "property_id": "FP-04",
       "statement": "The directional key claim depends on fresh contributions and protected derivation credentials.",
       "analysis_section": "§§6.3, 7.3–7.4, 7.7",
@@ -66,7 +66,7 @@
         "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§7.3–7.6",
@@ -74,7 +74,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_05",
       "property_id": "FP-05",
       "statement": "Client transmit material matches server receive material and conversely.",
       "analysis_section": "§§6.1, 7.1",
@@ -85,7 +85,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§7.4–7.8",
@@ -93,7 +93,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_06",
       "property_id": "FP-06",
       "statement": "A completion belongs to a fresh ordered transcript. Record ordering has separate native evidence.",
       "analysis_section": "§§6.4, 7.6",
@@ -102,7 +102,7 @@
         "skdp_receive_exchange_io": "Source/SKDP/skdpinternal.h:386-426"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§6.8, 7.1–7.8",
@@ -110,7 +110,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_07",
       "property_id": "FP-07",
       "statement": "Credential-scoped sender authentication assumes the relevant hierarchy remains secret.",
       "analysis_section": "§§6.2, 7.2, 7.5",
@@ -121,7 +121,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§6.3–6.7",
@@ -129,7 +129,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_08",
       "property_id": "FP-08",
       "statement": "Both completion events bind the same ordered connection frames and contributions.",
       "analysis_section": "§§3.2, 6.2, 7.1–7.5",
@@ -140,7 +140,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§6.1–6.7",
@@ -148,7 +148,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_09",
       "property_id": "FP-09",
       "statement": "Agreement includes the device identifier and its server scope.",
       "analysis_section": "§§2.5–2.6, 6.2, 7.2",
@@ -162,7 +162,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§5.1–5.5, 6.1–6.4",
@@ -209,7 +209,7 @@
       "artifact_ids": []
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_13",
       "property_id": "FP-13",
       "statement": "Confirmation and token protection bind the canonical ordered hellos.",
       "analysis_section": "§§2.6–2.7, 7.2",
@@ -222,7 +222,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§7.1–7.4",
@@ -230,7 +230,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_14",
       "property_id": "FP-14",
       "statement": "Direction labels select distinct derivations under the same transcript.",
       "analysis_section": "§§2.8, 7.4",
@@ -238,7 +238,7 @@
         "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§7.4–7.5",
@@ -259,7 +259,7 @@
       "artifact_ids": []
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_16",
       "property_id": "FP-16",
       "statement": "Only an ordered exchange produces usable traffic state.",
       "analysis_section": "§§2.9–2.10, 3.1, 6.1",
@@ -268,7 +268,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§6.5–6.8",
@@ -276,7 +276,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_17",
       "property_id": "FP-17",
       "statement": "Each endpoint completes only in its selected wire profile.",
       "analysis_section": "§§2.2, 7.2",
@@ -290,7 +290,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§6.1–6.2, Annex A.1",
@@ -298,7 +298,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_18",
       "property_id": "FP-18",
       "statement": "Separate exchanges remain bound to their own fresh transcript and contributions.",
       "analysis_section": "§§2.6–2.8, 7.6",
@@ -312,7 +312,7 @@
         "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§7.1–7.5",
@@ -320,7 +320,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_19",
       "property_id": "FP-19",
       "statement": "Assumptions distinguish device, server and master authority and associated descendant scope.",
       "analysis_section": "§§2.1, 2.5, 3.2, 7.8, 10.1",
@@ -329,7 +329,7 @@
         "skdp_generate_device_key": "Source/SKDP/skdp.c:264-294"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§8.4.7–8.4.9, Annex A.2 and A.8",
@@ -337,7 +337,7 @@
       "proof_scope": "Key exchange"
     },
     {
-      "lemma_id": null,
+      "lemma_id": "FP_20",
       "property_id": "FP-20",
       "statement": "Fresh direction initialization and subsequent record progression have distinct obligations.",
       "analysis_section": "§§2.8–2.10, 7.7",
@@ -347,7 +347,7 @@
         "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
-      "model_hash": null,
+      "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
       "proof_status": "not_run",
       "artifact_ids": [],
       "specification_section": "§§7.4–7.8",
@@ -368,6 +368,18 @@
     ],
     "assumptions": "PAPER §§3.1–3.3 assume scoped secret custody, honest provisioning, fresh randomness, usable clocks, the named provider contracts, parsing and state enforcement. The security definitions distinguish peer possession from unique device identity.",
     "method": "Use a single source-mapped Tamarin key-exchange model for the applicable exchange objectives. Assess subsequent record progression separately. Keep the original property IDs. Require a reachable honest witness, explicit assumptions, statement, proof result, model digest and correspondence before proof credit.",
-    "proof_artifacts_recovered": 0
+    "proof_artifacts_recovered": 0,
+    "preparation": {
+      "evidence_ids": [
+        "KEX-MODEL",
+        "KEX-MAP",
+        "RES-PREP"
+      ],
+      "action": "Tamarin 1.12.0 --parse-only with Maude 3.5.1. Sixteen formulas and both sets of source references reconciled.",
+      "execution_status": "not_run",
+      "witness": null,
+      "verified": null,
+      "limit": "A parser result establishes syntax only. FP-01 needs an actual honest trace. A dependent lemma cannot rely on unverified reusable statements. FP-20 is limited to initial direction material."
+    }
   }
 }

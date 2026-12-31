@@ -16,7 +16,7 @@ The [engineering review](Components/SKDP/README.md) covers the public implementa
 | [Named results](Components/SKDP/Results/named.json) | Historical output shows 8 AES256, 7 RCS256 and 7 RCS512 group passes | The 22 results overlap the hosted suite. |
 | [Source review](Components/SKDP/Analysis/source-review.json) | 11 files reviewed, 66 definitions documented and 33 exported declarations matched | The inspection covers the reviewed native files. The coverage record includes four C files and the shared inline header. |
 | [CodeQL](https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389) | Three analyses reached upload completion | Diagnostic acceptance remains open. |
-| [Formal objectives](Components/SKDP/Formal/objectives.json) | 16 applicable objectives mapped to code and the conditional analysis | No machine-checked proof results were recovered. |
+| [Formal objectives](Components/SKDP/Formal/objectives.json) | 16 applicable statements mapped to code and parsed by Tamarin | No machine-checked proof results were recovered. |
 
 ## Security contract
 
@@ -26,30 +26,32 @@ The public contract assumes trusted provisioning, fresh entropy, usable UTC, sou
 
 ## Assessment and qualification decision
 
-The [PA-04 assessment](campaign.json#L1345) applies the eight objectives of the adopted QRCS Assurance Project Template with PSAAS 1.1. An internal, AI-assisted review reconciled the retained records. A second review checked the wording against the source and challenged the limits of the inherited evidence.
+The [PA-04 assessment](campaign.json#L1351) applies the eight objectives of the adopted QRCS Assurance Project Template with PSAAS 1.1. An internal, AI-assisted review reconciled the retained records. A second review checked the wording against the source and challenged the limits of the inherited evidence.
 
 **38 of 70 [properties](applicability.json) have scoped support, seven are inapplicable and 25 remain open.** Four of the 29 originally pending rows meet their engineering criteria. The earlier review credited DR-10 for design correspondence, SR-12 for source behavior and AT-15 for peer and encoding compatibility. This revision credits SR-15 for documentation and authorized notices.
 
 **DOC-01 is closed.** The [source review](Components/SKDP/Analysis/source-review.json#L2272) accounts for 38 added definition contracts and the related header corrections. All 11 native files match the reviewed code after comment removal. All 17 PREL notices match. This inspection required no product execution.
 
-**EVD-01 remains open.** The [diagnostic record](Components/SKDP/Analysis/findings.json#L179) reconciles 33 compiler messages to three QSC warnings across the selected builds. QSC has partially reviewed the socket warning. The console and string warnings lack individual provider decisions. The [CodeQL logs](Components/SKDP/Results/README.md#historical-logs-and-named-checks) establish the query inventory and uploads. The product reports and reviewed alert decisions remain outstanding.
+**EVD-01 remains open.** The [diagnostic record](Components/SKDP/Analysis/findings.json#L226) reconciles 33 historical compiler messages to three QSC warnings. All [five public CodeQL annotations](Components/SKDP/Analysis/findings.json#L182) concern cache reservations or database selection. The reviewed product reports and remaining provider decisions are outstanding.
 
 ## Frozen public execution manifest
 
-The [single residual manifest](campaign.json#L1518) assigns the 25 open properties to four planned jobs. **No dispatch is authorized.** The commands describe future entry points. The workflow, harness and model still require preparation and verification against the recorded source and tool identities.
+**Four jobs are prepared. Execution awaits authorization.** The [manual workflow](../.github/workflows/skdp-residual.yml) implements the [single frozen manifest](campaign.json#L1526). The [preparation record](campaign.json#L1917) binds the runner revision, input hashes, checks and limitations. The manifest retains its original readiness snapshot. No product or proof result has been added.
 
-| Planned job | Remaining observations | Maximum runner time |
+| Job | Preflight observation | Runner limit |
 |---|---|---:|
-| RES-AES256 · r04 | Nine functional properties. This profile also covers shared transfer and resource handling if the paths match. | 10 min |
-| RES-RCS256 · r05 | Profile-dependent portions of AT-02 through AT-07 and AT-10 | 10 min |
-| RES-RCS512 · r06 | The same outstanding criteria at the r06 sizes and profile | 10 min |
-| RES-KEX · r04–r06 | One key-exchange model for 16 applicable objectives. FP-20 covers initialization here. | 60 min |
+| RES-AES256 · r04 | Compiled and linked nine assigned cases, including shared transport and resource handling | 10 min |
+| RES-RCS256 · r05 | Compiled and linked seven profile-specific cases | 10 min |
+| RES-RCS512 · r06 | Compiled and linked seven profile-specific cases | 10 min |
+| RES-KEX · r04–r06 | Tamarin parsed 16 statements in the [key-exchange model](Components/SKDP/Formal/skdp-kex.spthy) | 60 min |
 
-The planning limit is 90 runner-minutes across all four jobs, with one attempt each. The three native jobs collect instrumentation and coverage in the same invocation. Reuse completed observations, including the 15 qualification jobs, nine selected native regressions and their overlapping named checks. Keep private execution deferred.
+The [native harness](Components/SKDP/Harness/residual.c) uses disposable local fixtures. The 23 case assignments address nine open functional properties. The builds used the pinned GCC and gcov packages on a Debian x86-64 host. Each produced the known socket warning. None of the binaries ran. The [formal map](Components/SKDP/Formal/correspondence.json) links each statement to the specification, source and assumptions. A reachable witness and individual proof results remain pending. FP-20 ends at initialization in this model.
+
+After approval, the workflow accepts the full reviewed public main commit as its only input. It permits three jobs in parallel and 90 runner-minutes in total. The [driver](Components/SKDP/Harness/residual.py) verifies the inputs, records one outcome per assigned case and checks the evidence archive contents. The 15 completed qualification jobs, regression suites and private SDK are excluded.
 
 ### Full qualification
 
-These planned jobs address specific gaps. They do not close every gate. The [campaign register](campaign.json) retains the remaining decisions.
+The four prepared jobs address specific gaps. They do not close every gate. The [campaign register](campaign.json) retains the remaining decisions.
 
 | Remaining decision | Minimum evidence for full qualification |
 |---|---|

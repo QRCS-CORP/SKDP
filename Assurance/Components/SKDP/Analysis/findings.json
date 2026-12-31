@@ -64,14 +64,15 @@
       "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
       "severity": "informational",
       "location": ".github/workflows/codeql-analysis.yml and hosted warning_groups",
-      "description": "Six earlier selected builds contain three distinct QSC compiler warnings. Each of the 15 qualification jobs repeats only the socket warning. All three CodeQL analyses completed uploads. The retained logs identify the query set but do not include the reviewed alerts.",
+      "description": "The three QSC compiler messages and all five public CodeQL job annotations have SKDP-level dispositions. Two provider decisions and the limits of the third still require attention. Product analyzer dispositions are missing.",
       "impact": "Attribution is complete for the selected builds. None of the three warnings identifies an SKDP source location. Lack of a direct call limits the public claim and cannot establish absence of indirect effects. No provider waiver or clean analyzer conclusion.",
       "evidence_ids": [
         "GH",
         "DEP",
-        "QUAL"
+        "QUAL",
+        "RES-PREP"
       ],
-      "remediation": "Recover the remaining console and string provider decisions and resolve the limits of the socket review. Obtain the three existing profile reports or equivalent reviewed Code Scanning records for run 52057681389 and the corresponding Clang Static Analyzer report with dispositions. Keep missing reports open.",
+      "remediation": "Obtain the provider decisions on the console and string warnings and resolve the limits of the socket review. Recover the existing three profile-level SARIF or equivalent reviewed Code Scanning results for 52057681389 and the corresponding Clang Static Analyzer review. Do not schedule another scan.",
       "retest": "Evidence recovery only. Do not rerun the hosted suites, CodeQL uploads, qualification jobs or QSC tests.",
       "disposition": "open",
       "authority": null,
@@ -93,7 +94,8 @@
           "qualification_observations": 0,
           "assessment": "Feature macro redefinition in the QSC console unit. No direct console call in the native SKDP core. No matching individual provider disposition was recovered.",
           "total_observations": 6,
-          "provider_disposition": null
+          "provider_disposition": null,
+          "public_impact_review": "GCC 15.2.0 sees _XOPEN_SOURCE at 800 in features.h and 700 in the QSC console unit. This is a provider build configuration warning. The new isolated harness uses console output only for verdict text. No change to the native contract or suppression."
         },
         {
           "group": "socketbase.c",
@@ -129,7 +131,8 @@
               "primary_member": "evidence/tests.txt"
             },
             "limit": "The provider review established no runtime defect from this warning. Normal POSIX wake and timeout passed. Interrupted or failed reads and simultaneous wait and wake remain unverified. This is provider context only. It supplies no SKDP transport verdict."
-          }
+          },
+          "public_impact_review": "Only ordinary POSIX wake and timeout have the recorded provider result. The native blocking adapters and prepared transfer fixtures use a separate synchronous path. No event-loop qualification or waiver."
         },
         {
           "group": "stringutils.c",
@@ -146,7 +149,8 @@
           "qualification_observations": 0,
           "assessment": "Discarded const qualifier in qsc_stringutils_sub_string. No direct call in the native SKDP core. No matching individual provider disposition was recovered.",
           "total_observations": 6,
-          "provider_disposition": null
+          "provider_disposition": null,
+          "public_impact_review": "The qualifier warning concerns the return of strstr in qsc_stringutils_sub_string. The isolated harness compares verdicts with a different function, qsc_stringutils_strings_equal. No direct native caller and no provider acceptance inferred."
         }
       ],
       "analyzer_review": {
@@ -174,7 +178,50 @@
         "query_set_sha256": "1b31dfaf99ac50d2c8dfd007292a176242df849900bcbcb01c0f515b1593fd02",
         "method": "Extract the cpp/ identifiers from the interpreted query lines in each hosted log. Sort the 61 distinct identifiers in ascending ASCII order with one LF each. The same SHA-256 applies to all three jobs. Query counts are not alert counts.",
         "alerts": null,
-        "retention_status": "unavailable"
+        "retention_status": "unavailable",
+        "annotation_review": {
+          "date": "2026-12-30",
+          "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+          "summary": "https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389",
+          "records": [
+            {
+              "job_id": 160963172987,
+              "source": "https://api.github.com/repos/QRCS-CORP/SKDP/check-runs/160963172987/annotations",
+              "bytes": 967,
+              "sha256": "071560a803ef090e96d06e506f883300caba0775261ad1206eec912b31a305ba",
+              "categories": [
+                "cache",
+                "overlay"
+              ]
+            },
+            {
+              "job_id": 160963173286,
+              "source": "https://api.github.com/repos/QRCS-CORP/SKDP/check-runs/160963173286/annotations",
+              "bytes": 967,
+              "sha256": "071560a803ef090e96d06e506f883300caba0775261ad1206eec912b31a305ba",
+              "categories": [
+                "cache",
+                "overlay"
+              ]
+            },
+            {
+              "job_id": 160963173349,
+              "source": "https://api.github.com/repos/QRCS-CORP/SKDP/check-runs/160963173349/annotations",
+              "bytes": 485,
+              "sha256": "73202dbfc1c743c3a7369a62bd5975fdf43df4cf7b72eb265030c4996ceeafaf",
+              "categories": [
+                "overlay"
+              ]
+            }
+          ],
+          "decisions": {
+            "cache": "Two concurrent cache reservations were unavailable. The affected jobs completed their uploads. Tooling notice resolved for this run.",
+            "overlay": "All three manual builds used full databases in place of overlay databases. Each processed and uploaded its report. Configuration notice resolved for this run."
+          },
+          "reviewed": 5,
+          "product_alert_count": null,
+          "limit": "The public job annotations are all workflow notices. They contain no product alert review. The Code Scanning analysis endpoint required authentication and no corresponding reviewed export or product Clang report was available in the retained records."
+        }
       },
       "diagnostic_reconciliation": {
         "scope": "Three selected Linux CTest jobs, three CodeQL builds and 15 qualification build logs. Count each compiler message once per build. Exclude cache notices and overlay fallbacks. Do not sum repeated copies of the same log.",
@@ -225,7 +272,26 @@
           "4889ff080750cbbe490b18253040201a38863736",
           "afa3f060f58397181ecb115b35e7ce38d414e0d4"
         ],
-        "comparison": "All three provider_blob identifiers match the pin at both comparison revisions. No assertion of whole-build equivalence."
+        "comparison": "All three provider_blob identifiers match the pin at both comparison revisions. No assertion of whole-build equivalence.",
+        "provider_static_archives": [
+          {
+            "id": 16830043301,
+            "run_id": 49433114848,
+            "job_id": 152163028213,
+            "source": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/Archives/github-actions-artifact-16830043301.zip",
+            "sha256": "78e6836299da28d599fc48ce2b4320615708c19fd28a88c6af9e3a1644f2d15b",
+            "scope": "Build commands for consoleutils.c and stringutils.c in build/compile_commands.json at 70 and 796. GCC 13.3.0 with -O3 -DNDEBUG -std=c17 -fanalyzer. Neither of the two GCC 15.2.0 utility diagnostics appears. The tool and configuration differ."
+          },
+          {
+            "id": 16829692570,
+            "run_id": 49433130440,
+            "job_id": 152163081357,
+            "source": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16829692570.zip",
+            "sha256": "ab365144bf37789738e1a009811d83587f8c3d8d1615083a8d512a244ddb61bb",
+            "scope": "GCC 13.3.0 reproduced the socketbase.c:2507 diagnostic in evidence/build.txt at 129. A separate descriptor warning at 133 has a different disposition."
+          }
+        ],
+        "preflight": "The three local compile-only logs in RES-PREP each repeated the already identified socket warning. They are outside the 33 historical observations and have no execution credit."
       }
     },
     {

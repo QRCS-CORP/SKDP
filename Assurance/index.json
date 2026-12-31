@@ -30,7 +30,12 @@
     "QUAL": "Components/SKDP/Results/qualification.json",
     "COV-OBS": "Components/SKDP/Results/coverage.json",
     "PRODUCT-GUIDE": "../README.md",
-    "API": "../Source/Documentation/API-INDEX.md"
+    "API": "../Source/Documentation/API-INDEX.md",
+    "RES-WORKFLOW": "../.github/workflows/skdp-residual.yml",
+    "RES-DRIVER": "Components/SKDP/Harness/residual.py",
+    "RES-HARNESS": "Components/SKDP/Harness/residual.c",
+    "KEX-MODEL": "Components/SKDP/Formal/skdp-kex.spthy",
+    "KEX-MAP": "Components/SKDP/Formal/correspondence.json"
   },
   "aliases": {
     "SPEC": "BASE.reference_editions[0]",
@@ -40,7 +45,8 @@
     "PUBLIC-DISPATCH": "PLAN.public_dispatch",
     "PA-04": "PLAN.assessment",
     "DOC-REVIEW": "SRC.documentation_review",
-    "RESIDUAL": "PLAN.residual_manifest"
+    "RESIDUAL": "PLAN.residual_manifest",
+    "RES-PREP": "PLAN.residual_preparation"
   },
   "lookup": {
     "GH-<job_id>": "GH.runs[].jobs[].id",
@@ -55,7 +61,7 @@
     "LIFE-<profile>": "PLAN.lifecycle_manifest.jobs[].job_id",
     "QUAL-<job_id>": "QUAL.jobs[].job_id after removing the QUAL- prefix",
     "C<nn>": "CLAIMS.claims[].claim_id",
-    "RES-<group>": "RESIDUAL.jobs[].job_id"
+    "RES-<group>": "RESIDUAL.jobs[].job_id and RES-PREP.jobs[job_id]"
   },
-  "paths": "Register paths are relative to Assurance. Source and workflow paths are repository-relative. Historical ranges including MATRIX, FORMAL, DEP and SRC refer to source_commit. SRC current_ fields, DOC-REVIEW and the implementation guide refer to the documented Source/SKDP tree."
+  "paths": "Register paths are relative to Assurance. Source and workflow paths are repository-relative. Historical ranges including MATRIX, FORMAL, DEP and SRC refer to source_commit. SRC current_ fields, DOC-REVIEW and the implementation guide refer to the documented Source/SKDP tree. KEX-MAP records both historical and documented locations. Frozen record hashes use the RES-PREP freeze commit."
 }

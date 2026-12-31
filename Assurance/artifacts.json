@@ -4,19 +4,19 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "572038e73322528a9e08b17df6de03e410a2e231fa7b50a4a59277b7802b4cb5",
-      "bytes": 9650,
+      "sha256": "d309fefa6177175d49bbc24561882cbac88938f15b8775225b8f318b8331f924",
+      "bytes": 10159,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "154d0e4dc5aaf210372a104fd4ef6a832dcee8e7307ef113cf005f7411ba097a",
-      "bytes": 80156,
+      "sha256": "5f942ade58bbb5d81b542ea2ba82f0b463707677a5a09a564c33231ab5cb463e",
+      "bytes": 89099,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -76,28 +76,28 @@
     {
       "artifact_id": "FIND",
       "path": "Assurance/Components/SKDP/Analysis/findings.json",
-      "sha256": "b995ca8efb30fbd3df6cfbf8ab5add0a9753939da2a4a5040d10cd72e769153f",
-      "bytes": 13562,
+      "sha256": "878d23f0eeec2f24bc1adea2f610e279a79f402c0ee901482493911b5d6c2411",
+      "bytes": 17982,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "FORMAL",
       "path": "Assurance/Components/SKDP/Formal/objectives.json",
-      "sha256": "7a5a77571f49d1b01205eeb88917b9c00efebaaf26976d31bee7086cbb244cda",
-      "bytes": 16168,
+      "sha256": "86a93d27104447593c29119fc06b8c7baa846fd14cdc1538ec8e23255f126ecc",
+      "bytes": 17692,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 retained evidence assessment, 2026-12-30",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
       "retention": "verified"
     },
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "98414e8c6fea0df814ff0855f16ceb154c72a56e7e17436be01ef5fdbac5714a",
-      "bytes": 12701,
+      "sha256": "c18dda28bd4504fd3e7ed5ab33af64970ada0a7cad432ae9f170730d645c021a",
+      "bytes": 13630,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -130,10 +130,10 @@
     {
       "artifact_id": "CAT",
       "path": "Assurance/index.json",
-      "sha256": "ad87eb7ac39ecd8c44d6f308c339cee646e85cca82d87df983a5f29b3845b259",
-      "bytes": 2826,
+      "sha256": "1f5bb0965238f00938600d92739035225c7a91d8f40d2e52c9da1cd96c828d64",
+      "bytes": 3303,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
       "retention": "verified"
     },
     {
@@ -260,6 +260,51 @@
       "bytes": 28284,
       "media_type": "text/markdown",
       "provenance": "Public profile, build and qualification summary",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "RES-WORKFLOW",
+      "path": ".github/workflows/skdp-residual.yml",
+      "sha256": "b0b5a6bf91f9989e3e8db99a10ff1b28ba2c2de62a9da0655fa972c2b04facb3",
+      "bytes": 3214,
+      "media_type": "application/yaml",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "RES-DRIVER",
+      "path": "Assurance/Components/SKDP/Harness/residual.py",
+      "sha256": "0130a070dedaa91329090df92583f745752b5bd0c28b057c5b6b2836253f9941",
+      "bytes": 19357,
+      "media_type": "text/x-python",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "RES-HARNESS",
+      "path": "Assurance/Components/SKDP/Harness/residual.c",
+      "sha256": "41e5ab2994f7e111a98f68172ffec0fdf8bb6735afd74355518333c6f23e4caf",
+      "bytes": 43289,
+      "media_type": "text/x-c",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "KEX-MODEL",
+      "path": "Assurance/Components/SKDP/Formal/skdp-kex.spthy",
+      "sha256": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
+      "bytes": 12644,
+      "media_type": "text/plain",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "KEX-MAP",
+      "path": "Assurance/Components/SKDP/Formal/correspondence.json",
+      "sha256": "e42a2516d4b97558677be2877ce9abaa3767d51fe195e8345667c885a4796bee",
+      "bytes": 41898,
+      "media_type": "application/json",
+      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
       "retention": "verified"
     }
   ]
