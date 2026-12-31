@@ -215,6 +215,23 @@
       "residual_obligations": "No empirical timing or optimized-code conclusion. See TIME and BIN in PLAN.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
       "review_date": "2026-12-30"
+    },
+    {
+      "claim_id": "C14",
+      "statement": "In one PA-04 dispatch, 22 of 23 native observations matched their expected output and state vectors. Both RCS jobs passed. The AES256 job failed AT-12.",
+      "scope": "Ubuntu 24.04 x86-64, GCC 13.3.0. Eight distinct functional criteria have scoped support. AT-09 uses the one assigned r04 shared-path observation.",
+      "assumptions": "Approved native source tree, pinned QSC, controlled public fixtures and the build flags in RESIDUAL.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "RES-RESULTS",
+        "RES-AES256",
+        "RES-RCS256",
+        "RES-RCS512",
+        "EVD-03"
+      ],
+      "residual_obligations": "AT-12 endpoint behavior remains unconfirmed. No AES256 group pass or new AES256 coverage. Full qualification remains blocked.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-31"
     }
   ]
 }

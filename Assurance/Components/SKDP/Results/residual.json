@@ -1,0 +1,926 @@
+{
+  "schema_version": "1.1",
+  "campaign_id": "SKDP-PA",
+  "stage": "PA-04",
+  "evidence_id": "RES-RESULTS",
+  "review_date": "2026-12-31",
+  "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+  "run_id": 52903927124,
+  "run_attempt": 1,
+  "workflow_id": 475180965,
+  "revision": "20b0e9cfc84f5c05cda987ce7d66c8170c12afb0",
+  "manifest_sha256": "970a047792d038b4c8fddae36ddbc52c81770df9d222cd55b11df44eb395c586",
+  "run_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124",
+  "conclusion": "cancelled",
+  "source_tree": "974690d162615fce0fd2577df9e3268d9313d040",
+  "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "qsc_source_tree": "4809f8b0b964c7618ec392e9144fbffd6b04d1d5",
+  "execution_contract": "RESIDUAL.contracts and RESIDUAL.jobs. RES-PREP.input_sha256 binds the five checked inputs at the approved revision. See RES-RUN for the durable receipt.",
+  "receipt_method": "Match run, attempt, job IDs, logs, images, revision and QSC pin. Verify upload size, ID, GitHub SHA-256, ZIP integrity and every inner hash. Compare run.log against cases.json including order, summary and all expected and observed values. Match the KEX job, check record and cancellation annotation to the run. No proof log or witness was available. Reported executable digests are runner receipts only.",
+  "counting": "One execution per job and named observation. The 23 native assignments map to nine distinct AT criteria. The model has 16 applicable statements across three profiles. No multiplication by profile.",
+  "native_decision": "Named behavior and job acceptance are distinct. Retain matching outputs and state assertions individually. AES256 exited 1 and has no new coverage. Its group contract remains failed. No coverage, analyzer, qualification or release exception was granted.",
+  "environment_contracts": {
+    "native": "RESIDUAL.contracts.native compiler, flags and sanitizer environment",
+    "exchange": "RESIDUAL.contracts.exchange toolchain and correspondence"
+  },
+  "jobs": {
+    "RES-AES256": {
+      "job_id": "RES-AES256",
+      "profile": "AES256",
+      "actual_job_id": 163785067938,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067938",
+      "started_at": "2026-12-31T04:48:32Z",
+      "completed_at": "2026-12-31T04:48:49Z",
+      "seconds": 17,
+      "hosted_conclusion": "failure",
+      "execution_status": "fail",
+      "process_exit_code": 1,
+      "driver_diagnostic": "No successful exit",
+      "command": "./build/skdp-residual-AES256",
+      "runner": "ubuntu-24.04",
+      "image": "20261129.29.1",
+      "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "logical_cpus": 4,
+      "memory": "MemTotal:       16367500 kB",
+      "environment": "native",
+      "log": {
+        "path": "logs/163785067938.txt",
+        "bytes": 27151,
+        "sha256": "88899dd2069ee9e3fd98b0a98acf05facd26bd9c53b981efd6786a1da83aefaa"
+      },
+      "archive": {
+        "artifact_id": 18304626640,
+        "path": "artifacts/skdp-res-aes256-52903927124-1.zip",
+        "hosted_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/artifacts/18304626640",
+        "expires_at": "2027-01-30T04:48:46Z",
+        "bytes": 4785,
+        "sha256": "b716b40870dea551ae9099e1849c667d1fc44a948f8f720d7833bfdae049a5e7",
+        "members": 7,
+        "member_checksums": 6,
+        "retention_status": "verified",
+        "missing_from_contract": [
+          "coverage.json",
+          "gcov.log",
+          "skdp-residual-AES256-skdp.gcov.json.gz",
+          "skdp-residual-AES256-skdpclient.gcov.json.gz",
+          "skdp-residual-AES256-skdpplatform.gcov.json.gz",
+          "skdp-residual-AES256-skdpserver.gcov.json.gz"
+        ]
+      },
+      "wire": "r04-skdp-aes256-keccak256",
+      "defines": [],
+      "build_command": "gcc -std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O1 -g -fno-omit-frame-pointer -no-pie -fsanitize=address,undefined -fno-sanitize-recover=all --coverage -Iqsc-pin/Source/QSC -ISource/SKDP Source/SKDP/skdp.c Source/SKDP/skdpplatform.c Source/SKDP/skdpclient.c Source/SKDP/skdpserver.c Assurance/Components/SKDP/Harness/residual.c qsc-pin/Source/QSC/acp.c qsc-pin/Source/QSC/aes.c qsc-pin/Source/QSC/arrayutils.c qsc-pin/Source/QSC/async.c qsc-pin/Source/QSC/consoleutils.c qsc-pin/Source/QSC/cpuidex.c qsc-pin/Source/QSC/csp.c qsc-pin/Source/QSC/intutils.c qsc-pin/Source/QSC/ipinfo.c qsc-pin/Source/QSC/memutils.c qsc-pin/Source/QSC/netutils.c qsc-pin/Source/QSC/rcs.c qsc-pin/Source/QSC/rdp.c qsc-pin/Source/QSC/sha2.c qsc-pin/Source/QSC/sha3.c qsc-pin/Source/QSC/socket.c qsc-pin/Source/QSC/socketbase.c qsc-pin/Source/QSC/socketclient.c qsc-pin/Source/QSC/socketserver.c qsc-pin/Source/QSC/stringutils.c qsc-pin/Source/QSC/sysutils.c qsc-pin/Source/QSC/timerex.c qsc-pin/Source/QSC/timestamp.c -Wl,--wrap=qsc_acp_generate -Wl,--wrap=qsc_timestamp_epochtime_seconds -Wl,--wrap=recv -Wl,--wrap=send -Wl,--wrap=socket -pthread -lm -o build/skdp-residual-AES256",
+      "reported_binary_sha256": "ecedfdbeeefda3a3d90b9bc40e6fe980630d0aba6502d9bb6f2ab28657ee8e36",
+      "compiler_messages": [
+        "qsc-pin/Source/QSC/socketbase.c:2507:47: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]"
+      ],
+      "sanitizer_log_bytes": 0,
+      "coverage_status": "unavailable",
+      "summary": "SUMMARY 8/9 FAIL",
+      "cases": [
+        {
+          "property_id": "AT-02",
+          "test_id": "RES-AES256-AT-02",
+          "verdict": "PASS",
+          "expected": "truncated:0,trailing:0,short_buffer:0,oversized:0,resets:4,intact:4",
+          "observed": "truncated:0,trailing:0,short_buffer:0,oversized:0,resets:4,intact:4"
+        },
+        {
+          "property_id": "AT-03",
+          "test_id": "RES-AES256-AT-03",
+          "verdict": "PASS",
+          "expected": "expired_client:7,expired_server:11,writes:0,expired_reset:1,confirmation:1,body:1,client_reset:1,server:0,server_complete:1,channel:4,plaintext:0,untouched:1,clean:1",
+          "observed": "expired_client:7,expired_server:11,writes:0,expired_reset:1,confirmation:1,body:1,client_reset:1,server:0,server_complete:1,channel:4,plaintext:0,untouched:1,clean:1"
+        },
+        {
+          "property_id": "AT-04",
+          "test_id": "RES-AES256-AT-04",
+          "verdict": "PASS",
+          "expected": "phase:1,server:7,reads:1,replies:0,client:11,server_reset:1,client_reset:1,clean:1",
+          "observed": "phase:1,server:7,reads:1,replies:0,client:11,server_reset:1,client_reset:1,clean:1"
+        },
+        {
+          "property_id": "AT-05",
+          "test_id": "RES-AES256-AT-05",
+          "verdict": "PASS",
+          "expected": "late:1,server:15,reads:4,replies:1,client:11,server_reset:1,client_reset:1,clean:1",
+          "observed": "late:1,server:15,reads:4,replies:1,client:11,server_reset:1,client_reset:1,clean:1"
+        },
+        {
+          "property_id": "AT-06",
+          "test_id": "RES-AES256-AT-06",
+          "verdict": "PASS",
+          "expected": "alternate:r05,server:13,reads:2,replies:0,client:11,server_reset:1,client_reset:1,clean:1",
+          "observed": "alternate:r05,server:13,reads:2,replies:0,client:11,server_reset:1,client_reset:1,clean:1"
+        },
+        {
+          "property_id": "AT-07",
+          "test_id": "RES-AES256-AT-07",
+          "verdict": "PASS",
+          "expected": "sender:0,other:1,released:0,erased:1,retired:1,intended:0,bytes:5,isolated:1,clean:1",
+          "observed": "sender:0,other:1,released:0,erased:1,retired:1,intended:0,bytes:5,isolated:1,clean:1"
+        },
+        {
+          "property_id": "AT-09",
+          "test_id": "RES-AES256-AT-09",
+          "verdict": "PASS",
+          "expected": "full_rx:95,full_tx:95,retried:1,next_eof:11,early_rx:7,early_tx:0,early_eof:11,partial_rx:24,partial_tx:0,disconnect:11,clean:1",
+          "observed": "full_rx:95,full_tx:95,retried:1,next_eof:11,early_rx:7,early_tx:0,early_eof:11,partial_rx:24,partial_tx:0,disconnect:11,clean:1"
+        },
+        {
+          "property_id": "AT-10",
+          "test_id": "RES-AES256-AT-10",
+          "verdict": "PASS",
+          "expected": "refused:32,client:10,server:11,requests:2,reset:1,clock:7,clock_peer:11,clock_reset:1,writer:12,sent:5,stopped:1,clean:1",
+          "observed": "refused:32,client:10,server:11,requests:2,reset:1,clock:7,clock_peer:11,clock_reset:1,writer:12,sent:5,stopped:1,clean:1"
+        },
+        {
+          "property_id": "AT-12",
+          "test_id": "RES-AES256-AT-12",
+          "verdict": "FAIL",
+          "expected": "emfile:2,client:5,server:5,reset:1,released:1",
+          "observed": "emfile:1,client:16,server:16,reset:0,released:0"
+        }
+      ],
+      "analytical_disposition": "rejected"
+    },
+    "RES-RCS256": {
+      "job_id": "RES-RCS256",
+      "profile": "RCS256",
+      "actual_job_id": 163785067869,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067869",
+      "started_at": "2026-12-31T04:48:32Z",
+      "completed_at": "2026-12-31T04:48:55Z",
+      "seconds": 23,
+      "hosted_conclusion": "success",
+      "execution_status": "pass",
+      "process_exit_code": 0,
+      "driver_diagnostic": null,
+      "command": "./build/skdp-residual-RCS256",
+      "runner": "ubuntu-24.04",
+      "image": "20261129.29.1",
+      "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "logical_cpus": 4,
+      "memory": "MemTotal:       16367500 kB",
+      "environment": "native",
+      "log": {
+        "path": "logs/163785067869.txt",
+        "bytes": 25732,
+        "sha256": "db95c8af9f21d8a4664eecadb6eecfd15d6eca9e5a1d7e4b4e236a09f524b192"
+      },
+      "archive": {
+        "artifact_id": 18304313913,
+        "path": "artifacts/skdp-res-rcs256-52903927124-1.zip",
+        "hosted_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/artifacts/18304313913",
+        "expires_at": "2027-01-30T04:48:51Z",
+        "bytes": 16346,
+        "sha256": "28a62a165ce8b78831ee425aa0b1c16e0176d0e932e52d8e53ed1a70df3c791f",
+        "members": 13,
+        "member_checksums": 12,
+        "retention_status": "verified",
+        "missing_from_contract": []
+      },
+      "wire": "r05-skdp-rcs256-keccak256",
+      "defines": [
+        "-DSKDP_USE_RCS_ENCRYPTION"
+      ],
+      "build_command": "gcc -std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O1 -g -fno-omit-frame-pointer -no-pie -fsanitize=address,undefined -fno-sanitize-recover=all --coverage -Iqsc-pin/Source/QSC -ISource/SKDP -DSKDP_USE_RCS_ENCRYPTION Source/SKDP/skdp.c Source/SKDP/skdpplatform.c Source/SKDP/skdpclient.c Source/SKDP/skdpserver.c Assurance/Components/SKDP/Harness/residual.c qsc-pin/Source/QSC/acp.c qsc-pin/Source/QSC/aes.c qsc-pin/Source/QSC/arrayutils.c qsc-pin/Source/QSC/async.c qsc-pin/Source/QSC/consoleutils.c qsc-pin/Source/QSC/cpuidex.c qsc-pin/Source/QSC/csp.c qsc-pin/Source/QSC/intutils.c qsc-pin/Source/QSC/ipinfo.c qsc-pin/Source/QSC/memutils.c qsc-pin/Source/QSC/netutils.c qsc-pin/Source/QSC/rcs.c qsc-pin/Source/QSC/rdp.c qsc-pin/Source/QSC/sha2.c qsc-pin/Source/QSC/sha3.c qsc-pin/Source/QSC/socket.c qsc-pin/Source/QSC/socketbase.c qsc-pin/Source/QSC/socketclient.c qsc-pin/Source/QSC/socketserver.c qsc-pin/Source/QSC/stringutils.c qsc-pin/Source/QSC/sysutils.c qsc-pin/Source/QSC/timerex.c qsc-pin/Source/QSC/timestamp.c -Wl,--wrap=qsc_acp_generate -Wl,--wrap=qsc_timestamp_epochtime_seconds -pthread -lm -o build/skdp-residual-RCS256",
+      "reported_binary_sha256": "8bcfc2f23de04a710e70b02ce73a8b023248bf312db11df300d58385a885d167",
+      "compiler_messages": [
+        "qsc-pin/Source/QSC/socketbase.c:2507:47: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]"
+      ],
+      "sanitizer_log_bytes": 0,
+      "coverage_status": "verified",
+      "summary": "SUMMARY 7/7 PASS",
+      "cases": [
+        {
+          "property_id": "AT-02",
+          "test_id": "RES-RCS256-AT-02",
+          "verdict": "PASS",
+          "expected": "truncated:0,trailing:0,short_buffer:0,oversized:0,resets:4,intact:4",
+          "observed": "truncated:0,trailing:0,short_buffer:0,oversized:0,resets:4,intact:4"
+        },
+        {
+          "property_id": "AT-03",
+          "test_id": "RES-RCS256-AT-03",
+          "verdict": "PASS",
+          "expected": "expired_client:7,expired_server:11,writes:0,expired_reset:1,confirmation:1,body:1,client_reset:1,server:0,server_complete:1,channel:4,plaintext:0,untouched:1,clean:1",
+          "observed": "expired_client:7,expired_server:11,writes:0,expired_reset:1,confirmation:1,body:1,client_reset:1,server:0,server_complete:1,channel:4,plaintext:0,untouched:1,clean:1"
+        },
+        {
+          "property_id": "AT-04",
+          "test_id": "RES-RCS256-AT-04",
+          "verdict": "PASS",
+          "expected": "phase:1,server:7,reads:1,replies:0,client:11,server_reset:1,client_reset:1,clean:1",
+          "observed": "phase:1,server:7,reads:1,replies:0,client:11,server_reset:1,client_reset:1,clean:1"
+        },
+        {
+          "property_id": "AT-05",
+          "test_id": "RES-RCS256-AT-05",
+          "verdict": "PASS",
+          "expected": "late:1,server:15,reads:4,replies:1,client:11,server_reset:1,client_reset:1,clean:1",
+          "observed": "late:1,server:15,reads:4,replies:1,client:11,server_reset:1,client_reset:1,clean:1"
+        },
+        {
+          "property_id": "AT-06",
+          "test_id": "RES-RCS256-AT-06",
+          "verdict": "PASS",
+          "expected": "alternate:r06,server:13,reads:2,replies:0,client:11,server_reset:1,client_reset:1,clean:1",
+          "observed": "alternate:r06,server:13,reads:2,replies:0,client:11,server_reset:1,client_reset:1,clean:1"
+        },
+        {
+          "property_id": "AT-07",
+          "test_id": "RES-RCS256-AT-07",
+          "verdict": "PASS",
+          "expected": "sender:0,other:1,released:0,erased:1,retired:1,intended:0,bytes:5,isolated:1,clean:1",
+          "observed": "sender:0,other:1,released:0,erased:1,retired:1,intended:0,bytes:5,isolated:1,clean:1"
+        },
+        {
+          "property_id": "AT-10",
+          "test_id": "RES-RCS256-AT-10",
+          "verdict": "PASS",
+          "expected": "refused:32,client:10,server:11,requests:2,reset:1,clean:1",
+          "observed": "refused:32,client:10,server:11,requests:2,reset:1,clean:1"
+        }
+      ],
+      "analytical_disposition": "scoped_accepted"
+    },
+    "RES-RCS512": {
+      "job_id": "RES-RCS512",
+      "profile": "RCS512",
+      "actual_job_id": 163785067834,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067834",
+      "started_at": "2026-12-31T04:48:32Z",
+      "completed_at": "2026-12-31T04:49:01Z",
+      "seconds": 29,
+      "hosted_conclusion": "success",
+      "execution_status": "pass",
+      "process_exit_code": 0,
+      "driver_diagnostic": null,
+      "command": "./build/skdp-residual-RCS512",
+      "runner": "ubuntu-24.04",
+      "image": "20261129.29.1",
+      "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "logical_cpus": 4,
+      "memory": "MemTotal:       16078392 kB",
+      "environment": "native",
+      "log": {
+        "path": "logs/163785067834.txt",
+        "bytes": 25725,
+        "sha256": "01b2282217903acb3f00397b4c665e45724fc396166db73694a8ee3a290df8e4"
+      },
+      "archive": {
+        "artifact_id": 18303848457,
+        "path": "artifacts/skdp-res-rcs512-52903927124-1.zip",
+        "hosted_url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/artifacts/18303848457",
+        "expires_at": "2027-01-30T04:48:58Z",
+        "bytes": 16387,
+        "sha256": "ca714dd37fd838b5847f9b573debd11d8153452d043d1dcd42afe9a12229ffca",
+        "members": 13,
+        "member_checksums": 12,
+        "retention_status": "verified",
+        "missing_from_contract": []
+      },
+      "wire": "r06-skdp-rcs512-keccak512",
+      "defines": [
+        "-DSKDP_USE_RCS_ENCRYPTION",
+        "-DSKDP_PROTOCOL_SEC512"
+      ],
+      "build_command": "gcc -std=c11 -D_DEFAULT_SOURCE -DNDEBUG -O1 -g -fno-omit-frame-pointer -no-pie -fsanitize=address,undefined -fno-sanitize-recover=all --coverage -Iqsc-pin/Source/QSC -ISource/SKDP -DSKDP_USE_RCS_ENCRYPTION -DSKDP_PROTOCOL_SEC512 Source/SKDP/skdp.c Source/SKDP/skdpplatform.c Source/SKDP/skdpclient.c Source/SKDP/skdpserver.c Assurance/Components/SKDP/Harness/residual.c qsc-pin/Source/QSC/acp.c qsc-pin/Source/QSC/aes.c qsc-pin/Source/QSC/arrayutils.c qsc-pin/Source/QSC/async.c qsc-pin/Source/QSC/consoleutils.c qsc-pin/Source/QSC/cpuidex.c qsc-pin/Source/QSC/csp.c qsc-pin/Source/QSC/intutils.c qsc-pin/Source/QSC/ipinfo.c qsc-pin/Source/QSC/memutils.c qsc-pin/Source/QSC/netutils.c qsc-pin/Source/QSC/rcs.c qsc-pin/Source/QSC/rdp.c qsc-pin/Source/QSC/sha2.c qsc-pin/Source/QSC/sha3.c qsc-pin/Source/QSC/socket.c qsc-pin/Source/QSC/socketbase.c qsc-pin/Source/QSC/socketclient.c qsc-pin/Source/QSC/socketserver.c qsc-pin/Source/QSC/stringutils.c qsc-pin/Source/QSC/sysutils.c qsc-pin/Source/QSC/timerex.c qsc-pin/Source/QSC/timestamp.c -Wl,--wrap=qsc_acp_generate -Wl,--wrap=qsc_timestamp_epochtime_seconds -pthread -lm -o build/skdp-residual-RCS512",
+      "reported_binary_sha256": "0d35cff6ffcccfa9fcb49c4e2f33878aaa2b3de513e5cc4631605791363761f4",
+      "compiler_messages": [
+        "qsc-pin/Source/QSC/socketbase.c:2507:47: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]"
+      ],
+      "sanitizer_log_bytes": 0,
+      "coverage_status": "verified",
+      "summary": "SUMMARY 7/7 PASS",
+      "cases": [
+        {
+          "property_id": "AT-02",
+          "test_id": "RES-RCS512-AT-02",
+          "verdict": "PASS",
+          "expected": "truncated:0,trailing:0,short_buffer:0,oversized:0,resets:4,intact:4",
+          "observed": "truncated:0,trailing:0,short_buffer:0,oversized:0,resets:4,intact:4"
+        },
+        {
+          "property_id": "AT-03",
+          "test_id": "RES-RCS512-AT-03",
+          "verdict": "PASS",
+          "expected": "expired_client:7,expired_server:11,writes:0,expired_reset:1,confirmation:1,body:1,client_reset:1,server:0,server_complete:1,channel:4,plaintext:0,untouched:1,clean:1",
+          "observed": "expired_client:7,expired_server:11,writes:0,expired_reset:1,confirmation:1,body:1,client_reset:1,server:0,server_complete:1,channel:4,plaintext:0,untouched:1,clean:1"
+        },
+        {
+          "property_id": "AT-04",
+          "test_id": "RES-RCS512-AT-04",
+          "verdict": "PASS",
+          "expected": "phase:1,server:7,reads:1,replies:0,client:11,server_reset:1,client_reset:1,clean:1",
+          "observed": "phase:1,server:7,reads:1,replies:0,client:11,server_reset:1,client_reset:1,clean:1"
+        },
+        {
+          "property_id": "AT-05",
+          "test_id": "RES-RCS512-AT-05",
+          "verdict": "PASS",
+          "expected": "late:1,server:15,reads:4,replies:1,client:11,server_reset:1,client_reset:1,clean:1",
+          "observed": "late:1,server:15,reads:4,replies:1,client:11,server_reset:1,client_reset:1,clean:1"
+        },
+        {
+          "property_id": "AT-06",
+          "test_id": "RES-RCS512-AT-06",
+          "verdict": "PASS",
+          "expected": "alternate:r04,server:13,reads:2,replies:0,client:11,server_reset:1,client_reset:1,clean:1",
+          "observed": "alternate:r04,server:13,reads:2,replies:0,client:11,server_reset:1,client_reset:1,clean:1"
+        },
+        {
+          "property_id": "AT-07",
+          "test_id": "RES-RCS512-AT-07",
+          "verdict": "PASS",
+          "expected": "sender:0,other:1,released:0,erased:1,retired:1,intended:0,bytes:5,isolated:1,clean:1",
+          "observed": "sender:0,other:1,released:0,erased:1,retired:1,intended:0,bytes:5,isolated:1,clean:1"
+        },
+        {
+          "property_id": "AT-10",
+          "test_id": "RES-RCS512-AT-10",
+          "verdict": "PASS",
+          "expected": "refused:64,client:10,server:11,requests:2,reset:1,clean:1",
+          "observed": "refused:64,client:10,server:11,requests:2,reset:1,clean:1"
+        }
+      ],
+      "analytical_disposition": "scoped_accepted"
+    },
+    "RES-KEX": {
+      "job_id": "RES-KEX",
+      "profile": "r04–r06 shared key exchange",
+      "actual_job_id": 163785067661,
+      "url": "https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067661",
+      "started_at": "2026-12-31T04:48:51Z",
+      "completed_at": "2026-12-31T05:21:12Z",
+      "seconds": 1941,
+      "hosted_conclusion": "cancelled",
+      "execution_status": "inconclusive",
+      "process_exit_code": null,
+      "planned_command": "tamarin-prover --prove skdp-kex.spthy",
+      "runner": "ubuntu-24.04",
+      "checkout": "Both checkout steps succeeded. No output file corroborates the model or tool versions used at runtime.",
+      "last_step": {
+        "name": "Check inputs and collect the assigned observations once",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 5,
+        "started_at": "2026-12-31T04:49:01Z",
+        "completed_at": null
+      },
+      "upload_step": {
+        "name": "Retain this job's evidence",
+        "status": "pending",
+        "conclusion": null,
+        "number": 7,
+        "started_at": null,
+        "completed_at": null
+      },
+      "annotation": "The run was canceled by @QRCS-CORP.",
+      "annotation_url": "https://api.github.com/repos/QRCS-CORP/SKDP/check-runs/163785067661/annotations",
+      "log": null,
+      "log_recovery": {
+        "job_id": 163785067661,
+        "run_id": 52903927124,
+        "source": "https://api.github.com/repos/QRCS-CORP/SKDP/actions/jobs/163785067661/logs",
+        "http_status": 404,
+        "provider_code": "BlobNotFound",
+        "observed_at": "2026-12-31T05:23:40.1542652Z"
+      },
+      "archive": null,
+      "metadata_retention_status": "verified",
+      "retention_status": "unavailable",
+      "witness_solved": null,
+      "verified_in_summary": null,
+      "accepted_proofs": 0,
+      "lemmas": [
+        {
+          "test_id": "RES-KEX-FP-01",
+          "lemma_id": "FP_01",
+          "property_id": "FP-01",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-02",
+          "lemma_id": "FP_02",
+          "property_id": "FP-02",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-03",
+          "lemma_id": "FP_03",
+          "property_id": "FP-03",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-04",
+          "lemma_id": "FP_04",
+          "property_id": "FP-04",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-05",
+          "lemma_id": "FP_05",
+          "property_id": "FP-05",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-06",
+          "lemma_id": "FP_06",
+          "property_id": "FP-06",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-07",
+          "lemma_id": "FP_07",
+          "property_id": "FP-07",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-08",
+          "lemma_id": "FP_08",
+          "property_id": "FP-08",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-09",
+          "lemma_id": "FP_09",
+          "property_id": "FP-09",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-13",
+          "lemma_id": "FP_13",
+          "property_id": "FP-13",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-14",
+          "lemma_id": "FP_14",
+          "property_id": "FP-14",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-16",
+          "lemma_id": "FP_16",
+          "property_id": "FP-16",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-17",
+          "lemma_id": "FP_17",
+          "property_id": "FP-17",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-18",
+          "lemma_id": "FP_18",
+          "property_id": "FP-18",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-19",
+          "lemma_id": "FP_19",
+          "property_id": "FP-19",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        },
+        {
+          "test_id": "RES-KEX-FP-20",
+          "lemma_id": "FP_20",
+          "property_id": "FP-20",
+          "expected": "verified",
+          "observed": null,
+          "verified": null,
+          "execution_status": "inconclusive",
+          "retention_status": "unavailable"
+        }
+      ],
+      "analytical_disposition": "pending",
+      "review": "GitHub recorded cancellation of the run by the repository account. At cancellation the collection step had no final result and upload remained pending. No formal archive, job log, witness or statement verdict was recovered. No timeout, proof failure or successful proof can be inferred."
+    }
+  },
+  "coverage": {
+    "prior_revision": "14586f392bb14bd76341f04450d5ecb397ed2d4a",
+    "revision": "20b0e9cfc84f5c05cda987ce7d66c8170c12afb0",
+    "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "run_id": 52903927124,
+    "method": [
+      "Verify ZIP digests, member hashes, profile flags and the GCC and gcov 13.3.0 records. Reconcile each C unit against its coverage.json. Compare 24 prior and eight residual gzip reports within profile only.",
+      "Match all 11 native file hashes to SRC at both revisions. Align nonblank noncomment source lines in order under DOC-REVIEW. Reproduce prior COV-OBS counts for each profile.",
+      "Require identical ordered mapped lines, function names, branch counts and branch fallthrough and throw flags. Check function extents and block counts. Count each source line and each branch position once per profile, combining hits from matching reports. Merge the client and server views of skdpinternal.h by source location.",
+      "Report source hits across distinct harnesses with and without service wrappers. These measurements confer no equivalence of binaries, service behavior, native platform variants or independently compiled peers. No counter credit transfers to AES256. Exclude harnesses and QSC from the SKDP denominator."
+    ],
+    "targets_percent": {
+      "lines": 95,
+      "branches": 90
+    },
+    "exclusions": [],
+    "feasible_adjusted_result": null,
+    "disposition": "Below both raw targets for each profile. Raw denominators remain in force. No feasible denominator or exception has been approved.",
+    "profiles": [
+      {
+        "profile": "RCS256",
+        "evidence_ids": [
+          "QUAL-SER-RCS256",
+          "QUAL-WIRE-RCS256",
+          "QUAL-LIFE-RCS256",
+          "RES-RCS256"
+        ],
+        "prior_raw": {
+          "lines": 963,
+          "executed": 749,
+          "line_percent": 77.78,
+          "branches": 442,
+          "taken": 189,
+          "branch_percent": 42.76
+        },
+        "residual_only": {
+          "raw": {
+            "lines": 963,
+            "executed": 559,
+            "line_percent": 58.05,
+            "branches": 442,
+            "taken": 167,
+            "branch_percent": 37.78
+          },
+          "files": {
+            "Source/SKDP/skdp.c": {
+              "lines": 223,
+              "executed": 84,
+              "line_percent": 37.67,
+              "branches": 104,
+              "taken": 28,
+              "branch_percent": 26.92
+            },
+            "Source/SKDP/skdpclient.c": {
+              "lines": 287,
+              "executed": 184,
+              "line_percent": 64.11,
+              "branches": 130,
+              "taken": 52,
+              "branch_percent": 40.0
+            },
+            "Source/SKDP/skdpinternal.h": {
+              "lines": 121,
+              "executed": 102,
+              "line_percent": 84.3,
+              "branches": 56,
+              "taken": 30,
+              "branch_percent": 53.57
+            },
+            "Source/SKDP/skdpplatform.c": {
+              "lines": 23,
+              "executed": 12,
+              "line_percent": 52.17,
+              "branches": 16,
+              "taken": 4,
+              "branch_percent": 25.0
+            },
+            "Source/SKDP/skdpserver.c": {
+              "lines": 309,
+              "executed": 177,
+              "line_percent": 57.28,
+              "branches": 136,
+              "taken": 53,
+              "branch_percent": 38.97
+            }
+          },
+          "reported_functions_without_entry": [
+            "client_connect_request",
+            "client_key_exchange",
+            "server_key_exchange",
+            "skdp_client_connect_ipv4",
+            "skdp_client_connect_ipv6",
+            "skdp_client_send_error",
+            "skdp_deserialize_device_key",
+            "skdp_deserialize_master_key",
+            "skdp_deserialize_server_key",
+            "skdp_error_to_string",
+            "skdp_generate_master_key",
+            "skdp_generate_server_key",
+            "skdp_legacy_read",
+            "skdp_legacy_write",
+            "skdp_message_to_error",
+            "skdp_packet_to_stream",
+            "skdp_platform_monotonic_ms",
+            "skdp_send_termination",
+            "skdp_serialize_device_key",
+            "skdp_serialize_master_key",
+            "skdp_serialize_server_key",
+            "skdp_server_encrypt_packet",
+            "skdp_server_listen_ipv4",
+            "skdp_server_listen_ipv6",
+            "skdp_server_send_error",
+            "skdp_server_send_keep_alive"
+          ]
+        },
+        "combined": {
+          "raw": {
+            "lines": 963,
+            "executed": 766,
+            "line_percent": 79.54,
+            "branches": 442,
+            "taken": 218,
+            "branch_percent": 49.32
+          },
+          "files": {
+            "Source/SKDP/skdp.c": {
+              "lines": 223,
+              "executed": 188,
+              "line_percent": 84.3,
+              "branches": 104,
+              "taken": 48,
+              "branch_percent": 46.15
+            },
+            "Source/SKDP/skdpclient.c": {
+              "lines": 287,
+              "executed": 226,
+              "line_percent": 78.75,
+              "branches": 130,
+              "taken": 69,
+              "branch_percent": 53.08
+            },
+            "Source/SKDP/skdpinternal.h": {
+              "lines": 121,
+              "executed": 115,
+              "line_percent": 95.04,
+              "branches": 56,
+              "taken": 30,
+              "branch_percent": 53.57
+            },
+            "Source/SKDP/skdpplatform.c": {
+              "lines": 23,
+              "executed": 12,
+              "line_percent": 52.17,
+              "branches": 16,
+              "taken": 4,
+              "branch_percent": 25.0
+            },
+            "Source/SKDP/skdpserver.c": {
+              "lines": 309,
+              "executed": 225,
+              "line_percent": 72.82,
+              "branches": 136,
+              "taken": 67,
+              "branch_percent": 49.26
+            }
+          },
+          "reported_functions_without_entry": [
+            "client_connect_request",
+            "skdp_client_connect_ipv6",
+            "skdp_client_send_error",
+            "skdp_error_to_string",
+            "skdp_generate_master_key",
+            "skdp_message_to_error",
+            "skdp_platform_monotonic_ms",
+            "skdp_server_listen_ipv6",
+            "skdp_server_send_error",
+            "skdp_server_send_keep_alive"
+          ]
+        },
+        "additional_hits": {
+          "additional_lines": 17,
+          "additional_branches": 29
+        },
+        "without_adjustment": {
+          "minimum_additional_line_hits": 149,
+          "minimum_additional_branch_hits": 180
+        }
+      },
+      {
+        "profile": "RCS512",
+        "evidence_ids": [
+          "QUAL-SER-RCS512",
+          "QUAL-WIRE-RCS512",
+          "QUAL-LIFE-RCS512",
+          "RES-RCS512"
+        ],
+        "prior_raw": {
+          "lines": 963,
+          "executed": 749,
+          "line_percent": 77.78,
+          "branches": 442,
+          "taken": 189,
+          "branch_percent": 42.76
+        },
+        "residual_only": {
+          "raw": {
+            "lines": 963,
+            "executed": 559,
+            "line_percent": 58.05,
+            "branches": 442,
+            "taken": 167,
+            "branch_percent": 37.78
+          },
+          "files": {
+            "Source/SKDP/skdp.c": {
+              "lines": 223,
+              "executed": 84,
+              "line_percent": 37.67,
+              "branches": 104,
+              "taken": 28,
+              "branch_percent": 26.92
+            },
+            "Source/SKDP/skdpclient.c": {
+              "lines": 287,
+              "executed": 184,
+              "line_percent": 64.11,
+              "branches": 130,
+              "taken": 52,
+              "branch_percent": 40.0
+            },
+            "Source/SKDP/skdpinternal.h": {
+              "lines": 121,
+              "executed": 102,
+              "line_percent": 84.3,
+              "branches": 56,
+              "taken": 30,
+              "branch_percent": 53.57
+            },
+            "Source/SKDP/skdpplatform.c": {
+              "lines": 23,
+              "executed": 12,
+              "line_percent": 52.17,
+              "branches": 16,
+              "taken": 4,
+              "branch_percent": 25.0
+            },
+            "Source/SKDP/skdpserver.c": {
+              "lines": 309,
+              "executed": 177,
+              "line_percent": 57.28,
+              "branches": 136,
+              "taken": 53,
+              "branch_percent": 38.97
+            }
+          },
+          "reported_functions_without_entry": [
+            "client_connect_request",
+            "client_key_exchange",
+            "server_key_exchange",
+            "skdp_client_connect_ipv4",
+            "skdp_client_connect_ipv6",
+            "skdp_client_send_error",
+            "skdp_deserialize_device_key",
+            "skdp_deserialize_master_key",
+            "skdp_deserialize_server_key",
+            "skdp_error_to_string",
+            "skdp_generate_master_key",
+            "skdp_generate_server_key",
+            "skdp_legacy_read",
+            "skdp_legacy_write",
+            "skdp_message_to_error",
+            "skdp_packet_to_stream",
+            "skdp_platform_monotonic_ms",
+            "skdp_send_termination",
+            "skdp_serialize_device_key",
+            "skdp_serialize_master_key",
+            "skdp_serialize_server_key",
+            "skdp_server_encrypt_packet",
+            "skdp_server_listen_ipv4",
+            "skdp_server_listen_ipv6",
+            "skdp_server_send_error",
+            "skdp_server_send_keep_alive"
+          ]
+        },
+        "combined": {
+          "raw": {
+            "lines": 963,
+            "executed": 766,
+            "line_percent": 79.54,
+            "branches": 442,
+            "taken": 218,
+            "branch_percent": 49.32
+          },
+          "files": {
+            "Source/SKDP/skdp.c": {
+              "lines": 223,
+              "executed": 188,
+              "line_percent": 84.3,
+              "branches": 104,
+              "taken": 48,
+              "branch_percent": 46.15
+            },
+            "Source/SKDP/skdpclient.c": {
+              "lines": 287,
+              "executed": 226,
+              "line_percent": 78.75,
+              "branches": 130,
+              "taken": 69,
+              "branch_percent": 53.08
+            },
+            "Source/SKDP/skdpinternal.h": {
+              "lines": 121,
+              "executed": 115,
+              "line_percent": 95.04,
+              "branches": 56,
+              "taken": 30,
+              "branch_percent": 53.57
+            },
+            "Source/SKDP/skdpplatform.c": {
+              "lines": 23,
+              "executed": 12,
+              "line_percent": 52.17,
+              "branches": 16,
+              "taken": 4,
+              "branch_percent": 25.0
+            },
+            "Source/SKDP/skdpserver.c": {
+              "lines": 309,
+              "executed": 225,
+              "line_percent": 72.82,
+              "branches": 136,
+              "taken": 67,
+              "branch_percent": 49.26
+            }
+          },
+          "reported_functions_without_entry": [
+            "client_connect_request",
+            "skdp_client_connect_ipv6",
+            "skdp_client_send_error",
+            "skdp_error_to_string",
+            "skdp_generate_master_key",
+            "skdp_message_to_error",
+            "skdp_platform_monotonic_ms",
+            "skdp_server_listen_ipv6",
+            "skdp_server_send_error",
+            "skdp_server_send_keep_alive"
+          ]
+        },
+        "additional_hits": {
+          "additional_lines": 17,
+          "additional_branches": 29
+        },
+        "without_adjustment": {
+          "minimum_additional_line_hits": 149,
+          "minimum_additional_branch_hits": 180
+        }
+      }
+    ],
+    "AES256": "Exit 1 stopped the driver before gcov. No new AES256 counters are retained. Only the earlier COV-OBS result applies for r04."
+  }
+}

@@ -45,7 +45,7 @@ All 33 exported prototypes match definitions. Three platform services and two in
 
 **DOC-01 is remediated.** All 66 native definitions have attached function contracts. The 38 additions cover 18 core, nine client, eight server and three platform functions. The [API guide](../../../Source/Documentation/API-INDEX.md#contract-clarifications) and headers agree on digest origin, setup expiry, identity widths, ownership and receive failure behavior. The [legacy helper](../../../Source/SKDP/skdpclient.c#L350) still has no header declaration or in-tree caller. Its linkage and all public types remain unchanged.
 
-**[EVD-01](Analysis/findings.json#L63) is the only open finding.** It covers incomplete provider and analyzer dispositions. The [source review](Analysis/source-review.json) distinguishes fixed verification spans from public protocol choices and observable error codes. The source assessment covers those nine entries and their call sites. Empirical timing and optimized behavior require configuration-specific evidence.
+**Two evidence findings remain open.** [EVD-01](Analysis/findings.json#L63) covers incomplete provider and analyzer dispositions. [EVD-03](Analysis/findings.json#L338) records the AT-12 fixture mismatch. The retained vector does not establish a product cleanup failure. The [source review](Analysis/source-review.json) distinguishes fixed verification spans from public protocol choices and observable error codes. The source assessment covers those nine entries and their call sites. Empirical timing and optimized behavior require configuration-specific evidence.
 
 ## Design correspondence
 

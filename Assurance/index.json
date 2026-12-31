@@ -4,7 +4,7 @@
   "scope": "Public native profiles r04, r05 and r06",
   "campaign_id": "SKDP-PA",
   "standard": "QRCS-PSAAS-1.1 with the QRCS Assurance Project Template dated 2026-12-30",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "source_commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
   "registers": {
     "OVERVIEW": "README.md",
@@ -35,7 +35,8 @@
     "RES-DRIVER": "Components/SKDP/Harness/residual.py",
     "RES-HARNESS": "Components/SKDP/Harness/residual.c",
     "KEX-MODEL": "Components/SKDP/Formal/skdp-kex.spthy",
-    "KEX-MAP": "Components/SKDP/Formal/correspondence.json"
+    "KEX-MAP": "Components/SKDP/Formal/correspondence.json",
+    "RES-RESULTS": "Components/SKDP/Results/residual.json"
   },
   "aliases": {
     "SPEC": "BASE.reference_editions[0]",
@@ -46,7 +47,8 @@
     "PA-04": "PLAN.assessment",
     "DOC-REVIEW": "SRC.documentation_review",
     "RESIDUAL": "PLAN.residual_manifest",
-    "RES-PREP": "PLAN.residual_preparation"
+    "RES-PREP": "PLAN.residual_preparation",
+    "RES-RUN": "PLAN.residual_reconciliation"
   },
   "lookup": {
     "GH-<job_id>": "GH.runs[].jobs[].id",
@@ -61,7 +63,8 @@
     "LIFE-<profile>": "PLAN.lifecycle_manifest.jobs[].job_id",
     "QUAL-<job_id>": "QUAL.jobs[].job_id after removing the QUAL- prefix",
     "C<nn>": "CLAIMS.claims[].claim_id",
-    "RES-<group>": "RESIDUAL.jobs[].job_id and RES-PREP.jobs[job_id]"
+    "RES-<group>": "RESIDUAL.jobs[].job_id, RES-PREP.jobs[job_id], PLAN.residual_results[job_id] and RES-RESULTS.jobs[job_id]",
+    "RES-<group>-<property_id>": "RES-RESULTS.jobs[job_id].cases[].test_id or .lemmas[].test_id"
   },
-  "paths": "Register paths are relative to Assurance. Source and workflow paths are repository-relative. Historical ranges including MATRIX, FORMAL, DEP and SRC refer to source_commit. SRC current_ fields, DOC-REVIEW and the implementation guide refer to the documented Source/SKDP tree. KEX-MAP records both historical and documented locations. Frozen record hashes use the RES-PREP freeze commit."
+  "paths": "Register paths are relative to Assurance. Source and workflow paths are repository-relative. Historical ranges including MATRIX, FORMAL, DEP and SRC refer to source_commit. SRC current_ fields, DOC-REVIEW and the implementation guide refer to the documented Source/SKDP tree. KEX-MAP records both historical and documented locations. Frozen record hashes use the RES-PREP freeze commit. RES-RUN links the approved execution revision. RESIDUAL and RES-PREP preserve their historical readiness and authorization fields. Read actual job results from RES-RESULTS."
 }

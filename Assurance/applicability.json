@@ -1,6 +1,6 @@
 {
   "standard": "QRCS-PSAAS-1.1, the incorporated hosted catalogues and Amendment 01, and the QRCS Assurance Project Template dated 30 December 2026",
-  "status_key": "Pass denotes the stated engineering scope. DR and SR pass decisions concern design and source inspection. AT decisions apply to the cited public behaviors. Blocked denotes incomplete primary evidence for the row, with its supported subset retained. Formal proof status and model identities reside in FORMAL. Evidence reuse never increments an execution count.",
+  "status_key": "Pass denotes the stated engineering scope. DR and SR pass decisions concern design and source inspection. AT decisions apply to the cited public behaviors. Blocked denotes incomplete primary evidence for the row, with its supported subset retained. Formal proof status and model identities reside in FORMAL. Evidence reuse never increments an execution count. For PA-04, an AT pass records only the individually observed behavior under the stated conditions. The containing job must separately satisfy every frozen requirement. Execution status refers to the named case or statement. Retention status records preservation of the available primary record.",
   "properties": [
     {
       "requirement_id": "TM-01",
@@ -715,22 +715,34 @@
       "objective": "Truncated, oversized, malformed and noncanonical records",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "skdp.c:437–475 specifies exact length and caller capacity checks. SER and WIRE establish valid complete encodings only.",
-      "method": "Retained public observations and source correspondence",
-      "status": "blocked",
+      "rationale": "skdp.c:437–475 specifies exact length and caller capacity checks. SER and WIRE establish valid complete encodings only. All three profiles rejected truncated, trailing, insufficient-capacity and oversized input. Each reported four metadata resets and four intact buffers. This covers the four selected extents.",
+      "method": "Reconcile each expected vector with run.log and cases.json, endpoint and output state, and retained baseline evidence.",
+      "status": "pass",
       "evidence_ids": [
         "SRC",
         "SERIALIZATION",
         "WIRE",
-        "QUAL"
+        "QUAL",
+        "RES-RESULTS",
+        "RES-AES256",
+        "RES-RCS256",
+        "RES-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
-      "residual_obligation": "Complete-frame rejection and resulting bounds and state lack retained verdicts.",
-      "analytical_disposition": "pending",
+      "reuse_decision": "new_execution",
+      "change_impact": "Approved revision 20b0e9c preserves the documented native tree and QSC pin. Reuse prior results at their recorded limits. Each new named result maps to one job in RES-RESULTS.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
       "criterion": "Safe rejection and bounded parsing",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-AES256-AT-02",
+        "RES-RCS256-AT-02",
+        "RES-RCS512-AT-02"
+      ],
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "job_limit": "RES-AES256 failed AT-12 and exited before gcov. The r04 group and coverage criteria remain unmet."
     },
     {
       "requirement_id": "AT-03",
@@ -738,23 +750,35 @@
       "objective": "Invalid signatures, tags and credentials",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "skdpsessiontest.c:282–307 and 542–549 cover token and record authentication rejection, erased output and retirement on the checked paths. SKDP uses symmetric credentials. Signatures do not apply.",
-      "method": "Retained public observations and source correspondence",
-      "status": "blocked",
+      "rationale": "skdpsessiontest.c:282–307 and 542–549 cover token and record authentication rejection, erased output and retirement on the checked paths. SKDP uses symmetric credentials. Signatures do not apply. Each expired device was rejected before a write. On failed confirmation the client reset, the channel remained down and no plaintext was released. The server completed locally after sending its final frame. That event does not imply client acceptance.",
+      "method": "Reconcile each expected vector with run.log and cases.json, endpoint and output state, and retained baseline evidence.",
+      "status": "pass",
       "evidence_ids": [
         "session_test_token",
         "session_test_record_auth",
         "SRC",
         "R01",
-        "GH"
+        "GH",
+        "RES-RESULTS",
+        "RES-AES256",
+        "RES-RCS256",
+        "RES-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
-      "residual_obligation": "Missing endpoint credential and failed-confirmation verdicts with resulting state.",
-      "analytical_disposition": "pending",
+      "reuse_decision": "new_execution",
+      "change_impact": "Approved revision 20b0e9c preserves the documented native tree and QSC pin. Reuse prior results at their recorded limits. Each new named result maps to one job in RES-RESULTS.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
       "criterion": "No unauthorized acceptance or plaintext release",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-AES256-AT-03",
+        "RES-RCS256-AT-03",
+        "RES-RCS512-AT-03"
+      ],
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "job_limit": "RES-AES256 failed AT-12 and exited before gcov. The r04 group and coverage criteria remain unmet."
     },
     {
       "requirement_id": "AT-04",
@@ -762,22 +786,34 @@
       "objective": "Unexpected or out-of-order messages",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The retained transcript and record tests check ordering, duplicate and over-limit behavior. skdpinternal.h:386–426 checks exchange flags and sequence at the reader.",
-      "method": "Retained public observations and source correspondence",
-      "status": "blocked",
+      "rationale": "The retained transcript and record tests check ordering, duplicate and over-limit behavior. skdpinternal.h:386–426 checks exchange flags and sequence at the reader. The server rejected a first frame with the wrong phase after one read and sent no reply. Both sides reset and the cleanup assertion matched on all three profiles.",
+      "method": "Reconcile each expected vector with run.log and cases.json, endpoint and output state, and retained baseline evidence.",
+      "status": "pass",
       "evidence_ids": [
         "SRC",
         "session_test_transcript",
         "session_test_records",
-        "session_test_sequence_limit"
+        "session_test_sequence_limit",
+        "RES-RESULTS",
+        "RES-AES256",
+        "RES-RCS256",
+        "RES-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
-      "residual_obligation": "No retained rejection and post-state verdict for an unexpected exchange phase.",
-      "analytical_disposition": "pending",
+      "reuse_decision": "new_execution",
+      "change_impact": "Approved revision 20b0e9c preserves the documented native tree and QSC pin. Reuse prior results at their recorded limits. Each new named result maps to one job in RES-RESULTS.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
       "criterion": "Only admissible state transitions",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-AES256-AT-04",
+        "RES-RCS256-AT-04",
+        "RES-RCS512-AT-04"
+      ],
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "job_limit": "RES-AES256 failed AT-12 and exited before gcov. The r04 group and coverage criteria remain unmet."
     },
     {
       "requirement_id": "AT-05",
@@ -785,24 +821,36 @@
       "objective": "Replay and duplicate records",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "skdpsessiontest.c:282–286 and 491–499 establish rejection of a token under a different transcript and refusal of a duplicate record. The duplicate case records zero output length.",
-      "method": "Retained public observations and source correspondence",
-      "status": "blocked",
+      "rationale": "skdpsessiontest.c:282–286 and 491–499 establish rejection of a token under a different transcript and refusal of a duplicate record. The duplicate case records zero output length. Each server rejected the exchange request one second beyond tolerance after the hello pair. Both sides reset. The prior token and duplicate-record verdicts stand. No general replay guarantee follows.",
+      "method": "Reconcile each expected vector with run.log and cases.json, endpoint and output state, and retained baseline evidence.",
+      "status": "pass",
       "evidence_ids": [
         "session_test_token",
         "session_test_records",
         "SRC",
         "R01",
         "GH",
-        "PAPER"
+        "PAPER",
+        "RES-RESULTS",
+        "RES-AES256",
+        "RES-RCS256",
+        "RES-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
-      "residual_obligation": "Whole-exchange freshness and the complete post-rejection state are unmeasured. Retain the token and record verdicts.",
-      "analytical_disposition": "pending",
+      "reuse_decision": "new_execution",
+      "change_impact": "Approved revision 20b0e9c preserves the documented native tree and QSC pin. Reuse prior results at their recorded limits. Each new named result maps to one job in RES-RESULTS.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
       "criterion": "Enforce freshness and the duplicate policy",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-AES256-AT-05",
+        "RES-RCS256-AT-05",
+        "RES-RCS512-AT-05"
+      ],
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "job_limit": "RES-AES256 failed AT-12 and exited before gcov. The r04 group and coverage criteria remain unmet."
     },
     {
       "requirement_id": "AT-06",
@@ -810,23 +858,35 @@
       "objective": "Profile, identity and role mismatch",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The role-specific token rejection and direction tests cover the selected helpers. skdpclient.c:374–381 and skdpserver.c:118–125 compare the public identity prefix and profile. All live public pairings used matching profiles.",
-      "method": "Retained public observations and source correspondence",
-      "status": "blocked",
+      "rationale": "The role-specific token rejection and direction tests cover the selected helpers. skdpclient.c:374–381 and skdpserver.c:118–125 compare the public identity prefix and profile. All live public pairings used matching profiles. The r04, r05 and r06 builds rejected alternate labels r05, r06 and r04 respectively, sent no response and reset. These are directed label checks within each build. They do not cover independently compiled mixed-profile pairs.",
+      "method": "Reconcile each expected vector with run.log and cases.json, endpoint and output state, and retained baseline evidence.",
+      "status": "pass",
       "evidence_ids": [
         "session_test_token",
         "session_test_traffic_binding",
         "SRC",
         "QUAL",
-        "R01"
+        "R01",
+        "RES-RESULTS",
+        "RES-AES256",
+        "RES-RCS256",
+        "RES-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
-      "residual_obligation": "A public r04–r06 mismatch disposition and resulting endpoint state are missing. Separate SDK profiles do not transfer.",
-      "analytical_disposition": "pending",
+      "reuse_decision": "new_execution",
+      "change_impact": "Approved revision 20b0e9c preserves the documented native tree and QSC pin. Reuse prior results at their recorded limits. Each new named result maps to one job in RES-RESULTS.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
       "criterion": "Reject incompatible roles, identity scope and profile",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-AES256-AT-06",
+        "RES-RCS256-AT-06",
+        "RES-RCS512-AT-06"
+      ],
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "job_limit": "RES-AES256 failed AT-12 and exited before gcov. The r04 group and coverage criteria remain unmet."
     },
     {
       "requirement_id": "AT-07",
@@ -834,9 +894,9 @@
       "objective": "Cross-session messages and independent sessions",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "LIFE verified distinct session and direction markers across two normal connections per process pair. The component tests show distinct traffic output on changed inputs.",
-      "method": "Retained public observations and source correspondence",
-      "status": "blocked",
+      "rationale": "LIFE verified distinct session and direction markers across two normal connections per process pair. The component tests show distinct traffic output on changed inputs. An unrelated synthetic receive context released zero bytes and retired its state. The intended context accepted all five bytes. The isolation and cleanup assertions matched in every profile.",
+      "method": "Reconcile each expected vector with run.log and cases.json, endpoint and output state, and retained baseline evidence.",
+      "status": "pass",
       "evidence_ids": [
         "session_test_traffic_binding",
         "QUAL-LIFE-AES256",
@@ -844,15 +904,27 @@
         "QUAL-LIFE-RCS512",
         "SRC",
         "LIFECYCLE",
-        "session_test_token"
+        "session_test_token",
+        "RES-RESULTS",
+        "RES-AES256",
+        "RES-RCS256",
+        "RES-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
-      "residual_obligation": "No observed disposition of a message presented to a different session.",
-      "analytical_disposition": "pending",
+      "reuse_decision": "new_execution",
+      "change_impact": "Approved revision 20b0e9c preserves the documented native tree and QSC pin. Reuse prior results at their recorded limits. Each new named result maps to one job in RES-RESULTS.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
       "criterion": "Isolate state and keys between sessions",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-AES256-AT-07",
+        "RES-RCS256-AT-07",
+        "RES-RCS512-AT-07"
+      ],
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "job_limit": "RES-AES256 failed AT-12 and exited before gcov. The r04 group and coverage criteria remain unmet."
     },
     {
       "requirement_id": "AT-08",
@@ -877,9 +949,9 @@
       "objective": "Partial I/O, fragmentation, EOF and disconnect",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The two-process jobs establish ordinary transfers and close over both loopback families. The provider S01 result used timed receive. It does not supply public receive_all postconditions.",
-      "method": "Retained public observations and source correspondence",
-      "status": "blocked",
+      "rationale": "The two-process jobs establish ordinary transfers and close over both loopback families. The provider S01 result used timed receive. It does not supply public receive_all postconditions. The r04 shared-path check completed the scripted 95-byte transfers and retried interrupted I/O. Its EOF, short-transfer, disconnect and cleanup results matched. The blocking helpers and QSC calls share the same sources and flags before profile processing. This is one Linux observation with no other platform credit.",
+      "method": "Reconcile each expected vector with run.log and cases.json, endpoint and output state, and retained baseline evidence.",
+      "status": "pass",
       "evidence_ids": [
         "QSC-Networking",
         "SRC",
@@ -889,15 +961,23 @@
         "QUAL-IO-RCS256-ipv6",
         "QUAL-IO-RCS512-ipv4",
         "QUAL-IO-RCS512-ipv6",
-        "INTEROP"
+        "INTEROP",
+        "RES-RESULTS",
+        "RES-AES256"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
-      "residual_obligation": "No distinct transfer, interruption and cleanup evidence for partial reads, fragmentation, early EOF or disconnect during a transfer.",
-      "analytical_disposition": "pending",
+      "reuse_decision": "new_execution",
+      "change_impact": "Approved revision 20b0e9c preserves the documented native tree and QSC pin. Reuse prior results at their recorded limits. Each new named result maps to one job in RES-RESULTS.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
       "criterion": "Correct framing, cleanup and bounded behavior",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-AES256-AT-09"
+      ],
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "job_limit": "RES-AES256 failed AT-12 and exited before gcov. The r04 group and coverage criteria remain unmet."
     },
     {
       "requirement_id": "AT-10",
@@ -905,22 +985,34 @@
       "objective": "Allocation, entropy, thread and transport failures",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Caller storage and a serial blocking core exclude direct worker and heap creation. skdpplatform.c:69–89 and both driver reset paths document cleanup. Ordinary successful exchanges provide no failure verdict.",
-      "method": "Retained public observations and source correspondence",
-      "status": "blocked",
+      "rationale": "Caller storage and a serial blocking core exclude direct worker and heap creation. skdpplatform.c:69–89 and both driver reset paths document cleanup. Ordinary successful exchanges provide no failure verdict. The three builds handled entropy refusal at 32, 32 and 64 bytes with matching reset and cleanup results. The common clock failure and five-byte partial write were checked once on r04. These results cover the scripted service failures only.",
+      "method": "Reconcile each expected vector with run.log and cases.json, endpoint and output state, and retained baseline evidence.",
+      "status": "pass",
       "evidence_ids": [
         "QSC-Entropy",
         "SRC",
         "QSC-Networking",
-        "QUAL"
+        "QUAL",
+        "RES-RESULTS",
+        "RES-AES256",
+        "RES-RCS256",
+        "RES-RCS512"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
-      "residual_obligation": "Protocol-level entropy, provider and transport failure outcomes remain unverified.",
-      "analytical_disposition": "pending",
+      "reuse_decision": "new_execution",
+      "change_impact": "Approved revision 20b0e9c preserves the documented native tree and QSC pin. Reuse prior results at their recorded limits. Each new named result maps to one job in RES-RESULTS.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
       "criterion": "Preserve cleanup and state on applicable service failures",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-AES256-AT-10",
+        "RES-RCS256-AT-10",
+        "RES-RCS512-AT-10"
+      ],
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "job_limit": "RES-AES256 failed AT-12 and exited before gcov. The r04 group and coverage criteria remain unmet."
     },
     {
       "requirement_id": "AT-11",
@@ -946,8 +1038,8 @@
       "objective": "Resource exhaustion and repeated lifecycle",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "LIFE checked connected descriptor release and traffic-state clearing through two closes in each profile. The same runs reported no sanitizer error.",
-      "method": "Retained public observations and source correspondence",
+      "rationale": "LIFE checked connected descriptor release and traffic-state clearing through two closes in each profile. The same runs reported no sanitizer error. The r04 fixture reported one denial, two status values of 16 and zero reset and release indicators. The expected values were two denials, two connection failures (5) and both indicators set. See EVD-03. Normal lifecycle results stand. Endpoint behavior at exhaustion remains unconfirmed.",
+      "method": "Reconcile each expected vector with run.log and cases.json, endpoint and output state, and retained baseline evidence.",
       "status": "blocked",
       "evidence_ids": [
         "session_test_records",
@@ -956,15 +1048,24 @@
         "QUAL-LIFE-RCS512",
         "SRC",
         "LIFECYCLE",
-        "COV-OBS"
+        "COV-OBS",
+        "RES-RESULTS",
+        "RES-AES256",
+        "EVD-03"
       ],
-      "reuse_decision": "inherited",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
-      "residual_obligation": "No retained outcome for resource exhaustion in the applicable endpoint lifecycle.",
+      "reuse_decision": "new_execution",
+      "change_impact": "Approved revision 20b0e9c preserves the documented native tree and QSC pin. Reuse prior results at their recorded limits. Each new named result maps to one job in RES-RESULTS.",
+      "residual_obligation": "Evidence of both endpoint decisions, final state and resource release under the simulated descriptor limit. The failed fixture assertion cannot establish these postconditions.",
       "analytical_disposition": "pending",
       "criterion": "Bound resources and demonstrate stable repeated cleanup",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-AES256-AT-12"
+      ],
+      "execution_status": "fail",
+      "retention_status": "verified",
+      "job_limit": "RES-AES256 failed AT-12 and exited before gcov. The r04 group and coverage criteria remain unmet."
     },
     {
       "requirement_id": "AT-13",
@@ -1050,8 +1151,8 @@
       "objective": "Executability and non-vacuity",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "All six IO pairs reached compatible traffic states. An implementation trace does not witness reachability in a symbolic model.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "All six IO pairs reached compatible traffic states. An implementation trace does not witness reachability in a symbolic model. RES-KEX ended by cancellation with no retained FP_01 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
@@ -1059,15 +1160,24 @@
         "FORMAL",
         "SPEC",
         "QUAL",
-        "IO-REVIEW"
+        "IO-REVIEW",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "Reachability of the honest client and server completion events under the same model restrictions.",
       "analytical_disposition": "pending",
       "criterion": "A matching pair reaches both completion events in order.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-01"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-02",
@@ -1075,23 +1185,32 @@
       "objective": "Peer authentication",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The paper conditions authentication on possession within the provisioned hierarchy. Successful IO exchanges show matching peers in the observed runs.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "The paper conditions authentication on possession within the provisioned hierarchy. Successful IO exchanges show matching peers in the observed runs. RES-KEX ended by cancellation with no retained FP_02 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
         "SRC",
         "FORMAL",
         "SPEC",
-        "QUAL"
+        "QUAL",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "Credential-scoped correspondence at each role’s acceptance event, under the stated custody assumptions.",
       "analytical_disposition": "pending",
       "criterion": "Each accepted exchange identifies its counterpart in the provisioned scope.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-02"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-03",
@@ -1099,23 +1218,32 @@
       "objective": "Mutual authentication",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The server verifies the request and sends the response. Only the client verifies its returned challenge. There is no seventh acknowledgement.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "The server verifies the request and sends the response. Only the client verifies its returned challenge. There is no seventh acknowledgement. RES-KEX ended by cancellation with no retained FP_03 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
         "SRC",
         "FORMAL",
         "SPEC",
-        "QUAL"
+        "QUAL",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "Distinct server and client confirmation statements with the actual completion conditions. Do not assume the server knows the client accepted.",
       "analytical_disposition": "pending",
       "criterion": "Client confirmation and server completion are distinct events. Server completion does not assert receipt of the last frame.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-03"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-04",
@@ -1123,23 +1251,32 @@
       "objective": "Session-key secrecy",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Lemma 7.4 restricts its conditional argument to the schedule before confirmation. Section 6.3 leaves a complete composed reduction open.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "Lemma 7.4 restricts its conditional argument to the schedule before confirmation. Section 6.3 leaves a complete composed reduction open. RES-KEX ended by cancellation with no retained FP_04 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
         "SRC",
         "FORMAL",
         "SPEC",
-        "DEP"
+        "DEP",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "A secrecy verdict for the scoped exchange under explicit freshness and compromise assumptions. No general channel theorem is credited.",
       "analytical_disposition": "pending",
       "criterion": "The directional key claim depends on fresh contributions and protected derivation credentials.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-04"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-05",
@@ -1147,8 +1284,8 @@
       "objective": "Key agreement and consistency",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The complementary derivations and bidirectional authenticated deliveries agree on the observed runs.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "The complementary derivations and bidirectional authenticated deliveries agree on the observed runs. RES-KEX ended by cancellation with no retained FP_05 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
@@ -1156,15 +1293,24 @@
         "FORMAL",
         "SPEC",
         "session_test_traffic_binding",
-        "QUAL"
+        "QUAL",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "A role agreement result for the two directional states and their matching context.",
       "analytical_disposition": "pending",
       "criterion": "Client transmit material matches server receive material and conversely.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-05"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-06",
@@ -1172,23 +1318,32 @@
       "objective": "Replay resistance",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "A changed transcript and a duplicate record were refused by the retained component cases. This is narrower than session freshness.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "A changed transcript and a duplicate record were refused by the retained component cases. This is narrower than session freshness. RES-KEX ended by cancellation with no retained FP_06 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
         "SRC",
         "FORMAL",
         "SPEC",
-        "AT-05"
+        "AT-05",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "An exchange-level freshness and replay result. AT-05 retains the distinct record evidence.",
       "analytical_disposition": "pending",
       "criterion": "A completion belongs to a fresh ordered transcript. Record ordering has separate native evidence.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-06"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-07",
@@ -1196,23 +1351,32 @@
       "objective": "Impersonation resistance",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The authentication claim is relative to uncompromised credentials and ancestors. It does not identify a unique physical holder.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "The authentication claim is relative to uncompromised credentials and ancestors. It does not identify a unique physical holder. RES-KEX ended by cancellation with no retained FP_07 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
         "SRC",
         "FORMAL",
         "SPEC",
-        "session_test_token"
+        "session_test_token",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "A sender-correspondence result with the hierarchy and compromise boundary explicit.",
       "analytical_disposition": "pending",
       "criterion": "Credential-scoped sender authentication assumes the relevant hierarchy remains secret.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-07"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-08",
@@ -1220,8 +1384,8 @@
       "objective": "Active intermediary resistance",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The analysis binds the ordered connection frames and both contributions. The retained executions use cooperating peers.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "The analysis binds the ordered connection frames and both contributions. The retained executions use cooperating peers. RES-KEX ended by cancellation with no retained FP_08 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
@@ -1229,15 +1393,24 @@
         "FORMAL",
         "SPEC",
         "session_test_transcript",
-        "session_test_traffic_binding"
+        "session_test_traffic_binding",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "An agreement result over the accepted context with the network assumptions of §3.2.",
       "analytical_disposition": "pending",
       "criterion": "Both completion events bind the same ordered connection frames and contributions.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-08"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-09",
@@ -1245,23 +1418,32 @@
       "objective": "Unknown key-share resistance",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Both drivers check the server prefix and profile. Key derivation binds the device identity within that scope.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "Both drivers check the server prefix and profile. Key derivation binds the device identity within that scope. RES-KEX ended by cancellation with no retained FP_09 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
         "SRC",
         "FORMAL",
         "SPEC",
-        "session_test_credentials"
+        "session_test_credentials",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "Peer agreement on role, device identity and server scope under the provisioning relation.",
       "analytical_disposition": "pending",
       "criterion": "Agreement includes the device identifier and its server scope.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-09"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-10",
@@ -1323,8 +1505,8 @@
       "objective": "Transcript integrity",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The ordered hello fixture, token checks and canonical layouts support the source mapping.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "The ordered hello fixture, token checks and canonical layouts support the source mapping. RES-KEX ended by cancellation with no retained FP_13 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
@@ -1333,15 +1515,24 @@
         "SPEC",
         "session_test_transcript",
         "session_test_token",
-        "AT-15"
+        "AT-15",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "Agreement on the full ordered connection transcript at the relevant acceptance events.",
       "analytical_disposition": "pending",
       "criterion": "Confirmation and token protection bind the canonical ordered hellos.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-13"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-14",
@@ -1349,23 +1540,32 @@
       "objective": "Directional key separation",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The implementation selects distinct direction labels for the same ordered inputs. Retained samples distinguish the two outputs.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "The implementation selects distinct direction labels for the same ordered inputs. Retained samples distinguish the two outputs. RES-KEX ended by cancellation with no retained FP_14 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
         "SRC",
         "FORMAL",
         "SPEC",
-        "session_test_traffic_binding"
+        "session_test_traffic_binding",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "A direction-separation result for the session derivations in the model.",
       "analytical_disposition": "pending",
       "criterion": "Direction labels select distinct derivations under the same transcript.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-14"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-15",
@@ -1391,8 +1591,8 @@
       "objective": "State synchronization and transition safety",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Both processes reached established state and exchanged the expected first record. LIFE traced normal close and restart.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "Both processes reached established state and exchanged the expected first record. LIFE traced normal close and restart. RES-KEX ended by cancellation with no retained FP_16 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
@@ -1400,15 +1600,24 @@
         "FORMAL",
         "SPEC",
         "QUAL",
-        "AT-04"
+        "AT-04",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "Admissible establishment transitions and agreement at the handoff to traffic. Runtime phase-order evidence remains in AT-04.",
       "analytical_disposition": "pending",
       "criterion": "Only an ordered exchange produces usable traffic state.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-16"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-17",
@@ -1416,8 +1625,8 @@
       "objective": "Downgrade/profile confusion resistance",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Each compiled endpoint selects one 26-byte profile with no negotiation. The fixtures and observed pairs use the intended profile.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "Each compiled endpoint selects one 26-byte profile with no negotiation. The fixtures and observed pairs use the intended profile. RES-KEX ended by cancellation with no retained FP_17 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
@@ -1425,15 +1634,24 @@
         "FORMAL",
         "SPEC",
         "AT-06",
-        "AT-15"
+        "AT-15",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "Profile agreement at acceptance, distinct from the public mismatch verdict tracked by AT-06.",
       "analytical_disposition": "pending",
       "criterion": "Each endpoint completes only in its selected wire profile.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-17"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-18",
@@ -1441,8 +1659,8 @@
       "objective": "Cross-session isolation",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The two successive connections per profile have separate session markers. A finite restart trace does not quantify over sessions.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "The two successive connections per profile have separate session markers. A finite restart trace does not quantify over sessions. RES-KEX ended by cancellation with no retained FP_18 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
@@ -1450,15 +1668,24 @@
         "FORMAL",
         "SPEC",
         "AT-07",
-        "QUAL"
+        "QUAL",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "Binding of each exchange to its own fresh contributions and transcript. AT-07 covers the runtime boundary.",
       "analytical_disposition": "pending",
       "criterion": "Separate exchanges remain bound to their own fresh transcript and contributions.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-18"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-19",
@@ -1466,23 +1693,32 @@
       "objective": "Credential compromise boundaries",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The paper describes the descendant scope of the master, server and device keys. It expressly excludes forward secrecy after relevant long-term disclosure.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "The paper describes the descendant scope of the master, server and device keys. It expressly excludes forward secrecy after relevant long-term disclosure. RES-KEX ended by cancellation with no retained FP_19 verdict or reachable witness. No formal credit.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
         "SRC",
         "FORMAL",
         "SPEC",
-        "session_test_credentials"
+        "session_test_credentials",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "A formal result conditioned on authority level and timing of disclosure. Preserve the exclusions for FP-10 through FP-12.",
       "analytical_disposition": "pending",
       "criterion": "Assumptions distinguish device, server and master authority and associated descendant scope.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-19"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     },
     {
       "requirement_id": "FP-20",
@@ -1490,8 +1726,8 @@
       "objective": "Key/nonce reuse prevention",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The retained AES vectors and sequence-limit tests cover bounded progression. RCS relies on sequential state. LIFE covers ordinary reinitialization.",
-      "method": "Conditional paper review and implementation correspondence",
+      "rationale": "The retained AES vectors and sequence-limit tests cover bounded progression. RCS relies on sequential state. LIFE covers ordinary reinitialization. RES-KEX ended by cancellation with no retained FP_20 verdict or reachable witness. No formal credit. The exchange objective ends at initialization. Subsequent record progression remains separate.",
+      "method": "Review the job metadata, cancellation annotation and artifact inventory against the mapped statement and witness requirements.",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
@@ -1500,15 +1736,24 @@
         "SPEC",
         "AT-14",
         "session_test_aes_vectors",
-        "session_test_sequence_limit"
+        "session_test_sequence_limit",
+        "RES-RESULTS",
+        "KEX-MAP",
+        "KEX-MODEL",
+        "RES-KEX"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "reuse_decision": "new_execution",
+      "change_impact": "The approved tree fixes the assigned model and property map. No executed model hash or proof result is available from the cancelled job.",
       "residual_obligation": "Exchange freshness for initial directional material and a separate accepted record-state argument for progression through exhaustion and restart.",
       "analytical_disposition": "pending",
       "criterion": "Fresh direction initialization and subsequent record progression have distinct obligations.",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
-      "review_date": "2026-12-30"
+      "review_date": "2026-12-31",
+      "test_ids": [
+        "RES-KEX-FP-20"
+      ],
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable"
     }
   ]
 }

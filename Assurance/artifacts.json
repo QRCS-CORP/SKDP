@@ -4,37 +4,37 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "d309fefa6177175d49bbc24561882cbac88938f15b8775225b8f318b8331f924",
-      "bytes": 10159,
+      "sha256": "51b922b0bc31a67460f7044f8d8aa2852b1e7f99d3e62931fbea22b539896b17",
+      "bytes": 10941,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "5f942ade58bbb5d81b542ea2ba82f0b463707677a5a09a564c33231ab5cb463e",
-      "bytes": 89099,
+      "sha256": "82430d3330d184a70ac831c37752e101c0d9cac92f5de15ce1fdc4bb23779db1",
+      "bytes": 95612,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "CLAIMS",
       "path": "Assurance/claims.json",
-      "sha256": "5dfbb76da12094c980e9729228e6a75f6e09a3f4e2b17a35be6d32337d057546",
-      "bytes": 9522,
+      "sha256": "005f5cec1a482d91bc53da73f2b71b7643874529b3c9e625bb2aa2cc4eb786b5",
+      "bytes": 10465,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "MATRIX",
       "path": "Assurance/applicability.json",
-      "sha256": "31f1a78692deee6e92675774abfda3ee551e55a76b7096e9e0ec5b0a16aacfd6",
-      "bytes": 65012,
+      "sha256": "a4f7be94fbe99b4d69b1a283a6c6328e35209c5ce52ed07382418a0394095ce5",
+      "bytes": 78194,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -49,10 +49,10 @@
     {
       "artifact_id": "CORE",
       "path": "Assurance/Components/SKDP/README.md",
-      "sha256": "7120e0af8646c76d3a8f7ed3f426754777efa37965b420d6812c7de766a09f66",
-      "bytes": 8822,
+      "sha256": "e1223cd64fe51d277a304208712be6e35ec0edca4482efd3b21522dceedf226f",
+      "bytes": 8968,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 documentation, retained diagnostics and public plan, 2026-12-30",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -76,28 +76,28 @@
     {
       "artifact_id": "FIND",
       "path": "Assurance/Components/SKDP/Analysis/findings.json",
-      "sha256": "878d23f0eeec2f24bc1adea2f610e279a79f402c0ee901482493911b5d6c2411",
-      "bytes": 17982,
+      "sha256": "93f3080ab6671872e4094677ea4b3875ec22c582774a41c77d347f57a3ef02f7",
+      "bytes": 20398,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "FORMAL",
       "path": "Assurance/Components/SKDP/Formal/objectives.json",
-      "sha256": "86a93d27104447593c29119fc06b8c7baa846fd14cdc1538ec8e23255f126ecc",
-      "bytes": 17692,
+      "sha256": "3b7062073dbe5e7e93a47d01035833a761bc909df2b64dc382f4c3ec5595e681",
+      "bytes": 21609,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "c18dda28bd4504fd3e7ed5ab33af64970ada0a7cad432ae9f170730d645c021a",
-      "bytes": 13630,
+      "sha256": "6ff51cb0d41a0d76c2e085e6b20b21989c30aca3a1245ced1d9e05906c0b73e0",
+      "bytes": 19327,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -130,10 +130,10 @@
     {
       "artifact_id": "CAT",
       "path": "Assurance/index.json",
-      "sha256": "1f5bb0965238f00938600d92739035225c7a91d8f40d2e52c9da1cd96c828d64",
-      "bytes": 3303,
+      "sha256": "0a606bf9f0d9a5dd6cbb1d0a10db3443748839c1e62e11751ad3b15a522d0761",
+      "bytes": 3738,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -256,10 +256,10 @@
     {
       "artifact_id": "PRODUCT-GUIDE",
       "path": "README.md",
-      "sha256": "7cf298483c106be93a1a6ab506a9f554e2a89ff05033c29a332b1be834a9f30b",
-      "bytes": 28284,
+      "sha256": "a341283efaf25e2fc77c2ba51bf846c27b6feba85bcc7e06cc28b1cd34b76744",
+      "bytes": 28476,
       "media_type": "text/markdown",
-      "provenance": "Public profile, build and qualification summary",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -305,6 +305,15 @@
       "bytes": 41898,
       "media_type": "application/json",
       "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "retention": "verified"
+    },
+    {
+      "artifact_id": "RES-RESULTS",
+      "path": "Assurance/Components/SKDP/Results/residual.json",
+      "sha256": "3db6f7904de7561efce451bd48ef09f1e8198933444662b31973b2e6f610ff94",
+      "bytes": 39539,
+      "media_type": "application/json",
+      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
       "retention": "verified"
     }
   ]

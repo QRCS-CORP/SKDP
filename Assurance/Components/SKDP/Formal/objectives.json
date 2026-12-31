@@ -1,5 +1,5 @@
 {
-  "scope": "Conditional design and source review of the December paper. Sixteen exchange statements are now bound to a parser-checked model. Four exclusions are unchanged. No proof or witness has been executed or accepted.",
+  "scope": "Sixteen source-mapped key-exchange objectives and four unchanged exclusions. GitHub cancelled RES-KEX before evidence upload. All 16 assigned statements are inconclusive. No proof or witness is credited.",
   "objectives": [
     {
       "lemma_id": "FP_01",
@@ -12,11 +12,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§6.1–6.7, 7.1–7.7",
       "assessment_ref": "MATRIX.FP-01",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-01",
+      "review": "RES-KEX ended by cancellation with no retained FP_01 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_02",
@@ -32,11 +34,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§6.3–6.7",
       "assessment_ref": "MATRIX.FP-02",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-02",
+      "review": "RES-KEX ended by cancellation with no retained FP_02 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_03",
@@ -50,11 +54,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§6.5–6.7, 7.5–7.7",
       "assessment_ref": "MATRIX.FP-03",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-03",
+      "review": "RES-KEX ended by cancellation with no retained FP_03 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_04",
@@ -67,11 +73,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§7.3–7.6",
       "assessment_ref": "MATRIX.FP-04",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-04",
+      "review": "RES-KEX ended by cancellation with no retained FP_04 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_05",
@@ -86,11 +94,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§7.4–7.8",
       "assessment_ref": "MATRIX.FP-05",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-05",
+      "review": "RES-KEX ended by cancellation with no retained FP_05 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_06",
@@ -103,11 +113,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§6.8, 7.1–7.8",
       "assessment_ref": "MATRIX.FP-06",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-06",
+      "review": "RES-KEX ended by cancellation with no retained FP_06 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_07",
@@ -122,11 +134,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§6.3–6.7",
       "assessment_ref": "MATRIX.FP-07",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-07",
+      "review": "RES-KEX ended by cancellation with no retained FP_07 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_08",
@@ -141,11 +155,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§6.1–6.7",
       "assessment_ref": "MATRIX.FP-08",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-08",
+      "review": "RES-KEX ended by cancellation with no retained FP_08 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_09",
@@ -163,11 +179,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§5.1–5.5, 6.1–6.4",
       "assessment_ref": "MATRIX.FP-09",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-09",
+      "review": "RES-KEX ended by cancellation with no retained FP_09 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": null,
@@ -223,11 +241,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§7.1–7.4",
       "assessment_ref": "MATRIX.FP-13",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-13",
+      "review": "RES-KEX ended by cancellation with no retained FP_13 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_14",
@@ -239,11 +259,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§7.4–7.5",
       "assessment_ref": "MATRIX.FP-14",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-14",
+      "review": "RES-KEX ended by cancellation with no retained FP_14 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": null,
@@ -269,11 +291,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§6.5–6.8",
       "assessment_ref": "MATRIX.FP-16",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-16",
+      "review": "RES-KEX ended by cancellation with no retained FP_16 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_17",
@@ -291,11 +315,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§6.1–6.2, Annex A.1",
       "assessment_ref": "MATRIX.FP-17",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-17",
+      "review": "RES-KEX ended by cancellation with no retained FP_17 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_18",
@@ -313,11 +339,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§7.1–7.5",
       "assessment_ref": "MATRIX.FP-18",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-18",
+      "review": "RES-KEX ended by cancellation with no retained FP_18 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_19",
@@ -330,11 +358,13 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§8.4.7–8.4.9, Annex A.2 and A.8",
       "assessment_ref": "MATRIX.FP-19",
-      "proof_scope": "Key exchange"
+      "proof_scope": "Key exchange",
+      "result_ref": "RES-KEX-FP-19",
+      "review": "RES-KEX ended by cancellation with no retained FP_19 verdict or reachable witness. No formal credit."
     },
     {
       "lemma_id": "FP_20",
@@ -348,15 +378,17 @@
       },
       "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
       "model_hash": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
-      "proof_status": "not_run",
+      "proof_status": "inconclusive",
       "artifact_ids": [],
       "specification_section": "§§7.4–7.8",
       "assessment_ref": "MATRIX.FP-20",
-      "proof_scope": "Exchange initialization with separate record-state assessment"
+      "proof_scope": "Exchange initialization with separate record-state assessment",
+      "result_ref": "RES-KEX-FP-20",
+      "review": "RES-KEX ended by cancellation with no retained FP_20 verdict or reachable witness. No formal credit. The exchange objective ends at initialization. Subsequent record progression remains separate."
     }
   ],
   "assessment": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
     "evidence_ids": [
       "SPEC",
@@ -364,7 +396,10 @@
       "SRC",
       "DEP",
       "QUAL",
-      "R01"
+      "R01",
+      "KEX-MODEL",
+      "KEX-MAP",
+      "RES-RESULTS"
     ],
     "assumptions": "PAPER §§3.1–3.3 assume scoped secret custody, honest provisioning, fresh randomness, usable clocks, the named provider contracts, parsing and state enforcement. The security definitions distinguish peer possession from unique device identity.",
     "method": "Use a single source-mapped Tamarin key-exchange model for the applicable exchange objectives. Assess subsequent record progression separately. Keep the original property IDs. Require a reachable honest witness, explicit assumptions, statement, proof result, model digest and correspondence before proof credit.",
@@ -380,6 +415,24 @@
       "witness": null,
       "verified": null,
       "limit": "A parser result establishes syntax only. FP-01 needs an actual honest trace. A dependent lemma cannot rely on unverified reusable statements. FP-20 is limited to initial direction material."
+    },
+    "execution": {
+      "run_id": 52903927124,
+      "job_id": "RES-KEX",
+      "actual_job_id": 163785067661,
+      "artifact_id": null,
+      "evidence_id": "RES-RESULTS",
+      "execution_status": "inconclusive",
+      "retention_status": "unavailable",
+      "metadata_retention_status": "verified",
+      "planned_model_sha256": "ee3b9b96ade8b853570d895d1b6824dd8d17244ac85d826df05b58822fa7a88b",
+      "planned_correspondence_sha256": "e42a2516d4b97558677be2877ce9abaa3767d51fe195e8345667c885a4796bee",
+      "observed_model_sha256": null,
+      "witness_solved": null,
+      "summary_verified": null,
+      "accepted_proofs": 0,
+      "assessment": "GitHub recorded cancellation of the run by the repository account. At cancellation the collection step had no final result and upload remained pending. No formal archive, job log, witness or statement verdict was recovered. No timeout, proof failure or successful proof can be inferred.",
+      "record_limit": "FP-20 addresses initial direction material in this model. Subsequent record progression needs a separate assessment. Keep the existing bounded sequence, vector and lifecycle results within their scope."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "classification": "Engineering and evidence issues. Severity applies to the documented integration or reporting impact. No security-risk exceptions granted.",
   "findings": [
     {
@@ -76,7 +76,7 @@
       "retest": "Evidence recovery only. Do not rerun the hosted suites, CodeQL uploads, qualification jobs or QSC tests.",
       "disposition": "open",
       "authority": null,
-      "review_date": "2026-12-30",
+      "review_date": "2026-12-31",
       "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
       "provider_review": [
         {
@@ -291,7 +291,23 @@
             "scope": "GCC 13.3.0 reproduced the socketbase.c:2507 diagnostic in evidence/build.txt at 129. A separate descriptor warning at 133 has a different disposition."
           }
         ],
-        "preflight": "The three local compile-only logs in RES-PREP each repeated the already identified socket warning. They are outside the 33 historical observations and have no execution credit."
+        "preflight": "The three local compile-only logs in RES-PREP each repeated the already identified socket warning. They are outside the 33 historical observations and have no execution credit.",
+        "residual_review": {
+          "evidence_id": "RES-RESULTS",
+          "job_ids": [
+            "RES-AES256",
+            "RES-RCS256",
+            "RES-RCS512"
+          ],
+          "member": "build.log",
+          "line": 5,
+          "source": "qsc-pin/Source/QSC/socketbase.c:2507",
+          "additional_observations": 3,
+          "historical_observations": 33,
+          "combined_observations": 36,
+          "distinct_warnings": 3,
+          "assessment": "One additional unused read result per hosted native build. The 24 socket messages and six each in the two utility files exclude the three preparation builds. No new diagnostic group or analyzer disposition."
+        }
       }
     },
     {
@@ -317,6 +333,30 @@
       "retest": "All six job archives verified. Twelve role logs matched their profiles, families, pass markers and summaries. All twelve exits were zero. No runner-stopped role.",
       "disposition": "remediated",
       "authority": null
+    },
+    {
+      "finding_id": "EVD-03",
+      "baseline": "20b0e9cfc84f5c05cda987ce7d66c8170c12afb0",
+      "severity": "low",
+      "classification": "Qualification fixture and evidence gap. No product severity assigned.",
+      "location": "Assurance/Components/SKDP/Harness/residual.c:707–716, 971–1020 and residual.py:219–239 at the executed revision.",
+      "description": "AT-12 failed its resource-limit assertion in RES-AES256. One denial was recorded. Both status fields held the initial general-failure value (16). Neither reset nor release was confirmed.",
+      "impact": "The preliminary socket probe increments the same counter used by the endpoint checks. The fixture resets it and invokes both endpoints only after the probe satisfies all three guard conditions. The vector is consistent with the initial guard failing. The record does not isolate which condition failed. Reset also depends on credential initialization. The zero indicators alone establish neither resource leakage nor a product defect.",
+      "evidence_ids": [
+        "AT-12",
+        "RES-AES256",
+        "RES-RESULTS",
+        "RES-HARNESS",
+        "RES-DRIVER",
+        "QUAL-LIFE-AES256"
+      ],
+      "test_id": "RES-AES256-AT-12",
+      "remediation": "Distinguish the preliminary probe outcome from endpoint invocation and final state before relying on this fixture. Preserve the original expected postconditions. The driver stopped on exit 1 before coverage collection.",
+      "retest": "None. No fixture, product or workflow change in this review.",
+      "disposition": "open",
+      "authority": null,
+      "review_date": "2026-12-31",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review"
     }
   ]
 }

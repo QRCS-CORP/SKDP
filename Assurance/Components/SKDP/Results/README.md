@@ -1,5 +1,52 @@
 # SKDP execution evidence
 
+## PA-04 public dispatch
+
+The [four-job workflow](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) ran once at [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) with [QSC 9f15214](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880). The [ledger](residual.json) records each job, compares expected and observed values and identifies missing formal evidence. The [retention record](../../../campaign.json#L2112) gives the archive bundle name and digest.
+
+| Job | Hosted result | Duration | ZIP artifact ID | Verified files |
+|---|---|---:|---:|---:|
+| [RES-AES256](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067938) | Failed · 8 of 9 matched | 17 s | [18304626640](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/artifacts/18304626640) | 6 |
+| [RES-RCS256](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067869) | Passed · 7 of 7 matched | 23 s | [18304313913](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/artifacts/18304313913) | 12 |
+| [RES-RCS512](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067834) | Passed · 7 of 7 matched | 29 s | [18303848457](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/artifacts/18303848457) | 12 |
+| [RES-KEX](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067661) | Cancelled | 1941 s | None | — |
+
+All three native ZIP files match their GitHub upload receipts, byte counts and SHA-256 digests. All 30 listed member hashes match. The retained bundle includes those original archives, three decoded job logs, run and job metadata, and the formal job's cancellation record. The public ledger stores the executable digests reported by the runners. The archives contain no executables.
+
+### Native decisions
+
+The three native jobs used GCC 13.3.0 and the frozen sanitizer flags on Ubuntu 24.04 x86-64. Each sanitizer log was empty. Each build reported the same existing QSC socket warning. The AES256 executable exited 1. The two RCS executables exited 0.
+
+| Property | Matched / assigned | Scope of the observation |
+|---|---:|---|
+| AT-02 | 3 / 3 | Four invalid frame extents rejected, metadata reset and destination intact |
+| AT-03 | 3 / 3 | Expiry rejected before write. Failed confirmation left the client down with no plaintext. The server completed after its final write. |
+| AT-04 | 3 / 3 | Unexpected initial phase rejected without a reply. Both endpoints reset. |
+| AT-05 | 3 / 3 | A request one second beyond tolerance was rejected with both endpoints reset. |
+| AT-06 | 3 / 3 | Alternate labels r04 → r05, r05 → r06 and r06 → r04 rejected within their respective builds |
+| AT-07 | 3 / 3 | The unrelated context released nothing. The intended context accepted five bytes. |
+| AT-09 | 1 / 1 | Shared blocking I/O on r04 handled scripted partial transfers, interruptions, EOF and disconnect. |
+| AT-10 | 3 / 3 | Entropy refusal for 32, 32 and 64 bytes. Shared clock and short-write checks ran only on r04. |
+| AT-12 | 0 / 1 | The resource-limit fixture missed its required result. The endpoint postconditions remain unknown. |
+
+Only AT-12 differed. The [fixture](../Harness/residual.c#L988-L1020) expected two denied socket calls, two status codes of 5, reset and release. It recorded one denial, two values of 16 and neither indicator. The preliminary probe uses the same denial counter. The two status fields begin at 16 and the reset predicate requires a generated credential. The same values can occur if the initial check prevents the endpoint calls. The logs do not isolate the guard condition or demonstrate an endpoint leak. [EVD-03](../Analysis/findings.json#L338) records that distinction.
+
+The [driver](../Harness/residual.py#L219-L239) saved every named result before checking the process exit. It stopped before collecting AES256 coverage. All eight matching r04 vectors agree with the saved case file. The r04 job still fails the frozen aggregate requirements. The [property matrix](../../../applicability.json) distinguishes the matching functional observations from that job decision.
+
+### Coverage after PA-04
+
+| Profile | Executed lines | Taken branches | New hits, lines / branches |
+|---|---:|---:|---:|
+| AES256 | 763 / 977 (78.10%) | 194 / 452 (42.92%) | Earlier data only |
+| RCS256 | 766 / 963 (79.54%) | 218 / 442 (49.32%) | 17 / 29 |
+| RCS512 | 766 / 963 (79.54%) | 218 / 442 (49.32%) | 17 / 29 |
+
+The [review](residual.json) matched 24 prior RCS reports and eight new reports by profile, source location, function and ordered branch position. It aligned the comment-only source changes and counted shared inline locations once per profile. No counter transfers across profiles. All raw results remain below 95% lines and 90% branches. No exclusions or adjusted denominators were approved.
+
+### Formal evidence
+
+GitHub recorded cancellation by the repository account after 32 minutes 21 seconds. The last recorded step was collecting the assigned observations. The upload step remained pending. The job-log request returned HTTP 404 with BlobNotFound. The run contained no KEX archive. Neither proof execution for a particular statement nor a process exit could be verified. The [16 assigned statements](../Formal/objectives.json) remain inconclusive. The parser check and earlier exchanges provide no proof or witness.
+
 ## Manual qualification
 
 **15 of 15 jobs passed on 30 December 2026.** The [coordinator](https://github.com/QRCS-CORP/SKDP/actions/runs/52856217414) dispatched each registered workflow once at [14586f3](https://github.com/QRCS-CORP/SKDP/tree/14586f392bb14bd76341f04450d5ecb397ed2d4a) with [QSC 9f15214](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880). Every linked job completed on its first attempt with its original ZIP verified and retained.
@@ -58,6 +105,8 @@ The [property matrix](../../../applicability.json) distinguishes ordinary close 
 
 ## Instrumentation and diagnostics
 
+The following counts cover the earlier 15-job set. See [coverage after PA-04](#coverage-after-pa-04) for the updated profile totals.
+
 The nine serialization, wire layout and lifecycle jobs used GCC 13.3.0 with AddressSanitizer, UndefinedBehaviorSanitizer, leak detection enabled and gcov. Their logs show no sanitizer diagnostic. The 36 raw gcov reports include four C files per job and the inline code emitted from `skdpinternal.h`.
 
 | Public profile | Executed lines | Branches taken |
@@ -92,7 +141,7 @@ The [runner](../../../../Source/Tests/skdpsessiontest.c#L694-L803) requires seve
 
 The [scheduled CodeQL run](https://github.com/QRCS-CORP/SKDP/actions/runs/52057681389) used CLI 2.27.7 and the C/C++ query pack 1.10.2. Each of the three logs lists the same 61 interpreted queries, including 50 problem or path queries, three diagnostics and eight metrics. Query counts describe the analysis performed. Alert counts are unknown. All three uploads completed. The [five public annotations](../Analysis/findings.json#L182) describe two unavailable cache reservations and three full database fallbacks. The reviewed SARIF or equivalent Code Scanning records and the matching Clang report remain unavailable.
 
-The [warning reconciliation](../Analysis/findings.json#L226) uses one build record per job. The three selected Linux CTest builds and three CodeQL builds each report all three warnings. The 15 qualification builds add one socket warning apiece.
+The [warning reconciliation](../Analysis/findings.json#L226) uses one build record per job. The three selected Linux CTest builds and three CodeQL builds each report all three warnings. The 15 earlier qualification builds add one socket warning apiece. The table covers those original 33 observations. The three PA-04 native builds add three socket warnings, bringing the selected hosted total to 36.
 
 | QSC diagnostic | Earlier builds | Qualification builds | Provider evidence |
 |---|---:|---:|---|
@@ -102,6 +151,6 @@ The [warning reconciliation](../Analysis/findings.json#L226) uses one build reco
 
 The [QSC result](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Tests/QSA-14B-S03.json) covers ordinary POSIX wake and timeout. Interrupted reads, failed reads and simultaneous wait and wake remain outside that observation. The SKDP adapters use blocking I/O. This result contributes no additional SKDP execution.
 
-GCC 15.2.0 produced the six earlier sets of warnings. The [QSC utilities archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/Archives/github-actions-artifact-16830043301.zip) used GCC 13.3.0 on matching source. The absence of the two utility warnings under that configuration does not establish a correction. The [QSC networking archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16829692570.zip) reproduces the socket warning. The three later SKDP compile-only observations are recorded separately in [runner preparation](../../../campaign.json#L1917).
+GCC 15.2.0 produced the six earlier sets of warnings. The [QSC utilities archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/Archives/github-actions-artifact-16830043301.zip) used GCC 13.3.0 on matching source. The absence of the two utility warnings under that configuration does not establish a correction. The [QSC networking archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16829692570.zip) reproduces the socket warning. The three later SKDP compile-only observations are recorded separately in [runner preparation](../../../campaign.json#L1946).
 
 [Return to the assurance summary](../../../README.md)
