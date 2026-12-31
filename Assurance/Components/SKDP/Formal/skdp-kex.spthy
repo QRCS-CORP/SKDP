@@ -1,0 +1,312 @@
+theory SKDP_KEX
+begin
+
+/* SKDP-PA-04-PUBLIC / RES-KEX. Public native exchange only.
+   See correspondence.json for exact lengths, labels, events and limits.
+   In/Out is the public network. No bound on credentials, sessions or interleavings.
+   An enabled receive pattern is successful parsing and ideal verification.
+   No peer state, proof claim or message-delivery assumption gates a receive. */
+
+builtins: hashing, symmetric-encryption
+functions: kdf/3
+
+/* One row per fixed wire label, credential label, hello payload length and
+   protected payload length. Both protected flights use the same length.
+   Provisioning relations persist. Root and parent identifiers in a trace
+   context are ghost data. A client uses only its own device credential. */
+rule Profiles:
+  [ ] --> [ !Profile('r04','r01','74','48'),
+            !Profile('r05','r02','74','64'),
+            !Profile('r06','r03','106','128') ]
+
+rule ProvisionMaster:
+  [ Fr(~root) ]
+  --[ MasterKey(~root) ]->
+  [ !Master($mid,~root) ]
+
+rule ProvisionServer:
+  let scope = <m,$sid>
+      sk = kdf(r,label,scope)
+  in
+  [ !Master(m,r), !Profile(p,label,hl,pl) ]
+  --[ ServerKey(r,sk) ]->
+  [ !Server(p,label,hl,pl,scope,r,sk) ]
+
+rule ProvisionDevice:
+  let did = <scope,$tid>
+      dk = kdf(s,label,did)
+  in
+  [ !Server(p,label,hl,pl,scope,r,s) ]
+  --[ DeviceKey(r,s,dk) ]->
+  [ !Device(p,hl,pl,scope,did,r,s,dk) ]
+
+/* Optional disclosure of one credential at any time after issuance.
+   The precise affected authority and the time appear in the obligations. */
+rule DiscloseMaster:
+  [ !Master(m,r) ] --[ Reveal(r) ]-> [ Out(r) ]
+
+rule DiscloseServer:
+  [ !Server(p,label,hl,pl,scope,r,s) ] --[ Reveal(s) ]-> [ Out(s) ]
+
+rule DiscloseDevice:
+  [ !Device(p,hl,pl,scope,did,r,s,d) ] --[ Reveal(d) ]-> [ Out(d) ]
+
+/* Connection frames. Senders use zero UTC. Receivers hash the actual UTC.
+   A is the client, B is the server. Each local hello nonce also names its
+   own linear state chain. Independent selections can run concurrently. */
+rule ClientHello:
+  let ctx = <p,scope,did,r,s,d>
+      ch = <<'creq',hl,'0','0'>,did,p,~cn>
+  in
+  [ !Device(p,hl,pl,scope,did,r,s,d), Fr(~cn) ]
+  --[ Start('A',~cn,ctx), HelloA(ctx,ch) ]->
+  [ WaitingB(~cn,ctx,hl,pl,ch), Out(ch) ]
+
+rule ServerHello:
+  let did = <scope,term>
+      dk = kdf(s,label,did)
+      ctx = <p,scope,did,r,s,dk>
+      ch = <<'creq',hl,'0',utc>,did,p,cn>
+      sh = <<'cres',hl,'0','0'>,<scope,'0'>,p,~sn>
+      th = h(<'transcript',h(ch),h(sh)>)
+  in
+  [ !Server(p,label,hl,pl,scope,r,s), In(ch), Fr(~sn) ]
+  --[ Start('B',~sn,ctx), HelloB(ctx,ch,sh), ProfileUse('B',~sn,p,th) ]->
+  [ WaitingX(~sn,ctx,pl,ch,sh,th), Out(sh) ]
+
+/* Token protection is the ideal verified-envelope API. A public header is
+   repeated inside the envelope to model exact associated-data equality.
+   A KDF handle denotes the complete domain-specific material. */
+rule ClientToken:
+  let ctx = <p,scope,did,r,s,d>
+      sh = <<'cres',hl,'0',utc>,<scope,pad>,p,sn>
+      th = h(<'transcript',h(ch),h(sh)>)
+      hdr = <'xreq',pl,'1',<'stamp',$time>>
+      wrap = kdf(d,'wrap_c2s',th)
+  in
+  [ WaitingB(cn,ctx,hl,pl,ch), In(sh), Fr(~x) ]
+  --[ ProfileUse('A',cn,p,th), TokenSent('A',ctx,th,ch,sh,~x),
+      Contributed('A',cn,ctx,th,~x) ]->
+  [ WaitingY(cn,ctx,pl,ch,sh,th,~x), Out(<hdr,senc(<hdr,~x>,wrap)>) ]
+
+rule ServerToken:
+  let ctx = <p,scope,did,r,s,d>
+      ih = <'xreq',pl,'1',ts>
+      oh = <'xres',pl,'1',<'stamp',$time>>
+      iw = kdf(d,'wrap_c2s',th)
+      ow = kdf(d,'wrap_s2c',th)
+      tx = kdf(<x,~y>,'traffic_s2c',th)
+      rx = kdf(<x,~y>,'traffic_c2s',th)
+  in
+  [ WaitingX(sn,ctx,pl,ch,sh,th), In(<ih,senc(<ih,x>,iw)>), Fr(~y) ]
+  --[ DeviceKey(r,s,d), TokenAccepted('A',ctx,th,ch,sh,x),
+      TokenSent('B',ctx,th,ch,sh,~y), Contributed('B',sn,ctx,th,~y),
+      Initialized('B',sn,ctx,th,x,~y,tx,rx), Bound('B',ctx,th,ch,sh,x,~y),
+      Initial('B','tx',sn,ctx,th,tx), Initial('B','rx',sn,ctx,th,rx) ]->
+  [ WaitingChallenge(sn,ctx,pl,ch,sh,th,x,~y,tx,rx),
+    Out(<oh,senc(<oh,~y>,ow)>) ]
+
+/* Establishment uses both initial directions at sequence 2. No subsequent
+   record, control or lifecycle event is part of the transition system. */
+rule ClientChallenge:
+  let ctx = <p,scope,did,r,s,d>
+      ih = <'xres',pl,'1',ts>
+      oh = <'ereq',pl,'2',<'stamp',$time>>
+      iw = kdf(d,'wrap_s2c',th)
+      tx = kdf(<x,y>,'traffic_c2s',th)
+      rx = kdf(<x,y>,'traffic_s2c',th)
+  in
+  [ WaitingY(cn,ctx,pl,ch,sh,th,x), In(<ih,senc(<ih,y>,iw)>), Fr(~z) ]
+  --[ TokenAccepted('B',ctx,th,ch,sh,y), Initialized('A',cn,ctx,th,x,y,tx,rx),
+      Bound('A',ctx,th,ch,sh,x,y),
+      Initial('A','tx',cn,ctx,th,tx), Initial('A','rx',cn,ctx,th,rx),
+      ChallengeSent(ctx,th,x,y,~z) ]->
+  [ WaitingDigest(cn,ctx,pl,ch,sh,th,x,y,~z,tx,rx),
+    Out(<oh,senc(<oh,~z>,tx)>) ]
+
+/* The server completion event is the successful write of frame six.
+   Delivery and the client's confirmation are separate. */
+rule ServerFinish:
+  let ih = <'ereq',pl,'2',ts>
+      oh = <'eres',pl,'2',<'stamp',$time>>
+  in
+  [ WaitingChallenge(sn,ctx,pl,ch,sh,th,x,y,tx,rx), In(<ih,senc(<ih,z>,rx)>) ]
+  --[ ServerComplete(ctx,th,x,y,z,tx,rx), Accepted('B',ctx,th,ch,sh,x,y),
+      Handoff('B',sn,ctx,th,tx,rx) ]->
+  [ Out(<oh,senc(<oh,h(z)>,tx)>) ]
+
+rule ClientFinish:
+  let ih = <'eres',pl,'2',ts>
+  in
+  [ WaitingDigest(cn,ctx,pl,ch,sh,th,x,y,z,tx,rx), In(<ih,senc(<ih,h(z)>,rx)>) ]
+  --[ ClientComplete(ctx,th,x,y,z,tx,rx), Accepted('A',ctx,th,ch,sh,x,y),
+      Handoff('A',cn,ctx,th,tx,rx) ]->
+  [ ]
+
+/* One honest exchange. Every message is emitted separately on the public network. */
+lemma FP_01:
+  exists-trace
+  "Ex ctx ch sh t x y z a b #i #j #k #l #m #n #o.
+     HelloA(ctx,ch) @ #i & HelloB(ctx,ch,sh) @ #j
+   & TokenSent('A',ctx,t,ch,sh,x) @ #k & TokenSent('B',ctx,t,ch,sh,y) @ #l
+   & ChallengeSent(ctx,t,x,y,z) @ #m
+   & ServerComplete(ctx,t,x,y,z,b,a) @ #n & ClientComplete(ctx,t,x,y,z,a,b) @ #o
+   & #i < #j & #j < #k & #k < #l & #l < #m & #m < #n & #n < #o
+   & not (Ex v #u. Reveal(v) @ #u)"
+
+/* Knowledge of a hierarchy key needs prior disclosure in its own authority path. */
+lemma FP_19 [reuse]:
+  all-traces
+  "(All r #i #j. MasterKey(r) @ #i & K(r) @ #j
+      ==> (Ex #u. Reveal(r) @ #u & #u < #j))
+   & (All r s #i #j. ServerKey(r,s) @ #i & K(s) @ #j
+      ==> (Ex #u. Reveal(r) @ #u & #u < #j)
+        | (Ex #u. Reveal(s) @ #u & #u < #j))
+   & (All r s d #i #j. DeviceKey(r,s,d) @ #i & K(d) @ #j
+      ==> (Ex #u. Reveal(r) @ #u & #u < #j)
+      | (Ex #u. Reveal(s) @ #u & #u < #j)
+      | (Ex #u. Reveal(d) @ #u & #u < #j))"
+
+/* A verified token has a sender in the stated credential scope. */
+lemma FP_07 [reuse]:
+  all-traces
+  "All peer p scope did r s d t ch sh token #i.
+     TokenAccepted(peer,<p,scope,did,r,s,d>,t,ch,sh,token) @ #i
+     ==> (Ex #j. TokenSent(peer,<p,scope,did,r,s,d>,t,ch,sh,token) @ #j & #j < #i)
+      | (Ex #u. Reveal(r) @ #u & #u < #i)
+      | (Ex #u. Reveal(s) @ #u & #u < #i)
+      | (Ex #u. Reveal(d) @ #u & #u < #i)"
+
+/* Secrecy covers each initial directional handle until relevant disclosure. */
+lemma FP_04 [reuse]:
+  all-traces
+  "All role mode sid p scope did r s d t material #i #j.
+     Initial(role,mode,sid,<p,scope,did,r,s,d>,t,material) @ #i & K(material) @ #j
+     ==> (Ex #u. Reveal(r) @ #u & #u < #j)
+      | (Ex #u. Reveal(s) @ #u & #u < #j)
+      | (Ex #u. Reveal(d) @ #u & #u < #j)"
+
+/* Two different completion conditions. The server requires no acknowledgement. */
+lemma FP_03 [reuse]:
+  all-traces
+  "(All p scope did r s d t x y z tx rx #i.
+     ServerComplete(<p,scope,did,r,s,d>,t,x,y,z,tx,rx) @ #i
+     ==> (Ex #j. ChallengeSent(<p,scope,did,r,s,d>,t,x,y,z) @ #j & #j < #i)
+      | (Ex #u. Reveal(r) @ #u & #u < #i)
+      | (Ex #u. Reveal(s) @ #u & #u < #i)
+      | (Ex #u. Reveal(d) @ #u & #u < #i))
+   & (All p scope did r s d t x y z tx rx #i.
+     ClientComplete(<p,scope,did,r,s,d>,t,x,y,z,tx,rx) @ #i
+     ==> (Ex #j. ServerComplete(<p,scope,did,r,s,d>,t,x,y,z,rx,tx) @ #j & #j < #i)
+      | (Ex #u. Reveal(r) @ #u & #u < #i)
+      | (Ex #u. Reveal(s) @ #u & #u < #i)
+      | (Ex #u. Reveal(d) @ #u & #u < #i))"
+
+/* A completing role has an earlier peer in the same provisioned scope. */
+lemma FP_02:
+  all-traces
+  "All role sid p scope did r s d t tx rx #i.
+     Handoff(role,sid,<p,scope,did,r,s,d>,t,tx,rx) @ #i
+     ==> (Ex other peer #j. Start(other,peer,<p,scope,did,r,s,d>) @ #j
+           & not (other = role) & #j < #i)
+      | (Ex #u. Reveal(r) @ #u & #u < #i)
+      | (Ex #u. Reveal(s) @ #u & #u < #i)
+      | (Ex #u. Reveal(d) @ #u & #u < #i)"
+
+/* The peer initialized the complementary directions for this exchange. */
+lemma FP_05:
+  all-traces
+  "All role sid p scope did r s d t tx rx #i.
+     Handoff(role,sid,<p,scope,did,r,s,d>,t,tx,rx) @ #i
+     ==> (Ex other peer x y #j. Initialized(other,peer,<p,scope,did,r,s,d>,t,x,y,rx,tx) @ #j
+           & not (other = role) & #j < #i)
+      | (Ex #u. Reveal(r) @ #u & #u < #i)
+      | (Ex #u. Reveal(s) @ #u & #u < #i)
+      | (Ex #u. Reveal(d) @ #u & #u < #i)"
+
+/* A role completes at most once per ordered transcript, after its own fresh hello. */
+lemma FP_06:
+  all-traces
+  "(All role u c t a b v e f g #i #j.
+     Handoff(role,u,c,t,a,b) @ #i & Handoff(role,v,e,t,f,g) @ #j
+     ==> #i = #j)
+   & (All role u c t a b #i. Handoff(role,u,c,t,a,b) @ #i
+     ==> (Ex p #j #k. Start(role,u,c) @ #j & ProfileUse(role,u,p,t) @ #k
+           & #j < #i & #k < #i))"
+
+/* Acceptance agrees with the peer on the ordered frames and both contributions. */
+lemma FP_08:
+  all-traces
+  "All role p scope did r s d t ch sh x y #i.
+     Accepted(role,<p,scope,did,r,s,d>,t,ch,sh,x,y) @ #i
+     ==> (Ex other #j. Bound(other,<p,scope,did,r,s,d>,t,ch,sh,x,y) @ #j
+           & not (other = role) & #j < #i)
+      | (Ex #u. Reveal(r) @ #u & #u < #i)
+      | (Ex #u. Reveal(s) @ #u & #u < #i)
+      | (Ex #u. Reveal(d) @ #u & #u < #i)"
+
+/* A shared transmit and receive handle identifies complementary roles and one identity. */
+lemma FP_09:
+  all-traces
+  "All a b u v p scope did r s d q sc id rr ss dd t w k x y #i #j.
+     Handoff(a,u,<p,scope,did,r,s,d>,t,k,x) @ #i & Handoff(b,v,<q,sc,id,rr,ss,dd>,w,y,k) @ #j
+     ==> not (a = b) & scope = sc & did = id & p = q & t = w"
+
+/* Both protected token sends bind the full, ordered hellos at confirmation. */
+lemma FP_13:
+  all-traces
+  "All role p scope did r s d t ch sh x y #i.
+     Accepted(role,<p,scope,did,r,s,d>,t,ch,sh,x,y) @ #i
+     ==> (Ex #j #k. TokenSent('A',<p,scope,did,r,s,d>,t,ch,sh,x) @ #j
+           & TokenSent('B',<p,scope,did,r,s,d>,t,ch,sh,y) @ #k & #j < #k & #k < #i)
+      | (Ex #u. Reveal(r) @ #u & #u < #i)
+      | (Ex #u. Reveal(s) @ #u & #u < #i)
+      | (Ex #u. Reveal(d) @ #u & #u < #i)"
+
+/* The two initial direction handles for a given input pair and digest differ. */
+lemma FP_14:
+  all-traces
+  "All role u c t x y tx rx #i. Initialized(role,u,c,t,x,y,tx,rx) @ #i
+     ==> not (tx = rx)"
+
+/* Handoff follows this role's hello and initialization and coincides with its acceptance. */
+lemma FP_16:
+  all-traces
+  "All role u c t tx rx #i. Handoff(role,u,c,t,tx,rx) @ #i
+     ==> (Ex ch sh x y #j #k. Start(role,u,c) @ #j
+           & Initialized(role,u,c,t,x,y,tx,rx) @ #k & Accepted(role,c,t,ch,sh,x,y) @ #i
+           & #j < #k & #k < #i)"
+
+/* Local selection always holds. Peer selection agrees under the custody condition. */
+lemma FP_17:
+  all-traces
+  "All role u p scope did r s d t tx rx #i.
+     Handoff(role,u,<p,scope,did,r,s,d>,t,tx,rx) @ #i
+     ==> (Ex #j. ProfileUse(role,u,p,t) @ #j & #j < #i)
+       & ((Ex other v #k. ProfileUse(other,v,p,t) @ #k & not (role = other) & #k < #i)
+      | (Ex #u. Reveal(r) @ #u & #u < #i)
+      | (Ex #u. Reveal(s) @ #u & #u < #i)
+      | (Ex #u. Reveal(d) @ #u & #u < #i))"
+
+/* Each accepted exchange has two matching, uniquely originated contributions. */
+lemma FP_18:
+  all-traces
+  "(All a b u v c e t w token #i #j.
+     Contributed(a,u,c,t,token) @ #i & Contributed(b,v,e,w,token) @ #j
+     ==> #i = #j)
+   & (All role p scope did r s d t ch sh x y #i.
+     Accepted(role,<p,scope,did,r,s,d>,t,ch,sh,x,y) @ #i
+     ==> (Ex u v #j #k. Contributed('A',u,<p,scope,did,r,s,d>,t,x) @ #j
+           & Contributed('B',v,<p,scope,did,r,s,d>,t,y) @ #k & #j < #k & #k < #i)
+      | (Ex #u. Reveal(r) @ #u & #u < #i)
+      | (Ex #u. Reveal(s) @ #u & #u < #i)
+      | (Ex #u. Reveal(d) @ #u & #u < #i))"
+
+/* No repeated role-local initialization of a key and nonce material pair. */
+lemma FP_20:
+  all-traces
+  "All role a b u v c e t w material #i #j.
+     Initial(role,a,u,c,t,material) @ #i & Initial(role,b,v,e,w,material) @ #j
+     ==> #i = #j & a = b & u = v & c = e & t = w"
+
+end

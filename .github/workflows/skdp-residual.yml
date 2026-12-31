@@ -1,0 +1,84 @@
+name: SKDP PA-04 public residual qualification
+on:
+  workflow_dispatch:
+    inputs:
+      approved_revision:
+        description: "After authorization only, enter the full reviewed main commit SHA"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: skdp-pa04-public-v1
+  cancel-in-progress: false
+
+jobs:
+  residual:
+    name: ${{ matrix.id }}
+    if: >-
+      github.repository == 'QRCS-CORP/SKDP' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && github.run_attempt == 1 &&
+      inputs.approved_revision == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.minutes }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {id: RES-AES256, artifact: skdp-res-aes256, minutes: 10}
+          - {id: RES-RCS256, artifact: skdp-res-rcs256, minutes: 10}
+          - {id: RES-RCS512, artifact: skdp-res-rcs512, minutes: 10}
+          - {id: RES-KEX, artifact: skdp-res-kex, minutes: 60}
+    env:
+      QSC_PIN: 9f152147ba5cec62b443753dad9df3e1886da880
+      APPROVED_REVISION: ${{ inputs.approved_revision }}
+      JOB_ID: ${{ matrix.id }}
+    steps:
+      - name: Check previous manual dispatches
+        if: github.run_number > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          previous=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/skdp-residual.yml/runs?per_page=100" \
+            --jq '.workflow_runs[] | select(.run_number < ('"$GITHUB_RUN_NUMBER"') and .conclusion != "skipped") | .id')
+          if [ -n "$previous" ]; then
+            echo "An earlier residual run requires reconciliation. No repeat is permitted."
+            exit 1
+          fi
+      - name: Check out the approved revision and its preparation records
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Check out the frozen public dependency
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: QRCS-CORP/QSC
+          ref: ${{ env.QSC_PIN }}
+          path: qsc-pin
+          persist-credentials: false
+      - name: Check inputs and collect the assigned observations once
+        run: python3 Assurance/Components/SKDP/Harness/residual.py hosted "$JOB_ID"
+      - name: Preserve early setup failures
+        if: always()
+        run: |
+          if [ ! -s evidence/SHA256SUMS ]; then
+            mkdir -p evidence
+            printf 'Job %s stopped without a complete archive. Review run %s at %s.\n' \
+              "$JOB_ID" "$GITHUB_RUN_ID" "$GITHUB_SHA" > evidence/incomplete.txt
+            (cd evidence && sha256sum incomplete.txt > SHA256SUMS)
+          fi
+      - name: Retain this job's evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.artifact }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,635 @@
+{
+  "job_id": "RES-KEX",
+  "manifest_id": "SKDP-PA-04-PUBLIC",
+  "manifest_revision": 1,
+  "model": "skdp-kex.spthy",
+  "theory": "SKDP_KEX",
+  "witness_lemma": "FP_01",
+  "scope": "One unbounded symbolic model of the public native exchange. The handoff to application traffic ends the model. FP-20 covers initialization only. The existing record-state review remains separate.",
+  "evidence_boundary": "These are obligations. A run must retain the exact model digest, proof transcript, honest witness and individual verdicts. The map grants no proof or product credit.",
+  "baseline": {
+    "reviewed_commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+    "source_tree": "974690d162615fce0fd2577df9e3268d9313d040",
+    "qsc_revision": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "references": {
+      "FORMAL": "7a5a77571f49d1b01205eeb88917b9c00efebaaf26976d31bee7086cbb244cda",
+      "MATRIX": "31f1a78692deee6e92675774abfda3ee551e55a76b7096e9e0ec5b0a16aacfd6",
+      "SRC": "bf781a52aa3d655059451de2542cfae49dc7bf2693cfb51ba14a424aee052ea4"
+    },
+    "mapping": "source_mapping uses the original FORMAL locations. current_source_mapping uses SRC current_lines in the documented Source/SKDP subtree. Only the establishment calls to skdp_record_transform are represented."
+  },
+  "profiles": [
+    {
+      "wire": "r04",
+      "wire_label": "r04-skdp-aes256-keccak256",
+      "credential": "r01",
+      "credential_label": "r01-skdp-aes256-keccak256",
+      "hello_bytes": 74,
+      "protected_bytes": 48,
+      "key_bytes": 32,
+      "initial_nonce_material_bytes": 4
+    },
+    {
+      "wire": "r05",
+      "wire_label": "r05-skdp-rcs256-keccak256",
+      "credential": "r02",
+      "credential_label": "r02-skdp-rcs256-keccak256",
+      "hello_bytes": 74,
+      "protected_bytes": 64,
+      "key_bytes": 32,
+      "initial_nonce_material_bytes": 32
+    },
+    {
+      "wire": "r06",
+      "wire_label": "r06-skdp-rcs512-keccak512",
+      "credential": "r03",
+      "credential_label": "r03-skdp-rcs512-keccak512",
+      "hello_bytes": 106,
+      "protected_bytes": 128,
+      "key_bytes": 64,
+      "initial_nonce_material_bytes": 32
+    }
+  ],
+  "profile_contract": "Each short label denotes its complete ASCII field padded to 26 bytes. The compiled device and server select independently from the three fixed rows. Hello and protected lengths count payload bytes only. There is no profile negotiation. Universal formulas quantify over the shared rules for all three rows. FP_01 asks for one matching pair, not three separate witnesses.",
+  "assumptions": [
+    "PAPER §§3.1–3.3 assume scoped secret custody, honest provisioning, fresh randomness, usable clocks, the named provider contracts, parsing and state enforcement. The security definitions distinguish peer possession from unique device identity.",
+    "The public network controls delivery of every frame through Tamarin In and Out. There is no transport ordering, confidentiality, peer-authentication or reliable-delivery premise. Linear local facts model exclusive state transitions. Persistent provisioning allows arbitrarily many independent and overlapping sessions.",
+    "Honest master creation uses fresh private randomness. The master and server identity parts and the terminal identifier are public. An issued child follows its parent prefix and credential label. A server derives by the full claimed device identifier without requiring an enrolled-device lookup. No uniqueness of a physical credential holder is assumed.",
+    "Each local hello token, each secret token and each client confirmation challenge is a separate Fr value. The provider supplies usable clocks and currently valid credentials on successful steps. Outgoing protected stamps are public and may repeat. The model gives incoming protected stamps no freshness credit. It preserves header equality and allows all received stamp values, overapproximating the clock window.",
+    "Each authority may disclose a key at any time after issuance, including after completion. Reveal(r), Reveal(s) and Reveal(d) concern the precise master, scoped server and device keys in the session lineage. Only actual disclosed terms enter Out. Public derivation gives the corresponding descendant capability. There is no prerequisite that unrelated authorities remain secret.",
+    "Correspondence exceptions require a relevant disclosure strictly before local acceptance or token verification. Knowledge exceptions use the first relevant knowledge observation under consideration, which may be later than completion. No secrecy after relevant long-term disclosure, key-compromise impersonation, post-compromise recovery, or ratchet theorem is asserted.",
+    "The symbolic hash and KDF are public free constructors over canonical inputs. The verified-envelope interface is ideal. The model relies on the stated provider and encoding contracts and gives no computational reduction or implementation assurance for those contracts."
+  ],
+  "abstraction": {
+    "context": "ctx = <p, scope, did, r, s, d>. The prefix scope contains the four master and eight server bytes. did appends four terminal bytes. The lineage identifies the master, server and device keys. An ancestor carried as trace metadata is never an extra input to a child cryptographic operation.",
+    "frames": "A frame carries a typed canonical 21-byte header with flag, payload length, sequence and UTC. The model uses symbolic flag names. The two hello messages use sequence 0, the secret token pair uses 1 and both establishment frames use 2. Sent hello UTC and the outgoing server identity suffix are zero. Receivers use the actual hello header values and client-side server suffix in the digest.",
+    "transcript": "th = h(<transcript,h(ch),h(sh)>). ch and sh are the entire canonical request and response. The string transcript denotes SKDP-v2-transcript. The model uses a single ideal hash interface for the compiled SHA3 rates. The wire label is inside both frames.",
+    "derivation": "kdf(secret, label, custom) represents the complete domain-specific output. The credential domains use the legacy labels. wrap_c2s, wrap_s2c, traffic_c2s and traffic_s2c denote SKDP-v2-wrap-c2s, SKDP-v2-wrap-s2c, SKDP-v2-traffic-c2s and SKDP-v2-traffic-s2c. Traffic input is the ordered client and server token pair. The authenticated transcript is the customization.",
+    "protection": "The term <hdr,senc(<hdr,m>,handle)> represents successful verified protection under a domain-specific handle. The clear and protected headers must match. The repeated header is symbolic associated data, not extra wire bytes. This idealizes the token mask and KMAC contract and the initial AES-GCM or RCS transform. A directional handle covers the derived key and nonce material jointly. No uniqueness claim concerns the short AES prefix in isolation.",
+    "timing": "A transition combines a successful receive, local computation and any complete write at that step. The final server write precedes the separate client check in this event semantics. Neither a seventh frame nor a guarantee about scheduling of C function returns is assumed. A failed step has no successful continuation. Partial writes, timeout behavior, errors, erasure, control frames, post-establishment traffic and private admission policy are outside the model.",
+    "excluded_property_ids": [
+      "FP-10",
+      "FP-11",
+      "FP-12",
+      "FP-15"
+    ]
+  },
+  "witness": {
+    "quantifier": "exists-trace",
+    "ordered_events": [
+      "HelloA",
+      "HelloB",
+      "TokenSent",
+      "TokenSent",
+      "ChallengeSent",
+      "ServerComplete",
+      "ClientComplete"
+    ],
+    "requirement": "A sends its token before B. The same ctx, transcript, contributions, challenge and complementary traffic handles connect the two completions. The full trace excludes Reveal. This witnesses the honest completion path and the local events attached to its rules. It does not require or exhibit secret knowledge."
+  },
+  "rules": [
+    {
+      "names": [
+        "Profiles"
+      ],
+      "source": [
+        "Source/SKDP/skdp.c:64-81",
+        "Source/SKDP/skdp.h:542-626"
+      ],
+      "meaning": "Bind each public wire identifier, credential domain and two payload lengths."
+    },
+    {
+      "names": [
+        "ProvisionMaster",
+        "ProvisionServer",
+        "ProvisionDevice"
+      ],
+      "functions": [
+        "skdp_generate_master_key",
+        "skdp_generate_server_key",
+        "skdp_generate_device_key"
+      ],
+      "meaning": "Issue a root, a scoped server and a full device credential. MasterKey, ServerKey and DeviceKey name the hierarchy."
+    },
+    {
+      "names": [
+        "DiscloseMaster",
+        "DiscloseServer",
+        "DiscloseDevice"
+      ],
+      "source": [
+        "PAPER §§3.1–3.3, 7.8"
+      ],
+      "meaning": "Model a custody boundary only. There is no corresponding protocol message or public disclosure API."
+    },
+    {
+      "names": [
+        "ClientHello",
+        "ServerHello"
+      ],
+      "functions": [
+        "client_connect_request_profile",
+        "server_connect_response",
+        "skdp_hello_hash",
+        "skdp_client_exchange_io",
+        "skdp_server_exchange_io"
+      ],
+      "meaning": "Start tags each session with its own fresh hello token. ServerHello may compute the device lineage as metadata before ServerToken uses the derived device key."
+    },
+    {
+      "names": [
+        "ClientToken",
+        "ServerToken"
+      ],
+      "functions": [
+        "client_exchange_request",
+        "server_exchange_response",
+        "skdp_transcript_hash",
+        "skdp_token_crypt",
+        "skdp_traffic_initialize"
+      ],
+      "meaning": "ProfileUse records successful profile comparison on the client at ClientToken and on the server at ServerHello. TokenSent names the originating role. TokenAccepted names the claimed sender at peer verification. Contributed records local secret-token generation. The server initializes both directions at ServerToken."
+    },
+    {
+      "names": [
+        "ClientChallenge"
+      ],
+      "functions": [
+        "client_establish_request",
+        "skdp_token_crypt",
+        "skdp_traffic_initialize",
+        "skdp_record_initialize",
+        "skdp_record_transform"
+      ],
+      "meaning": "The client verifies the server token, initializes both directions and emits a fresh protected challenge. Both initialization sites emit Initialized, Bound and one Initial per local direction."
+    },
+    {
+      "names": [
+        "ServerFinish",
+        "ClientFinish"
+      ],
+      "functions": [
+        "server_establish_response",
+        "client_establish_verify",
+        "skdp_server_exchange_io",
+        "skdp_client_exchange_io",
+        "skdp_record_transform"
+      ],
+      "meaning": "ServerComplete follows verification of the challenge and represents a complete final write. ClientComplete requires verification of the returned digest. Both emit Accepted and Handoff for their own roles."
+    },
+    {
+      "names": [
+        "ClientHello",
+        "ServerHello",
+        "ClientToken",
+        "ServerToken",
+        "ClientChallenge",
+        "ServerFinish",
+        "ClientFinish"
+      ],
+      "functions": [
+        "skdp_receive_exchange_io",
+        "skdp_packet_header_deserialize",
+        "skdp_packet_header_serialize",
+        "skdp_packet_time_valid"
+      ],
+      "meaning": "The shared transport and framing abstraction preserves the stage, length, sequence and authenticated header. The actual UTC window check remains an implementation obligation."
+    }
+  ],
+  "function_locations": {
+    "skdp_generate_master_key": "Source/SKDP/skdp.c:243-276",
+    "skdp_generate_server_key": "Source/SKDP/skdp.c:285-315",
+    "skdp_generate_device_key": "Source/SKDP/skdp.c:324-354",
+    "skdp_packet_header_deserialize": "Source/SKDP/skdp.c:423-442",
+    "skdp_packet_header_serialize": "Source/SKDP/skdp.c:449-461",
+    "skdp_packet_time_valid": "Source/SKDP/skdp.c:483-506",
+    "client_connect_request_profile": "Source/SKDP/skdpclient.c:105-154",
+    "client_exchange_request": "Source/SKDP/skdpclient.c:164-195",
+    "client_establish_request": "Source/SKDP/skdpclient.c:206-254",
+    "client_establish_verify": "Source/SKDP/skdpclient.c:261-316",
+    "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:362-470",
+    "skdp_hello_hash": "Source/SKDP/skdpinternal.h:144-155",
+    "skdp_transcript_hash": "Source/SKDP/skdpinternal.h:162-173",
+    "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256",
+    "skdp_record_initialize": "Source/SKDP/skdpinternal.h:275-291",
+    "skdp_record_transform": "Source/SKDP/skdpinternal.h:302-345",
+    "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372",
+    "skdp_receive_exchange_io": "Source/SKDP/skdpinternal.h:386-426",
+    "server_connect_response": "Source/SKDP/skdpserver.c:108-173",
+    "server_exchange_response": "Source/SKDP/skdpserver.c:181-237",
+    "server_establish_response": "Source/SKDP/skdpserver.c:246-310",
+    "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+  },
+  "objectives": [
+    {
+      "property_id": "FP-01",
+      "test_id": "RES-KEX-FP-01",
+      "lemma_id": "FP_01",
+      "quantifier": "exists-trace",
+      "statement": "A matching pair reaches both completion events in order.",
+      "obligation": "Reachability of the honest client and server completion events under the same model restrictions.",
+      "proof_scope": "Key exchange",
+      "interpretation": "Require both completions, an ordered sequence through every sent frame and no credential disclosure. Server and client name opposite transmit and receive handles.",
+      "formula": "Ex ctx ch sh t x y z a b #i #j #k #l #m #n #o.\n     HelloA(ctx,ch) @ #i & HelloB(ctx,ch,sh) @ #j\n   & TokenSent('A',ctx,t,ch,sh,x) @ #k & TokenSent('B',ctx,t,ch,sh,y) @ #l\n   & ChallengeSent(ctx,t,x,y,z) @ #m\n   & ServerComplete(ctx,t,x,y,z,b,a) @ #n & ClientComplete(ctx,t,x,y,z,a,b) @ #o\n   & #i < #j & #j < #k & #k < #l & #l < #m & #m < #n & #n < #o\n   & not (Ex v #u. Reveal(v) @ #u)",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§3.1, 6.1, 7.1",
+      "specification_section": "§§6.1–6.7, 7.1–7.7",
+      "source_mapping": {
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:348-456",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:362-470",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-02",
+      "test_id": "RES-KEX-FP-02",
+      "lemma_id": "FP_02",
+      "quantifier": "all-traces",
+      "statement": "Each accepted exchange identifies its counterpart in the provisioned scope.",
+      "obligation": "Credential-scoped correspondence at each role’s acceptance event, under the stated custody assumptions.",
+      "proof_scope": "Key exchange",
+      "interpretation": "Every handoff has an earlier peer start in the same provisioned context, unless its own credential path was disclosed before handoff. This is possession in scope, without a unique physical identity claim.",
+      "formula": "All role sid p scope did r s d t tx rx #i.\n     Handoff(role,sid,<p,scope,did,r,s,d>,t,tx,rx) @ #i\n     ==> (Ex other peer #j. Start(other,peer,<p,scope,did,r,s,d>) @ #j\n           & not (other = role) & #j < #i)\n      | (Ex #u. Reveal(r) @ #u & #u < #i)\n      | (Ex #u. Reveal(s) @ #u & #u < #i)\n      | (Ex #u. Reveal(d) @ #u & #u < #i)",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§6.2, 7.2, 7.5",
+      "specification_section": "§§6.3–6.7",
+      "source_mapping": {
+        "server_exchange_response": "Source/SKDP/skdpserver.c:181-237",
+        "client_establish_request": "Source/SKDP/skdpclient.c:205-253",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:260-315",
+        "server_establish_response": "Source/SKDP/skdpserver.c:245-309",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "server_exchange_response": "Source/SKDP/skdpserver.c:181-237",
+        "client_establish_request": "Source/SKDP/skdpclient.c:206-254",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:261-316",
+        "server_establish_response": "Source/SKDP/skdpserver.c:246-310",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-03",
+      "test_id": "RES-KEX-FP-03",
+      "lemma_id": "FP_03",
+      "quantifier": "all-traces",
+      "statement": "Client confirmation and server completion are distinct events. Server completion does not assert receipt of the last frame.",
+      "obligation": "Distinct server and client confirmation statements with the actual completion conditions. Do not assume the server knows the client accepted.",
+      "proof_scope": "Key exchange",
+      "interpretation": "A successful final server write corresponds to the earlier protected client challenge. Client confirmation corresponds to the earlier complete server write with the same challenge and complementary handles. Each correspondence is conditioned on prior custody.",
+      "formula": "(All p scope did r s d t x y z tx rx #i.\n     ServerComplete(<p,scope,did,r,s,d>,t,x,y,z,tx,rx) @ #i\n     ==> (Ex #j. ChallengeSent(<p,scope,did,r,s,d>,t,x,y,z) @ #j & #j < #i)\n      | (Ex #u. Reveal(r) @ #u & #u < #i)\n      | (Ex #u. Reveal(s) @ #u & #u < #i)\n      | (Ex #u. Reveal(d) @ #u & #u < #i))\n   & (All p scope did r s d t x y z tx rx #i.\n     ClientComplete(<p,scope,did,r,s,d>,t,x,y,z,tx,rx) @ #i\n     ==> (Ex #j. ServerComplete(<p,scope,did,r,s,d>,t,x,y,z,rx,tx) @ #j & #j < #i)\n      | (Ex #u. Reveal(r) @ #u & #u < #i)\n      | (Ex #u. Reveal(s) @ #u & #u < #i)\n      | (Ex #u. Reveal(d) @ #u & #u < #i))",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§2.9, 6.2, 7.5",
+      "specification_section": "§§6.5–6.7, 7.5–7.7",
+      "source_mapping": {
+        "client_establish_verify": "Source/SKDP/skdpclient.c:260-315",
+        "server_establish_response": "Source/SKDP/skdpserver.c:245-309",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "client_establish_verify": "Source/SKDP/skdpclient.c:261-316",
+        "server_establish_response": "Source/SKDP/skdpserver.c:246-310",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-04",
+      "test_id": "RES-KEX-FP-04",
+      "lemma_id": "FP_04",
+      "quantifier": "all-traces",
+      "statement": "The directional key claim depends on fresh contributions and protected derivation credentials.",
+      "obligation": "A secrecy verdict for the scoped exchange under explicit freshness and compromise assumptions. No general channel theorem is credited.",
+      "proof_scope": "Key exchange",
+      "interpretation": "If a directional handle at either initialization site becomes known, the device credential or a matching ancestor must already have been disclosed at the time of knowledge. Fresh secret inputs come from local Fr values and sender correspondence. This statement covers the exchange schedule only.",
+      "formula": "All role mode sid p scope did r s d t material #i #j.\n     Initial(role,mode,sid,<p,scope,did,r,s,d>,t,material) @ #i & K(material) @ #j\n     ==> (Ex #u. Reveal(r) @ #u & #u < #j)\n      | (Ex #u. Reveal(s) @ #u & #u < #j)\n      | (Ex #u. Reveal(d) @ #u & #u < #j)",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§6.3, 7.3–7.4, 7.7",
+      "specification_section": "§§7.3–7.6",
+      "source_mapping": {
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256",
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      },
+      "current_source_mapping": {
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256",
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      }
+    },
+    {
+      "property_id": "FP-05",
+      "test_id": "RES-KEX-FP-05",
+      "lemma_id": "FP_05",
+      "quantifier": "all-traces",
+      "statement": "Client transmit material matches server receive material and conversely.",
+      "obligation": "A role agreement result for the two directional states and their matching context.",
+      "proof_scope": "Key exchange",
+      "interpretation": "Each handoff has an earlier initialization by the peer with identical transcript, reversed local directions and matching context, conditional on custody through handoff.",
+      "formula": "All role sid p scope did r s d t tx rx #i.\n     Handoff(role,sid,<p,scope,did,r,s,d>,t,tx,rx) @ #i\n     ==> (Ex other peer x y #j. Initialized(other,peer,<p,scope,did,r,s,d>,t,x,y,rx,tx) @ #j\n           & not (other = role) & #j < #i)\n      | (Ex #u. Reveal(r) @ #u & #u < #i)\n      | (Ex #u. Reveal(s) @ #u & #u < #i)\n      | (Ex #u. Reveal(d) @ #u & #u < #i)",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§6.1, 7.1",
+      "specification_section": "§§7.4–7.8",
+      "source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:260-315",
+        "server_establish_response": "Source/SKDP/skdpserver.c:245-309",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:261-316",
+        "server_establish_response": "Source/SKDP/skdpserver.c:246-310",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-06",
+      "test_id": "RES-KEX-FP-06",
+      "lemma_id": "FP_06",
+      "quantifier": "all-traces",
+      "statement": "A completion belongs to a fresh ordered transcript. Record ordering has separate native evidence.",
+      "obligation": "An exchange-level freshness and replay result. AT-05 retains the distinct record evidence.",
+      "proof_scope": "Key exchange",
+      "interpretation": "Each role can hand off at most once for a given ordered transcript. The local role has a prior fresh hello and a prior matching transcript event. This leaves subsequent sequence processing outside the claim.",
+      "formula": "(All role u c t a b v e f g #i #j.\n     Handoff(role,u,c,t,a,b) @ #i & Handoff(role,v,e,t,f,g) @ #j\n     ==> #i = #j)\n   & (All role u c t a b #i. Handoff(role,u,c,t,a,b) @ #i\n     ==> (Ex p #j #k. Start(role,u,c) @ #j & ProfileUse(role,u,p,t) @ #k\n           & #j < #i & #k < #i))",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§6.4, 7.6",
+      "specification_section": "§§6.8, 7.1–7.8",
+      "source_mapping": {
+        "skdp_transcript_hash": "Source/SKDP/skdpinternal.h:162-173",
+        "skdp_receive_exchange_io": "Source/SKDP/skdpinternal.h:386-426"
+      },
+      "current_source_mapping": {
+        "skdp_transcript_hash": "Source/SKDP/skdpinternal.h:162-173",
+        "skdp_receive_exchange_io": "Source/SKDP/skdpinternal.h:386-426"
+      }
+    },
+    {
+      "property_id": "FP-07",
+      "test_id": "RES-KEX-FP-07",
+      "lemma_id": "FP_07",
+      "quantifier": "all-traces",
+      "statement": "Credential-scoped sender authentication assumes the relevant hierarchy remains secret.",
+      "obligation": "A sender-correspondence result with the hierarchy and compromise boundary explicit.",
+      "proof_scope": "Key exchange",
+      "interpretation": "A verified token for either direction corresponds to the earlier sender event for that token, hierarchy, transcript and pair of frames, absent prior in-scope disclosure.",
+      "formula": "All peer p scope did r s d t ch sh token #i.\n     TokenAccepted(peer,<p,scope,did,r,s,d>,t,ch,sh,token) @ #i\n     ==> (Ex #j. TokenSent(peer,<p,scope,did,r,s,d>,t,ch,sh,token) @ #j & #j < #i)\n      | (Ex #u. Reveal(r) @ #u & #u < #i)\n      | (Ex #u. Reveal(s) @ #u & #u < #i)\n      | (Ex #u. Reveal(d) @ #u & #u < #i)",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§6.2, 7.2, 7.5",
+      "specification_section": "§§6.3–6.7",
+      "source_mapping": {
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:260-315",
+        "server_establish_response": "Source/SKDP/skdpserver.c:245-309",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:261-316",
+        "server_establish_response": "Source/SKDP/skdpserver.c:246-310",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-08",
+      "test_id": "RES-KEX-FP-08",
+      "lemma_id": "FP_08",
+      "quantifier": "all-traces",
+      "statement": "Both completion events bind the same ordered connection frames and contributions.",
+      "obligation": "An agreement result over the accepted context with the network assumptions of §3.2.",
+      "proof_scope": "Key exchange",
+      "interpretation": "Both acceptances require a prior peer binding of the full ordered hello frames, digest and both secret tokens, conditional on custody. The peer may still be waiting for the final frame.",
+      "formula": "All role p scope did r s d t ch sh x y #i.\n     Accepted(role,<p,scope,did,r,s,d>,t,ch,sh,x,y) @ #i\n     ==> (Ex other #j. Bound(other,<p,scope,did,r,s,d>,t,ch,sh,x,y) @ #j\n           & not (other = role) & #j < #i)\n      | (Ex #u. Reveal(r) @ #u & #u < #i)\n      | (Ex #u. Reveal(s) @ #u & #u < #i)\n      | (Ex #u. Reveal(d) @ #u & #u < #i)",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§3.2, 6.2, 7.1–7.5",
+      "specification_section": "§§6.1–6.7",
+      "source_mapping": {
+        "skdp_hello_hash": "Source/SKDP/skdpinternal.h:144-155",
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372",
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:348-456",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "skdp_hello_hash": "Source/SKDP/skdpinternal.h:144-155",
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372",
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:362-470",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-09",
+      "test_id": "RES-KEX-FP-09",
+      "lemma_id": "FP_09",
+      "quantifier": "all-traces",
+      "statement": "Agreement includes the device identifier and its server scope.",
+      "obligation": "Peer agreement on role, device identity and server scope under the provisioning relation.",
+      "proof_scope": "Key exchange",
+      "interpretation": "Any two handoffs sharing a transmit and receive handle agree on the complete device identity, server prefix, profile and transcript, in complementary roles. FP-02 and FP-05 cover the existence of the peer and complementary initialization.",
+      "formula": "All a b u v p scope did r s d q sc id rr ss dd t w k x y #i #j.\n     Handoff(a,u,<p,scope,did,r,s,d>,t,k,x) @ #i & Handoff(b,v,<q,sc,id,rr,ss,dd>,w,y,k) @ #j\n     ==> not (a = b) & scope = sc & did = id & p = q & t = w",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§2.5–2.6, 6.2, 7.2",
+      "specification_section": "§§5.1–5.5, 6.1–6.4",
+      "source_mapping": {
+        "server_connect_response": "Source/SKDP/skdpserver.c:108-173",
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:348-456",
+        "server_exchange_response": "Source/SKDP/skdpserver.c:181-237",
+        "client_establish_request": "Source/SKDP/skdpclient.c:205-253",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:260-315",
+        "server_establish_response": "Source/SKDP/skdpserver.c:245-309",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "server_connect_response": "Source/SKDP/skdpserver.c:108-173",
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:362-470",
+        "server_exchange_response": "Source/SKDP/skdpserver.c:181-237",
+        "client_establish_request": "Source/SKDP/skdpclient.c:206-254",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:261-316",
+        "server_establish_response": "Source/SKDP/skdpserver.c:246-310",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-13",
+      "test_id": "RES-KEX-FP-13",
+      "lemma_id": "FP_13",
+      "quantifier": "all-traces",
+      "statement": "Confirmation and token protection bind the canonical ordered hellos.",
+      "obligation": "Agreement on the full ordered connection transcript at the relevant acceptance events.",
+      "proof_scope": "Key exchange",
+      "interpretation": "Each acceptance under custody has earlier, ordered client and server token sends with the same canonical frames, digest and secret inputs. The establishment rules verify the protected challenge and response against the resulting directions.",
+      "formula": "All role p scope did r s d t ch sh x y #i.\n     Accepted(role,<p,scope,did,r,s,d>,t,ch,sh,x,y) @ #i\n     ==> (Ex #j #k. TokenSent('A',<p,scope,did,r,s,d>,t,ch,sh,x) @ #j\n           & TokenSent('B',<p,scope,did,r,s,d>,t,ch,sh,y) @ #k & #j < #k & #k < #i)\n      | (Ex #u. Reveal(r) @ #u & #u < #i)\n      | (Ex #u. Reveal(s) @ #u & #u < #i)\n      | (Ex #u. Reveal(d) @ #u & #u < #i)",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§2.6–2.7, 7.2",
+      "specification_section": "§§7.1–7.4",
+      "source_mapping": {
+        "skdp_hello_hash": "Source/SKDP/skdpinternal.h:144-155",
+        "skdp_transcript_hash": "Source/SKDP/skdpinternal.h:162-173",
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:260-315",
+        "server_establish_response": "Source/SKDP/skdpserver.c:245-309",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "skdp_hello_hash": "Source/SKDP/skdpinternal.h:144-155",
+        "skdp_transcript_hash": "Source/SKDP/skdpinternal.h:162-173",
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:261-316",
+        "server_establish_response": "Source/SKDP/skdpserver.c:246-310",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-14",
+      "test_id": "RES-KEX-FP-14",
+      "lemma_id": "FP_14",
+      "quantifier": "all-traces",
+      "statement": "Direction labels select distinct derivations under the same transcript.",
+      "obligation": "A direction-separation result for the session derivations in the model.",
+      "proof_scope": "Key exchange",
+      "interpretation": "At either initialization site the transmit and receive handles are distinct. The rules use the same ordered inputs with opposite traffic labels.",
+      "formula": "All role u c t x y tx rx #i. Initialized(role,u,c,t,x,y,tx,rx) @ #i\n     ==> not (tx = rx)",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§2.8, 7.4",
+      "specification_section": "§§7.4–7.5",
+      "source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      },
+      "current_source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      }
+    },
+    {
+      "property_id": "FP-16",
+      "test_id": "RES-KEX-FP-16",
+      "lemma_id": "FP_16",
+      "quantifier": "all-traces",
+      "statement": "Only an ordered exchange produces usable traffic state.",
+      "obligation": "Admissible establishment transitions and agreement at the handoff to traffic. Runtime phase-order evidence remains in AT-04.",
+      "proof_scope": "Key exchange",
+      "interpretation": "Each role hands off only after its own start and initialization in that order. The event coincides with local acceptance for the same contributions and transcript. FP-05 supplies the corresponding peer direction check.",
+      "formula": "All role u c t tx rx #i. Handoff(role,u,c,t,tx,rx) @ #i\n     ==> (Ex ch sh x y #j #k. Start(role,u,c) @ #j\n           & Initialized(role,u,c,t,x,y,tx,rx) @ #k & Accepted(role,c,t,ch,sh,x,y) @ #i\n           & #j < #k & #k < #i)",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§2.9–2.10, 3.1, 6.1",
+      "specification_section": "§§6.5–6.8",
+      "source_mapping": {
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:348-456",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:362-470",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-17",
+      "test_id": "RES-KEX-FP-17",
+      "lemma_id": "FP_17",
+      "quantifier": "all-traces",
+      "statement": "Each endpoint completes only in its selected wire profile.",
+      "obligation": "Profile agreement at acceptance, distinct from the public mismatch verdict tracked by AT-06.",
+      "proof_scope": "Key exchange",
+      "interpretation": "A handoff requires an earlier matching local profile comparison. Under custody, the opposite role must have used the same public label with that transcript before handoff.",
+      "formula": "All role u p scope did r s d t tx rx #i.\n     Handoff(role,u,<p,scope,did,r,s,d>,t,tx,rx) @ #i\n     ==> (Ex #j. ProfileUse(role,u,p,t) @ #j & #j < #i)\n       & ((Ex other v #k. ProfileUse(other,v,p,t) @ #k & not (role = other) & #k < #i)\n      | (Ex #u. Reveal(r) @ #u & #u < #i)\n      | (Ex #u. Reveal(s) @ #u & #u < #i)\n      | (Ex #u. Reveal(d) @ #u & #u < #i))",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§2.2, 7.2",
+      "specification_section": "§§6.1–6.2, Annex A.1",
+      "source_mapping": {
+        "server_connect_response": "Source/SKDP/skdpserver.c:108-173",
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:348-456",
+        "server_exchange_response": "Source/SKDP/skdpserver.c:181-237",
+        "client_establish_request": "Source/SKDP/skdpclient.c:205-253",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:260-315",
+        "server_establish_response": "Source/SKDP/skdpserver.c:245-309",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "server_connect_response": "Source/SKDP/skdpserver.c:108-173",
+        "skdp_client_exchange_io": "Source/SKDP/skdpclient.c:362-470",
+        "server_exchange_response": "Source/SKDP/skdpserver.c:181-237",
+        "client_establish_request": "Source/SKDP/skdpclient.c:206-254",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:261-316",
+        "server_establish_response": "Source/SKDP/skdpserver.c:246-310",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-18",
+      "test_id": "RES-KEX-FP-18",
+      "lemma_id": "FP_18",
+      "quantifier": "all-traces",
+      "statement": "Separate exchanges remain bound to their own fresh transcript and contributions.",
+      "obligation": "Binding of each exchange to its own fresh contributions and transcript. AT-07 covers the runtime boundary.",
+      "proof_scope": "Key exchange",
+      "interpretation": "Each accepted pair of secret contributions under custody comes from ordered local generations for the same context and digest. Each generated token has a unique origin across both roles and all exchanges.",
+      "formula": "(All a b u v c e t w token #i #j.\n     Contributed(a,u,c,t,token) @ #i & Contributed(b,v,e,w,token) @ #j\n     ==> #i = #j)\n   & (All role p scope did r s d t ch sh x y #i.\n     Accepted(role,<p,scope,did,r,s,d>,t,ch,sh,x,y) @ #i\n     ==> (Ex u v #j #k. Contributed('A',u,<p,scope,did,r,s,d>,t,x) @ #j\n           & Contributed('B',v,<p,scope,did,r,s,d>,t,y) @ #k & #j < #k & #k < #i)\n      | (Ex #u. Reveal(r) @ #u & #u < #i)\n      | (Ex #u. Reveal(s) @ #u & #u < #i)\n      | (Ex #u. Reveal(d) @ #u & #u < #i))",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§2.6–2.8, 7.6",
+      "specification_section": "§§7.1–7.5",
+      "source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372",
+        "skdp_hello_hash": "Source/SKDP/skdpinternal.h:144-155",
+        "skdp_transcript_hash": "Source/SKDP/skdpinternal.h:162-173",
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:260-315",
+        "server_establish_response": "Source/SKDP/skdpserver.c:245-309",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:316-419"
+      },
+      "current_source_mapping": {
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372",
+        "skdp_hello_hash": "Source/SKDP/skdpinternal.h:144-155",
+        "skdp_transcript_hash": "Source/SKDP/skdpinternal.h:162-173",
+        "skdp_token_crypt": "Source/SKDP/skdpinternal.h:205-256",
+        "client_establish_verify": "Source/SKDP/skdpclient.c:261-316",
+        "server_establish_response": "Source/SKDP/skdpserver.c:246-310",
+        "skdp_server_exchange_io": "Source/SKDP/skdpserver.c:320-423"
+      }
+    },
+    {
+      "property_id": "FP-19",
+      "test_id": "RES-KEX-FP-19",
+      "lemma_id": "FP_19",
+      "quantifier": "all-traces",
+      "statement": "Assumptions distinguish device, server and master authority and associated descendant scope.",
+      "obligation": "A formal result conditioned on authority level and timing of disclosure. Preserve the exclusions for FP-10 through FP-12.",
+      "proof_scope": "Key exchange",
+      "interpretation": "Knowledge of the master requires its prior disclosure. Knowledge of a scoped server key requires its own or its parent disclosure. Knowledge of the device key requires its own or an ancestor disclosure. The time bound is measured at knowledge, including later disclosure.",
+      "formula": "(All r #i #j. MasterKey(r) @ #i & K(r) @ #j\n      ==> (Ex #u. Reveal(r) @ #u & #u < #j))\n   & (All r s #i #j. ServerKey(r,s) @ #i & K(s) @ #j\n      ==> (Ex #u. Reveal(r) @ #u & #u < #j)\n        | (Ex #u. Reveal(s) @ #u & #u < #j))\n   & (All r s d #i #j. DeviceKey(r,s,d) @ #i & K(d) @ #j\n      ==> (Ex #u. Reveal(r) @ #u & #u < #j)\n      | (Ex #u. Reveal(s) @ #u & #u < #j)\n      | (Ex #u. Reveal(d) @ #u & #u < #j))",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§2.1, 2.5, 3.2, 7.8, 10.1",
+      "specification_section": "§§8.4.7–8.4.9, Annex A.2 and A.8",
+      "source_mapping": {
+        "skdp_generate_server_key": "Source/SKDP/skdp.c:232-262",
+        "skdp_generate_device_key": "Source/SKDP/skdp.c:264-294"
+      },
+      "current_source_mapping": {
+        "skdp_generate_server_key": "Source/SKDP/skdp.c:285-315",
+        "skdp_generate_device_key": "Source/SKDP/skdp.c:324-354"
+      }
+    },
+    {
+      "property_id": "FP-20",
+      "test_id": "RES-KEX-FP-20",
+      "lemma_id": "FP_20",
+      "quantifier": "all-traces",
+      "statement": "Fresh direction initialization and subsequent record progression have distinct obligations.",
+      "obligation": "Exchange freshness for initial directional material and a separate accepted record-state argument for progression through exhaustion and restart.",
+      "proof_scope": "Exchange initialization with separate record-state assessment",
+      "interpretation": "For one role, equal initial material implies the same initialization event, mode, local session, context and transcript. The peer intentionally uses complementary material. This does not assess record progression, exhaustion or restart.",
+      "formula": "All role a b u v c e t w material #i #j.\n     Initial(role,a,u,c,t,material) @ #i & Initial(role,b,v,e,w,material) @ #j\n     ==> #i = #j & a = b & u = v & c = e & t = w",
+      "assumptions": "PAPER §§3.1–3.3, scoped to the selected public profile",
+      "analysis_section": "§§2.8–2.10, 7.7",
+      "specification_section": "§§7.4–7.8",
+      "source_mapping": {
+        "skdp_record_initialize": "Source/SKDP/skdpinternal.h:275-291",
+        "skdp_record_transform": "Source/SKDP/skdpinternal.h:302-345",
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      },
+      "current_source_mapping": {
+        "skdp_record_initialize": "Source/SKDP/skdpinternal.h:275-291",
+        "skdp_record_transform": "Source/SKDP/skdpinternal.h:302-345",
+        "skdp_traffic_initialize": "Source/SKDP/skdpinternal.h:356-372"
+      }
+    }
+  ]
+}
