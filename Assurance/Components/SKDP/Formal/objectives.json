@@ -1,5 +1,5 @@
 {
-  "scope": "Sixteen source-mapped key-exchange objectives and four unchanged exclusions. GitHub cancelled RES-KEX before evidence upload. All 16 assigned statements are inconclusive. No proof or witness is credited.",
+  "scope": "Retained review of the 16 applicable public exchange statements. One reachability witness and 15 universal statements remain inconclusive. FP-10, FP-11, FP-12 and FP-15 retain their earlier exclusions.",
   "objectives": [
     {
       "lemma_id": "FP_01",
@@ -18,7 +18,12 @@
       "assessment_ref": "MATRIX.FP-01",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-01",
-      "review": "RES-KEX ended by cancellation with no retained FP_01 verdict or reachable witness. No formal credit."
+      "review": "Six IPv4 and IPv6 loopback pairs reached traffic state, delivered authenticated records in both directions and closed. These traces establish implementation reachability on the measured profiles. No formal credit. See MATRIX.FP-01 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "C07",
+        "IO-REVIEW",
+        "AT-15"
+      ]
     },
     {
       "lemma_id": "FP_02",
@@ -40,7 +45,14 @@
       "assessment_ref": "MATRIX.FP-02",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-02",
-      "review": "RES-KEX ended by cancellation with no retained FP_02 verdict or reachable witness. No formal credit."
+      "review": "Matching provisioned peers completed the exchange. An expired device made no initial write. The three alternate labels were rejected. These results concern possession of scoped credentials, without identifying a physical holder. No formal credit. See MATRIX.FP-02 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-02",
+        "DR-06",
+        "C07",
+        "AT-03",
+        "AT-06"
+      ]
     },
     {
       "lemma_id": "FP_03",
@@ -60,7 +72,12 @@
       "assessment_ref": "MATRIX.FP-03",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-03",
-      "review": "RES-KEX ended by cancellation with no retained FP_03 verdict or reachable witness. No formal credit."
+      "review": "The client rejected failed confirmation with no plaintext. The server completed locally after writing its final response. There is no acknowledgement of client receipt. No formal credit. See MATRIX.FP-03 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-02",
+        "C13",
+        "AT-03"
+      ]
     },
     {
       "lemma_id": "FP_04",
@@ -79,7 +96,13 @@
       "assessment_ref": "MATRIX.FP-04",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-04",
-      "review": "RES-KEX ended by cancellation with no retained FP_04 verdict or reachable witness. No formal credit."
+      "review": "The reviewed design uses two contributions and role-specific derivation. PAPER Lemma 7.4 limits the conditional argument to the pre-confirmation schedule. Section 6.3 leaves the composed reduction open. No formal credit. See MATRIX.FP-04 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-03",
+        "DR-10",
+        "DEP",
+        "PAPER"
+      ]
     },
     {
       "lemma_id": "FP_05",
@@ -100,7 +123,12 @@
       "assessment_ref": "MATRIX.FP-05",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-05",
-      "review": "RES-KEX ended by cancellation with no retained FP_05 verdict or reachable witness. No formal credit."
+      "review": "The directional fixture and the six process pairs support complementary transmit and receive construction. Both directions delivered the expected authenticated data. No formal credit. See MATRIX.FP-05 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-03",
+        "session_test_traffic_binding",
+        "C07"
+      ]
     },
     {
       "lemma_id": "FP_06",
@@ -119,7 +147,13 @@
       "assessment_ref": "MATRIX.FP-06",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-06",
-      "review": "RES-KEX ended by cancellation with no retained FP_06 verdict or reachable witness. No formal credit."
+      "review": "The retained checks rejected a changed token context, a duplicate record and an exchange one second beyond tolerance. Record sequencing is a separate observation. No formal credit. See MATRIX.FP-06 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-08",
+        "session_test_token",
+        "session_test_records",
+        "AT-05"
+      ]
     },
     {
       "lemma_id": "FP_07",
@@ -140,7 +174,14 @@
       "assessment_ref": "MATRIX.FP-07",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-07",
-      "review": "RES-KEX ended by cancellation with no retained FP_07 verdict or reachable witness. No formal credit."
+      "review": "The token checks cover selected authentication and transcript decisions. The sender claim relies on custody of the relevant device credential and ancestors. No formal credit. See MATRIX.FP-07 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-06",
+        "DR-09",
+        "session_test_token",
+        "C13",
+        "AT-03"
+      ]
     },
     {
       "lemma_id": "FP_08",
@@ -161,7 +202,14 @@
       "assessment_ref": "MATRIX.FP-08",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-08",
-      "review": "RES-KEX ended by cancellation with no retained FP_08 verdict or reachable witness. No formal credit."
+      "review": "The ordered-hello and contribution fixtures support input binding. The process pairs used cooperating peers. A peer can still be waiting for the final frame. No formal credit. See MATRIX.FP-08 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-03",
+        "DR-04",
+        "session_test_transcript",
+        "session_test_traffic_binding",
+        "C07"
+      ]
     },
     {
       "lemma_id": "FP_09",
@@ -185,7 +233,14 @@
       "assessment_ref": "MATRIX.FP-09",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-09",
-      "review": "RES-KEX ended by cancellation with no retained FP_09 verdict or reachable witness. No formal credit."
+      "review": "Credential fixtures and prefix checks support the provisioned identity layout. Directed label rejection establishes the tested profile decisions. No formal credit. See MATRIX.FP-09 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-02",
+        "DR-06",
+        "session_test_credentials",
+        "C08",
+        "AT-06"
+      ]
     },
     {
       "lemma_id": null,
@@ -247,7 +302,14 @@
       "assessment_ref": "MATRIX.FP-13",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-13",
-      "review": "RES-KEX ended by cancellation with no retained FP_13 verdict or reachable witness. No formal credit."
+      "review": "Complete frame fixtures, token checks and client confirmation behavior support the ordered encoding and its use in the implementation. No formal credit. See MATRIX.FP-13 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-04",
+        "session_test_transcript",
+        "session_test_token",
+        "AT-15",
+        "AT-03"
+      ]
     },
     {
       "lemma_id": "FP_14",
@@ -265,7 +327,12 @@
       "assessment_ref": "MATRIX.FP-14",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-14",
-      "review": "RES-KEX ended by cancellation with no retained FP_14 verdict or reachable witness. No formal credit."
+      "review": "Direction labels differ for the same ordered input. The sampled outputs and bidirectional deliveries support their use on the public builds. No formal credit. See MATRIX.FP-14 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-03",
+        "session_test_traffic_binding",
+        "C07"
+      ]
     },
     {
       "lemma_id": null,
@@ -297,7 +364,15 @@
       "assessment_ref": "MATRIX.FP-16",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-16",
-      "review": "RES-KEX ended by cancellation with no retained FP_16 verdict or reachable witness. No formal credit."
+      "review": "The process pairs reached traffic state after setup. The unexpected first phase produced no reply. The failed confirmation left the client down even though the server completed locally. No formal credit. See MATRIX.FP-16 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "SR-01",
+        "SR-08",
+        "AT-03",
+        "AT-04",
+        "C07",
+        "C10"
+      ]
     },
     {
       "lemma_id": "FP_17",
@@ -321,7 +396,13 @@
       "assessment_ref": "MATRIX.FP-17",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-17",
-      "review": "RES-KEX ended by cancellation with no retained FP_17 verdict or reachable witness. No formal credit."
+      "review": "The public label is fixed at 26 bytes without negotiation. The builds rejected r04 to r05, r05 to r06 and r06 to r04 substitutions. Each check used one compiled profile. No formal credit. See MATRIX.FP-17 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-02",
+        "DR-08",
+        "AT-06",
+        "AT-15"
+      ]
     },
     {
       "lemma_id": "FP_18",
@@ -345,7 +426,12 @@
       "assessment_ref": "MATRIX.FP-18",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-18",
-      "review": "RES-KEX ended by cancellation with no retained FP_18 verdict or reachable witness. No formal credit."
+      "review": "Two ordinary connections per profile kept distinct session markers. The unrelated synthetic state released zero bytes and the intended state accepted five. No formal credit. See MATRIX.FP-18 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "AT-07",
+        "session_test_traffic_binding",
+        "C10"
+      ]
     },
     {
       "lemma_id": "FP_19",
@@ -364,7 +450,15 @@
       "assessment_ref": "MATRIX.FP-19",
       "proof_scope": "Key exchange",
       "result_ref": "RES-KEX-FP-19",
-      "review": "RES-KEX ended by cancellation with no retained FP_19 verdict or reachable witness. No formal credit."
+      "review": "The 4-, 12- and 16-byte identity scopes and the derivation review establish the intended hierarchy. PAPER section 7.8 describes descendant scope. Forward secrecy is excluded. No formal credit. See MATRIX.FP-19 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "TM-05",
+        "DR-06",
+        "SRC",
+        "C08",
+        "session_test_credentials",
+        "PAPER"
+      ]
     },
     {
       "lemma_id": "FP_20",
@@ -384,7 +478,18 @@
       "assessment_ref": "MATRIX.FP-20",
       "proof_scope": "Exchange initialization with separate record-state assessment",
       "result_ref": "RES-KEX-FP-20",
-      "review": "RES-KEX ended by cancellation with no retained FP_20 verdict or reachable witness. No formal credit. The exchange objective ends at initialization. Subsequent record progression remains separate."
+      "review": "The reviewed implementation and retained checks support bounded record progression, refusal beyond the limit and ordinary restart. These are distinct from exchange initialization. No formal credit. See MATRIX.FP-20 for the remaining obligation.",
+      "supporting_evidence_ids": [
+        "DR-05",
+        "SR-02",
+        "SR-08",
+        "DR-09",
+        "AT-14",
+        "session_test_records",
+        "session_test_sequence_limit",
+        "session_test_aes_vectors",
+        "C10"
+      ]
     }
   ],
   "assessment": {
@@ -433,6 +538,41 @@
       "accepted_proofs": 0,
       "assessment": "GitHub recorded cancellation of the run by the repository account. At cancellation the collection step had no final result and upload remained pending. No formal archive, job log, witness or statement verdict was recovered. No timeout, proof failure or successful proof can be inferred.",
       "record_limit": "FP-20 addresses initial direction material in this model. Subsequent record progression needs a separate assessment. Keep the existing bounded sequence, vector and lifecycle results within their scope."
+    },
+    "retained_review": {
+      "date": "2026-12-31",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "method": "Each applicable entry links retained observations to its original statement and lists the remaining proof obligation in the property register. Only earlier claim scopes carry forward. No result from a process pair, implementation fixture, paper or parser supplies an individual proof.",
+      "declared_statements": 16,
+      "existential_witnesses_required": 1,
+      "universal_statements": 15,
+      "retained_witnesses": 0,
+      "verified_statements": 0,
+      "refuted_statements": 0,
+      "inconclusive_statements": 16,
+      "witness": "FP_01 requires an honest trace with both completions under the same model restrictions. None was retained. Six successful process pairs do not satisfy the symbolic witness requirement.",
+      "reusable_lemmas": [
+        "FP_19",
+        "FP_07",
+        "FP_04",
+        "FP_03"
+      ],
+      "reuse_decision": "These four statements have reuse annotations in the frozen model. None has a retained verification result. No dependent claim receives proof credit.",
+      "record_progression": {
+        "property_id": "FP-20",
+        "basis": [
+          "DR-05",
+          "SR-08",
+          "AT-14",
+          "session_test_sequence_limit",
+          "session_test_aes_vectors",
+          "C10"
+        ],
+        "scope": "Serialized single-owner state after establishment. The reviewed path uses sequence 2 for establishment and counters of 3 at completion. The first application sequence is 4. A successful transfer advances the relevant direction, and the guards enforce the last usable sequence.",
+        "profiles": "AES256 uses a four-byte prefix and LE64 sequence, capped at 0x00FFFFFF. Both RCS profiles maintain continuous direction state with a ceiling of 0xFFFFFFFE.",
+        "observation": "The boundary checks cover the last permitted value and refusal beyond it. The separate lifecycle checks cover normal close, restart and application records 4 and 5.",
+        "decision": "Retain AT-14 within its existing engineering scope. No end-to-end exhaustion-to-restart trace, cross-session uniqueness proof or symbolic record theorem is inferred. The KEX obligation ends at initialization."
+      }
     }
   }
 }

@@ -48,7 +48,8 @@
     "DOC-REVIEW": "SRC.documentation_review",
     "RESIDUAL": "PLAN.residual_manifest",
     "RES-PREP": "PLAN.residual_preparation",
-    "RES-RUN": "PLAN.residual_reconciliation"
+    "RES-RUN": "PLAN.residual_reconciliation",
+    "RES-REVIEW": "PLAN.retained_review"
   },
   "lookup": {
     "GH-<job_id>": "GH.runs[].jobs[].id",
@@ -66,5 +67,5 @@
     "RES-<group>": "RESIDUAL.jobs[].job_id, RES-PREP.jobs[job_id], PLAN.residual_results[job_id] and RES-RESULTS.jobs[job_id]",
     "RES-<group>-<property_id>": "RES-RESULTS.jobs[job_id].cases[].test_id or .lemmas[].test_id"
   },
-  "paths": "Register paths are relative to Assurance. Source and workflow paths are repository-relative. Historical ranges including MATRIX, FORMAL, DEP and SRC refer to source_commit. SRC current_ fields, DOC-REVIEW and the implementation guide refer to the documented Source/SKDP tree. KEX-MAP records both historical and documented locations. Frozen record hashes use the RES-PREP freeze commit. RES-RUN links the approved execution revision. RESIDUAL and RES-PREP preserve their historical readiness and authorization fields. Read actual job results from RES-RESULTS."
+  "paths": "Register paths are relative to Assurance. Source and workflow paths are repository-relative. Historical ranges including MATRIX, FORMAL, DEP and SRC refer to source_commit. SRC current_ fields, DOC-REVIEW and the implementation guide refer to the documented Source/SKDP tree. KEX-MAP records both historical and documented locations. Frozen record hashes use the RES-PREP freeze commit. RES-RUN links the approved execution revision. RESIDUAL and RES-PREP preserve their historical readiness and authorization fields. Read actual job results from RES-RESULTS. The historical RES-PREP input hashes apply to the executed revision in RES-RUN. RES-HARNESS now denotes the corrected source. EVD-03 binds both versions."
 }

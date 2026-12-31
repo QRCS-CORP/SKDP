@@ -31,15 +31,15 @@ The public contract assumes trusted provisioning, fresh entropy, usable UTC, sou
 
 The [PA-04 assessment](campaign.json#L1364) applies the eight objectives of the adopted QRCS Assurance Project Template with PSAAS 1.1. An internal, AI-assisted review reconciled the retained records. A second review checked the wording against the source and challenged the limits of the inherited evidence.
 
-**46 of 70 [properties](applicability.json) have scoped support, seven are inapplicable and 17 remain open.** Of the 29 originally pending properties, DR-10, SR-12, AT-15 and SR-15 were resolved earlier. The present review covers the remaining 25. It credits the observed behavior for AT-02 through AT-07, AT-09 and AT-10. Native job acceptance still requires every assigned case to pass, a zero exit and all required evidence.
+**46 of 70 [properties](applicability.json) have scoped support, seven are inapplicable and 17 remain open.** Of the 29 originally pending properties, DR-10, SR-12, AT-15 and SR-15 were resolved earlier. The four-job review covered the remaining 25. It credited the observed behavior for AT-02 through AT-07, AT-09 and AT-10. Native job acceptance still requires every assigned case to pass, a zero exit and all required evidence.
 
 **DOC-01 is closed.** The [source review](Components/SKDP/Analysis/source-review.json#L2272) accounts for 38 added definition contracts and the related header corrections. All 11 native files match the reviewed code after comment removal. All 17 PREL notices match. This inspection required no product execution.
 
-**Two evidence findings remain open.** [EVD-01](Components/SKDP/Analysis/findings.json#L63) covers provider decisions and missing product analyzer dispositions. The three PA-04 builds each repeat one known QSC socket warning. Across the selected hosted builds, 36 messages map to three warning sites. [EVD-03](Components/SKDP/Analysis/findings.json#L338) records the failed AT-12 resource-limit check.
+**Two evidence findings remain open.** [EVD-01](Components/SKDP/Analysis/findings.json#L63) covers provider decisions and missing product analyzer dispositions. The three PA-04 builds each repeat one known QSC socket warning. Across the selected hosted builds, 36 messages map to three warning sites. [EVD-03](Components/SKDP/Analysis/findings.json#L338) records the AT-12 fixture correction and pending verification.
 
 ## PA-04 results
 
-[Run 52903927124](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) used [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) on its first attempt. The [frozen manifest](campaign.json#L1555) and [preparation record](campaign.json#L1946) preserve the planning decisions. The [execution record](campaign.json#L2112) and [case ledger](Components/SKDP/Results/residual.json) give the actual results. No previous job was repeated.
+[Run 52903927124](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) used [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) on its first attempt. The [frozen manifest](campaign.json#L1560) and [preparation record](campaign.json#L1951) preserve the planning decisions. The [execution record](campaign.json#L2117) and [case ledger](Components/SKDP/Results/residual.json) give the actual results. No previous job was repeated.
 
 | Job | GitHub status | Retained result |
 |---|---|---|
@@ -48,11 +48,11 @@ The [PA-04 assessment](campaign.json#L1364) applies the eight objectives of the 
 | [RES-RCS512](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067834) | Passed | Seven of seven matched. Exit 0 and four coverage reports. |
 | [RES-KEX](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124/job/163785067661) | Cancelled | GitHub retained a cancellation annotation. No job log, archive, witness or individual verdict was recoverable. |
 
-**AT-12 remains unresolved.** The recorded values are consistent with the [fixture](Components/SKDP/Harness/residual.c#L988-L1020) stopping at its preliminary socket check. They cannot establish whether both endpoints ran or released resources under simulated exhaustion. The successful ordinary close and restart results stand.
+**AT-12 was corrected in the [public fixture](Components/SKDP/Harness/residual.c#L969-L1038). Verification is deferred.** The retained preflight executable omitted both endpoint calls. The hosted observation matches that path, but its binary was unavailable. The revised probe reports a setup failure separately and preserves the original pass criteria. The earlier failed job stands. Ordinary close and restart remain supported.
 
-**All 16 formal statements are inconclusive.** The [source mapping](Components/SKDP/Formal/correspondence.json) and parser check identify the intended model. Cancellation supplies no evidence for or against those statements. FP-20 separates exchange initialization from later record progression.
+**All 16 KEX statements remain inconclusive.** The [property review](Components/SKDP/Formal/objectives.json) identifies the engineering support for each [mapped statement](Components/SKDP/Formal/correspondence.json). The cancelled job left no honest model witness or individual verdict. FP-20 separates the unproved initialization claim from the earlier record-limit and restart observations.
 
-The [evidence review](Components/SKDP/Results/README.md#pa-04-public-dispatch) records the three retained archives, coverage and verification limits. Private execution remains deferred.
+The [evidence review](Components/SKDP/Results/README.md#pa-04-public-dispatch) records the three hosted archives, coverage and verification limits. The [follow-up review](campaign.json#L2225) used only retained records. All execution is deferred pending authorization.
 
 ### Full qualification
 

@@ -2,7 +2,7 @@
 
 ## PA-04 public dispatch
 
-The [four-job workflow](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) ran once at [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) with [QSC 9f15214](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880). The [ledger](residual.json) records each job, compares expected and observed values and identifies missing formal evidence. The [retention record](../../../campaign.json#L2112) gives the archive bundle name and digest.
+The [four-job workflow](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) ran once at [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) with [QSC 9f15214](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880). The [ledger](residual.json) records each job, compares expected and observed values and identifies missing formal evidence. The [retention record](../../../campaign.json#L2117) gives the archive bundle name and digest.
 
 | Job | Hosted result | Duration | ZIP artifact ID | Verified files |
 |---|---|---:|---:|---:|
@@ -29,7 +29,9 @@ The three native jobs used GCC 13.3.0 and the frozen sanitizer flags on Ubuntu 2
 | AT-10 | 3 / 3 | Entropy refusal for 32, 32 and 64 bytes. Shared clock and short-write checks ran only on r04. |
 | AT-12 | 0 / 1 | The resource-limit fixture missed its required result. The endpoint postconditions remain unknown. |
 
-Only AT-12 differed. The [fixture](../Harness/residual.c#L988-L1020) expected two denied socket calls, two status codes of 5, reset and release. It recorded one denial, two values of 16 and neither indicator. The preliminary probe uses the same denial counter. The two status fields begin at 16 and the reset predicate requires a generated credential. The same values can occur if the initial check prevents the endpoint calls. The logs do not isolate the guard condition or demonstrate an endpoint leak. [EVD-03](../Analysis/findings.json#L338) records that distinction.
+The [original fixture](https://github.com/QRCS-CORP/SKDP/blob/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0/Assurance/Components/SKDP/Harness/residual.c#L988-L1020) expected two denied socket calls, two status codes of 5, reset and release. It recorded one denial, two initial values of 16 and neither indicator. The [preflight inspection](../Analysis/findings.json#L338) found that the compiler had removed both endpoint calls. The counter changed inside the socket wrapper, which the linker substituted after compilation. The original guard could therefore miss the change. The preflight and hosted compiler commands match after path normalization, but the executable hashes differ. The hosted record alone cannot establish which instructions ran or whether endpoint cleanup succeeded.
+
+The [corrected fixture](../Harness/residual.c#L969-L1038) preserves reads of the main-thread counter. It captures the probe result, error and count before calling either endpoint. An invalid probe reports `HOLD` with zero endpoint calls and earns no pass. A valid probe is excluded from the denial count. The original endpoint expectations and cleanup checks remain unchanged. Only the source was reviewed. No compilation or execution followed.
 
 The [driver](../Harness/residual.py#L219-L239) saved every named result before checking the process exit. It stopped before collecting AES256 coverage. All eight matching r04 vectors agree with the saved case file. The r04 job still fails the frozen aggregate requirements. The [property matrix](../../../applicability.json) distinguishes the matching functional observations from that job decision.
 
@@ -45,7 +47,7 @@ The [review](residual.json) matched 24 prior RCS reports and eight new reports b
 
 ### Formal evidence
 
-GitHub recorded cancellation by the repository account after 32 minutes 21 seconds. The last recorded step was collecting the assigned observations. The upload step remained pending. The job-log request returned HTTP 404 with BlobNotFound. The run contained no KEX archive. Neither proof execution for a particular statement nor a process exit could be verified. The [16 assigned statements](../Formal/objectives.json) remain inconclusive. The parser check and earlier exchanges provide no proof or witness.
+GitHub recorded cancellation by the repository account after 32 minutes 21 seconds. The last recorded step was collecting the assigned observations. The upload step remained pending. The job-log request returned HTTP 404 with BlobNotFound. The run contained no KEX archive. Neither proof execution for a particular statement nor a process exit could be verified. The [16 assigned statements](../Formal/objectives.json) remain inconclusive. The property review maps each observation to its original scope. FP-01 lacks a reachable model witness. The other 15 statements have no verified verdict. FP-19, FP-07, FP-04 and FP-03 are marked for reuse in the model, but none has a reusable result. The sequence-limit and ordinary restart checks remain separate from FP-20 initialization.
 
 ## Manual qualification
 
@@ -151,6 +153,6 @@ The [warning reconciliation](../Analysis/findings.json#L226) uses one build reco
 
 The [QSC result](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Tests/QSA-14B-S03.json) covers ordinary POSIX wake and timeout. Interrupted reads, failed reads and simultaneous wait and wake remain outside that observation. The SKDP adapters use blocking I/O. This result contributes no additional SKDP execution.
 
-GCC 15.2.0 produced the six earlier sets of warnings. The [QSC utilities archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/Archives/github-actions-artifact-16830043301.zip) used GCC 13.3.0 on matching source. The absence of the two utility warnings under that configuration does not establish a correction. The [QSC networking archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16829692570.zip) reproduces the socket warning. The three later SKDP compile-only observations are recorded separately in [runner preparation](../../../campaign.json#L1946).
+GCC 15.2.0 produced the six earlier sets of warnings. The [QSC utilities archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/Archives/github-actions-artifact-16830043301.zip) used GCC 13.3.0 on matching source. The absence of the two utility warnings under that configuration does not establish a correction. The [QSC networking archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16829692570.zip) reproduces the socket warning. The three later SKDP compile-only observations are recorded separately in [runner preparation](../../../campaign.json#L1951).
 
 [Return to the assurance summary](../../../README.md)

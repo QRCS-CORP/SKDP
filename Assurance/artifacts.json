@@ -4,19 +4,19 @@
     {
       "artifact_id": "OVERVIEW",
       "path": "Assurance/README.md",
-      "sha256": "51b922b0bc31a67460f7044f8d8aa2852b1e7f99d3e62931fbea22b539896b17",
-      "bytes": 10941,
+      "sha256": "4130c50a8dfdd6a436867690aec79c9bc7d523ff056f6fdac8bcc5b53480d19c",
+      "bytes": 11241,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "PLAN",
       "path": "Assurance/campaign.json",
-      "sha256": "82430d3330d184a70ac831c37752e101c0d9cac92f5de15ce1fdc4bb23779db1",
-      "bytes": 95612,
+      "sha256": "6a69dab9e6338fcd83d4cb56a3dfadd9924624e5d411a08dcdc3206553b5e1ab",
+      "bytes": 97286,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -31,10 +31,10 @@
     {
       "artifact_id": "MATRIX",
       "path": "Assurance/applicability.json",
-      "sha256": "a4f7be94fbe99b4d69b1a283a6c6328e35209c5ce52ed07382418a0394095ce5",
-      "bytes": 78194,
+      "sha256": "88dbc15e175abf198f5f31fb84dc4fa5e79d106cd6101727aef7c09c919c8482",
+      "bytes": 79636,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -49,10 +49,10 @@
     {
       "artifact_id": "CORE",
       "path": "Assurance/Components/SKDP/README.md",
-      "sha256": "e1223cd64fe51d277a304208712be6e35ec0edca4482efd3b21522dceedf226f",
-      "bytes": 8968,
+      "sha256": "075995c1524c45945cc4a27b78165f864efdefb5064974b7074ff6492078bc4e",
+      "bytes": 9054,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -76,28 +76,28 @@
     {
       "artifact_id": "FIND",
       "path": "Assurance/Components/SKDP/Analysis/findings.json",
-      "sha256": "93f3080ab6671872e4094677ea4b3875ec22c582774a41c77d347f57a3ef02f7",
-      "bytes": 20398,
+      "sha256": "f640fed12dc5d76b6f8581e2a73373ff3ef104989864dabdfa11c77b1a9d51c7",
+      "bytes": 24918,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "FORMAL",
       "path": "Assurance/Components/SKDP/Formal/objectives.json",
-      "sha256": "3b7062073dbe5e7e93a47d01035833a761bc909df2b64dc382f4c3ec5595e681",
-      "bytes": 21609,
+      "sha256": "146f8f5a7776517fbd0717ff83c6eb1f5e67bb28177bbff648e796cc05747a58",
+      "bytes": 28159,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
       "retention": "verified"
     },
     {
       "artifact_id": "RESULTS",
       "path": "Assurance/Components/SKDP/Results/README.md",
-      "sha256": "6ff51cb0d41a0d76c2e085e6b20b21989c30aca3a1245ced1d9e05906c0b73e0",
-      "bytes": 19327,
+      "sha256": "dad167e2888f708e43c4b64308b17936013efbb197d9e29c59d66e02d587305a",
+      "bytes": 20257,
       "media_type": "text/markdown",
-      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -130,10 +130,10 @@
     {
       "artifact_id": "CAT",
       "path": "Assurance/index.json",
-      "sha256": "0a606bf9f0d9a5dd6cbb1d0a10db3443748839c1e62e11751ad3b15a522d0761",
-      "bytes": 3738,
+      "sha256": "707e885841b3ae7e25b91a157b09137b5e74e79c924c04861162d565cef02b1c",
+      "bytes": 3934,
       "media_type": "application/json",
-      "provenance": "SKDP-PA-04 public evidence and scoped decisions for 52903927124, 2026-12-31",
+      "provenance": "SKDP PA-04 retained AT-12 and KEX evidence assessment, 2026-12-31",
       "retention": "verified"
     },
     {
@@ -283,10 +283,10 @@
     {
       "artifact_id": "RES-HARNESS",
       "path": "Assurance/Components/SKDP/Harness/residual.c",
-      "sha256": "41e5ab2994f7e111a98f68172ffec0fdf8bb6735afd74355518333c6f23e4caf",
-      "bytes": 43289,
+      "sha256": "35b034855e912f6777bf1160f2c7b9525b1c80204bf2a7594f698f4572dadb5a",
+      "bytes": 44059,
       "media_type": "text/x-c",
-      "provenance": "SKDP-PA-04 runner inputs and validation record, 2026-12-30",
+      "provenance": "AT-12 fixture source correction, uncompiled and unexecuted, 2026-12-31",
       "retention": "verified"
     },
     {

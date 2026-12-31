@@ -694,8 +694,11 @@ typedef struct residual_transfer
 /*! \brief Borrowed only during synchronous I/O on the main thread, otherwise NULL. */
 static residual_transfer* residual_active;
 
-/*! \brief Number of socket allocation refusals in the main-thread resource fixture. */
-static size_t residual_denials;
+/*! \brief Socket refusals observed by the main thread in AT-12.
+ * \note The linker redirects socket calls after compilation. Volatile preserves
+ * the reads across those calls. Only the main thread may access this counter.
+ */
+static volatile size_t residual_denials;
 
 /*! \brief Model POSIX descriptor exhaustion without creating or contacting any socket.
  * \param domain Ignored address family.
@@ -965,11 +968,14 @@ static size_t residual_service_test(void)
 #if !defined(SKDP_USE_RCS_ENCRYPTION)
 /*! \brief AT-12 checks both public endpoints at a modeled descriptor allocation limit.
  * \return One for two EMFILE refusals, two connection errors and no live handle or session.
- * \note The main thread verifies the allocation double before invoking either entry point.
+ * Returns zero on an endpoint mismatch or a failed fixture probe.
+ * \note A failed probe reports HOLD without calling either endpoint. The main thread
+ * excludes the probe from the endpoint count and closes any unexpected probe descriptor.
  * No descriptor limit is changed and no socket can be allocated by the double.
  */
 static size_t residual_limit_test(void)
 {
+	const char expected[] = "emfile:2,client:5,server:5,reset:1,released:1";
 	const qsc_ipinfo_ipv4_address local = { 0 };
 	skdp_server_key key = { 0 };
 	skdp_device_key device = { 0 };
@@ -980,31 +986,42 @@ static size_t residual_limit_test(void)
 	char vector[RESIDUAL_VECTOR_SIZE];
 	skdp_errors client_error;
 	skdp_errors server_error;
+	size_t probe_denials;
 	bool reset;
 	bool released;
 	int probe;
+	int probe_error;
 	int count;
 
-	client_error = skdp_error_general_failure;
-	server_error = skdp_error_general_failure;
 	residual_denials = 0U;
 	probe = socket(AF_UNSPEC, SOCK_STREAM, 0);
+	probe_error = (probe == -1) ? errno : 0;
+	probe_denials = residual_denials;
 
-	if (probe == -1 && errno == EMFILE && residual_denials == 1U)
+	if (probe != -1 || probe_error != EMFILE || probe_denials != 1U)
 	{
-		residual_denials = 0U;
-		residual_source.utc = RESIDUAL_UTC;
-		residual_key(&key);
-		skdp_generate_device_key(&device, &key, key.kid);
-		skdp_client_initialize(&client, &device);
-		skdp_server_initialize(&server, &key);
-		client_error = skdp_client_connect_ipv4(&client, &connected, &local, 0U);
-		server_error = skdp_server_listen_ipv4(&server, &accepted, &local, 0U);
+		if (probe >= 0)
+		{
+			(void)close(probe);
+		}
+
+		count = snprintf(vector, sizeof(vector), "probe:%d,errno:%d,denials:%zu,endpoints:0", probe, probe_error, probe_denials);
+		qsc_consoleutils_print_safe("RESULT AT-12 HOLD expected=");
+		qsc_consoleutils_print_safe(expected);
+		qsc_consoleutils_print_safe(" observed=");
+		qsc_consoleutils_print_line(count > 0 && (size_t)count < sizeof(vector) ? vector : "probe_format_error:1,endpoints:0");
+
+		return 0U;
 	}
-	else if (probe >= 0)
-	{
-		(void)close(probe);
-	}
+
+	residual_denials = 0U;
+	residual_source.utc = RESIDUAL_UTC;
+	residual_key(&key);
+	skdp_generate_device_key(&device, &key, key.kid);
+	skdp_client_initialize(&client, &device);
+	skdp_server_initialize(&server, &key);
+	client_error = skdp_client_connect_ipv4(&client, &connected, &local, 0U);
+	server_error = skdp_server_listen_ipv4(&server, &accepted, &local, 0U);
 
 	reset = device.expiration == RESIDUAL_UTC + 3600U && qsc_memutils_zeroed(&client, sizeof(client)) &&
 		qsc_memutils_zeroed(&server, sizeof(server));
@@ -1017,7 +1034,7 @@ static size_t residual_limit_test(void)
 	count = snprintf(vector, sizeof(vector), "emfile:%zu,client:%u,server:%u,reset:%d,released:%d",
 		residual_denials, (unsigned int)client_error, (unsigned int)server_error, reset, released);
 
-	return residual_result("AT-12", "emfile:2,client:5,server:5,reset:1,released:1", vector, count);
+	return residual_result("AT-12", expected, vector, count);
 }
 #endif
 

@@ -338,10 +338,10 @@
       "finding_id": "EVD-03",
       "baseline": "20b0e9cfc84f5c05cda987ce7d66c8170c12afb0",
       "severity": "low",
-      "classification": "Qualification fixture and evidence gap. No product severity assigned.",
+      "classification": "Confirmed fixture control-flow defect in the retained preflight build. Hosted endpoint evidence remains missing. No product severity assigned.",
       "location": "Assurance/Components/SKDP/Harness/residual.c:707–716, 971–1020 and residual.py:219–239 at the executed revision.",
       "description": "AT-12 failed its resource-limit assertion in RES-AES256. One denial was recorded. Both status fields held the initial general-failure value (16). Neither reset nor release was confirmed.",
-      "impact": "The preliminary socket probe increments the same counter used by the endpoint checks. The fixture resets it and invokes both endpoints only after the probe satisfies all three guard conditions. The vector is consistent with the initial guard failing. The record does not isolate which condition failed. Reset also depends on credential initialization. The zero indicators alone establish neither resource leakage nor a product defect.",
+      "impact": "The preflight executable cannot enter the two endpoint calls. Its wrapper reports a single denial, while both result fields keep their initial value of 16. The hosted values match that path. The hosted binary was not retained, so the exact hosted instructions are unknown. The failed assertion establishes neither an endpoint leak nor successful cleanup.",
       "evidence_ids": [
         "AT-12",
         "RES-AES256",
@@ -351,12 +351,60 @@
         "QUAL-LIFE-AES256"
       ],
       "test_id": "RES-AES256-AT-12",
-      "remediation": "Distinguish the preliminary probe outcome from endpoint invocation and final state before relying on this fixture. Preserve the original expected postconditions. The driver stopped on exit 1 before coverage collection.",
-      "retest": "None. No fixture, product or workflow change in this review.",
+      "remediation": "Made the main-thread refusal counter volatile across the link-time socket substitution. Capture the probe return, errno and count before the guard. Report HOLD with endpoints:0 and no pass credit on a failed probe. Exclude a valid probe before calling the client and server. Preserve the original endpoint vector, state checks and cleanup.",
+      "retest": "Deferred pending authorization. Static review only. The source correction has no build or execution receipt. The historical failed case remains recorded.",
       "disposition": "open",
       "authority": null,
       "review_date": "2026-12-31",
-      "reviewer": "OpenAI Codex, internal AI-assisted engineering review"
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "fixture_review": {
+        "date": "2026-12-31",
+        "method": "Compared the original source, build commands, binary hashes, archived output and the disassembly of two functions in the retained compile-only executable. Neither executable was invoked.",
+        "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+        "status": "corrected_in_source",
+        "verification": "pending",
+        "fixture_sha256_at_execution": "41e5ab2994f7e111a98f68172ffec0fdf8bb6735afd74355518333c6f23e4caf",
+        "corrected_fixture_sha256": "35b034855e912f6777bf1160f2c7b9525b1c80204bf2a7594f698f4572dadb5a",
+        "corrected_location": "Assurance/Components/SKDP/Harness/residual.c:697–701 and 969–1038",
+        "original_revision": "20b0e9cfc84f5c05cda987ce7d66c8170c12afb0",
+        "preflight": {
+          "evidence": "RES-PREP.jobs.RES-AES256",
+          "binary_sha256": "47c0826664b4144f5baf8803951110409737810d692c47cabfa0269002d9a1cc",
+          "binary_bytes": 3144840,
+          "build_log_sha256": "7d7901b80708e630ac5152dd232e91781a1e3aa5b659daa7f81041b13bbab9f0",
+          "retained_bundle": {
+            "name": "SKDP_PA04_AT12_Preflight_47c0826.zip",
+            "bytes": 952657,
+            "sha256": "f46dd805ad56a9b57dfe50769226273a9687ac6da6b24136e5bbfcbb94034b58",
+            "storage": "Project evidence collection outside Git",
+            "contents": "Existing compile-only executable, original digest and log, and two function disassemblies. No executable was invoked.",
+            "member_checksums": 5,
+            "retention_status": "verified"
+          }
+        },
+        "hosted": {
+          "job_id": 163785067938,
+          "executable_sha256_reported": "ecedfdbeeefda3a3d90b9bc40e6fe980630d0aba6502d9bb6f2ab28657ee8e36",
+          "binary_available": false,
+          "record": "RES-RESULTS.jobs.RES-AES256.cases[8]",
+          "comparison": "Both build logs identify GCC and gcov 13.3.0. Compiler options, units and wrappers agree after normalizing the QSC directory and output paths. The executable digests differ."
+        },
+        "diagnosis": "The original file-local counter was set to zero before socket(). At compilation the call had no visible route to change that counter. The linker subsequently redirected the call to __wrap_socket. In the retained preflight image the compiler had already eliminated the endpoint path. The wrapper symbol alone did not prove that the caller could reach that path.",
+        "preflight_observations": [
+          "residual_limit_test clears residual_denials at 0x41ac16 and calls __wrap_socket at 0x41ac30. The wrapper increments the counter at 0x42039d, stores EMFILE (24) at 0x4203e4 and returns minus one.",
+          "After the errno comparison, the branch at 0x41b05c and the jump at 0x41b06b both reach 0x41ac5b. There is no guard reload of the count and no call to either skdp_client_connect_ipv4 or skdp_server_listen_ipv4 in this function.",
+          "The formatting path supplies two literal 16 values at 0x41ad7d and 0x41ad7f. The device expiration check and the two uninitialized-handle checks cannot establish a release when endpoint setup has been skipped."
+        ],
+        "intended_contract": "On descriptor refusal, the pinned IPv4 helpers stop after socket creation fails. The public client and server map the connection error to 5 and take their cleanup paths. The original vector still requires two denials, both errors, reset and release. Inspection establishes intent only.",
+        "source_refs": [
+          "Source/SKDP/skdpclient.c:528–561",
+          "Source/SKDP/skdpserver.c:577–614",
+          "Source/SKDP/skdp.h:742,753",
+          "QSC at DEP pin, Source/QSC/socketclient.c:87–107, socketserver.c:132–164, socketbase.c:693–732"
+        ],
+        "change_impact": "Only the r04 AT-12 fixture is affected. Preserve the native tree, QSC pin, other cases, flags, workflow, frozen manifest, original result, model and preparation hashes. The original four-job dispatch remains guarded against repetition.",
+        "remaining": "AT-12 requires both endpoint observations and their cleanup assertions on the corrected path. Verification, any build and any execution are deferred. The earlier LIFE results still cover ordinary close and restart."
+      }
     }
   ]
 }
