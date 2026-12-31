@@ -18,7 +18,9 @@
         "GH-160406020116",
         "GH-160406020176"
       ],
-      "residual_obligations": "OS and profile regression only."
+      "residual_obligations": "OS and profile regression only.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "claim_id": "C02",
@@ -30,7 +32,9 @@
         "R01",
         "BASE"
       ],
-      "residual_obligations": "Hosted logs show the process verdict."
+      "residual_obligations": "Hosted logs show the process verdict.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "claim_id": "C03",
@@ -43,7 +47,9 @@
         "GH-160963173286",
         "GH-160963173349"
       ],
-      "residual_obligations": "Diagnostic review remains open."
+      "residual_obligations": "Diagnostic review remains open.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "claim_id": "C04",
@@ -55,7 +61,9 @@
         "SRC",
         "BASE"
       ],
-      "residual_obligations": "DOC-01 and separate platform ABI considerations."
+      "residual_obligations": "DOC-01 and separate platform ABI considerations.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "claim_id": "C05",
@@ -67,9 +75,13 @@
         "SPEC",
         "PAPER",
         "SRC",
-        "DEP"
+        "DEP",
+        "DR-10",
+        "FORMAL"
       ],
-      "residual_obligations": "Hosted endpoint observations are recorded in C07. Formal acceptance remains separate."
+      "residual_obligations": "The paper gives a conditional pre-confirmation argument. See FORMAL for the distinct exchange objectives.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "claim_id": "C06",
@@ -80,7 +92,9 @@
       "evidence_ids": [
         "PLAN"
       ],
-      "residual_obligations": "The local preflight measured compilation and linking. C07 records the hosted execution."
+      "residual_obligations": "The local preflight measured compilation and linking. C07 records the hosted execution.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "claim_id": "C07",
@@ -96,7 +110,9 @@
         "QUAL-IO-RCS512-ipv4",
         "QUAL-IO-RCS512-ipv6"
       ],
-      "residual_obligations": "Independent implementations and remote hosts are outside this result."
+      "residual_obligations": "Independent implementations and remote hosts are outside this result.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "claim_id": "C08",
@@ -109,7 +125,9 @@
         "QUAL-SER-RCS256",
         "QUAL-SER-RCS512"
       ],
-      "residual_obligations": "Persistence and rollback are application responsibilities."
+      "residual_obligations": "Persistence and rollback are application responsibilities.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "claim_id": "C09",
@@ -122,7 +140,9 @@
         "QUAL-WIRE-RCS256",
         "QUAL-WIRE-RCS512"
       ],
-      "residual_obligations": "The byte layouts alone establish no authentication result."
+      "residual_obligations": "The byte layouts alone establish no authentication result.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "claim_id": "C10",
@@ -135,7 +155,9 @@
         "QUAL-LIFE-RCS256",
         "QUAL-LIFE-RCS512"
       ],
-      "residual_obligations": "The lifecycle check covers ordinary restart. The counter-limit evidence remains in the original suite."
+      "residual_obligations": "The lifecycle check covers ordinary restart. The counter-limit evidence remains in the original suite.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "claim_id": "C11",
@@ -152,9 +174,43 @@
         "QUAL-WIRE-RCS512",
         "QUAL-LIFE-AES256",
         "QUAL-LIFE-RCS256",
-        "QUAL-LIFE-RCS512"
+        "QUAL-LIFE-RCS512",
+        "COV-OBS"
       ],
-      "residual_obligations": "These observations apply to the paths exercised. Aggregate feasible coverage remains unassessed."
+      "residual_obligations": "The raw unions fall below both coverage targets. No feasibility exclusions were approved.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
+    },
+    {
+      "claim_id": "C12",
+      "statement": "The three public profiles matched specification-derived layouts and completed authenticated exchanges on both loopback families.",
+      "scope": "Protected fields are opaque in the layouts. The live runs use the same implementation in two processes.",
+      "assumptions": "The two endpoints use the same wire profile and pinned QSC.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "AT-15",
+        "QUAL",
+        "SPEC",
+        "IO-REVIEW"
+      ],
+      "residual_obligations": "This claim covers encoding and peer compatibility. It provides no second implementation or independent protected-transcript vector.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
+    },
+    {
+      "claim_id": "C13",
+      "statement": "Token tags and the client confirmation digest use profile-sized calls to the QSC verify routine. The result determines the subsequent action.",
+      "scope": "Nine source-level review entries and related public-field checks. Error categories can be visible to callers.",
+      "assumptions": "Pinned QSC equality contract and the three fixed profiles.",
+      "status": "scoped_accepted",
+      "evidence_ids": [
+        "SR-12",
+        "SRC",
+        "QSC-Utilities"
+      ],
+      "residual_obligations": "No empirical timing or optimized-code conclusion. See TIME and BIN in PLAN.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     }
   ]
 }

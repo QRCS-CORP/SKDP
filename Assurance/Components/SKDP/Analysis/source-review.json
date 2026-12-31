@@ -55,7 +55,9 @@
           "inspection": "Reads KID, DDK and LE64 expiry from a complete profile-sized record. Fixed-size input contract. Parsing does not establish credential validity.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_serialize_device_key",
@@ -76,7 +78,9 @@
           "inspection": "Writes 16 KID bytes, the profile-sized DDK and the eight-byte expiry to caller storage without native padding. Caller protects the resulting secret.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_deserialize_master_key",
@@ -97,7 +101,9 @@
           "inspection": "Reads KID, MDK and LE64 expiry from a complete profile-sized record. Fixed-size input contract. Parsing does not establish credential validity.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_serialize_master_key",
@@ -118,7 +124,9 @@
           "inspection": "Writes 16 KID bytes, the profile-sized MDK and the eight-byte expiry to caller storage without native padding. Caller protects the resulting secret.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_deserialize_server_key",
@@ -139,7 +147,9 @@
           "inspection": "Reads KID, SDK and LE64 expiry from a complete profile-sized record. Fixed-size input contract. Parsing does not establish credential validity.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_serialize_server_key",
@@ -160,7 +170,9 @@
           "inspection": "Writes 16 KID bytes, the profile-sized SDK and the eight-byte expiry to caller storage without native padding. Caller protects the resulting secret.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_generate_master_key",
@@ -182,7 +194,9 @@
           "inspection": "Checks the UTC addition and entropy result. Copies the four-byte scope, zeros its suffix and erases the temporary material. Failure clears the destination.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_generate_server_key",
@@ -204,7 +218,9 @@
           "inspection": "Requires matching master prefix and live parent. Derives at the 12-byte scope using the credential label, inherits expiry and clears the remaining suffix. Failure clears the output.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_generate_device_key",
@@ -226,7 +242,9 @@
           "inspection": "Checks the server prefix and parent time. Uses the full 16-byte identity and inherits expiry. The void API marks failure through cleared output.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_error_to_string",
@@ -246,7 +264,9 @@
           "inspection": "Range check precedes lookup in 17 immutable descriptions. Out-of-range codes return NULL.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_message_to_error",
@@ -266,7 +286,9 @@
           "inspection": "Maps zero and values above the defined range to general failure. A peer error cannot become success.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_packet_clear",
@@ -286,7 +308,9 @@
           "inspection": "Resets metadata and erases valid nonempty payload ranges. Requires validated length and caller-owned storage. Retains the storage pointer.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_packet_header_deserialize",
@@ -306,7 +330,9 @@
           "inspection": "Checks at least 21 bytes, then reads fields at offsets 0, 1, 5 and 13. Payload validation belongs to the frame reader.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_packet_header_serialize",
@@ -326,7 +352,9 @@
           "inspection": "Encodes flag, LE32 length, LE64 sequence and LE64 UTC into the supplied 21-byte span.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_packet_set_utc_time",
@@ -345,7 +373,9 @@
           "inspection": "Transfers the platform UTC reading. The protected transform requires a nonzero timestamp.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_packet_time_valid",
@@ -365,7 +395,9 @@
           "inspection": "Bounds timestamp arithmetic and requires an absolute UTC difference of at most 60 seconds. Rejects unavailable local time.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_packet_to_stream",
@@ -386,7 +418,9 @@
           "inspection": "Checks profile payload ceiling and presence, writes header and optional payload. Capacity is a caller precondition.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_stream_to_packet",
@@ -408,11 +442,15 @@
           "inspection": "Resets metadata, requires exact remaining size and capacity, then copies data and publishes a descriptor retaining the supplied pointer.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         }
       ],
       "disposition": "inspected",
-      "finding_ids": [],
+      "finding_ids": [
+        "DOC-01"
+      ],
       "reviewer": "OpenAI Codex, internal engineering inspection",
       "date": "2026-12-29"
     },
@@ -628,7 +666,7 @@
             "SR-08",
             "SR-15"
           ],
-          "inspection": "Forwards to the profile-aware constructor with the built-in label. External compatibility symbol with no header declaration or in-tree call. See DOC-01.",
+          "inspection": "Forwards to the profile-aware constructor with the built-in label. Externally linked helper with no header declaration or in-tree call. See DOC-01.",
           "direct_test_reference": false,
           "disposition": "inspected",
           "finding_ids": [
@@ -659,7 +697,9 @@
           "inspection": "Three request/response pairs on exclusive callbacks. Checks the returned scope and exact profile, consumes handshake state and publishes success after local verification. Failure disposes both channels.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_client_send_error",
@@ -680,7 +720,9 @@
           "inspection": "Writes one public status byte with the terminal sequence when connected. Notification is best effort and confers no peer authentication.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_client_initialize",
@@ -701,7 +743,9 @@
           "inspection": "Initializes an exclusively owned state from the device credential. Copies its identity, secret and expiration. Requires a fresh or closed state.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_client_connect_ipv4",
@@ -724,7 +768,9 @@
           "inspection": "Initializes the client socket and connects for ipv4. A successful connection enters the blocking exchange. Transport setup failure clears the exchange and record states.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_client_connect_ipv6",
@@ -747,7 +793,9 @@
           "inspection": "Initializes the client socket and connects for ipv6. A successful connection enters the blocking exchange. Transport setup failure clears the exchange and record states.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_client_connection_close",
@@ -769,7 +817,9 @@
           "inspection": "Attempts the legacy termination notice when connected. Releases an available socket, resets exchange material and disposes traffic states. Stop other users first.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_client_decrypt_packet",
@@ -796,7 +846,9 @@
           "inspection": "Requires next sequence, established state, fresh record, data flag, bounded size and output capacity. Advances only after transform success. Authentication failure clears the attempted output and both directions. Errors report zero length.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_client_encrypt_packet",
@@ -821,7 +873,9 @@
           "inspection": "Clears output metadata, requires established state, message bound and available sequence. Commits the transmit counter only after success. Cipher failure clears the packet and retires both directions.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         }
       ],
       "disposition": "inspected",
@@ -1230,7 +1284,9 @@
           "inspection": "Accepts positive requests, forwards to ACP or the custom port and erases output on provider failure.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_platform_utc_seconds",
@@ -1250,7 +1306,9 @@
           "inspection": "Uses the selected UTC provider and normalizes UINT64_MAX to zero.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_platform_monotonic_ms",
@@ -1269,11 +1327,15 @@
           "inspection": "Checks counter and conversion ranges on Windows and POSIX. Supports a supplied port. Failure sentinel is UINT64_MAX. No implied deadline in the blocking API.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         }
       ],
       "disposition": "inspected",
-      "finding_ids": [],
+      "finding_ids": [
+        "DOC-01"
+      ],
       "reviewer": "OpenAI Codex, internal engineering inspection",
       "date": "2026-12-29"
     },
@@ -1493,7 +1555,9 @@
           "inspection": "Writes one public status byte with the terminal sequence when connected. Notification is best effort and confers no peer authentication.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_server_send_keep_alive",
@@ -1514,7 +1578,9 @@
           "inspection": "Serializes an eight-byte time with the supplied sequence. Full-length send determines success. No authenticated acknowledgement is defined for these public profiles.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_server_connection_close",
@@ -1536,7 +1602,9 @@
           "inspection": "Attempts the legacy termination notice when connected. Releases an available socket, resets exchange material and disposes traffic states. Stop other users first.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_server_initialize",
@@ -1557,7 +1625,9 @@
           "inspection": "Initializes an exclusively owned state from the server credential. Copies its identity, secret and expiration. Requires a fresh or closed state.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_server_listen_ipv4",
@@ -1580,7 +1650,9 @@
           "inspection": "Initializes listener and accepted socket, listens and closes the temporary listener for ipv4. A successful connection enters the blocking exchange. Transport setup failure clears the exchange and record states.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_server_listen_ipv6",
@@ -1603,7 +1675,9 @@
           "inspection": "Initializes listener and accepted socket, listens and closes the temporary listener for ipv6. A successful connection enters the blocking exchange. Transport setup failure clears the exchange and record states.",
           "direct_test_reference": false,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_server_decrypt_packet",
@@ -1630,7 +1704,9 @@
           "inspection": "Requires next sequence, established state, fresh record, data flag, bounded size and output capacity. Advances only after transform success. Authentication failure clears the attempted output and both directions. Errors report zero length.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         },
         {
           "function": "skdp_server_encrypt_packet",
@@ -1655,11 +1731,15 @@
           "inspection": "Clears output metadata, requires established state, message bound and available sequence. Commits the transmit counter only after success. Cipher failure clears the packet and retires both directions.",
           "direct_test_reference": true,
           "disposition": "inspected",
-          "finding_ids": []
+          "finding_ids": [
+            "DOC-01"
+          ]
         }
       ],
       "disposition": "inspected",
-      "finding_ids": [],
+      "finding_ids": [
+        "DOC-01"
+      ],
       "reviewer": "OpenAI Codex, internal engineering inspection",
       "date": "2026-12-29"
     },
@@ -1709,5 +1789,55 @@
     "undeclared_external": [
       "client_connect_request"
     ]
+  },
+  "documentation_review": {
+    "date": "2026-12-30",
+    "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+    "criterion": "QRCS Universal Software Engineering and Coding Standard v1.0 §6",
+    "finding_id": "DOC-01",
+    "method": "Inspect the comment immediately attached to each of 66 production definitions. File comments and separate header declarations do not count as definition contracts.",
+    "attached_blocks": 28,
+    "missing_definition_blocks": {
+      "Source/SKDP/skdp.c": 18,
+      "Source/SKDP/skdpclient.c": 9,
+      "Source/SKDP/skdpplatform.c": 3,
+      "Source/SKDP/skdpserver.c": 8
+    },
+    "documented_declarations_among_missing": 37,
+    "without_header_declaration": [
+      "client_connect_request"
+    ],
+    "notice": "The 13 baseline C and header files and four qualification harnesses retain the BASE notice digest."
+  },
+  "observable_behavior_review": {
+    "date": "2026-12-30",
+    "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+    "property_id": "SR-12",
+    "functions": [
+      "skdp_error_to_string",
+      "skdp_message_to_error",
+      "client_establish_verify",
+      "skdp_client_send_error",
+      "skdp_client_decrypt_packet",
+      "skdp_token_crypt",
+      "skdp_record_transform",
+      "skdp_server_send_error",
+      "skdp_server_decrypt_packet"
+    ],
+    "evidence_ids": [
+      "BASE",
+      "QSC-Utilities",
+      "QSC-AES",
+      "QSC-RCS",
+      "session_test_token",
+      "session_test_record_auth"
+    ],
+    "observations": [
+      "Identity prefix and profile checks at skdpclient.c:374–381 and skdpserver.c:118–125 compare public fields. Header flags, lengths, sequence, UTC, role and direction control the reviewed dispatch and record checks.",
+      "skdpinternal.h:205–256 addresses the token and tag at profile-defined offsets. The verification span is 16, 32 or 64 bytes. skdpclient.c:260–315 compares the confirmation digest over 32, 32 or 64 bytes for r04, r05 and r06 respectively.",
+      "At the pinned QSC revision intutils.h:659–668 and intutils.c:841–856 define zero as equality. The source processes the supplied length and accumulates the differences. The SKDP callers act on the final verdict. The fixed spans and caller-visible status are the inspection boundary.",
+      "The record adapters select the configured provider. Authentication failures return zero output length and retire traffic state on cipher rejection. A legacy error notification may expose the reason code. Failure classes are distinguishable by contract."
+    ],
+    "limit": "Source correspondence only. No claim of equal timing, machine-code equivalence, complete provider coverage or verified binary erasure. TIME and BIN remain separate requirements."
   }
 }

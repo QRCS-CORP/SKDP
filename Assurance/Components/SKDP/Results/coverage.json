@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.1",
+  "date": "2026-12-30",
+  "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+  "campaign_id": "SKDP-PA",
+  "revision": "14586f392bb14bd76341f04450d5ecb397ed2d4a",
+  "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
+  "qsc": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "evidence_id": "COV-OBS",
+  "source": "QUAL.jobs[].artifact",
+  "raw_records": "Four *.gcov.json.gz members per SER, WIRE and LIFE job, nine jobs and 36 members in the original ZIPs. The two endpoint translation units also report skdpinternal.h.",
+  "method": [
+    "Check the outer manifest, original ZIP digests and member hashes. Use GCC 13.3.0 gcov JSON format 1. Match source paths, profile flags and the pinned native source. Reconcile each .c file to its coverage.json counts.",
+    "Within one profile require matching ordered line numbers, function names, branch counts, fallthrough and throw flags per file. Count a line once by path and line number. Count each branch by that key and its zero-based position in the line. A positive counter in any matching report marks a hit.",
+    "Merge compatible inline header records from client and server by that same source key. Keep profiles separate. No averaging of percentages or addition of overlapping hits. Optimized IO and earlier CTest runs have no counters here.",
+    "Count reported SKDP production locations only. No QSC, harness or SDK coverage enters the denominator. Functions absent from the compiler reports have no inferred coverage. A function with no recorded entry applies only to these nine instrumented invocations."
+  ],
+  "targets_percent": {
+    "lines": 95,
+    "branches": 90
+  },
+  "exclusions": [],
+  "feasibility": "No path removed. Raw denominators also serve as the conservative working denominators until feasibility is reviewed. No adjusted result has been approved.",
+  "feasible_adjusted_result": null,
+  "decision": "Below both raw targets. The numerical shortfalls are distinct counters for this denominator, not numbers of test jobs.",
+  "profiles": [
+    {
+      "profile": "AES256",
+      "evidence_ids": [
+        "QUAL-SER-AES256",
+        "QUAL-WIRE-AES256",
+        "QUAL-LIFE-AES256"
+      ],
+      "files": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 188,
+          "line_percent": 84.3,
+          "branches": 104,
+          "taken": 44,
+          "branch_percent": 42.31
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 220,
+          "line_percent": 76.66,
+          "branches": 130,
+          "taken": 58,
+          "branch_percent": 44.62
+        },
+        "Source/SKDP/skdpinternal.h": {
+          "lines": 135,
+          "executed": 129,
+          "line_percent": 95.56,
+          "branches": 66,
+          "taken": 33,
+          "branch_percent": 50.0
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 11,
+          "line_percent": 47.83,
+          "branches": 16,
+          "taken": 3,
+          "branch_percent": 18.75
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 215,
+          "line_percent": 69.58,
+          "branches": 136,
+          "taken": 56,
+          "branch_percent": 41.18
+        }
+      },
+      "raw": {
+        "lines": 977,
+        "executed": 763,
+        "line_percent": 78.1,
+        "branches": 452,
+        "taken": 194,
+        "branch_percent": 42.92
+      },
+      "without_adjustment": {
+        "minimum_additional_line_hits": 166,
+        "minimum_additional_branch_hits": 213
+      },
+      "reported_functions_without_entry": [
+        "client_connect_request",
+        "skdp_client_connect_ipv6",
+        "skdp_client_send_error",
+        "skdp_error_to_string",
+        "skdp_generate_master_key",
+        "skdp_message_to_error",
+        "skdp_platform_monotonic_ms",
+        "skdp_server_listen_ipv6",
+        "skdp_server_send_error",
+        "skdp_server_send_keep_alive"
+      ]
+    },
+    {
+      "profile": "RCS256",
+      "evidence_ids": [
+        "QUAL-SER-RCS256",
+        "QUAL-WIRE-RCS256",
+        "QUAL-LIFE-RCS256"
+      ],
+      "files": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 188,
+          "line_percent": 84.3,
+          "branches": 104,
+          "taken": 44,
+          "branch_percent": 42.31
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 220,
+          "line_percent": 76.66,
+          "branches": 130,
+          "taken": 58,
+          "branch_percent": 44.62
+        },
+        "Source/SKDP/skdpinternal.h": {
+          "lines": 121,
+          "executed": 115,
+          "line_percent": 95.04,
+          "branches": 56,
+          "taken": 28,
+          "branch_percent": 50.0
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 11,
+          "line_percent": 47.83,
+          "branches": 16,
+          "taken": 3,
+          "branch_percent": 18.75
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 215,
+          "line_percent": 69.58,
+          "branches": 136,
+          "taken": 56,
+          "branch_percent": 41.18
+        }
+      },
+      "raw": {
+        "lines": 963,
+        "executed": 749,
+        "line_percent": 77.78,
+        "branches": 442,
+        "taken": 189,
+        "branch_percent": 42.76
+      },
+      "without_adjustment": {
+        "minimum_additional_line_hits": 166,
+        "minimum_additional_branch_hits": 209
+      },
+      "reported_functions_without_entry": [
+        "client_connect_request",
+        "skdp_client_connect_ipv6",
+        "skdp_client_send_error",
+        "skdp_error_to_string",
+        "skdp_generate_master_key",
+        "skdp_message_to_error",
+        "skdp_platform_monotonic_ms",
+        "skdp_server_listen_ipv6",
+        "skdp_server_send_error",
+        "skdp_server_send_keep_alive"
+      ]
+    },
+    {
+      "profile": "RCS512",
+      "evidence_ids": [
+        "QUAL-SER-RCS512",
+        "QUAL-WIRE-RCS512",
+        "QUAL-LIFE-RCS512"
+      ],
+      "files": {
+        "Source/SKDP/skdp.c": {
+          "lines": 223,
+          "executed": 188,
+          "line_percent": 84.3,
+          "branches": 104,
+          "taken": 44,
+          "branch_percent": 42.31
+        },
+        "Source/SKDP/skdpclient.c": {
+          "lines": 287,
+          "executed": 220,
+          "line_percent": 76.66,
+          "branches": 130,
+          "taken": 58,
+          "branch_percent": 44.62
+        },
+        "Source/SKDP/skdpinternal.h": {
+          "lines": 121,
+          "executed": 115,
+          "line_percent": 95.04,
+          "branches": 56,
+          "taken": 28,
+          "branch_percent": 50.0
+        },
+        "Source/SKDP/skdpplatform.c": {
+          "lines": 23,
+          "executed": 11,
+          "line_percent": 47.83,
+          "branches": 16,
+          "taken": 3,
+          "branch_percent": 18.75
+        },
+        "Source/SKDP/skdpserver.c": {
+          "lines": 309,
+          "executed": 215,
+          "line_percent": 69.58,
+          "branches": 136,
+          "taken": 56,
+          "branch_percent": 41.18
+        }
+      },
+      "raw": {
+        "lines": 963,
+        "executed": 749,
+        "line_percent": 77.78,
+        "branches": 442,
+        "taken": 189,
+        "branch_percent": 42.76
+      },
+      "without_adjustment": {
+        "minimum_additional_line_hits": 166,
+        "minimum_additional_branch_hits": 209
+      },
+      "reported_functions_without_entry": [
+        "client_connect_request",
+        "skdp_client_connect_ipv6",
+        "skdp_client_send_error",
+        "skdp_error_to_string",
+        "skdp_generate_master_key",
+        "skdp_message_to_error",
+        "skdp_platform_monotonic_ms",
+        "skdp_server_listen_ipv6",
+        "skdp_server_send_error",
+        "skdp_server_send_keep_alive"
+      ]
+    }
+  ]
+}

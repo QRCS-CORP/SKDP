@@ -7,17 +7,21 @@
       "finding_id": "DOC-01",
       "baseline": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
       "severity": "low",
-      "location": "Source/SKDP/skdpclient.c:343–346, skdpclient.h:85–90, skdpserver.h:193–209, skdp.h:254–263,701–709",
-      "description": "client_connect_request is externally linked without a header contract or in-tree caller. The client header describes a locally computed digest as received from the server and gives credential expiry as the session lifetime. The server decrypt declaration omits the client-side serialization and failure notes. Legacy identity-span labels and a qsmp_keep_alive_state tag remain in the header.",
+      "location": "Source/SKDP/skdpclient.c:343–346, skdpclient.h:85–90, skdpserver.h:193–209, skdp.h:254–263 and 701–709. SRC.documentation_review lists all four affected C files.",
+      "description": "38 of 66 definitions lack a dedicated function block. Of those, 37 have a documented declaration. The legacy client_connect_request helper has neither a declaration nor an in-tree caller. The header issues concern digest origin, expiry, receive failure semantics and legacy identity and state names.",
       "impact": "API readers can infer the wrong lifetime, wire scope or synchronization contract. No change to symbol visibility, public tags or constants is implied.",
       "evidence_ids": [
         "SRC",
-        "SPEC"
+        "SPEC",
+        "CORE",
+        "API"
       ],
-      "remediation": "Preserve all existing symbols and values. Clarify the legacy helper and field names, align ownership notes and apply definition documentation where required. The component guide records the correct contract pending source documentation approval.",
-      "retest": "Review comments, API inventory and source equivalence after any approved edit.",
+      "remediation": "The API and component guides define the current contract. Correct the header descriptions and the 38 definition comments under source change control. Keep the existing symbols, tag, values and PREL notices.",
+      "retest": "Documentation review only. Compare declarations and noncomment tokens to BASE and check the revised line references. Reuse unaffected executions.",
       "disposition": "open",
-      "authority": null
+      "authority": null,
+      "review_date": "2026-12-30",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review"
     },
     {
       "finding_id": "DOC-02",
@@ -27,9 +31,11 @@
       "description": "The pinned QSC project is under Source/QSC. Checked-in Visual Studio references expect SKDP/QSC/QSC. The direct GCC recipe starts in Source.",
       "impact": "Sibling checkouts require explicit Visual Studio paths.",
       "evidence_ids": [
-        "BASE"
+        "BASE",
+        "PRODUCT-GUIDE",
+        "API"
       ],
-      "remediation": "Added the sibling checkout paths in Source/Documentation/API-INDEX.md and the working directory in Source/Tests/README.md. Project files remain unchanged.",
+      "remediation": "README.md and the API guide now use the sibling QSC/Source/QSC checkout paths. The test guide gives the working directory. The checked-in projects are unchanged.",
       "retest": "Paths checked against the project files and pinned QSC checkout. No Visual Studio IDE execution.",
       "disposition": "remediated",
       "authority": null
@@ -43,9 +49,11 @@
       "impact": "In-memory tests could be mistaken for socket interoperability and completed jobs could be repeated.",
       "evidence_ids": [
         "GH",
-        "SRC"
+        "SRC",
+        "PRODUCT-GUIDE",
+        "API"
       ],
-      "remediation": "Reconciled the job matrix in the test guide and clarified the distinction between initialized states and a complete exchange in the native API index.",
+      "remediation": "README.md distinguishes the in-memory runner from hosted socket exchange and links to the retained matrix. The test guide and native API guide preserve this distinction.",
       "retest": "Checked direct call sites and hosted logs. No regression rerun required.",
       "disposition": "remediated",
       "authority": null
@@ -56,16 +64,79 @@
       "severity": "informational",
       "location": ".github/workflows/codeql-analysis.yml and hosted warning_groups",
       "description": "The original three QSC compiler diagnostics remain in GH. All 15 qualification builds repeated one of them, the unused read result at QSC socketbase.c:2507. The three CodeQL uploads completed. Analyzer exports and diagnostic dispositions remain open.",
-      "impact": "Analysis execution is documented. Diagnostic closure is pending.",
+      "impact": "These are three distinct QSC compiler messages. Cache notices and upload completion describe workflow behavior. The analyzer disposition remains open.",
       "evidence_ids": [
         "GH",
         "DEP",
         "QUAL"
       ],
-      "remediation": "Obtain the corresponding diagnostic record and reconcile compiler warnings with QSC ownership. Keep CodeQL cache and database fallback messages separate.",
-      "retest": "Review existing reports first. No repeat upload requested.",
+      "remediation": "Keep the pinned QSC attribution and obtain the provider disposition for each diagnostic. Recover the query metadata, SARIF and reviewed dispositions for run 52057681389 and the matching Clang Static Analyzer report. Separate tool control evidence from product diagnostics.",
+      "retest": "Use retained reports first. No repeat of the three analysis uploads or the 15 product builds.",
       "disposition": "open",
-      "authority": null
+      "authority": null,
+      "review_date": "2026-12-30",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "provider_review": [
+        {
+          "group": "consoleutils.c",
+          "provider_blob": "e8b35f1e9d2ad3cdaddb09f551bf30d36f482efd",
+          "source": "https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/consoleutils.c#L27",
+          "selected_hosted_jobs": [
+            "GH-160406019700",
+            "GH-160406019997",
+            "GH-160406020017",
+            "GH-160963172987",
+            "GH-160963173286",
+            "GH-160963173349"
+          ],
+          "qualification_observations": 0,
+          "assessment": "Feature macro redefinition in the QSC console unit. No direct console call in the native SKDP core."
+        },
+        {
+          "group": "socketbase.c",
+          "provider_blob": "3d381328eb91d0cc6f370ca6706a111a9c84c943",
+          "source": "https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/socketbase.c#L2507",
+          "selected_hosted_jobs": [
+            "GH-160406019700",
+            "GH-160406019997",
+            "GH-160406020017",
+            "GH-160963172987",
+            "GH-160963173286",
+            "GH-160963173349"
+          ],
+          "qualification_observations": 15,
+          "assessment": "Unused read result in qsc_socket_event_loop_wait. The public SKDP adapters use blocking I/O and do not call this event loop directly."
+        },
+        {
+          "group": "stringutils.c",
+          "provider_blob": "09a31526b871d74cac2c6e9b555b670fc73eada1",
+          "source": "https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/stringutils.c#L1116",
+          "selected_hosted_jobs": [
+            "GH-160406019700",
+            "GH-160406019997",
+            "GH-160406020017",
+            "GH-160963172987",
+            "GH-160963173286",
+            "GH-160963173349"
+          ],
+          "qualification_observations": 0,
+          "assessment": "Discarded const qualifier in qsc_stringutils_sub_string. No direct call in the native SKDP core."
+        }
+      ],
+      "analyzer_review": {
+        "run_id": 52057681389,
+        "job_ids": [
+          160963172987,
+          160963173286,
+          160963173349
+        ],
+        "codeql_cli": "2.27.7",
+        "uploaded": 3,
+        "attached_archives": 0,
+        "report": "All three job logs show processing of cpp.sarif and successful upload. Two cache notices and three full database fallbacks concern tooling. No reviewed report was recovered.",
+        "sarif_disposition": null,
+        "clang_analyzer_disposition": null
+      }
     },
     {
       "finding_id": "EVD-02",

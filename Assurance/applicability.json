@@ -1,6 +1,6 @@
 {
-  "standard": "QRCS-PSAAS-1.1, incorporating the hosted v1.0 catalogues and Amendment 01",
-  "status_key": "Pass on TM, DR or SR denotes the specified inspection. Pass on AT denotes the stated public scope. Blocked rows retain their demonstrated subclaims and identify the outstanding part. Each QUAL reference resolves to one hosted job. Native group references resolve to GH and R01 and never add to the 15 jobs.",
+  "standard": "QRCS-PSAAS-1.1, the incorporated hosted catalogues and Amendment 01, and the QRCS Assurance Project Template dated 30 December 2026",
+  "status_key": "Pass denotes the stated engineering scope. DR and SR pass decisions concern design and source inspection. AT decisions apply to the cited public behaviors. Blocked denotes incomplete primary evidence for the row, with its supported subset retained. Formal proof status and model identities reside in FORMAL. Evidence reuse never increments an execution count.",
   "properties": [
     {
       "requirement_id": "TM-01",
@@ -351,18 +351,24 @@
       "objective": "Composition assumptions, security reductions and correspondence with current specification",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The December analysis gives conditional arguments. Annex B identifies seven matched files. Formal correspondence remains separate.",
-      "method": "Specification-to-source inspection",
-      "status": "blocked",
+      "rationale": "SPEC §§6–7 and Annex A, PAPER §§3, 6.2–6.5 and 7.1–7.7, and the reviewed drivers agree on the six frames, scoped credentials, ordered derivation and asymmetric confirmation. Lemma 7.4 concerns the schedule before confirmation. The paper leaves the full composition reduction open. This accepts the design review only. FORMAL tracks the distinct proof obligations.",
+      "method": "Specification, paper and source comparison",
+      "status": "pass",
       "evidence_ids": [
         "PAPER",
         "SPEC",
-        "BASE"
+        "BASE",
+        "SRC",
+        "DEP",
+        "FORMAL"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "A reviewed executable model, reachability and property evidence are absent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
+      "criterion": "Trace the composition and limits of the published analysis to the current design.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "DR-11",
@@ -593,17 +599,25 @@
       "objective": "Secret-dependent branches, accesses and observable errors",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Secret comparisons call QSC verify. Public status codes distinguish outcomes. Functional review provides no compiled timing conclusion.",
-      "method": "Implementation contract inspection",
-      "status": "blocked",
+      "rationale": "SRC.observable_behavior_review records fixed profile widths, public metadata checks, final verification decisions and observable error classes. QSC source and functional records support the comparison contract. TIME and BIN cover the separate empirical and compiled claims.",
+      "method": "Source inspection of the nine definitions marked SR-12 and related call sites",
+      "status": "pass",
       "evidence_ids": [
         "SRC",
-        "QSC-Utilities"
+        "QSC-Utilities",
+        "BASE",
+        "QSC-AES",
+        "QSC-RCS",
+        "session_test_token",
+        "session_test_record_auth"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Target-specific empirical, binary and optimization records are unavailable.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
+      "criterion": "Classify the data used to select branches and memory spans and document the outcomes visible to callers.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "SR-13",
@@ -649,18 +663,23 @@
       "objective": "Coding-standard conformity and authorized license notices",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "All 13 baseline C/header files carry the same PREL block. Header and definition documentation and one legacy external symbol require maintenance.",
-      "method": "Implementation contract inspection",
+      "rationale": "All 17 checked notices match. The API guide resolves the interpretation for readers. DOC-01 records 38 missing definition blocks and specific header corrections.",
+      "method": "Definition and notice inventory",
       "status": "blocked",
       "evidence_ids": [
         "SRC",
         "BASE",
-        "DOC-01"
+        "DOC-01",
+        "API",
+        "CORE"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Resolve the documented source-comment exceptions without changing API or behavior.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Correct the definition comments and header descriptions under source change control, then confirm unchanged declarations and source semantics. The guide alone cannot satisfy definition-level documentation.",
+      "analytical_disposition": "pending",
+      "criterion": "Meet the QRCS declaration, definition and notice requirements.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "AT-01",
@@ -695,16 +714,22 @@
       "objective": "Truncated, oversized, malformed and noncanonical records",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Complete-frame checks are visible in the decoder. The session suite operates on structures.",
-      "method": "Regression evidence review",
+      "rationale": "skdp.c:437–475 specifies exact length and caller capacity checks. SER and WIRE establish valid complete encodings only.",
+      "method": "Retained public observations and source correspondence",
       "status": "blocked",
       "evidence_ids": [
-        "SRC"
+        "SRC",
+        "SERIALIZATION",
+        "WIRE",
+        "QUAL"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Retained complete-frame boundary verdicts.",
-      "analytical_disposition": "pending"
+      "reuse_decision": "inherited",
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Complete-frame rejection and resulting bounds and state lack retained verdicts.",
+      "analytical_disposition": "pending",
+      "criterion": "Safe rejection and bounded parsing",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "AT-03",
@@ -712,17 +737,23 @@
       "objective": "Invalid signatures, tags and credentials",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Existing output includes token tag and record header authentication assertions.",
-      "method": "Regression evidence review",
+      "rationale": "skdpsessiontest.c:282–307 and 542–549 cover token and record authentication rejection, erased output and retirement on the checked paths. SKDP uses symmetric credentials. Signatures do not apply.",
+      "method": "Retained public observations and source correspondence",
       "status": "blocked",
       "evidence_ids": [
         "session_test_token",
-        "session_test_record_auth"
+        "session_test_record_auth",
+        "SRC",
+        "R01",
+        "GH"
       ],
       "reuse_decision": "inherited",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "End-to-end credential and confirmation dispositions.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Missing endpoint credential and failed-confirmation verdicts with resulting state.",
+      "analytical_disposition": "pending",
+      "criterion": "No unauthorized acceptance or plaintext release",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "AT-04",
@@ -730,16 +761,22 @@
       "objective": "Unexpected or out-of-order messages",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Handshake readers enforce expected flags and sequences.",
-      "method": "Regression evidence review",
+      "rationale": "The retained transcript and record tests check ordering, duplicate and over-limit behavior. skdpinternal.h:386–426 checks exchange flags and sequence at the reader.",
+      "method": "Retained public observations and source correspondence",
       "status": "blocked",
       "evidence_ids": [
-        "SRC"
+        "SRC",
+        "session_test_transcript",
+        "session_test_records",
+        "session_test_sequence_limit"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Retained phase-order verdicts for the exchange driver.",
-      "analytical_disposition": "pending"
+      "reuse_decision": "inherited",
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "No retained rejection and post-state verdict for an unexpected exchange phase.",
+      "analytical_disposition": "pending",
+      "criterion": "Only admissible state transitions",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "AT-05",
@@ -747,17 +784,24 @@
       "objective": "Replay and duplicate records",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The fixtures check a token under a different transcript and a repeated data sequence.",
-      "method": "Regression evidence review",
+      "rationale": "skdpsessiontest.c:282–286 and 491–499 establish rejection of a token under a different transcript and refusal of a duplicate record. The duplicate case records zero output length.",
+      "method": "Retained public observations and source correspondence",
       "status": "blocked",
       "evidence_ids": [
         "session_test_token",
-        "session_test_records"
+        "session_test_records",
+        "SRC",
+        "R01",
+        "GH",
+        "PAPER"
       ],
       "reuse_decision": "inherited",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Whole-exchange freshness evidence.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Whole-exchange freshness and the complete post-rejection state are unmeasured. Retain the token and record verdicts.",
+      "analytical_disposition": "pending",
+      "criterion": "Enforce freshness and the duplicate policy",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "AT-06",
@@ -765,17 +809,23 @@
       "objective": "Profile, identity and role mismatch",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Role-specific token and traffic labels are exercised.",
-      "method": "Regression evidence review",
+      "rationale": "The role-specific token rejection and direction tests cover the selected helpers. skdpclient.c:374–381 and skdpserver.c:118–125 compare the public identity prefix and profile. All live public pairings used matching profiles.",
+      "method": "Retained public observations and source correspondence",
       "status": "blocked",
       "evidence_ids": [
         "session_test_token",
-        "session_test_traffic_binding"
+        "session_test_traffic_binding",
+        "SRC",
+        "QUAL",
+        "R01"
       ],
       "reuse_decision": "inherited",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Public identity and profile agreement verdicts.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "A public r04–r06 mismatch disposition and resulting endpoint state are missing. Separate SDK profiles do not transfer.",
+      "analytical_disposition": "pending",
+      "criterion": "Reject incompatible roles, identity scope and profile",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "AT-07",
@@ -783,19 +833,25 @@
       "objective": "Cross-session messages and independent sessions",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Each process pair reused caller-owned storage across two successive sessions. Both peers received the expected session and direction markers for records 4 and 5.",
-      "method": "Hosted job and archive review with retained baseline evidence",
+      "rationale": "LIFE verified distinct session and direction markers across two normal connections per process pair. The component tests show distinct traffic output on changed inputs.",
+      "method": "Retained public observations and source correspondence",
       "status": "blocked",
       "evidence_ids": [
         "session_test_traffic_binding",
         "QUAL-LIFE-AES256",
         "QUAL-LIFE-RCS256",
-        "QUAL-LIFE-RCS512"
+        "QUAL-LIFE-RCS512",
+        "SRC",
+        "LIFECYCLE",
+        "session_test_token"
       ],
-      "reuse_decision": "new_execution",
-      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
-      "residual_obligation": "The successful sessions do not exercise delivery of a record to a different session.",
-      "analytical_disposition": "pending"
+      "reuse_decision": "inherited",
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "No observed disposition of a message presented to a different session.",
+      "analytical_disposition": "pending",
+      "criterion": "Isolate state and keys between sessions",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "AT-08",
@@ -820,8 +876,8 @@
       "objective": "Partial I/O, fragmentation, EOF and disconnect",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The public blocking adapters completed the handshake, bidirectional transfer and local close on both loopback families in every profile.",
-      "method": "Hosted job and archive review with retained baseline evidence",
+      "rationale": "The two-process jobs establish ordinary transfers and close over both loopback families. The provider S01 result used timed receive. It does not supply public receive_all postconditions.",
+      "method": "Retained public observations and source correspondence",
       "status": "blocked",
       "evidence_ids": [
         "QSC-Networking",
@@ -831,12 +887,16 @@
         "QUAL-IO-RCS256-ipv4",
         "QUAL-IO-RCS256-ipv6",
         "QUAL-IO-RCS512-ipv4",
-        "QUAL-IO-RCS512-ipv6"
+        "QUAL-IO-RCS512-ipv6",
+        "INTEROP"
       ],
-      "reuse_decision": "new_execution",
-      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
-      "residual_obligation": "The recorded operations do not isolate partial transfers, fragmentation, early EOF or interrupted disconnects.",
-      "analytical_disposition": "pending"
+      "reuse_decision": "inherited",
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "No distinct transfer, interruption and cleanup evidence for partial reads, fragmentation, early EOF or disconnect during a transfer.",
+      "analytical_disposition": "pending",
+      "criterion": "Correct framing, cleanup and bounded behavior",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "AT-10",
@@ -844,17 +904,22 @@
       "objective": "Allocation, entropy, thread and transport failures",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Default entropy and I/O paths are applicable. Direct core allocation and worker creation are absent.",
-      "method": "Regression evidence review",
+      "rationale": "Caller storage and a serial blocking core exclude direct worker and heap creation. skdpplatform.c:69–89 and both driver reset paths document cleanup. Ordinary successful exchanges provide no failure verdict.",
+      "method": "Retained public observations and source correspondence",
       "status": "blocked",
       "evidence_ids": [
         "QSC-Entropy",
-        "SRC"
+        "SRC",
+        "QSC-Networking",
+        "QUAL"
       ],
-      "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "Provider and transport failure postconditions.",
-      "analytical_disposition": "pending"
+      "reuse_decision": "inherited",
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Protocol-level entropy, provider and transport failure outcomes remain unverified.",
+      "analytical_disposition": "pending",
+      "criterion": "Preserve cleanup and state on applicable service failures",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "AT-11",
@@ -880,19 +945,25 @@
       "objective": "Resource exhaustion and repeated lifecycle",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Both endpoints released their descriptors and cleared traffic state twice per profile, including before reinitialization. The instrumented runs reported no leak.",
-      "method": "Hosted job and archive review with retained baseline evidence",
+      "rationale": "LIFE checked connected descriptor release and traffic-state clearing through two closes in each profile. The same runs reported no sanitizer error.",
+      "method": "Retained public observations and source correspondence",
       "status": "blocked",
       "evidence_ids": [
         "session_test_records",
         "QUAL-LIFE-AES256",
         "QUAL-LIFE-RCS256",
-        "QUAL-LIFE-RCS512"
+        "QUAL-LIFE-RCS512",
+        "SRC",
+        "LIFECYCLE",
+        "COV-OBS"
       ],
-      "reuse_decision": "new_execution",
-      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
-      "residual_obligation": "The paired normal closes provide no forced resource-exhaustion outcome.",
-      "analytical_disposition": "pending"
+      "reuse_decision": "inherited",
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "No retained outcome for resource exhaustion in the applicable endpoint lifecycle.",
+      "analytical_disposition": "pending",
+      "criterion": "Bound resources and demonstrate stable repeated cleanup",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "AT-13",
@@ -941,9 +1012,9 @@
       "objective": "Independent wire fixtures and peer interoperability",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The six same-implementation loopback pairs passed. Independent layout fixtures matched all six handshake frames and both data boundaries in each profile. Synthetic protected fields check framing. The retained AES vectors cover their specific records.",
-      "method": "Hosted job and archive review with retained baseline evidence",
-      "status": "blocked",
+      "rationale": "All six authenticated process pairs exchanged records and closed. The SER and WIRE fixtures cover six complete handshake layouts and both data boundaries for r04–r06. This satisfies the declared endpoint and layout criterion under Amendment 01 §5. Opaque protected bytes do not provide independent cryptographic vectors or a second implementation.",
+      "method": "Retained public observations and source correspondence",
+      "status": "pass",
       "evidence_ids": [
         "session_test_aes_vectors",
         "SRC",
@@ -958,12 +1029,19 @@
         "QUAL-SER-RCS512",
         "QUAL-WIRE-AES256",
         "QUAL-WIRE-RCS256",
-        "QUAL-WIRE-RCS512"
+        "QUAL-WIRE-RCS512",
+        "SPEC",
+        "IO-REVIEW",
+        "SERIALIZATION",
+        "WIRE"
       ],
-      "reuse_decision": "new_execution",
-      "change_impact": "The reviewed native files match BASE. QUAL adds evidence at 14586f3 without replacing the earlier test results.",
-      "residual_obligation": "Independent authenticated full-wire reference values for the entire exchange are outside the opaque-body fixtures.",
-      "analytical_disposition": "pending"
+      "reuse_decision": "inherited",
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": null,
+      "analytical_disposition": "scoped_accepted",
+      "criterion": "Canonical encoding and compatible peer behavior",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-01",
@@ -971,17 +1049,24 @@
       "objective": "Executability and non-vacuity",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "A matching pair reaches both completion events in order.",
-      "method": "Formal correspondence review",
+      "rationale": "All six IO pairs reached compatible traffic states. An implementation trace does not witness reachability in a symbolic model.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "QUAL",
+        "IO-REVIEW"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Reachability of the honest client and server completion events under the same model restrictions.",
+      "analytical_disposition": "pending",
+      "criterion": "A matching pair reaches both completion events in order.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-02",
@@ -989,17 +1074,23 @@
       "objective": "Peer authentication",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Each accepted exchange identifies its counterpart in the provisioned scope.",
-      "method": "Formal correspondence review",
+      "rationale": "The paper conditions authentication on possession within the provisioned hierarchy. Successful IO exchanges show matching peers in the observed runs.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "QUAL"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Credential-scoped correspondence at each role’s acceptance event, under the stated custody assumptions.",
+      "analytical_disposition": "pending",
+      "criterion": "Each accepted exchange identifies its counterpart in the provisioned scope.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-03",
@@ -1007,17 +1098,23 @@
       "objective": "Mutual authentication",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Client confirmation and server completion are distinct events. Server completion does not assert receipt of the last frame.",
-      "method": "Formal correspondence review",
+      "rationale": "The server verifies the request and sends the response. Only the client verifies its returned challenge. There is no seventh acknowledgement.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "QUAL"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Distinct server and client confirmation statements with the actual completion conditions. Do not assume the server knows the client accepted.",
+      "analytical_disposition": "pending",
+      "criterion": "Client confirmation and server completion are distinct events. Server completion does not assert receipt of the last frame.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-04",
@@ -1025,17 +1122,23 @@
       "objective": "Session-key secrecy",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "The directional key claim depends on fresh contributions and protected derivation credentials.",
-      "method": "Formal correspondence review",
+      "rationale": "Lemma 7.4 restricts its conditional argument to the schedule before confirmation. Section 6.3 leaves a complete composed reduction open.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "DEP"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "A secrecy verdict for the scoped exchange under explicit freshness and compromise assumptions. No general channel theorem is credited.",
+      "analytical_disposition": "pending",
+      "criterion": "The directional key claim depends on fresh contributions and protected derivation credentials.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-05",
@@ -1043,17 +1146,24 @@
       "objective": "Key agreement and consistency",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Client transmit material matches server receive material and conversely.",
-      "method": "Formal correspondence review",
+      "rationale": "The complementary derivations and bidirectional authenticated deliveries agree on the observed runs.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "session_test_traffic_binding",
+        "QUAL"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "A role agreement result for the two directional states and their matching context.",
+      "analytical_disposition": "pending",
+      "criterion": "Client transmit material matches server receive material and conversely.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-06",
@@ -1061,17 +1171,23 @@
       "objective": "Replay resistance",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "A completion belongs to a fresh ordered transcript. Record ordering has separate native evidence.",
-      "method": "Formal correspondence review",
+      "rationale": "A changed transcript and a duplicate record were refused by the retained component cases. This is narrower than session freshness.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "AT-05"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "An exchange-level freshness and replay result. AT-05 retains the distinct record evidence.",
+      "analytical_disposition": "pending",
+      "criterion": "A completion belongs to a fresh ordered transcript. Record ordering has separate native evidence.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-07",
@@ -1079,17 +1195,23 @@
       "objective": "Impersonation resistance",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Credential-scoped sender authentication assumes the relevant hierarchy remains secret.",
-      "method": "Formal correspondence review",
+      "rationale": "The authentication claim is relative to uncompromised credentials and ancestors. It does not identify a unique physical holder.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "session_test_token"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "A sender-correspondence result with the hierarchy and compromise boundary explicit.",
+      "analytical_disposition": "pending",
+      "criterion": "Credential-scoped sender authentication assumes the relevant hierarchy remains secret.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-08",
@@ -1097,17 +1219,24 @@
       "objective": "Active intermediary resistance",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Both completion events bind the same ordered connection frames and contributions.",
-      "method": "Formal correspondence review",
+      "rationale": "The analysis binds the ordered connection frames and both contributions. The retained executions use cooperating peers.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "session_test_transcript",
+        "session_test_traffic_binding"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "An agreement result over the accepted context with the network assumptions of §3.2.",
+      "analytical_disposition": "pending",
+      "criterion": "Both completion events bind the same ordered connection frames and contributions.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-09",
@@ -1115,17 +1244,23 @@
       "objective": "Unknown key-share resistance",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Agreement includes the device identifier and its server scope.",
-      "method": "Formal correspondence review",
+      "rationale": "Both drivers check the server prefix and profile. Key derivation binds the device identity within that scope.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "session_test_credentials"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Peer agreement on role, device identity and server scope under the provisioning relation.",
+      "analytical_disposition": "pending",
+      "criterion": "Agreement includes the device identifier and its server scope.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-10",
@@ -1187,17 +1322,25 @@
       "objective": "Transcript integrity",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Confirmation and token protection bind the canonical ordered hellos.",
-      "method": "Formal correspondence review",
+      "rationale": "The ordered hello fixture, token checks and canonical layouts support the source mapping.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "session_test_transcript",
+        "session_test_token",
+        "AT-15"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Agreement on the full ordered connection transcript at the relevant acceptance events.",
+      "analytical_disposition": "pending",
+      "criterion": "Confirmation and token protection bind the canonical ordered hellos.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-14",
@@ -1205,17 +1348,23 @@
       "objective": "Directional key separation",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Direction labels select distinct derivations under the same transcript.",
-      "method": "Formal correspondence review",
+      "rationale": "The implementation selects distinct direction labels for the same ordered inputs. Retained samples distinguish the two outputs.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "session_test_traffic_binding"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "A direction-separation result for the session derivations in the model.",
+      "analytical_disposition": "pending",
+      "criterion": "Direction labels select distinct derivations under the same transcript.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-15",
@@ -1241,17 +1390,24 @@
       "objective": "State synchronization and transition safety",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Only an ordered exchange produces usable traffic state.",
-      "method": "Formal correspondence review",
+      "rationale": "Both processes reached established state and exchanged the expected first record. LIFE traced normal close and restart.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "QUAL",
+        "AT-04"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Admissible establishment transitions and agreement at the handoff to traffic. Runtime phase-order evidence remains in AT-04.",
+      "analytical_disposition": "pending",
+      "criterion": "Only an ordered exchange produces usable traffic state.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-17",
@@ -1259,17 +1415,24 @@
       "objective": "Downgrade/profile confusion resistance",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Each endpoint completes only in its selected wire profile.",
-      "method": "Formal correspondence review",
+      "rationale": "Each compiled endpoint selects one 26-byte profile with no negotiation. The fixtures and observed pairs use the intended profile.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "AT-06",
+        "AT-15"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Profile agreement at acceptance, distinct from the public mismatch verdict tracked by AT-06.",
+      "analytical_disposition": "pending",
+      "criterion": "Each endpoint completes only in its selected wire profile.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-18",
@@ -1277,17 +1440,24 @@
       "objective": "Cross-session isolation",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Separate exchanges remain bound to their own fresh transcript and contributions.",
-      "method": "Formal correspondence review",
+      "rationale": "The two successive connections per profile have separate session markers. A finite restart trace does not quantify over sessions.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "AT-07",
+        "QUAL"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Binding of each exchange to its own fresh contributions and transcript. AT-07 covers the runtime boundary.",
+      "analytical_disposition": "pending",
+      "criterion": "Separate exchanges remain bound to their own fresh transcript and contributions.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-19",
@@ -1295,17 +1465,23 @@
       "objective": "Credential compromise boundaries",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Assumptions distinguish device, server and master authority and associated descendant scope.",
-      "method": "Formal correspondence review",
+      "rationale": "The paper describes the descendant scope of the master, server and device keys. It expressly excludes forward secrecy after relevant long-term disclosure.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "session_test_credentials"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "A formal result conditioned on authority level and timing of disclosure. Preserve the exclusions for FP-10 through FP-12.",
+      "analytical_disposition": "pending",
+      "criterion": "Assumptions distinguish device, server and master authority and associated descendant scope.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     },
     {
       "requirement_id": "FP-20",
@@ -1313,17 +1489,25 @@
       "objective": "Key/nonce reuse prevention",
       "scope": "r04–r06",
       "applicable": true,
-      "rationale": "Fresh direction initialization and subsequent record progression have distinct obligations.",
-      "method": "Formal correspondence review",
+      "rationale": "The retained AES vectors and sequence-limit tests cover bounded progression. RCS relies on sequential state. LIFE covers ordinary reinitialization.",
+      "method": "Conditional paper review and implementation correspondence",
       "status": "blocked",
       "evidence_ids": [
         "PAPER",
-        "SRC"
+        "SRC",
+        "FORMAL",
+        "SPEC",
+        "AT-14",
+        "session_test_aes_vectors",
+        "session_test_sequence_limit"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "December baseline in BASE",
-      "residual_obligation": "No retained machine-checked result, reachability record or accepted equivalent.",
-      "analytical_disposition": "pending"
+      "change_impact": "BASE identity confirmed. PA-04 assessed retained evidence only. Original run identities and limits apply.",
+      "residual_obligation": "Exchange freshness for initial directional material and a separate accepted record-state argument for progression through exhaustion and restart.",
+      "analytical_disposition": "pending",
+      "criterion": "Fresh direction initialization and subsequent record progression have distinct obligations.",
+      "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+      "review_date": "2026-12-30"
     }
   ]
 }

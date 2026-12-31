@@ -612,5 +612,25 @@
         "scope": "Original pipeline record plus independent verification of all 26 archived ZIPs against both DKTP registers."
       }
     ]
+  },
+  "assessment": {
+    "date": "2026-12-30",
+    "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+    "issuer": "QSC",
+    "assessed_mappings": 9,
+    "revision_file_comparisons": 55,
+    "identical": 52,
+    "disposition": "The two socketclient differences preserve the declarations and definitions used by SKDP. The later aes.c differs and its qualification does not transfer. Use historical results only where source and configuration match. RCS has selected functional verdicts with provider review pending. The nine component mappings retain their individual limits.",
+    "timing_boundary": "Source-equivalent utility operations can corroborate the interface. A provider-only measurement or binary verdict cannot establish SKDP caller behavior.",
+    "reference": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Utilities/Results/Tests/QSA-13A-integer_verify_select.json",
+    "utility_record": {
+      "test_id": "QSA-13A-integer_verify_select",
+      "run_id": 49433119454,
+      "job_id": 152163044329,
+      "artifact_id": 16830282879,
+      "bytes": 58634,
+      "sha256": "9ec57b8ba74b1ab19721ff0b89ac72eff52100b96b61e92a030a57031b6f9b77",
+      "scope": "Provider archive index. The SKDP assessment refers to the provider record and claims no new download or execution."
+    }
   }
 }

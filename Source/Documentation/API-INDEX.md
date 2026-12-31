@@ -17,7 +17,14 @@ The public evaluation edition provides the three native wire profiles documented
 
 The key identity contains four master bytes, eight server bytes and four terminal bytes. The server prefix occupies the first 12 bytes. The client computes the peer hello digest locally. Credential expiry is checked during establishment. Each mutable session has one owner, who serializes access and stops other users before close.
 
-The default regression suite initializes traffic states in memory. Use the [manual two-process workflow](../../Assurance/Components/SKDP/Results/README.md#manual-endpoint-check) to exercise a complete public connection.
+The default regression suite initializes traffic states in memory. The [two-process results](../../Assurance/Components/SKDP/Results/README.md#manual-endpoint-check) cover the complete public connection.
+
+### Contract clarifications
+
+- The client computes its server hello digest from the received frame. Credential expiry applies at setup. The exchange reset clears the stored expiry. Applications enforce any ongoing session lifetime policy.
+- Both decrypt operations use caller-owned output storage with an explicit capacity. A valid output length pointer receives zero on error. A failed cipher check clears the attempted plaintext and retires both traffic directions. Stop using that session and close it.
+- The legacy names `SKDP_DID_SIZE` and `SKDP_TID_SIZE` have values 12 and 4. The current layout uses a 12-byte server prefix and four terminal bytes. Use the public typedef `skdp_keep_alive_state` for the legacy keepalive state.
+- The external helper `client_connect_request` forwards to the profile-specific implementation. It has no public declaration. The supported connection entry points are in [skdpclient.h](../SKDP/skdpclient.h).
 
 ## Visual Studio paths for sibling checkouts
 

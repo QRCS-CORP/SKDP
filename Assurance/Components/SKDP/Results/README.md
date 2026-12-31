@@ -58,9 +58,19 @@ The [property matrix](../../../applicability.json) distinguishes ordinary close 
 
 ## Instrumentation and diagnostics
 
-Serialization, wire layout and lifecycle used GCC 13.3.0 with AddressSanitizer, UndefinedBehaviorSanitizer, leak detection enabled and gcov on Ubuntu 24.04 x86-64. The nine instrumented jobs reported no sanitizer diagnostics. The four native source summaries for each job matched all 36 raw gcov reports. The [ledger](qualification.json) keeps line and branch counts per invocation because paths overlap. The six interoperability jobs used optimized builds.
+The nine serialization, wire layout and lifecycle jobs used GCC 13.3.0 with AddressSanitizer, UndefinedBehaviorSanitizer, leak detection enabled and gcov. Their logs show no sanitizer diagnostic. The 36 raw gcov reports include four C files per job and the inline code emitted from `skdpinternal.h`.
 
-Each build emitted the same GCC warning about the unused return value of `read` in [QSC socketbase.c](https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/socketbase.c#L2507). This matches a diagnostic already tracked in [EVD-01](../Analysis/findings.json).
+| Public profile | Executed lines | Branches taken |
+|---|---:|---:|
+| AES256 · r04 | 763 / 977 (78.10%) | 194 / 452 (42.92%) |
+| RCS256 · r05 | 749 / 963 (77.78%) | 189 / 442 (42.76%) |
+| RCS512 · r06 | 749 / 963 (77.78%) | 189 / 442 (42.76%) |
+
+The [coverage record](coverage.json) combines matching source locations within each profile. Each line or branch counts once, including header locations shared by client and server. The three workloads cover credential and frame conversion, establishment, record processing, normal close and restart. The six optimized interoperability jobs supplied no counters. Their successful IPv6 observations remain valid.
+
+The raw results are below the 95% line and 90% branch targets. No locations have been excluded. Feasibility decisions remain open. The [ledger](qualification.json) preserves the original per-job counts, ZIP digests and executable identities.
+
+Each build reported the same unused `read` result in [QSC socketbase.c](https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/socketbase.c#L2507). [EVD-01](../Analysis/findings.json) groups repeated observations by source and distinguishes compiler messages from the outstanding CodeQL and Clang analyzer reports.
 
 ## Earlier native regression
 

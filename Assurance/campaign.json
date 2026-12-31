@@ -8,15 +8,15 @@
     "qsc_revision": "9f152147ba5cec62b443753dad9df3e1886da880",
     "scope": "Public native SKDP only"
   },
-  "stage": "PA-02",
+  "stage": "PA-04",
   "stage_status": {
     "PA-01": "complete",
     "PA-02": "blocked",
     "PA-03": "complete",
-    "PA-04": "active",
+    "PA-04": "blocked",
     "PA-05": "blocked"
   },
-  "publication": "The 15-job public qualification set passed. The engineering claims and full campaign gates retain their individual dispositions.",
+  "publication": "Public engineering evidence for r04–r06. Full protocol qualification and private SDK acceptance are separate decisions.",
   "reviewer": "OpenAI Codex, AI-assisted internal engineering review with separate source, dependency and job-record checks",
   "recovery": [
     "Public main, repair branch, tracked history and both workflow definitions. No prior Assurance directory or executable formal model located.",
@@ -32,32 +32,40 @@
       "id": "CAP",
       "discipline": "Hosted capabilities",
       "disposition": "partial",
-      "basis": "H-01 native use and archived control evidence are documented. H-09 lacks a confirmed solver selection for equivalent use. Check tool and runner equivalence for each selected method.",
+      "basis": "Retain the existing H-01 through H-13 decisions. The control archive establishes tool behavior for its recorded configurations.",
       "evidence_ids": [
         "PA-00",
-        "GH"
-      ]
+        "GH",
+        "DEP"
+      ],
+      "remaining": "Confirm configuration correspondence only for the selected methods. H-05 records LLVM rather than the retained GCC coverage tool. H-09 lacks an identified solver backend."
     },
     {
       "id": "ARCH",
       "discipline": "Architecture and trust model",
       "disposition": "scoped_accepted",
-      "basis": "Source correspondence with the December design and its explicit assumptions. Formal evidence is tracked separately.",
+      "basis": "DR-10 reconciles specification, source, conditional argument and implementation assumptions. The claim stops at design correspondence.",
       "evidence_ids": [
         "SRC",
         "SPEC",
-        "PAPER"
-      ]
+        "PAPER",
+        "DR-10",
+        "FORMAL"
+      ],
+      "remaining": null
     },
     {
       "id": "SOURCE",
       "discipline": "Source contracts",
       "disposition": "partial",
-      "basis": "All files and definitions inspected. DOC-01 remains open. Functional inspection cannot establish compiled behavior or independent security sign-off.",
+      "basis": "All 11 files and 66 definitions have inspection dispositions. SR-12 covers the reviewed source and QSC call contract.",
       "evidence_ids": [
         "SRC",
-        "DOC-01"
-      ]
+        "DOC-01",
+        "SR-12",
+        "SR-15"
+      ],
+      "remaining": "DOC-01 and SR-15 require definition and header documentation correction and verification of unchanged native semantics."
     },
     {
       "id": "NATIVE",
@@ -73,7 +81,7 @@
       "id": "AT",
       "discipline": "Lifecycle and input evidence",
       "disposition": "partial",
-      "basis": "All 15 jobs passed. AT-01, AT-13 and AT-14 meet the scoped public objectives. AT-07, AT-09, AT-12 and AT-15 have additional evidence with boundaries recorded in MATRIX. Historical tests remain separate.",
+      "basis": "The four scoped public passes cover AT-01, AT-13, AT-14 and AT-15. AT-08 and AT-11 are inapplicable. Nine groups retain specific unverified outcomes.",
       "evidence_ids": [
         "SRC",
         "GH",
@@ -81,19 +89,23 @@
         "IO-REVIEW",
         "DISPATCH",
         "QUAL",
-        "MATRIX"
-      ]
+        "MATRIX",
+        "AT-15"
+      ],
+      "remaining": "Use the nine individual residuals in MATRIX. Preserve the already observed token, record, fixture and restart verdicts."
     },
     {
       "id": "SAN",
       "discipline": "Memory, undefined behavior and leaks",
       "disposition": "partial",
-      "basis": "Nine GCC builds instrumented SKDP and linked QSC sources with ASan and UBSan, with leak detection enabled. No diagnostic was observed on these paths. The optimized interoperability jobs have no sanitizer measurement. Full path and tool coverage remain separate.",
+      "basis": "Nine same-invocation GCC builds include SKDP and linked QSC sources with ASan, UBSan and leak detection enabled. No sanitizer error was reported.",
       "evidence_ids": [
         "BASE",
         "DEP",
-        "QUAL"
-      ]
+        "QUAL",
+        "COV-OBS"
+      ],
+      "remaining": "Limit any additional integrated instrumentation to applicable paths without recorded results and establish control equivalence. Do not repeat the nine workloads."
     },
     {
       "id": "THREAD",
@@ -109,89 +121,108 @@
       "id": "STATIC",
       "discipline": "Compiler and analyzer diagnostics",
       "disposition": "partial",
-      "basis": "The 15 builds reproduce one documented QSC socketbase.c diagnostic. EVD-01 tracks the provider warning disposition and the outstanding CodeQL and Clang analyzer records.",
+      "basis": "All three CodeQL uploads completed. EVD-01 separates the three pinned QSC warnings from the cache and database notices.",
       "evidence_ids": [
         "GH",
         "EVD-01",
-        "QUAL"
-      ]
+        "QUAL",
+        "FIND"
+      ],
+      "remaining": "Recover and disposition the existing CodeQL and Clang analyzer reports and provider decisions. Successful uploads provide no alert verdict."
     },
     {
       "id": "COV",
       "discipline": "Protocol coverage",
       "disposition": "partial",
-      "basis": "Nine instrumented jobs retained 36 gcov reports. The per-file line and branch counts reconcile to the raw reports for each invocation. Overlapping builds have no combined feasible-coverage calculation against the 95% line and 90% branch targets.",
+      "basis": "The nine instrumented jobs yield three profile-specific source unions. All are below 95% lines and 90% branches before adjustments.",
       "evidence_ids": [
         "BASE",
-        "QUAL"
-      ]
+        "QUAL",
+        "COV-OBS"
+      ],
+      "remaining": "Establish justified feasible denominators and account for the remaining critical paths. Measure only residual coverage where required."
     },
     {
       "id": "FUZZ",
       "discipline": "Input exercise budget",
       "disposition": "blocked",
-      "basis": "No retained public parser and stateful input campaign with a declared budget, corpus and outcomes.",
+      "basis": "No matching evidence of a completed, predeclared public input budget was recovered.",
       "evidence_ids": [
         "BASE"
-      ]
+      ],
+      "remaining": "The applicable parser and stateful-input budget, corpus, duration, executions, coverage and findings disposition require a retained record."
     },
     {
       "id": "FAULT",
       "discipline": "Failure handling",
       "disposition": "partial",
-      "basis": "The core uses caller storage. Provider and I/O failure outcomes lack complete public evidence.",
+      "basis": "SKDP caller-owned storage and serialized access exclude direct core worker creation and heap management. Normal lifecycle cleanup passed.",
       "evidence_ids": [
-        "SRC"
-      ]
+        "SRC",
+        "AT-09",
+        "AT-10",
+        "AT-12"
+      ],
+      "remaining": "Resolve applicable provider and transport postconditions through AT-09, AT-10 and AT-12. Do not count them as additional groups."
     },
     {
       "id": "BOUND",
       "discipline": "Bounded implementation verification",
       "disposition": "blocked",
-      "basis": "Frame capacity and sequence arithmetic are reviewed at source level. No accepted bounded verification record or equivalent disposition.",
+      "basis": "Source inspection covers frame capacity and sequence arithmetic.",
       "evidence_ids": [
         "SRC",
         "BASE"
-      ]
+      ],
+      "remaining": "Retain bounded results for the applicable protocol-owned bounds and state obligations, with assumptions and unwinding evidence or an approved equivalent."
     },
     {
       "id": "TIME",
       "discipline": "Empirical timing",
       "disposition": "blocked",
-      "basis": "No configuration-matched protocol measurements with recorded controls, sample counts and verdicts.",
+      "basis": "SR-12 records the source contract and caller-visible decisions. There are no equivalent target-specific observations for these SKDP builds.",
       "evidence_ids": [
-        "DEP"
-      ]
+        "DEP",
+        "SR-12"
+      ],
+      "remaining": "A scoped protocol measurement with control identity, sampling record and predeclared criterion is required for the selected claim."
     },
     {
       "id": "BIN",
       "discipline": "Optimized implementation",
       "disposition": "blocked",
-      "basis": "No binary-specific relational or optimized-code conclusions. QSC functional results do not provide this evidence.",
+      "basis": "The archived executable digests identify the job binaries. They provide no optimized-code verdict.",
       "evidence_ids": [
-        "DEP"
-      ]
+        "DEP",
+        "SR-12",
+        "QUAL"
+      ],
+      "remaining": "Retain the selected protocol binary and optimized-code evidence with compiler, flags, ISA, solver, assumptions and digest."
     },
     {
       "id": "FORMAL",
       "discipline": "Formal objectives",
       "disposition": "blocked",
-      "basis": "Sixteen conditional objectives mapped. No executable model, machine-checked proof record or reachability result accepted.",
+      "basis": "FORMAL links all 16 applicable objectives to the December paper, specification and source. The paper supports conditional design reasoning. No verified model or proof record was recovered.",
       "evidence_ids": [
         "FORMAL",
-        "PAPER"
-      ]
+        "PAPER",
+        "MATRIX"
+      ],
+      "remaining": "Use one key-exchange model and retain objective-specific statements, non-vacuity, assumptions, proof and source correspondence. Assess the subsequent record-state portion of FP-20 separately."
     },
     {
       "id": "PLATFORM",
       "discipline": "Platforms and endpoints",
       "disposition": "partial",
-      "basis": "All profiles passed separate-process IPv4 and IPv6 loopback on Ubuntu 24.04 x86-64. The native CTest matrix retains its separate platform scope. Other ISA combinations and independent authenticated reference bytes are outside these results.",
+      "basis": "The advertised native OS and profile matrix has nine passing CTest jobs. All public profiles have separate-process compatibility over IPv4 and IPv6, plus independent layout fixtures.",
       "evidence_ids": [
         "GH",
         "PLAN",
-        "QUAL"
-      ]
+        "QUAL",
+        "AT-15"
+      ],
+      "remaining": "Reconcile the actual compiler and ISA evidence against the advertised configurations. CPU capability and example flags alone do not demonstrate an accelerated build. No additional peer implementation is required for AT-15."
     },
     {
       "id": "SDK",
@@ -206,33 +237,38 @@
       "id": "QSC",
       "discipline": "Provider correspondence",
       "disposition": "partial",
-      "basis": "Nine mappings have limited inheritance. Preserve the exact component and configuration restrictions.",
+      "basis": "The nine inherited mappings were checked against the pinned public records. 52 of 55 file/revision pairs match and the three differences are dispositioned in DEP.",
       "evidence_ids": [
-        "DEP"
-      ]
+        "DEP",
+        "BASE"
+      ],
+      "remaining": "Preserve the selected provider scopes. Obtain applicable pinned-provider dispositions, including the historical AES component and RCS review, without repeating QSC qualification."
     },
     {
       "id": "INTEGRITY",
       "discipline": "Evidence package",
       "disposition": "scoped_accepted",
-      "basis": "The inventory identifies each published record. SHA256SUMS covers the package except itself. QUAL records the 15 original ZIP digests and log identities. The raw evidence is retained separately.",
+      "basis": "The archived qualification ledger matches the published bytes. All 15 ZIP digests, 123 internal file hashes and the original manifest and log links were checked again. The package inventory and checksums cover the published records.",
       "evidence_ids": [
         "ART",
-        "QUAL"
-      ]
+        "QUAL",
+        "COV-OBS"
+      ],
+      "remaining": null
     },
     {
       "id": "FINDINGS",
       "discipline": "Disposition and release authority",
       "disposition": "blocked",
-      "basis": "Six two-process results resolve EVD-02. DOC-01 and EVD-01 remain open. No change to risk or release authority.",
+      "basis": "DOC-01 is low severity and EVD-01 is informational. Neither is a failed product execution. No critical, high or medium finding is recorded.",
       "evidence_ids": [
         "FIND",
         "QUAL",
         "DOC-01",
         "EVD-01",
         "EVD-02"
-      ]
+      ],
+      "remaining": "Close the two documentation and evidence dispositions for full acceptance. Record the owner, scope and date for any engineering acceptance. No commercial decision is implied."
     }
   ],
   "blockers": [
@@ -263,8 +299,8 @@
     "disposition": "blocked",
     "authority": null,
     "date": null,
-    "accepted_scope": "Previously accepted native engineering baseline and the scoped engineering results in claims.json. No change to risk or release authority.",
-    "open_obligations": "See blockers, individual residual_obligation fields and findings.",
+    "accepted_scope": "The previously accepted native baseline stands. The scoped engineering claims are documented for review. Full protocol acceptance has no recorded authorization.",
+    "open_obligations": "See assessment.remaining_properties, assessment.remaining_findings and required_gates[].remaining. Counts describe overlapping evidence requirements, not additional jobs.",
     "commercial_release": false
   },
   "execution_manifest": {
@@ -1299,5 +1335,174 @@
       "instrumentation": "SER, WIRE and LIFE retain per-file coverage and instrumented output for the same invocations. Count each job once. Preserve any incomplete or failed record for review."
     }
   },
-  "stage_scope": "The first unresolved campaign gate is PA-02. PA-03 execution is complete for the frozen 15 public jobs only. PA-04 records the assessment of those results. The full campaign and commercial release require separate acceptance."
+  "stage_scope": "PA-04 reviewed all 29 outstanding properties and both findings. The assessment is recorded. PA-02 remains the earliest unresolved full-campaign gate. The PA-03 completion applies to the frozen 15 public jobs. Full PA-04 exit awaits the remaining dispositions.",
+  "assessment": {
+    "stage": "PA-04",
+    "date": "2026-12-30",
+    "reviewer": "OpenAI Codex, internal AI-assisted engineering review",
+    "reviewed_head": "b97dcdfc8ffa4e5ffb9d7efdf14e71b0ed314f7f",
+    "standard": "QRCS-PSAAS-1.1, including the hosted catalogues, Amendment 01 and the QRCS Assurance Project Template",
+    "template": {
+      "name": "QRCS_Assurance_Project_Template.pdf",
+      "bytes": 62612,
+      "sha256": "2daecbfde2bf61249947f574a20ff935e910908d1fbd800c420144d6fa905f50"
+    },
+    "method": "Compare the retained specification, paper, named results, source review and hosted records. An additional internal pass checked inheritance, property boundaries, diagnostic attribution and evidence identities. No independent third-party sign-off.",
+    "scope": "The 29 previously blocked rows and two open findings. The original manifests remain unchanged. Private execution is deferred.",
+    "new_product_executions": 0,
+    "retests": 0,
+    "private_executions": 0,
+    "objectives": [
+      {
+        "number": 1,
+        "objective": "Define the scope",
+        "decision": "Retain the original public profiles, native and QSC pins, operating assumptions and frozen execution set.",
+        "evidence_ids": [
+          "BASE",
+          "PLAN"
+        ]
+      },
+      {
+        "number": 2,
+        "objective": "Verify the design",
+        "decision": "Composition reviewed against the December specification and paper. The peer confirmation boundary is explicit.",
+        "evidence_ids": [
+          "DR-10",
+          "SPEC",
+          "PAPER"
+        ]
+      },
+      {
+        "number": 3,
+        "objective": "Review the implementation",
+        "decision": "All production definitions inspected. The documentation exception remains in DOC-01.",
+        "evidence_ids": [
+          "SRC",
+          "SR-12",
+          "SR-15",
+          "DOC-01"
+        ]
+      },
+      {
+        "number": 4,
+        "objective": "Demonstrate correct behavior",
+        "decision": "Nine earlier regression jobs and 15 qualification jobs retain distinct identities. Nine AT rows have partial evidence.",
+        "evidence_ids": [
+          "GH",
+          "R01",
+          "QUAL",
+          "MATRIX"
+        ]
+      },
+      {
+        "number": 5,
+        "objective": "Establish robustness",
+        "decision": "Review the remaining diagnostic, coverage, input and service evidence under the existing gates.",
+        "evidence_ids": [
+          "COV-OBS",
+          "EVD-01",
+          "PLAN"
+        ]
+      },
+      {
+        "number": 6,
+        "objective": "Substantiate security claims",
+        "decision": "Conditional design arguments and measured behavior support different claims. No proof credit was assigned.",
+        "evidence_ids": [
+          "FORMAL",
+          "PAPER",
+          "MATRIX"
+        ]
+      },
+      {
+        "number": 7,
+        "objective": "Verify integration",
+        "decision": "AT-15 meets the peer and encoding criterion. Private SDK execution remains deferred.",
+        "evidence_ids": [
+          "AT-15",
+          "QUAL",
+          "IO-REVIEW"
+        ]
+      },
+      {
+        "number": 8,
+        "objective": "Resolve and publish",
+        "decision": "Recommend only the scoped claims in CLAIMS. Two findings and full acceptance remain with their named gates.",
+        "evidence_ids": [
+          "CLAIMS",
+          "FIND",
+          "PLAN",
+          "ART"
+        ]
+      }
+    ],
+    "scoped_acceptance": [
+      "DR-10",
+      "SR-12",
+      "AT-15"
+    ],
+    "remaining_properties": [
+      "SR-15",
+      "AT-02",
+      "AT-03",
+      "AT-04",
+      "AT-05",
+      "AT-06",
+      "AT-07",
+      "AT-09",
+      "AT-10",
+      "AT-12",
+      "FP-01",
+      "FP-02",
+      "FP-03",
+      "FP-04",
+      "FP-05",
+      "FP-06",
+      "FP-07",
+      "FP-08",
+      "FP-09",
+      "FP-13",
+      "FP-14",
+      "FP-16",
+      "FP-17",
+      "FP-18",
+      "FP-19",
+      "FP-20"
+    ],
+    "remaining_findings": [
+      "DOC-01",
+      "EVD-01"
+    ],
+    "counts": {
+      "reviewed": 29,
+      "new_scoped_dispositions": 3,
+      "outstanding": 26,
+      "all_properties": {
+        "pass": 37,
+        "not_applicable": 7,
+        "blocked": 26
+      }
+    },
+    "retention": {
+      "qualification": "DISPATCH.retained_bundle",
+      "public_source_archive": {
+        "name": "SKDP-R01-Public-20261206.zip",
+        "bytes": 70524,
+        "sha256": "b05b269f4e78efeb7a370caff59dc223f57d1c7ef05ced74d1d0ce82dbe0988b"
+      },
+      "reference_archive": {
+        "name": "SKDP-R01-Documentation-20261206.zip",
+        "bytes": 1742352,
+        "sha256": "16df49a75d837dba91a84f949866ab33d8315b34a977d1821da326be343aa246"
+      },
+      "verified": "Archive hashes, 13 historical source digests, both BASE reference editions, R01 session log, 15 job archives and 123 inner file hashes agree. The private SDK observations in the historical collection supply no public execution credit."
+    },
+    "recovery": "Checked retained public and extended evidence inventories, the earlier engineering review and revision archives, the public Actions and artifact histories, all three selected CodeQL upload logs, the shared controls and corresponding QSC records. No additional equivalent formal, analyzer or runtime result was identified.",
+    "recommendation": "Submit the supported public engineering claims for the owner’s dated decision. No further execution is required to describe those results. For full qualification use the existing gate residuals and MATRIX. No stage or execution request is added.",
+    "decision_basis": {
+      "execution": "No new execution. QUAL, GH and R01 retain actual observations. FORMAL records unexecuted proof status.",
+      "retention": "Use the original receipts in QUAL and DISPATCH for the verified archives. Stored excerpts, a paper or an analysis upload give no retention credit for absent proof or analyzer files.",
+      "analysis": "Each of the 29 rows has a criterion, method, named review, evidence IDs and decision in MATRIX. DR-10 and SR-12 are inspection decisions. FORMAL, TIME and BIN keep the full technical obligations."
+    }
+  }
 }

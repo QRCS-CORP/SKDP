@@ -3,7 +3,7 @@
   "protocol": "SKDP",
   "scope": "Public native profiles r04, r05 and r06",
   "campaign_id": "SKDP-PA",
-  "standard": "QRCS-PSAAS-1.1",
+  "standard": "QRCS-PSAAS-1.1 with the QRCS Assurance Project Template dated 2026-12-30",
   "date": "2026-12-30",
   "source_commit": "b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999",
   "registers": {
@@ -27,14 +27,18 @@
     "SERIALIZATION": "Components/SKDP/Harness/serialization.c",
     "WIRE": "Components/SKDP/Harness/wire.c",
     "LIFECYCLE": "Components/SKDP/Harness/lifecycle.c",
-    "QUAL": "Components/SKDP/Results/qualification.json"
+    "QUAL": "Components/SKDP/Results/qualification.json",
+    "COV-OBS": "Components/SKDP/Results/coverage.json",
+    "PRODUCT-GUIDE": "../README.md",
+    "API": "../Source/Documentation/API-INDEX.md"
   },
   "aliases": {
     "SPEC": "BASE.reference_editions[0]",
     "PAPER": "BASE.reference_editions[1]",
     "PA-00": "DEP.hosted_controls",
     "DISPATCH": "PLAN.hosted_reconciliation",
-    "PUBLIC-DISPATCH": "PLAN.public_dispatch"
+    "PUBLIC-DISPATCH": "PLAN.public_dispatch",
+    "PA-04": "PLAN.assessment"
   },
   "lookup": {
     "GH-<job_id>": "GH.runs[].jobs[].id",
@@ -47,7 +51,8 @@
     "IO-<profile>-<family>": "PLAN.execution_manifest.jobs[].job_id",
     "WIRE-<profile>": "PLAN.wire_manifest.jobs[].job_id",
     "LIFE-<profile>": "PLAN.lifecycle_manifest.jobs[].job_id",
-    "QUAL-<job_id>": "QUAL.jobs[].job_id after removing the QUAL- prefix"
+    "QUAL-<job_id>": "QUAL.jobs[].job_id after removing the QUAL- prefix",
+    "C<nn>": "CLAIMS.claims[].claim_id"
   },
   "paths": "Register paths are relative to Assurance. Baseline and workflow paths are repository-relative. Line ranges refer to source_commit."
 }

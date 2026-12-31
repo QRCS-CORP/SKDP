@@ -13,6 +13,8 @@
 [![Custom: Standard](https://img.shields.io/badge/Security%20Standard-MISRA--adjacent-blue)](https://misra.org.uk/)
 [![Custom: Target](https://img.shields.io/static/v1?label=Target%20Industry&message=Financial&color=brightgreen)](#applications)
 
+**All 15 [public qualification jobs](Assurance/Components/SKDP/Results/README.md#manual-qualification) passed** across AES256, RCS256 and RCS512. The checks cover authenticated IPv4 and IPv6 loopback, serialization, wire layouts and session restart. The [assurance package](Assurance/README.md) documents the measured configurations, claims and evidence.
+
 **A symmetric-only, post-quantum-oriented key distribution protocol with hierarchical credential derivation, mutual authentication and fresh, independent directional session keys — no certificates or public-key infrastructure required.**
 
 ---
@@ -179,7 +181,7 @@ Generate the searchable API reference locally with `doxygen Doxyfile` from the `
 
 ## Repository Layout
 
-The GitHub repository keeps all native and SDK project directories under `Source/`. Run the root CMake build from the repository root, not from `Source/`.
+The public native library and tests are under `Source/`. Run CMake from the repository root.
 
 | Path | Contents |
 |---|---|
@@ -188,7 +190,8 @@ The GitHub repository keeps all native and SDK project directories under `Source
 | `Source/SKDP.sln` | Visual Studio native library and separate test project |
 | `CMakeLists.txt` | Native static library and CTest build |
 | `cmake/QSCDependency.cmake` | External QSC source/prebuilt static library selection |
-| `.github/workflows/` | Build and CodeQL workflows for the public repository |
+| `.github/workflows/` | Build, CodeQL and public qualification workflows |
+| [Assurance/](Assurance/README.md) | Scope, design review, results and supporting records |
 | `Source/Doxyfile` | Local native API reference generation |
 | `License.txt` | QRCS-PREL evaluation license |
 
@@ -196,7 +199,7 @@ The public repository does not contain or depend on SKDPE, the legacy Server/Cli
 
 ## Quick Start
 
-The regression runner establishes test protocol sessions using disposable synthetic credentials, exercises data exchange and rejects malformed/authentication-failing records. No manually provisioned key files, prompts, network services or separate client/server applications are required.
+The regression runner initializes traffic states in memory and checks records using disposable synthetic credentials. It requires no provisioned files or network services. The [six separate-process jobs](Assurance/Components/SKDP/Results/README.md#manual-endpoint-check) exercise the complete public handshake, authenticated data transfer and close.
 
 ### Windows — Visual Studio
 
@@ -230,21 +233,10 @@ SKDP depends on the [QSC cryptographic library](https://github.com/QRCS-CORP/QSC
 
 ### Windows (Visual Studio)
 
-1. Clone or extract SKDP and the compatible QSC Visual Studio projects. The GitHub checkout uses the following layout; the original solution-relative QSC reference may require adjustment in Visual Studio:
-
-   ```text
-   workspace/
-   ├── QSC/
-   │   └── QSC/
-   └── SKDP/
-       └── Source/
-           └── SKDP.sln
-   ```
-
-2. Verify that the QSC project reference resolves from `Source/SKDP.sln`; the original native solution expects `../QSC/QSC/QSC.vcxproj` relative to its own directory. For a different checkout layout, adjust the existing QSC project references and **Additional Include Directories** in the IDE.
-3. Open `Source/SKDP.sln`, select x64 or x86 and Debug or Release. The native project is named **SKDP**, not SKDPX.
-4. Set the same supported AVX/ISA level and QSC configuration across QSC, SKDP and the test project. Use matching runtime-library settings.
-5. Build in order: **QSC → SKDP → SKDP.Session.Tests**. AES256 is the default; apply the same profile definitions to the native and test translation units for RCS256 or RCS512.
+1. Place the SKDP and [pinned QSC](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880) repositories in the same parent directory. The QSC project is `QSC/Source/QSC/QSC.vcxproj`.
+2. The checked-in solution expects a nested QSC checkout. For sibling checkouts, use the [solution, include and test project paths](Source/Documentation/API-INDEX.md#visual-studio-paths-for-sibling-checkouts) in the native API guide.
+3. Open `Source/SKDP.sln`, select x64 or x86 and Debug or Release, and use matching architecture, CPU features and runtime settings for all three projects.
+4. Build **QSC**, **SKDP** and **SKDP.Session.Tests** in order. AES256 is the default. Apply the same profile definitions to the library and tests for RCS256 or RCS512.
 
 ### Cross-platform CMake (Windows, macOS, Linux)
 
@@ -294,7 +286,7 @@ Use the same flags and feature macros for QSC, SKDP and dependent native transla
 
 The public [test runner](Source/Tests/README.md) covers stable serialized credential fixtures, ordered transcript binding, authenticated token wrapping and replay rejection, both secret token contributions, repeated bidirectional records including zero/max lengths, header authentication and sequence exhaustion. The AES case also compares independent AES-GCM vectors and checks nonce reuse rejection.
 
-The Build workflow compiles and tests all three profiles on Linux, macOS and Windows runners. CodeQL performs manual-build C/C++ static analysis for the three public profiles on Linux. CodeFactor is an external repository integration (the badge points to its public project); activate it in CodeFactor/GitHub as appropriate. Neither scanning nor passing tests constitutes certification. See the workflow status for actual hosted execution.
+The [native matrix](Assurance/Components/SKDP/Results/README.md#earlier-native-regression) identifies nine passing operating system and profile combinations on Linux, macOS and Windows. The [public qualification record](Assurance/Components/SKDP/Results/qualification.json) identifies the 15 separate Ubuntu jobs. The [diagnostics record](Assurance/Components/SKDP/Analysis/findings.json) distinguishes completed CodeQL uploads from reviewed analyzer results.
 
 Tests use QSC console utilities and a named result summary. Set `SKDP_TEST_NO_PAUSE=1` or a nonempty `CI` variable for non-interactive runs. The tests contain no production credentials. The full SDK qualification suite and extended results are separately distributed; production validation and cryptographic review remain separate obligations.
 
