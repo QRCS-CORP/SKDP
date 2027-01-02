@@ -1,10 +1,20 @@
 # SKDP public assurance
 
-QRCS Corporation · 31 December 2026 · QRCS-PSAAS 1.1 and the adopted QRCS Assurance Project Template
+QRCS Corporation · Engineering decision of 31 December 2026 · Publication review of 1 January 2027
 
-**The SKDP public engineering audit closed on 31 December 2026.** The QRCS project owner [accepted](campaign.json#L333-L351) all 14 [engineering claims C01–C14](claims.json) for r04, r05 and r06 with the [documented EVD-01 limitations](Components/SKDP/Analysis/findings.json#L63). [Full protocol qualification](#full-qualification) remains open.
+QRCS-PSAAS 1.1 · QRCS Assurance Project Template
 
-**All 13 applicable functional properties have scoped support for the public implementation.** The original [15-job qualification](Components/SKDP/Results/README.md#manual-qualification) passed across r04, r05 and r06. The [isolated AT-12 verification](Components/SKDP/Results/README.md#isolated-at-12-verification) subsequently confirmed that both r04 IPv4 endpoints reset state and released their socket objects after simulated descriptor refusal. This closed EVD-03.
+The Symmetric Key Distribution Protocol (SKDP) lets a device and a server establish an encrypted session using credentials from a common provisioning hierarchy. The assessment followed a session from the first connection request to the release of endpoint state. It asked whether peers agreed on the exchange, protected each direction of traffic and handled invalid input or unavailable resources as specified.
+
+**QRCS closed the public engineering review on 31 December 2026.** The project owner [accepted](campaign.json#L333-L351) all 14 [claims C01–C14](claims.json) for r04, r05 and r06 with the [EVD-01 diagnostic limitations](Components/SKDP/Analysis/findings.json#L63). The evidence supports all 13 applicable functional properties within this scope. [Full protocol qualification](#full-qualification) remains open.
+
+## How to read the evidence
+
+The [original 15 jobs](Components/SKDP/Results/README.md#manual-qualification) covered four activities. Six ran device and server processes over local IPv4 and IPv6 connections. Three compared saved credentials and request bytes, three checked frame layouts and three reused endpoint storage for a second connection. **All 15 passed.** The [nine platform results](Components/SKDP/Results/README.md#earlier-native-regression) cover the in-memory runner separately.
+
+The [later assessment](#pa-04-results) tested rejection and cleanup. Its AES256 job failed to confirm cleanup. Inspection found that the preflight build omitted both endpoint calls. The hosted record alone cannot establish which calls ran. A [separate check](Components/SKDP/Results/README.md#isolated-at-12-verification) confirmed that both r04 IPv4 endpoints reset and released their sockets on refusal. That evidence closed EVD-03. Cancellation of the key-exchange job left all 16 formal statements without verdicts.
+
+Use the [implementation review](Components/SKDP/README.md) to trace the behaviour to source and the [execution record](Components/SKDP/Results/README.md) to trace observations to jobs. A claim describes an engineering decision. A property describes a specific requirement. Several properties can support one claim, and a job can exercise several properties.
 
 ## Scope and measured results
 
@@ -57,7 +67,7 @@ The [PA-04 assessment](campaign.json#L1385) applies the eight template objective
 
 **All 16 KEX statements remain inconclusive.** The [property review](Components/SKDP/Formal/objectives.json) identifies the engineering support for each [mapped statement](Components/SKDP/Formal/correspondence.json). The cancelled job left no honest model witness or individual verdict. FP-20 separates the unproved initialization claim from the earlier record-limit and restart observations.
 
-The [evidence review](Components/SKDP/Results/README.md#pa-04-public-dispatch) separates the original dispatch, the [static review](campaign.json#L2318) and the [isolated verification](campaign.json#L2357). All completed cases were preserved. The temporary trigger was retired. KEX and private execution remain deferred.
+The [evidence review](Components/SKDP/Results/README.md#pa-04-public-dispatch) separates the original dispatch, the [static review](campaign.json#L2318) and the [isolated verification](campaign.json#L2357). All completed cases were preserved. The temporary trigger was retired. The public decision covers the native edition. The extended SDK has its own qualification record.
 
 ### Coverage by profile
 
@@ -83,6 +93,12 @@ All three raw results are below the 95% line and 90% branch targets. The [campai
 The nine QSC mappings preserve their component and build limits. Of 55 file and revision comparisons, 52 matched. The three socket-client functions used by SKDP match across the two differing socket-client files. The later AES implementation differs. Provider records and hosted tool controls add no SKDP executions.
 
 Full protocol qualification remains open. Commercial release and SDK execution have separate requirements. The [catalogue](index.json) resolves the evidence identifiers. The [evaluation terms](../License.txt) remain unchanged.
+
+## Conclusion
+
+The reviewed peers exchanged data in both directions and reused application storage across two sessions. The measured rejection paths support the endpoint error contract within the profiles listed above. Implementers must still enforce provisioning policy and deadlines. In particular, the server cannot infer client acceptance from its own successful send. A deployment assessment must also account for the unauthenticated control traffic in this edition.
+
+The 1 January publication review checked the existing records and inventories. It added no executions, changed no verdicts and left the original qualification criteria in force.
 
 ## Reproduction and integrity
 

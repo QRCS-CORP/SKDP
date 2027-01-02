@@ -1,6 +1,17 @@
 # Native SKDP engineering review
 
-The [source register](Analysis/source-review.json) ties each of the 66 definitions to its line range, declaration where present, applicable review categories and observed behavior. The [baseline](Configurations/baseline.json) identifies the 11 native files, two existing test files, build inputs and reference documents. The original source register ranges refer to [the reviewed revision](https://github.com/QRCS-CORP/SKDP/tree/b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999/Source/SKDP). The implementation links below use the revised line numbers from the [documentation review](Analysis/source-review.json#L2272).
+The native Symmetric Key Distribution Protocol (SKDP) uses pre-provisioned credentials to establish separate sending and receiving states. This review follows the public device and server code through three exchanges. It identifies what the application may conclude at each step.
+
+| Step | Behaviour under review | What established the boundary |
+|---|---|---|
+| Connect | The peers agree on a profile and bind the ordered requests and replies to this session. | The [format checks](Results/README.md#manual-serialization-checks) compared known bytes. The [rejection cases](Results/README.md#native-decisions) exercised incorrect labels and unexpected phases. |
+| Exchange | Each peer verifies the protected contribution from the other. Both contributions enter the traffic states. | The [native suite](../../../Source/Tests/README.md#coverage) checked the contributions, wrapping and replay handling. |
+| Establish | The server sends a protected response to the device challenge. The device checks the digest before accepting. | The [confirmation case](Results/README.md#native-decisions) left the client down on failure even after the server had sent its reply. |
+| Transfer and close | The peers check application data and release the session so the caller can reuse its storage. | The [two-process exchanges](Results/README.md#manual-endpoint-check) passed on both address families. All three [reuse checks](Results/README.md#manual-session-lifecycle-checks) passed on IPv4. |
+
+## Review scope
+
+The [source register](Analysis/source-review.json) ties each of the 66 definitions to its line range, declaration where present, applicable review categories and observed behaviour. The [baseline](Configurations/baseline.json) identifies the 11 native files, two existing test files, build inputs and reference documents. The original source register ranges refer to [the reviewed revision](https://github.com/QRCS-CORP/SKDP/tree/b3b3e5d1a8381745fed90bb6bb73ee9bea3bb999/Source/SKDP). The implementation links below use the revised line numbers from the [documentation review](Analysis/source-review.json#L2272).
 
 ## Change history and evidence transfer
 
@@ -43,16 +54,20 @@ Sizes are bytes, including the header for each frame. The profile-specific hands
 
 All 33 exported prototypes match definitions. Three platform services and two internal exchange entry points bring the number of matched declarations to 38. The remaining definitions comprise 13 static C helpers, 14 inline helpers and one externally linked helper. The three conditional custom-port hooks are provider obligations.
 
-**DOC-01 is remediated.** All 66 native definitions have attached function contracts. The 38 additions cover 18 core, nine client, eight server and three platform functions. The [API guide](../../../Source/Documentation/API-INDEX.md#contract-clarifications) and headers agree on digest origin, setup expiry, identity widths, ownership and receive failure behavior. The [legacy helper](../../../Source/SKDP/skdpclient.c#L350) still has no header declaration or in-tree caller. Its linkage and all public types remain unchanged.
+**DOC-01 is remediated.** All 66 native definitions have attached function contracts. The 38 additions cover 18 core, nine client, eight server and three platform functions. The [API guide](../../../Source/Documentation/API-INDEX.md#contract-clarifications) and headers agree on digest origin, setup expiry, identity widths, ownership and receive failure behaviour. The [legacy helper](../../../Source/SKDP/skdpclient.c#L350) still has no header declaration or in-tree caller. Its linkage and all public types remain unchanged.
 
-**[EVD-03](Analysis/findings.json#L539) is remediated.** The original preflight fixture omitted both endpoint calls. The [isolated verification](Results/at12.json) recorded one client call, one server call and both cleanup results. The production tree is unchanged. [EVD-01](Analysis/findings.json#L63) records the engineering disposition of three QSC warning sites and five workflow notices. The [diagnostic review](Results/README.md#diagnostic-review) identifies the limits on product and provider conclusions.
+**[EVD-03](Analysis/findings.json#L539) is remediated.** The compiler omitted both endpoint calls in the inspected preflight build. The original hosted log alone cannot establish whether the calls ran. The [isolated verification](Results/at12.json) recorded one client call, one server call and both cleanup results. The production tree is unchanged. [EVD-01](Analysis/findings.json#L63) records the engineering disposition of three QSC warning sites and five workflow notices. The [diagnostic review](Results/README.md#diagnostic-review) identifies the limits on product and provider conclusions.
 
-The [source review](Analysis/source-review.json) distinguishes fixed verification spans from public protocol choices and observable error codes. The source assessment covers those nine entries and their call sites. Empirical timing and optimized behavior require configuration-specific evidence.
+The [source review](Analysis/source-review.json) distinguishes fixed verification spans from public protocol choices and observable error codes. The source assessment covers those nine entries and their call sites. Empirical timing and optimized behaviour require configuration-specific evidence.
 
 ## Design correspondence
 
 The [5 December analysis](Configurations/baseline.json) and the reviewed exchange drivers agree on the confirmation boundary. The server verifies the establish request and sends its response. The client verifies the returned digest. Under the paper’s assumptions, successful confirmation indicates possession of the scoped trust material. A shared credential does not distinguish physical holders.
 
 The paper’s Lemma 7.4 concerns the key schedule before confirmation. Its argument depends on fresh inputs, protected credentials and the stated provider assumptions. The [formal record](Formal/objectives.json) maps the 16 applicable objectives to those assumptions, the specification and source. [The property matrix](../../applicability.json) gives the evidence and remaining decision for each. The paper supplies no machine-checked result. The public design excludes key-compromise impersonation resistance, forward secrecy, post-compromise recovery and a ratchet.
+
+## Engineering conclusion
+
+The 31 December decision covers the reviewed native code for r04, r05 and r06. A server that needs evidence of client acceptance must account for the absence of a final acknowledgement. The application also owns the policy for timeouts and legacy control messages. The [accepted claims](../../claims.json) retain the diagnostic limits in EVD-01. The [16 model statements](Results/README.md#formal-evidence) remain inconclusive.
 
 [Assurance summary](../../README.md) · [Test results](Results/README.md) · [Dependency evidence](../../dependency-map.json)

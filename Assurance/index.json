@@ -70,5 +70,28 @@
     "RES-<group>": "RESIDUAL.jobs[].job_id, RES-PREP.jobs[job_id], PLAN.residual_results[job_id] and RES-RESULTS.jobs[job_id]",
     "RES-<group>-<property_id>": "RES-RESULTS.jobs[job_id].cases[].test_id or .lemmas[].test_id"
   },
-  "paths": "Register paths are relative to Assurance. Source and workflow paths are repository-relative. Historical ranges including MATRIX, FORMAL, DEP and SRC refer to source_commit. SRC current_ fields, DOC-REVIEW and the implementation guide refer to the documented Source/SKDP tree. KEX-MAP records both historical and documented locations. Frozen record hashes use the RES-PREP freeze commit. RES-RUN links the approved execution revision. RESIDUAL and RES-PREP preserve their historical readiness and authorization fields. Read actual job results from RES-RESULTS. The historical RES-PREP input hashes apply to the executed revision in RES-RUN. RES-HARNESS now denotes the corrected source. EVD-03 binds both versions. AT12-RESULT records the separate verification of RES-AES256-AT-12. AT12-RUN binds its authorization, one-case selection, retained bundle and scope. Earlier dispatch and static review fields are historical snapshots. PA-05 records the public engineering closure. PLAN.stage_status and PLAN.blockers track full protocol qualification."
+  "paths": "Register paths are relative to Assurance. Source and workflow paths are repository-relative. Historical ranges including MATRIX, FORMAL, DEP and SRC refer to source_commit. SRC current_ fields, DOC-REVIEW and the implementation guide refer to the documented Source/SKDP tree. KEX-MAP records both historical and documented locations. Frozen record hashes use the RES-PREP freeze commit. RES-RUN links the approved execution revision. RESIDUAL and RES-PREP preserve their historical readiness and authorization fields. Read actual job results from RES-RESULTS. The historical RES-PREP input hashes apply to the executed revision in RES-RUN. RES-HARNESS now denotes the corrected source. EVD-03 binds both versions. AT12-RESULT records the separate verification of RES-AES256-AT-12. AT12-RUN binds its authorization, one-case selection, retained bundle and scope. Earlier dispatch and static review fields are historical snapshots. PA-05 records the public engineering closure. PLAN.stage_status and PLAN.blockers track full protocol qualification.",
+  "editorial_revision": {
+    "standard": "QRCS-CLIPS-1.0",
+    "date": "2027-01-01",
+    "previous_commit": "bfb6b4ba7f57bf4df6a7a6c21c8d4dd2aa5941db",
+    "previous_inventory_sha256": "bff6fbb2dd33eafa8fd7214047a5fe564609c4a8b3e504d220e0af897fc94483",
+    "document_paths_relative_to": "repository root",
+    "document_sha256": {
+      "Assurance/Components/SKDP/README.md": "945b90a2019d1172ffff139b08e0334a2be2bb484436d03b521dbfc78d082879",
+      "Assurance/Components/SKDP/Results/README.md": "aa04f2fca6590ed844975f990a18a6136e6457a9fd68ed8ca997ee0f0e462451",
+      "Assurance/README.md": "6e3b253429c15a9b4778a32d9cfbf1c1016b96a27261d1229a23dfefa0edae9a",
+      "README.md": "2141a0de2a653ada3adce63cac59763a363265a0d2f752214741a68a2ed9ba4b",
+      "Source/Documentation/API-INDEX.md": "614efe49471068ca71c2471db5083f2f41507898bb7a61c333726b0e6c94d035",
+      "Source/Tests/README.md": "d614696ce5f8ca075780d5935148139ec4e1db8e75d9e58ec4bbc0143935de78"
+    },
+    "new_executions": 0,
+    "engineering_acceptance_changed": false,
+    "release_approval_changed": false,
+    "campaign_sha256": "220f025116caf800c2124a0c8d361fc26f9bcddd9857a233da3fd2076fb087d8",
+    "residual_manifest_sha256": "970a047792d038b4c8fddae36ddbc52c81770df9d222cd55b11df44eb395c586",
+    "scope": "Public r04, r05, r06. Engineering acceptance of 31 December 2026. Full qualification remains open.",
+    "results": "Components/SKDP/Results/README.md",
+    "project_summary": "../README.md#testing-and-qualification"
+  }
 }

@@ -1,10 +1,8 @@
 # SKDP | Symmetric Key Distribution Protocol
 
-SKDP is a native C protocol for authenticated, encrypted sessions between devices and servers with pre-provisioned symmetric credentials.
+SKDP connects a device to a server using symmetric credentials issued before deployment. Each peer contributes fresh key material. The native C library establishes a separate traffic state for each direction and authenticates the header and contents of each application data record.
 
-**All 15 original public qualification jobs passed on their first attempt.** AES256, RCS256 and RCS512 each completed two-process IPv4 and IPv6 loopback, credential serialization, wire layout and session lifecycle checks. The [isolated AT-12 check](Assurance/Components/SKDP/Results/README.md#isolated-at-12-verification) also passed. Both IPv4 endpoints reset their state and released their socket objects after simulated descriptor refusal.
-
-The [public engineering audit](Assurance/README.md#assessment-and-qualification-decision) closed on 31 December 2026. QRCS accepted [C01–C14](Assurance/claims.json) with the [EVD-01 limitations](Assurance/Components/SKDP/Results/README.md#diagnostic-review). The [property matrix](Assurance/applicability.json) records support for all 13 applicable functional properties within the measured scope. Full protocol qualification remains open.
+**QRCS accepted the public implementation for the reviewed scope on 31 December 2026.** All 15 original qualification jobs passed. A later test of socket refusal passed with a corrected fixture. The [assurance report](Assurance/README.md) explains the limits of that decision, including the incomplete key-exchange analysis and the measured coverage.
 
 [Quick start](#quick-start) · [Build instructions](#building-skdp) · [API guide](Source/Documentation/API-INDEX.md) · [Test results](#testing-and-qualification) · [License](License.txt)
 
@@ -20,8 +18,8 @@ SKDP Extended adds credential management, admission controls, session APIs and c
 |---|---|
 | Native session API | One-shot session ownership, independent IPv4/IPv6 listeners, authenticated data, ping/pong, close and error records, bounded I/O and handshake deadlines, idle and lifetime limits, cooperative cancellation |
 | Credential lifecycle | Master, scoped server and device credential issuance, validation, expiration, authenticated sealed credential envelopes and protected storage-provider callbacks |
-| Device admission and inventory | Deny-by-default scoped registry, enrollment, generation-based rotation, permanent retirement, active-session reservations, authenticated snapshots and transactional persistence with an independent trusted revision anchor |
-| Offline administration | Separate provisioning executable for controlled authority operations, credential import/rewrap, enrollment, rotation, retirement and prepared inventory publication; interfaces for protected custody and authoritative activation |
+| Device admission and inventory | Deny-by-default scoped registry, enrolment, generation-based rotation, permanent retirement, active-session reservations, authenticated snapshots and transactional persistence with an independent trusted revision anchor |
+| Offline administration | Separate provisioning executable for controlled authority operations, credential import/rewrap, enrolment, rotation, retirement and prepared inventory publication; interfaces for protected custody and authoritative activation |
 | Stable native consumer boundary | ABI 1.0, 48 exported functions and three callback signatures, opaque handles, fixed-width result and metadata fields, explicit ownership and capability/profile checks; shared or static library |
 | Language bindings | C++17, C#/.NET, Rust, Python, Java and Go wrappers over the same native ABI; no independent cryptographic reimplementation |
 | Embedded platform adaptation | Hosted Linux and ARM64 build configurations, bounded native stream transport callbacks, custom entropy/UTC/monotonic-clock port, resource-size queries and cross-architecture qualification material |
@@ -100,7 +98,7 @@ A 16-byte key identifier (KID) contains a four-byte master component, an eight-b
 - A compromised device derivation key can expose sessions for that device, including recorded sessions, but does not normally reveal the server derivation key or independently derived peer device keys.
 - A compromised server derivation key affects its descendant devices; compromise of a master key affects its entire hierarchy.
 - Session-specific key derivation and erasure help isolate traffic-state compromise. **SKDP does not provide forward secrecy against subsequent compromise of a long-term derivation credential.** A separately specified and qualified forward-secret establishment mechanism would be required.
-- Provisioning, key storage, identity allocation, credential expiration and retirement are distinct operational concerns. Private SKDPE supplies lifecycle and admission tools; an authoritative enrollment inventory and independently protected rollback anchor are still required.
+- Provisioning, key storage, identity allocation, credential expiration and retirement are distinct operational concerns. Private SKDPE supplies lifecycle and admission tools; an authoritative enrolment inventory and independently protected rollback anchor are still required.
 
 ## Protocol Profiles
 
@@ -124,7 +122,7 @@ The current protocol publications are maintained on the QRCS corporate website r
 | [Technical Specification](https://qrcscorp.ca/documents/specification/skdp_specification.pdf) | Message formats, canonical headers, key derivation, cipher suites and protocol semantics |
 | [Formal Analysis](https://qrcscorp.ca/documents/analysis/skdp_formal.pdf) | Security model, authentication, confidentiality, key separation and limitations |
 | [Native API Index](Source/Documentation/API-INDEX.md) | In-tree source reference for this proof-of-concept version |
-| [Native Protocol Reference](Source/SKDP/doxymain.h) | Doxygen overview and revised profile behavior |
+| [Native Protocol Reference](Source/SKDP/doxymain.h) | Doxygen overview and revised profile behaviour |
 | [Test Guide](Source/Tests/README.md) | Independent regression test coverage, profiles and build recipes |
 
 Generate the searchable API reference locally with `doxygen Doxyfile` from the `Source/` directory. Generated HTML is a build artifact, not an authoritative copy of the published protocol documents. Contact [QRCS licensing](mailto:licensing@qrcscorp.ca) for authorized commercial SDK integration and operational documentation.
@@ -234,16 +232,20 @@ Use the same flags and feature macros for QSC, SKDP and dependent native transla
 
 ## Testing and Qualification
 
-The public [test runner](Source/Tests/README.md) covers stable serialized credential fixtures, ordered transcript binding, authenticated token wrapping and replay rejection, both secret token contributions, repeated bidirectional records including zero/max lengths, header authentication and sequence exhaustion. The AES case also compares independent AES-GCM vectors and checks nonce reuse rejection.
+Can a provisioned device complete an exchange, send and receive the intended bytes, then connect again using the same application storage? QRCS examined these operations in the public AES256 (r04), RCS256 (r05) and RCS512 (r06) builds. Each build uses one wire profile.
 
-| Evidence | Result |
-|---|---|
-| [Native regression](Assurance/Components/SKDP/Results/README.md#earlier-native-regression) | Nine selected CTest passes cover AES256, RCS256 and RCS512 on Linux, macOS and Windows. |
-| [Public qualification](Assurance/Components/SKDP/Results/qualification.json) | Six loopback exchanges, three serialization jobs, three wire layout jobs and three lifecycle jobs passed on Ubuntu 24.04. The peers ran separate processes using the same implementation. |
-| [PA-04 native results](Assurance/Components/SKDP/Results/README.md#pa-04-public-dispatch) | Both RCS jobs passed. The original AES256 job stopped after eight matches and one fixture discrepancy. The [corrected AT-12 case](Assurance/Components/SKDP/Results/at12.json) passed separately and closed EVD-03. |
-| [Key-exchange model](Assurance/Components/SKDP/Results/README.md#formal-evidence) | The hosted job was cancelled before it supplied a witness or individual verdicts. Its 16 statements remain inconclusive. |
+| Question | What the test did | Recorded result |
+|---|---|---|
+| Do records behave consistently across platforms? | The [native runner](Source/Tests/README.md) set up both traffic states in memory. It checked empty and maximum-length messages, repeated transfers, header changes, replay and sequence limits. AES256 also used independent AES-GCM record vectors. | [Nine selected suites passed](Assurance/Components/SKDP/Results/README.md#earlier-native-regression), one per profile on Linux, macOS and Windows. Three cancelled jobs contributed no results. |
+| Can two endpoints complete a session? | Separate device and server processes on one host performed the exchange over IPv4 and IPv6. Each sent a distinct message for its peer to check. | [Six of six passed](Assurance/Components/SKDP/Results/README.md#manual-endpoint-check). Both processes used SKDP. |
+| Are stored credentials and wire bytes stable? | The fixtures encoded and decoded the three credential types, compared a connection request with known bytes and checked the remaining handshake layouts and two data length boundaries. | [Three serialization](Assurance/Components/SKDP/Results/README.md#manual-serialization-checks) and [three layout](Assurance/Components/SKDP/Results/README.md#manual-wire-layout-checks) jobs passed. Layout checks treated protected fields as opaque bytes. |
+| Can the application reuse its storage? | The peers closed an IPv4 session and established a second session using the same caller-owned storage. | [Three of three passed](Assurance/Components/SKDP/Results/README.md#manual-session-lifecycle-checks). |
+| Do endpoints handle rejection and resource failures? | The [PA-04 checks](Assurance/Components/SKDP/Results/README.md#native-decisions) included malformed input, incorrect profile labels and unavailable resources. | Both RCS jobs passed 7/7. AES256 matched 8/9 and failed at AT-12. The [corrected AT-12 check](Assurance/Components/SKDP/Results/README.md#isolated-at-12-verification) passed separately on r04 IPv4. |
+| Did the model establish the key-exchange properties? | The model job was to produce a reachable exchange and an individual decision for each statement. | [Cancelled](Assurance/Components/SKDP/Results/README.md#formal-evidence). All 16 statements remain inconclusive. |
 
-See the [assessment and qualification decision](Assurance/README.md#assessment-and-qualification-decision) for the accepted native baseline, diagnostic review and coverage limits. The [public catalogue](Assurance/index.json) maps each record to its evidence.
+The endpoint, byte-format and storage checks account for all **15 original first-attempt passes** on Ubuntu 24.04. The platform suites, later failure checks and model have separate records. The corrected fixture excluded its own probe from the count of refused sockets. Both endpoints then reported failure, reset their state and released their socket objects. The earlier AES256 job still carries its original failed verdict.
+
+**Conclusion.** The [13 applicable functional properties](Assurance/applicability.json) have support within the measured configurations. QRCS accepted [claims C01–C14](Assurance/claims.json) with the [EVD-01 diagnostic limits](Assurance/Components/SKDP/Results/README.md#diagnostic-review). Line and branch coverage fell below the targets for every profile. [Full protocol qualification remains open](Assurance/README.md#full-qualification). The [evidence catalogue](Assurance/index.json) identifies the source revisions, measurements and decisions.
 
 The local runner prints a result for each named test and a final summary. Set `SKDP_TEST_NO_PAUSE=1` or a nonempty `CI` variable for non-interactive use. Test fixtures use disposable credentials.
 
@@ -251,7 +253,7 @@ The local runner prints a result for each named test and a final summary. Set `S
 
 ## Applications
 
-SKDP is designed for environments where symmetric trust can be established at manufacture or enrollment time and where public-key infrastructure overhead is a liability. Suitable evaluation and licensed integration targets include:
+SKDP is designed for environments where symmetric trust can be established at manufacture or enrolment time and where public-key infrastructure overhead is a liability. Suitable evaluation and licensed integration targets include:
 
 - **Finance and payments** — controlled symmetric key distribution for card networks, POS terminals and HSM-based infrastructure.
 - **IoT and embedded fleets** — device identities provisioned at manufacture; controlled key renewal, retirement and device admission rather than certificate lifecycle management.

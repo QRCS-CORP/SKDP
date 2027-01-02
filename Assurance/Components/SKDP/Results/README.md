@@ -1,5 +1,19 @@
 # SKDP execution evidence
 
+A device and server running the public Symmetric Key Distribution Protocol (SKDP) establish a session with credentials provisioned in advance. The records below distinguish tests of individual operations in memory from tests in which the peers opened sockets and completed the exchange. The profile identifiers are AES256 r04, RCS256 r05 and RCS512 r06.
+
+## Results at a glance
+
+| Evidence in order of execution | Unit counted | Recorded outcome |
+|---|---|---|
+| [Native regression](#earlier-native-regression) | One suite per operating system and profile | Nine distinct passing combinations. The two workflows also contain cancellations. |
+| [Original qualification](#manual-qualification) | One job per selected profile and task | All 15 passed on their first attempt. The selection job contributed no test result. |
+| [Additional native checks](#native-decisions) | One expected response per assigned case and profile | 22 of 23 matched. The AES256 job failed at AT-12. Both RCS jobs passed. |
+| [Key-exchange analysis](#formal-evidence) | One decision per model statement | The job was cancelled. None of the 16 statements has a verdict. |
+| [Isolated AT-12](#isolated-at-12-verification) | One corrected fixture on r04 IPv4 | Passed. Both endpoints reported connection failure and released their resources. |
+
+Inspection of the original AT-12 preflight build found that the compiler had omitted both endpoint calls. The hosted executable had a different digest. Its log alone cannot establish which calls ran. The separate result answers the cleanup question for the measured path. It leaves the first exit status and the missing AES256 coverage from that job intact.
+
 ## PA-04 public dispatch
 
 The [four-job workflow](https://github.com/QRCS-CORP/SKDP/actions/runs/52903927124) ran once at [20b0e9c](https://github.com/QRCS-CORP/SKDP/tree/20b0e9cfc84f5c05cda987ce7d66c8170c12afb0) with [QSC 9f15214](https://github.com/QRCS-CORP/QSC/tree/9f152147ba5cec62b443753dad9df3e1886da880). The [ledger](residual.json) records each job, compares expected and observed values and identifies missing formal evidence. The [retention record](../../../campaign.json#L2210) gives the archive bundle name and digest.
@@ -113,7 +127,7 @@ Lengths are bytes and include the 21-byte header. The two data layouts represent
 
 The [lifecycle run](https://github.com/QRCS-CORP/SKDP/actions/runs/52856251207) passed all three profiles. Each [process pair](../Harness/lifecycle.c) reused its caller-owned storage for two successive IPv4 loopback connections. Each client and server reported both sessions in order, a 1/1 summary and a zero exit.
 
-| Requirement | Verified behavior |
+| Requirement | Verified behaviour |
 |---|---|
 | AT-07 | Each connection delivered its own session and direction markers for records 4 and 5. |
 | AT-12 | Each endpoint released its descriptor and cleared traffic state at both closes. |
@@ -190,3 +204,8 @@ The [QSC review](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372
 GCC 15.2.0 produced the six earlier sets of warnings. The [QSC utilities archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/SystemUtilities/Results/Archives/github-actions-artifact-16830043301.zip) used GCC 13.3.0 on matching source. The absence of the two utility warnings under that configuration does not establish a correction. The [QSC networking archive](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/Components/Networking/Results/Archives/github-actions-artifact-16829692570.zip) reproduces the socket warning. The three later SKDP compile-only observations are recorded separately in [runner preparation](../../../campaign.json#L2044).
 
 [Return to the assurance summary](../../../README.md)
+
+
+## Conclusion
+
+The completed exchanges, byte comparisons and reuse checks support the public implementation on the configurations recorded here. The separate AT-12 result resolves the fixture discrepancy. The [engineering decision](../../../README.md#assessment-and-qualification-decision) preserves the diagnostic limitations, the measured gaps in coverage and the absence of individual model verdicts. Job totals, named checks and source locations measure different things. Adding them would count the same work more than once.

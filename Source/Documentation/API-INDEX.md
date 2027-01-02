@@ -13,6 +13,12 @@ The public evaluation edition provides the three native wire profiles documented
 | Regression testing | [Test guide](../Tests/README.md) |
 | Public assurance | [Engineering review, qualification evidence and open requirements](../../Assurance/README.md) |
 
+## Evidence for callers
+
+A provisioned SKDP device and server use the native API to establish a session and protect application data in both directions. The [two-process checks](../../Assurance/Components/SKDP/Results/README.md#manual-endpoint-check) completed all six profile and address-family combinations. The [three lifecycle jobs](../../Assurance/Components/SKDP/Results/README.md#manual-session-lifecycle-checks) each established a second IPv4 session with the same caller-owned storage.
+
+Treat a successful server send as local completion. The device can still reject the returned challenge digest. The [confirmation check](../../Assurance/Components/SKDP/Results/README.md#native-decisions) recorded that distinction. The [isolated refusal check](../../Assurance/Components/SKDP/Results/README.md#isolated-at-12-verification) confirmed cleanup on r04 IPv4. These results support the [reviewed native contracts](../../Assurance/README.md#security-contract) within their recorded scope.
+
 ## Public API scope
 
 The key identity contains four master bytes, eight server bytes and four terminal bytes. The server prefix occupies the first 12 bytes. The client computes the peer hello digest locally. Credential expiry is checked during establishment. Each mutable session has one owner, who serializes access and stops other users before close.
